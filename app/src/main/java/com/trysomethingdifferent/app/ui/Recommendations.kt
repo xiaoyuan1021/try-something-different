@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -36,6 +37,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.trysomethingdifferent.app.AppState
 import com.trysomethingdifferent.app.AppViewModel
@@ -78,7 +81,7 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
             }
         }
         if (!state.needsCity) {
-            if (session.scene == Scene.FOOD) FoodFilters(state, session, viewModel)
+            if (session.scene == Scene.FOOD) FoodFilters(state, session, viewModel, onAdjust = { filtering = true })
             if (session.scene == Scene.WEEKEND) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 Novelty.entries.forEach { novelty ->
                     Choice(novelty.label(), session.novelty == novelty, {
@@ -88,7 +91,7 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
                     }, Modifier.weight(1f))
                 }
             }
-            if (card != null) {
+            if (card != null && session.scene == Scene.WEEKEND) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(7.dp),
                     verticalArrangement = Arrangement.spacedBy(7.dp),
@@ -172,7 +175,7 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
 }
 
 @Composable
-private fun FoodFilters(state: AppState, session: SessionContext, viewModel: AppViewModel) {
+private fun FoodFilters(state: AppState, session: SessionContext, viewModel: AppViewModel, onAdjust: () -> Unit) {
     val category = session.foodCategory ?: FoodCategory.MEAL
     val brands = remember(state.availableItems, category) {
         state.availableItems.filter { it.foodCategory == category }.mapNotNull { it.brand }.distinct()
@@ -186,10 +189,18 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
         Choice("全部品牌", session.foodBrand == null, { viewModel.chooseFoodBrand(null) })
         for (brand in brands) Choice(brand, session.foodBrand == brand, { viewModel.chooseFoodBrand(brand) })
     }
-    val budgets = if (category == FoodCategory.MEAL) listOf(15, 25, 40) else listOf(10, 15, 25)
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Choice("不限预算", session.budget == null, { viewModel.chooseFoodBudget(null) })
-        for (budget in budgets) Choice("¥$budget 以内", session.budget == budget, { viewModel.chooseFoodBudget(budget) })
+    val presets = if (category == FoodCategory.MEAL) listOf(15, 25, 40) else listOf(10, 15, 25)
+    val customBudget = session.budget?.takeUnless(presets::contains)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Choice("不限预算", session.budget == null, { viewModel.chooseFoodBudget(null) })
+            for (budget in listOfNotNull(customBudget) + presets) {
+                Choice("¥$budget 以内", session.budget == budget, { viewModel.chooseFoodBudget(budget) })
+            }
+        }
+        IconButton(onClick = onAdjust, modifier = Modifier.semantics { contentDescription = "调整条件" }) {
+            Mark(Glyph.Filter, color = Plum)
+        }
     }
 }
 
