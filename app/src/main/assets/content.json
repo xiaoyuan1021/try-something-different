@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "trialCity": "上海",
+  "items": [
+    {
+      "id": "food_sour_tomato_rice_noodles", "scene": "FOOD", "title": "点一碗番茄酸汤米线",
+      "change": "还是一碗热汤主食，这次用番茄的酸香代替红油。",
+      "firstStep": "打开菜单，找番茄汤底和一份青菜米线。",
+      "primaryTag": "酸香", "theme": "面食", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 18, "maxPrice": 32, "dietTags": ["含肉"], "mapKeyword": "番茄米线"
+    },
+    {
+      "id": "food_mushroom_chicken_rice", "scene": "FOOD", "title": "点香菇鸡饭，把汁另外放",
+      "change": "保留一份热饭，先尝香菇和鸡肉的原味，再决定要拌多少汁。",
+      "firstStep": "点一份香菇鸡饭，备注酱汁装在小盒里。",
+      "primaryTag": "酱香", "theme": "米饭", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 18, "maxPrice": 32, "dietTags": ["含肉", "含麸质"], "mapKeyword": "香菇鸡饭"
+    },
+    {
+      "id": "food_egg_day", "scene": "FOOD", "title": "午饭改吃一份鸡蛋饼",
+      "change": "把米饭换成现摊的薄饼，多加生菜，酱留一点就好。",
+      "firstStep": "点一张鸡蛋饼，问问能否加生菜、少刷酱。",
+      "primaryTag": "清鲜", "theme": "小吃", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 7, "maxPrice": 15, "dietTags": ["含蛋奶", "含麸质"], "mapKeyword": "鸡蛋饼"
+    },
+    {
+      "id": "food_sour_soup_dumplings", "scene": "FOOD", "title": "把饺子换成酸汤吃法",
+      "change": "用一碗清爽的醋汤吃饺子，每一口都有微微的酸香。",
+      "firstStep": "找酸汤水饺，点一小碗猪肉饺，辣油单放。",
+      "primaryTag": "酸香", "theme": "小吃", "novelty": "DIFFERENT", "minutes": 25,
+      "minPrice": 18, "maxPrice": 32, "dietTags": ["含肉", "含麸质"], "mapKeyword": "酸汤水饺"
+    },
+    {
+      "id": "food_millet_pumpkin_bowl", "scene": "FOOD", "title": "吃一碗不加糖的南瓜小米粥",
+      "change": "把甜味交给南瓜，再配一份清爽的小菜。",
+      "firstStep": "在粥铺找南瓜小米粥，确认不要额外加糖。",
+      "primaryTag": "鲜甜", "theme": "粥与汤", "novelty": "SAFE", "minutes": 15,
+      "minPrice": 8, "maxPrice": 18, "mapKeyword": "南瓜小米粥"
+    },
+    {
+      "id": "food_crispy_tofu_rice", "scene": "FOOD", "title": "用煎豆腐做一碗脆边饭",
+      "change": "配菜就用煎出脆边的豆腐和脆黄瓜，一碗饭吃到两种口感。",
+      "firstStep": "把北豆腐切片擦干，在锅里煎到两面金黄，配黄瓜和米饭。",
+      "primaryTag": "清鲜", "theme": "在家做", "novelty": "DIFFERENT", "minutes": 25,
+      "minPrice": 8, "maxPrice": 20
+    },
+    {
+      "id": "food_chili_cumin_potatoes", "scene": "FOOD", "title": "试一份孜然辣土豆",
+      "change": "让土豆当主角，孜然和干辣椒就够调味。",
+      "firstStep": "点一小份孜然辣土豆，挑微辣，再配一碗清粥。",
+      "primaryTag": "香辣", "theme": "小吃", "novelty": "DIFFERENT", "minutes": 15,
+      "minPrice": 10, "maxPrice": 22, "dietTags": ["辣"], "mapKeyword": "孜然土豆 小吃"
+    },
+    {
+      "id": "food_mushroom_rice_porridge", "scene": "FOOD", "title": "把白粥换成香菇鸡粥",
+      "change": "仍然是一碗清淡的粥，用香菇和鸡丝增加一点鲜香。",
+      "firstStep": "点一碗香菇鸡粥，另拿一小碟葱花，按口味撒。",
+      "primaryTag": "清鲜", "theme": "粥与汤", "novelty": "SAFE", "minutes": 15,
+      "minPrice": 12, "maxPrice": 22, "dietTags": ["含肉"], "mapKeyword": "香菇鸡粥"
+    },
+    {
+      "id": "food_lemon_cucumber_rice", "scene": "FOOD", "title": "给米饭加一碗柠檬拌黄瓜",
+      "change": "黄瓜换成用柠檬和盐拌，酸味更轻，咬起来还是脆的。",
+      "firstStep": "切半根黄瓜，挤一点柠檬，加盐拌匀，配现成米饭和卤蛋。",
+      "primaryTag": "酸香", "theme": "在家做", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 6, "maxPrice": 15, "dietTags": ["含蛋奶", "含麸质"]
+    },
+    {
+      "id": "food_roasted_sweet_potato", "scene": "FOOD", "title": "用烤红薯当主食，配酸奶和蛋",
+      "change": "把一餐的主食换成烤红薯，配原味酸奶和水煮蛋。",
+      "firstStep": "挑一只小烤红薯，再准备无糖酸奶和一个水煮蛋。",
+      "primaryTag": "鲜甜", "theme": "轻食", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 10, "maxPrice": 20, "dietTags": ["含蛋奶"], "mapKeyword": "烤红薯"
+    },
+    {
+      "id": "food_black_pepper_noodles", "scene": "FOOD", "title": "今天吃黑椒牛肉拌面",
+      "change": "把汤面换成黑椒拌面，先拌半份汁，留一点干爽口感。",
+      "firstStep": "点黑椒牛肉拌面，问能不能把酱汁单装。",
+      "primaryTag": "酱香", "theme": "面食", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 22, "maxPrice": 40, "dietTags": ["含肉", "含麸质"], "mapKeyword": "黑椒牛肉拌面"
+    },
+    {
+      "id": "food_scallion_noodles", "scene": "FOOD", "title": "点一份葱油拌面加青菜",
+      "change": "还是简单的一碗面，今天只用葱油提香。",
+      "firstStep": "找葱油拌面，配一碟烫青菜，拌一口再决定要不要加酱。",
+      "primaryTag": "酱香", "theme": "面食", "novelty": "SAFE", "minutes": 15,
+      "minPrice": 12, "maxPrice": 25, "dietTags": ["含麸质"], "mapKeyword": "葱油拌面"
+    },
+    {
+      "id": "food_peanut_cold_noodles", "scene": "FOOD", "title": "吃一碗花生酱黄瓜凉面",
+      "change": "用黄瓜丝给凉面加一层脆口，再用花生酱把它们拌在一起。",
+      "firstStep": "煮挂面过凉水，拌花生酱、黄瓜丝和盐。",
+      "primaryTag": "酱香", "theme": "在家做", "novelty": "DIFFERENT", "minutes": 15,
+      "minPrice": 8, "maxPrice": 18, "dietTags": ["含坚果", "含麸质"]
+    },
+    {
+      "id": "food_curry_chickpea_rice", "scene": "FOOD", "title": "把盖饭换成鹰嘴豆咖喱饭",
+      "change": "主食还是米饭，用炖得软糯的鹰嘴豆换一种口感。",
+      "firstStep": "找鹰嘴豆咖喱饭，先问能做的辣度，再决定配菜。",
+      "primaryTag": "香辣", "theme": "异国风味", "novelty": "BOLD", "minutes": 35,
+      "minPrice": 30, "maxPrice": 58, "dietTags": ["辣"], "mapKeyword": "鹰嘴豆咖喱饭"
+    },
+    {
+      "id": "food_kimchi_tofu_stew", "scene": "FOOD", "title": "点泡菜豆腐汤，另配白饭",
+      "change": "把盖浇饭换成一口酸辣汤、一口白饭的吃法。",
+      "firstStep": "点一份泡菜豆腐汤，先确认汤底配料和能做的辣度。",
+      "primaryTag": "香辣", "theme": "异国风味", "novelty": "BOLD", "minutes": 35,
+      "minPrice": 28, "maxPrice": 55, "dietTags": ["辣", "含肉", "含海鲜"], "mapKeyword": "泡菜豆腐汤"
+    },
+    {
+      "id": "food_steamed_fish_and_rice", "scene": "FOOD", "title": "点一份姜葱蒸鱼配米饭",
+      "change": "用姜葱和蒸汽提鲜，留出一口原味白饭。",
+      "firstStep": "找可点小份的清蒸鱼，蒸鱼汁单放，再点一碗米饭。",
+      "primaryTag": "清鲜", "theme": "米饭", "novelty": "DIFFERENT", "minutes": 35,
+      "minPrice": 32, "maxPrice": 58, "dietTags": ["含海鲜", "含麸质"], "mapKeyword": "清蒸鱼 家常菜"
+    },
+    {
+      "id": "food_claypot_crust", "scene": "FOOD", "title": "点砂锅饭，最后留一口锅巴",
+      "change": "吃完上层软饭，再尝一口锅底烤出的脆香。",
+      "firstStep": "点一份腊味煲仔饭，问这份能不能做出薄锅巴。",
+      "primaryTag": "烟火味", "theme": "米饭", "novelty": "DIFFERENT", "minutes": 30,
+      "minPrice": 24, "maxPrice": 45, "dietTags": ["含肉", "含麸质"], "mapKeyword": "腊味煲仔饭"
+    },
+    {
+      "id": "food_pineapple_rice", "scene": "FOOD", "title": "点一份菠萝炒饭",
+      "change": "保留热炒饭的锅气，用一口菠萝把咸香转成酸甜。",
+      "firstStep": "找菠萝炒饭，选虾仁和鸡蛋的做法，先点小份。",
+      "primaryTag": "鲜甜", "theme": "异国风味", "novelty": "BOLD", "minutes": 30,
+      "minPrice": 28, "maxPrice": 52, "dietTags": ["含蛋奶", "含海鲜", "含麸质", "含坚果"], "mapKeyword": "菠萝炒饭"
+    },
+    {
+      "id": "food_grilled_eggplant_small_plate", "scene": "FOOD", "title": "用蒜烤茄子配一份米饭",
+      "change": "用软糯的烤茄子取代荤菜，先尝一口刚烤开的蒜香。",
+      "firstStep": "找现烤的蒜蓉茄子，选不加辣椒，再配一份米饭。",
+      "primaryTag": "烟火味", "theme": "小吃", "novelty": "BOLD", "minutes": 25,
+      "minPrice": 16, "maxPrice": 30, "dietTags": ["含麸质"], "mapKeyword": "蒜蓉烤茄子"
+    },
+    {
+      "id": "food_corn_tortilla_beans", "scene": "FOOD", "title": "用玉米饼包一份黑豆和彩椒",
+      "change": "把饭和配菜装在一张饼里，会吃到彩椒的甜和黑豆的软。",
+      "firstStep": "把熟黑豆和彩椒炒热，装进软玉米饼，撒盐和几滴柠檬汁。",
+      "primaryTag": "鲜甜", "theme": "在家做", "novelty": "BOLD", "minutes": 20,
+      "minPrice": 12, "maxPrice": 28
+    },
+    {
+      "id": "weekend_shanghai_boku_used_books", "scene": "WEEKEND", "title": "去淘一本和你同年出版的书",
+      "change": "按版权页上的年份逛书架，看看那一年的人在读什么。",
+      "firstStep": "从一楼旧书专区挑一本看起来平常不会翻的书，打开版权页找年份。",
+      "primaryTag": "阅读", "theme": "旧书", "novelty": "DIFFERENT", "minutes": 35,
+      "minPrice": 0, "maxPrice": 0, "placeType": "INDOOR", "placeName": "博库书城（宜山路店）",
+      "city": "上海", "district": "徐汇区", "mapKeyword": "博库书城 宜山路515号",
+      "sourceUrl": "https://www.xuhui.gov.cn/xwzx_zwxx/20260303/570205.html", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_shanghai_museum_east", "scene": "WEEKEND", "title": "挑一件古人的日用品细看",
+      "change": "只逛一个常设厅，把注意力留给一件你能想象自己使用的器物。",
+      "firstStep": "到东馆后选陶瓷馆，找一件碗或杯，先猜它的用途再读展签。",
+      "primaryTag": "展览", "theme": "文物", "novelty": "SAFE", "minutes": 50,
+      "minPrice": 0, "maxPrice": 0, "placeType": "INDOOR", "placeName": "上海博物馆东馆",
+      "city": "上海", "district": "浦东新区", "mapKeyword": "上海博物馆东馆 世纪大道1952号",
+      "sourceUrl": "https://www.shanghaimuseum.cn/mu/frontend/pg/m/service/visit-east", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_shanghai_natural_history", "scene": "WEEKEND", "title": "找一只和你差不多高的动物",
+      "change": "用自己的身高看标本，回家也能记住一只原本叫不出名字的动物。",
+      "firstStep": "先在场馆官方渠道确认实名购票，再选一个常设展区，按身高找一只标本。",
+      "primaryTag": "自然", "theme": "博物", "novelty": "DIFFERENT", "minutes": 60,
+      "minPrice": 30, "maxPrice": 30, "placeType": "INDOOR", "placeName": "上海自然博物馆",
+      "city": "上海", "district": "静安区", "mapKeyword": "上海自然博物馆 北京西路510号",
+      "sourceUrl": "https://www.snhm.org.cn/cgfw/cgzx.htm", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_shanghai_power_station", "scene": "WEEKEND", "title": "给一件作品起个自己的名字",
+      "change": "先用你看到的颜色、形状或动作给作品起名，再去看原名。",
+      "firstStep": "先看场馆展讯和票价，选一个开放的展厅，挑一件作品停五分钟。",
+      "primaryTag": "展览", "theme": "当代艺术", "novelty": "BOLD", "minutes": 50,
+      "placeType": "INDOOR", "placeName": "上海当代艺术博物馆",
+      "city": "上海", "district": "黄浦区", "mapKeyword": "上海当代艺术博物馆 苗江路678号",
+      "sourceUrl": "https://www.powerstationofart.com/more/contact", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_shanghai_botanical_garden", "scene": "WEEKEND", "title": "在植物园找三种不同形状的叶子",
+      "change": "散步时只留意叶形，看看眼前这一片绿里有多少种叶子。",
+      "firstStep": "从上海植物园一号门进公共园区，选一小段路依次找针形、圆形和锯齿边的叶子。",
+      "primaryTag": "自然", "theme": "植物", "novelty": "SAFE", "minutes": 50,
+      "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "placeName": "上海植物园",
+      "city": "上海", "district": "徐汇区", "mapKeyword": "上海植物园1号门 龙吴路1111号",
+      "sourceUrl": "https://www.shanghai.gov.cn/nw17239/20250208/86806cb2b1ce471591d508cd731e8532.html", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_shanghai_north_bund_zhiyang", "scene": "WEEKEND", "title": "沿江走一段，记下三种声音",
+      "change": "给这次散步换一个目标，用听到的三种声音记住沿江的一小段。",
+      "firstStep": "到北外滩置阳段的公共步道，从高阳路一端沿江走，找个不挡路的位置停一会儿。",
+      "primaryTag": "散步", "theme": "滨江", "novelty": "SAFE", "minutes": 25,
+      "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "placeName": "北外滩滨江绿地（置阳段）",
+      "city": "上海", "district": "虹口区", "mapKeyword": "北外滩滨江绿地 置阳段 高阳路",
+      "sourceUrl": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230724/17ee6b8f-7ff7-4efe-ad4b-237af4173948.html", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_shanghai_yuyuan_road", "scene": "WEEKEND", "title": "沿愚园路找同一个字的三种写法",
+      "change": "只看招牌和门牌上的字，顺便发现一条熟悉路上的小变化。",
+      "firstStep": "从愚园路定西路口沿公共人行道向江苏路走，先选一个常见的字。",
+      "primaryTag": "散步", "theme": "街区", "novelty": "DIFFERENT", "minutes": 35,
+      "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "placeName": "愚园路长宁段",
+      "city": "上海", "district": "长宁区", "mapKeyword": "愚园路 定西路路口",
+      "sourceUrl": "https://www.shcn.gov.cn/col314/20251028/1300725.html", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_shanghai_yangpu_textile", "scene": "WEEKEND", "title": "拍下老纱厂屋顶的一串锯齿",
+      "change": "给滨江散步定一个拍摄主题，看看老厂房的屋顶是怎么借光的。",
+      "firstStep": "到上海国际时尚中心外的公共滨江步道，找一处能看见锯齿形厂房的角度。",
+      "primaryTag": "建筑", "theme": "工业遗存", "novelty": "BOLD", "minutes": 45,
+      "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "placeName": "上海国际时尚中心",
+      "city": "上海", "district": "杨浦区", "mapKeyword": "上海国际时尚中心 杨树浦路2866号",
+      "sourceUrl": "https://www.shanghai.gov.cn/yangpu/index.html", "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "weekend_generic_read_three_pages", "scene": "WEEKEND", "title": "从平时跳过的书架选一本翻三页",
+      "change": "只试读三页，按风格随便挑一次，不用挑中一本适合自己的书。",
+      "firstStep": "搜附近的公共图书馆，去没逛过的一排书架，打开第一本让你停下来的书。",
+      "primaryTag": "阅读", "theme": "书架", "novelty": "SAFE", "minutes": 30,
+      "minPrice": 0, "maxPrice": 0, "placeType": "INDOOR", "mapKeyword": "公共图书馆"
+    },
+    {
+      "id": "weekend_generic_free_exhibit", "scene": "WEEKEND", "title": "在一个小展里留下十分钟",
+      "change": "只看让你想多站一会儿的一件作品，记住它的一个细节。",
+      "firstStep": "搜文化馆或公共展厅，在开放公告中找一个免费小展。",
+      "primaryTag": "展览", "theme": "当代艺术", "novelty": "DIFFERENT", "minutes": 40,
+      "minPrice": 0, "maxPrice": 0, "placeType": "INDOOR", "mapKeyword": "公共文化馆 免费展览"
+    },
+    {
+      "id": "weekend_generic_green_loop", "scene": "WEEKEND", "title": "逆着平时的方向走一圈",
+      "change": "同一段公园路换个方向走，找出一个以前没留意的路牌。",
+      "firstStep": "找一处有环路的公共公园，从入口选和往常不同的一侧出发。",
+      "primaryTag": "散步", "theme": "公园", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "mapKeyword": "公共公园"
+    },
+    {
+      "id": "weekend_generic_street_color", "scene": "WEEKEND", "title": "挑一种颜色，沿街找五次",
+      "change": "把随便逛逛改成一个找颜色的游戏，留意店招、墙面和花盆。",
+      "firstStep": "在地图上挑一段有公共人行道的老街，出发前选一种不太常见的颜色。",
+      "primaryTag": "建筑", "theme": "街区", "novelty": "DIFFERENT", "minutes": 25,
+      "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "mapKeyword": "历史街区 步行街"
+    },
+    {
+      "id": "weekend_generic_market_one_ingredient", "scene": "WEEKEND", "title": "去菜市场认一种没买过的菜",
+      "change": "给平时买菜多加一个任务，记住陌生蔬菜的名字和一种做法。",
+      "firstStep": "找开放中的室内菜市场，选一种以前没买过的蔬菜，问摊主怎么吃。",
+      "primaryTag": "烟火味", "theme": "菜市场", "novelty": "BOLD", "minutes": 30,
+      "minPrice": 0, "maxPrice": 15, "placeType": "INDOOR", "mapKeyword": "室内菜市场"
+    },
+    {
+      "id": "weekend_generic_small_park_details", "scene": "WEEKEND", "title": "去小公园看三片不同的叶子",
+      "change": "选一段二十分钟的散步，把注意力放在叶子边缘和纹路上。",
+      "firstStep": "搜免费开放的公共绿地，在步道边找三种形状不同的叶子。",
+      "primaryTag": "自然", "theme": "植物", "novelty": "BOLD", "minutes": 20,
+      "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "mapKeyword": "公共绿地 公园"
+    },
+    {
+      "id": "game_three_statements", "scene": "GAME", "title": "三句话找矛盾",
+      "change": "用等车的三分钟做一道小推理。",
+      "firstStep": "读三条证词，选出一句内部前后矛盾的话。",
+      "primaryTag": "推理", "theme": "小游戏", "novelty": "DIFFERENT", "minutes": 3,
+      "minPrice": 0, "maxPrice": 0
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "puzzle_midnight_signout", "title": "午夜的签到簿",
+      "statements": [
+        "甲说：我 23:55 开始布置，第二天 00:05 结束，一共用了 10 分钟。",
+        "乙说：我在 23:52 启动计时器，它每隔 4 分钟响一次，第一声是 23:56。",
+        "丙说：我 00:03 签到，同一天 00:08 签退，签到与签退间隔了 15 分钟。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "c", "explanation": "00:03 到同一天的 00:08 只过去了 5 分钟。"
+    },
+    {
+      "id": "puzzle_tasting_trays", "title": "试饮会的托盘",
+      "statements": [
+        "甲说：我的托盘有三只蓝杯和两只白杯，一共五只。",
+        "乙说：我的托盘上一共六只杯子，四只空着，另外三只盛着咖啡。",
+        "丙说：我先收走两只杯子，再收走一只，一共收走三只。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "b", "explanation": "空杯和有咖啡的杯子是两组，四只加三只是七只。"
+    },
+    {
+      "id": "puzzle_postcard_handover", "title": "明信片传递赛",
+      "statements": [
+        "甲说：我们组先盖章再装袋，全程只盖过一次章，装袋时章已经盖好了。",
+        "乙说：我们组的卡从阿青交给小南，再由小南交给小北，两次交接后由小北保管。",
+        "丙说：我们组的卡先交给小宁，再由小宁交给小周。交接后没人再碰它，它仍在小宁手里。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "c", "explanation": "小宁已经把同一张卡交给小周，之后没有交接，卡应在小周手里。"
+    },
+    {
+      "id": "puzzle_numbered_chairs", "title": "排练室的空椅子",
+      "statements": [
+        "甲说：椅子从左到右连续编号，小雨坐 4 号，我坐 2 号，我们中间隔着一把椅子。",
+        "乙说：这排椅子按号码从小到大摆着，4 号必在 3 号右边。",
+        "丙说：这排椅子从左到右连续编号，我坐 3 号，小舟坐 5 号，他左边紧挨着的那把椅子是我的。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "c", "explanation": "连续编号时，5 号左边紧挨的是 4 号，3 号还隔了一把。"
+    },
+    {
+      "id": "puzzle_locker_digits", "title": "储物柜的数字锁",
+      "statements": [
+        "甲说：我的密码有三位，每位都是偶数，三位数字加起来正好等于 11。",
+        "乙说：我的密码从左到右是 8、1、6，因此中间一位是 1。",
+        "丙说：我的密码从左到右是 4、2、4，倒过来读也一样。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "a", "explanation": "偶数相加仍是偶数，而 11 是奇数。"
+    },
+    {
+      "id": "puzzle_bird_and_tree_prints", "title": "手作摊上的画片",
+      "statements": [
+        "甲说：我的一叠有 8 张，5 张盖过章，其中 2 张盖的是蓝章。",
+        "乙说：我这一叠恰好 8 张，每张至少印了鸟或树中的一样。5 张有鸟、5 张有树，其中 3 张两样都有。",
+        "丙说：我拿了 7 张，4 张印了鸟，4 张印了树，其中 2 张两样都有，剩下 1 张两样都没有。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "b", "explanation": "两样都有的 3 张应只数一次，有鸟或树的总数是 5＋5－3＝7 张。"
+    },
+    {
+      "id": "puzzle_same_route_return", "title": "面包店往返路线",
+      "statements": [
+        "甲说：去程依次经过花店和邮局，原路返回时还是先遇到花店再遇到邮局。每一程，两处都只经过一次。",
+        "乙说：去程我先经过邮局再经过花店，原路返回时先看到花店。",
+        "丙说：我去程从书店出发，到达面包店后原路返回，最后回到书店。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "a", "explanation": "原路返回会倒着经过沿途地点，所以邮局会在花店之前。"
+    },
+    {
+      "id": "puzzle_scale_and_box", "title": "手工课的电子秤",
+      "statements": [
+        "甲说：秤已归零，空盒是 180 克，放入 120 克积木后，盒子连积木是 280 克。",
+        "乙说：我用归零后的秤称两包各重 80 克的玻璃珠，两包合起来是 160 克。",
+        "丙说：包和里面的东西原来共 550 克，我只拿走一本 200 克的书，现在共 350 克。"
+      ],
+      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
+      "correctOptionId": "a", "explanation": "180 克空盒加 120 克积木，合重应为 300 克。"
+    }
+  ]
+}
