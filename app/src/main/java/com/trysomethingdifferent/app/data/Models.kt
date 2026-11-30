@@ -1,6 +1,9 @@
 package com.trysomethingdifferent.app.data
 
 enum class Scene { FOOD, WEEKEND, GAME }
+enum class FoodCategory(val label: String) {
+    MEAL("正餐"), FRUIT_TEA("果茶"), MILK_TEA("奶茶"), PURE_TEA("纯茶"),
+}
 enum class Novelty { SAFE, DIFFERENT, BOLD }
 enum class Period { MORNING, LUNCH, AFTERNOON, EVENING }
 enum class Feedback { AGAIN, NEUTRAL, DISLIKE }
@@ -31,6 +34,9 @@ data class RecommendationItem(
     val verifiedOn: String? = null,
     val distanceBand: Int? = null,
     val familiarPlaceId: String? = null,
+    val brand: String? = null,
+    val foodCategory: FoodCategory? = null,
+    val menuLabel: String? = null,
 ) {
     val hasVerifiedLocation: Boolean
         get() = listOf(placeName, city, district, mapKeyword, sourceUrl, verifiedOn)
@@ -47,6 +53,8 @@ data class SessionContext(
     val district: String? = null,
     val novelty: Novelty = Novelty.DIFFERENT,
     val placeType: PlaceType? = null,
+    val foodCategory: FoodCategory? = null,
+    val foodBrand: String? = null,
 )
 
 data class Attempt(
@@ -108,6 +116,9 @@ data class Settings(
     val familiarPlaces: List<FamiliarPlace> = emptyList(),
     val learningResetAt: Long = 0,
     val genericWeekend: Boolean = false,
+    val foodBudget: Int? = null,
+    val foodCategory: FoodCategory = FoodCategory.MEAL,
+    val foodBrand: String? = null,
 )
 
 data class FamiliarPlace(val id: String, val name: String)

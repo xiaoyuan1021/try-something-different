@@ -11,6 +11,7 @@ import com.trysomethingdifferent.app.data.Attempt
 import com.trysomethingdifferent.app.data.ContentCatalog
 import com.trysomethingdifferent.app.data.EventAction
 import com.trysomethingdifferent.app.data.Feedback
+import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.GameProgress
 import com.trysomethingdifferent.app.data.InteractionEvent
 import com.trysomethingdifferent.app.data.Novelty
@@ -134,7 +135,11 @@ class AppViewModel(
 
     fun main() = action {
         val card = active
-        if (card == null) begin(Scene.FOOD) else applyCard(card, AppScreen.BROWSE)
+        if (card == null || (card.item.scene == Scene.FOOD && card.item.foodCategory == null)) {
+            begin(Scene.FOOD)
+        } else {
+            applyCard(card, AppScreen.BROWSE)
+        }
     }
 
     fun goHome() = action { setScreen(AppScreen.HOME) }
@@ -167,6 +172,22 @@ class AppViewModel(
         begin(if (lastScene == Scene.WEEKEND) Scene.WEEKEND else Scene.FOOD)
     }
 
+    fun chooseFoodCategory(category: FoodCategory) = updateFood {
+        it.copy(foodCategory = category, foodBrand = null)
+    }
+
+    fun chooseFoodBrand(brand: String?) = updateFood { it.copy(foodBrand = brand) }
+
+    fun chooseFoodBudget(budget: Int?) = updateFood { it.copy(foodBudget = budget) }
+
+    private fun updateFood(transform: (Settings) -> Settings) = action {
+        val settings = transform(current.settings)
+        if (settings != current.settings || browseSession?.scene != Scene.FOOD) {
+            saveSettings(settings)
+            begin(Scene.FOOD)
+        }
+    }
+
     fun updateSettings(settings: Settings) = action {
         val previous = current.settings
         val updated = settings.copy(learningResetAt = previous.learningResetAt)
@@ -191,7 +212,8 @@ class AppViewModel(
         val selectedCity = city.clean()
         saveSettings(settings.copy(
             minutes = minutes,
-            budget = budget,
+            budget = if (scene == Scene.WEEKEND) budget else settings.budget,
+            foodBudget = if (scene == Scene.FOOD) budget else settings.foodBudget,
             city = if (scene == Scene.WEEKEND) selectedCity else settings.city,
             district = if (scene == Scene.WEEKEND) district.clean() else settings.district,
             novelty = novelty,
@@ -516,11 +538,17 @@ class AppViewModel(
         SessionContext(
             id = newId(), scene = scene, period = period(),
             minutes = minutes.takeUnless { scene == Scene.GAME },
-            budget = budget.takeUnless { scene == Scene.GAME },
+            budget = when (scene) {
+                Scene.FOOD -> foodBudget
+                Scene.WEEKEND -> budget
+                Scene.GAME -> null
+            },
             city = city.takeIf { scene == Scene.WEEKEND },
             district = district.takeIf { scene == Scene.WEEKEND && city != null },
             novelty = novelty,
             placeType = placeType.takeIf { scene == Scene.WEEKEND },
+            foodCategory = foodCategory.takeIf { scene == Scene.FOOD },
+            foodBrand = foodBrand.takeIf { scene == Scene.FOOD },
         )
     }
 

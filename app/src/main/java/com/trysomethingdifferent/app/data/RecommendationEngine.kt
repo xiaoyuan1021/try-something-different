@@ -1,6 +1,7 @@
 package com.trysomethingdifferent.app.data
 
 import kotlin.math.abs
+import kotlin.random.Random
 
 data class RankedRecommendation(
     val item: RecommendationItem,
@@ -72,9 +73,12 @@ object RecommendationEngine {
             val situation = (situationMatch(item, context) - rejectionPenalty(item, rejections)).coerceIn(0.0, 1.0)
             val novelty = 1.0 - abs(item.novelty.ordinal - context.novelty.ordinal) / 2.0
             val repetition = ((recentlyShown[item.id] ?: 0) / 2.0).coerceAtMost(1.0)
+            val variation = if (item.brand == null) 0.0 else {
+                Random(context.id.hashCode() xor item.id.hashCode()).nextDouble() * 0.45
+            }
             RankedRecommendation(
                 item = item,
-                score = 4 * preference + 3 * situation + 2 * novelty - 3 * repetition,
+                score = 4 * preference + 3 * situation + 2 * novelty - 3 * repetition + variation,
                 reason = reasonFor(item, context, explicit, learned),
             )
         }.sortedByDescending { it.score }
@@ -103,7 +107,11 @@ object RecommendationEngine {
     private fun matchesConstraints(item: RecommendationItem, context: SessionContext, settings: Settings): Boolean {
         if (context.minutes != null && (item.minutes == null || item.minutes > context.minutes)) return false
         if (context.budget != null && (item.maxPrice == null || item.maxPrice > context.budget)) return false
-        if (item.scene == Scene.FOOD && item.dietTags.any(settings.dietExclusions::contains)) return false
+        if (item.scene == Scene.FOOD) {
+            if (item.dietTags.any(settings.dietExclusions::contains)) return false
+            if (context.foodCategory != null && item.foodCategory != context.foodCategory) return false
+            if (context.foodBrand != null && item.brand != context.foodBrand) return false
+        }
         return item.scene != Scene.WEEKEND || context.placeType == null || item.placeType == context.placeType
     }
 
@@ -241,6 +249,7 @@ object RecommendationEngine {
                 placeName = place.name,
                 mapKeyword = place.name,
                 familiarPlaceId = place.id,
+                foodCategory = FoodCategory.MEAL,
             )
         }
     }

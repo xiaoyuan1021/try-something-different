@@ -167,7 +167,8 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 Tag(listOfNotNull(settings.city, settings.district).joinToString(" · ").ifBlank { "未设置城市" }, Glyph.Location)
                 Tag(settings.minutes?.let(::formatMinutes) ?: "不限时间", Glyph.Time)
-                Tag(settings.budget?.let { "¥$it 以内" } ?: "不限预算", Glyph.Money)
+                Tag(settings.foodBudget?.let { "餐饮 ¥$it 以内" } ?: "餐饮不限预算", Glyph.Money)
+                Tag(settings.budget?.let { "周末 ¥$it 以内" } ?: "周末不限预算", Glyph.Money)
                 Tag(settings.novelty.label(), Glyph.Spark)
                 settings.placeType?.let { Tag(it.label()) }
             }

@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
+      "change": "想吃脆口又带一点辣，就点鸡腿堡单品。",
+      "firstStep": "在肯德基菜单里点「香辣鸡腿堡」单品，按预算决定是否加小食。",
+      "primaryTag": "香辣", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 15,
+      "minPrice": 16, "maxPrice": 25, "dietTags": ["辣", "含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://www.kfc.com.cn/", "verifiedOn": "2026-11-30", "menuLabel": "品牌经典"
+    },
+    {
+      "id": "chain_kfc_original_recipe_chicken", "title": "吮指原味鸡（两块）", "brand": "肯德基", "category": "MEAL",
+      "change": "直接吃两块带骨炸鸡，适合想吃肉又不想吃面包的时候。",
+      "firstStep": "在自助点餐里找「吮指原味鸡」，选两块或按门店供应单点。",
+      "primaryTag": "咸香", "theme": "肯德基", "novelty": "SAFE", "minutes": 15,
+      "minPrice": 18, "maxPrice": 30, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://www.kfc.com.cn/", "verifiedOn": "2026-11-30", "menuLabel": "品牌经典"
+    },
+    {
+      "id": "chain_kfc_beijing_chicken_wrap", "title": "老北京鸡肉卷", "brand": "肯德基", "category": "MEAL",
+      "change": "酱香鸡肉和黄瓜裹成一卷，想换个主食时容易点。",
+      "firstStep": "在肯德基菜单里找「老北京鸡肉卷」，先看单卷价格。",
+      "primaryTag": "酱香", "theme": "肯德基", "novelty": "BOLD", "minutes": 15,
+      "minPrice": 16, "maxPrice": 25, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://www.yumchina.com/newDetail/1?id=453", "verifiedOn": "2026-11-30", "menuLabel": "品牌经典"
+    },
+    {
+      "id": "chain_mcdonalds_big_mac", "title": "巨无霸", "brand": "麦当劳", "category": "MEAL",
+      "change": "想吃经典牛肉堡，选巨无霸单堡，能吃到酸黄瓜和巨无霸酱。",
+      "firstStep": "打开麦当劳菜单，在牛肉堡分类里找「巨无霸」单品。",
+      "primaryTag": "酱香", "theme": "麦当劳", "novelty": "SAFE", "minutes": 15,
+      "minPrice": 22, "maxPrice": 33, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-11-30", "menuLabel": "品牌经典"
+    },
+    {
+      "id": "chain_mcdonalds_double_cheese", "title": "双层吉士汉堡", "brand": "麦当劳", "category": "MEAL",
+      "change": "点一个小一些的牛肉堡，吃双层牛肉和吉士。",
+      "firstStep": "在麦当劳菜单里选「双层吉士汉堡」单堡，再核对套餐是否更合适。",
+      "primaryTag": "咸香", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 15,
+      "minPrice": 15, "maxPrice": 25, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-11-30", "menuLabel": "品牌经典"
+    },
+    {
+      "id": "chain_mcdonalds_spicy_chicken_burger", "title": "麦辣鸡腿汉堡", "brand": "麦当劳", "category": "MEAL",
+      "change": "用带辣味的炸鸡腿堡换一份平常的牛肉堡。",
+      "firstStep": "在麦当劳菜单的鸡肉堡中找「麦辣鸡腿汉堡」。",
+      "primaryTag": "香辣", "theme": "麦当劳", "novelty": "BOLD", "minutes": 15,
+      "minPrice": 17, "maxPrice": 28, "dietTags": ["辣", "含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-11-30", "menuLabel": "品牌经典"
+    },
+    {
+      "id": "chain_lxj_chicken_soup_rice", "title": "金牌老母鸡汤配米饭", "brand": "老乡鸡", "category": "MEAL",
+      "change": "用一碗热鸡汤配米饭，想喝点汤的时候好点单。",
+      "firstStep": "点一份「金牌老母鸡汤」，按门店可选份量搭一碗米饭。",
+      "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 18, "maxPrice": 36, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://www.lxjchina.com.cn/", "verifiedOn": "2026-11-30", "menuLabel": "招牌菜搭配"
+    },
+    {
+      "id": "chain_lxj_spicy_giblets_rice", "title": "香辣鸡杂配米饭", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃下饭菜时，选香辣鸡杂配白饭。",
+      "firstStep": "点一份「香辣鸡杂」和一碗米饭，能否调辣度可以先问门店。",
+      "primaryTag": "香辣", "theme": "老乡鸡", "novelty": "BOLD", "minutes": 20,
+      "minPrice": 16, "maxPrice": 30, "dietTags": ["辣", "含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://www.lxjchina.com.cn/", "verifiedOn": "2026-11-30", "menuLabel": "招牌菜搭配"
+    },
+    {
+      "id": "chain_lxj_tomato_egg_rice", "title": "西红柿炒鸡蛋配米饭", "brand": "老乡鸡", "category": "MEAL",
+      "change": "用酸甜的番茄汤汁拌米饭，想吃家常口味时选这一份。",
+      "firstStep": "找「西红柿炒鸡蛋」配一碗米饭，点单前确认该店当天有这道菜。",
+      "primaryTag": "鲜甜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 15,
+      "minPrice": 10, "maxPrice": 20, "dietTags": ["含蛋奶"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://www.lxjchina.com.cn/", "verifiedOn": "2026-11-30", "menuLabel": "家常菜搭配"
+    },
+    {
+      "id": "chain_shaxian_noodles", "title": "飘香拌面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "用花生酱拌细面，想吃简简单单的一餐就点这个。",
+      "firstStep": "到沙县小吃看本店菜单上的「拌面」，确认酱料和份量。",
+      "primaryTag": "酱香", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 6, "maxPrice": 12, "dietTags": ["含坚果", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/fwyfzc/dtzx_460/202103/t20210331_5560493.htm", "verifiedOn": "2026-11-30", "menuLabel": "常见门店菜"
+    },
+    {
+      "id": "chain_shaxian_wonton", "title": "沙县扁肉", "brand": "沙县小吃", "category": "MEAL",
+      "change": "选一碗汤里的小馄饨，想要快吃或食量小的时候方便。",
+      "firstStep": "问门店有没有「扁肉」，部分店用「馄饨」标注这一类点心。",
+      "primaryTag": "清鲜", "theme": "沙县小吃", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 7, "maxPrice": 15, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/fwyfzc/dtzx_460/202103/t20210331_5560493.htm", "verifiedOn": "2026-11-30", "menuLabel": "常见门店菜"
+    },
+    {
+      "id": "chain_shaxian_leaf_dumplings", "title": "柳叶蒸饺", "brand": "沙县小吃", "category": "MEAL",
+      "change": "一笼热蒸饺，蘸醋吃，解馋也容易控制份量。",
+      "firstStep": "看门店「蒸饺」一栏，点一笼并问实际馅料。",
+      "primaryTag": "咸香", "theme": "沙县小吃", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 7, "maxPrice": 14, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/fwyfzc/dtzx_460/202103/t20210331_5560493.htm", "verifiedOn": "2026-11-30", "menuLabel": "常见门店菜"
+    },
+    {
+      "id": "chain_shaxian_stewed_soup", "title": "瓦罐炖汤配米饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "把一餐换成热汤配饭，挑当日有的瓦罐汤就行。",
+      "firstStep": "看本店炖罐菜单，问有没有鸡汤或排骨汤，再搭一碗米饭。",
+      "primaryTag": "清鲜", "theme": "沙县小吃", "novelty": "BOLD", "minutes": 15,
+      "minPrice": 12, "maxPrice": 24, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://www.sm.gov.cn/zw/zfxxgkzdgz/shfl/cjrfl/202212/P020221206613735105230.pdf", "verifiedOn": "2026-11-30", "menuLabel": "常见门店搭配"
+    },
+    {
+      "id": "chain_lanzhou_beef_noodles_erxi", "title": "清汤牛肉面（二细）", "brand": "兰州拉面", "category": "MEAL",
+      "change": "二细面粗细居中，先尝一口热牛肉清汤再加辣油。",
+      "firstStep": "在附近兰州牛肉面店点一碗牛肉面，问能否选二细、辣油另放。",
+      "primaryTag": "清鲜", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 15,
+      "minPrice": 10, "maxPrice": 22, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州牛肉面 兰州拉面", "sourceUrl": "https://ydyl.gansu.gov.cn/gsydyl/news/202209/t20220907_11621.html", "verifiedOn": "2026-11-30", "menuLabel": "常见门店点法"
+    },
+    {
+      "id": "chain_lanzhou_beef_noodles_maoxi", "title": "清汤牛肉面（毛细）", "brand": "兰州拉面", "category": "MEAL",
+      "change": "把常点的面换成细很多的毛细，口感更柔软。",
+      "firstStep": "找能选面型的兰州牛肉面店，点牛肉面并说明要毛细。",
+      "primaryTag": "清鲜", "theme": "兰州拉面", "novelty": "SAFE", "minutes": 15,
+      "minPrice": 10, "maxPrice": 22, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州牛肉面 兰州拉面", "sourceUrl": "https://ydyl.gansu.gov.cn/gsydyl/news/202209/t20220907_11621.html", "verifiedOn": "2026-11-30", "menuLabel": "常见门店点法"
+    },
+    {
+      "id": "chain_lanzhou_beef_noodles_jiuye", "title": "牛肉面（韭叶）", "brand": "兰州拉面", "category": "MEAL",
+      "change": "韭叶是扁长的面型，一口能夹起更宽的面条。",
+      "firstStep": "点牛肉面时问有无韭叶面型，辣油和香菜按喜好另加。",
+      "primaryTag": "清鲜", "theme": "兰州拉面", "novelty": "BOLD", "minutes": 15,
+      "minPrice": 10, "maxPrice": 22, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州牛肉面 兰州拉面", "sourceUrl": "https://ydyl.gansu.gov.cn/gsydyl/news/202209/t20220907_11621.html", "verifiedOn": "2026-11-30", "menuLabel": "常见门店点法"
+    },
+    {
+      "id": "chain_mixue_lemonade", "title": "冰鲜柠檬水", "brand": "蜜雪冰城", "category": "FRUIT_TEA",
+      "change": "只想喝一杯简单的酸甜果饮，就选这杯柠檬水。",
+      "firstStep": "在蜜雪冰城菜单找「冰鲜柠檬水」，先看标准杯的价格。",
+      "primaryTag": "酸香", "theme": "蜜雪冰城", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 4, "maxPrice": 7, "dietTags": [],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www.mxbc.com/product_strength.html", "verifiedOn": "2026-11-30", "menuLabel": "招牌果饮"
+    },
+    {
+      "id": "chain_mixue_peach_oolong", "title": "蜜桃四季春", "brand": "蜜雪冰城", "category": "FRUIT_TEA",
+      "change": "换成蜜桃和四季春茶底的组合，喝得到果香，也有茶味。",
+      "firstStep": "在该门店搜索「蜜桃四季春」，确认是否供应再选冰量。",
+      "primaryTag": "鲜甜", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 7, "maxPrice": 11, "dietTags": [],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0221/2025022100010_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_mixue_boba_milk_tea", "title": "珍珠奶茶", "brand": "蜜雪冰城", "category": "MILK_TEA",
+      "change": "想喝有嚼劲的奶茶，就选品牌经典的珍珠款。",
+      "firstStep": "在蜜雪冰城点「珍珠奶茶」原配，杯型和甜度按门店选项。",
+      "primaryTag": "奶香", "theme": "蜜雪冰城", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 6, "maxPrice": 9, "dietTags": ["含蛋奶"],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042301901.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_mixue_jasmine_milk_tea", "title": "茉莉奶绿", "brand": "蜜雪冰城", "category": "MILK_TEA",
+      "change": "把红茶奶茶换成带茉莉香的奶绿。",
+      "firstStep": "点一杯「茉莉奶绿」，想尝茶味可以先不加额外小料。",
+      "primaryTag": "花香", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 6, "maxPrice": 10, "dietTags": ["含蛋奶"],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042301901.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_guming_cheese_grape", "title": "超A芝士葡萄", "brand": "古茗", "category": "FRUIT_TEA",
+      "change": "果肉偏清爽，芝士偏咸香，一杯想尝两种口感时可以点。",
+      "firstStep": "打开古茗点单，找「超A芝士葡萄」并看当地门店的杯型。",
+      "primaryTag": "鲜甜", "theme": "古茗", "novelty": "BOLD", "minutes": 10,
+      "minPrice": 18, "maxPrice": 25, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0204/2025020400012_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_guming_lemon_tea", "title": "一颗香水柠檬", "brand": "古茗", "category": "FRUIT_TEA",
+      "change": "点一杯带香水柠檬香气的茶，想喝酸甜口时容易选。",
+      "firstStep": "在古茗门店点单搜索「一颗香水柠」，确认当天口味与售价。",
+      "primaryTag": "酸香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 10, "maxPrice": 17, "dietTags": [],
+      "mapKeyword": "古茗", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0204/2025020400012_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_guming_original_milk_tea", "title": "古茗奶茶", "brand": "古茗", "category": "MILK_TEA",
+      "change": "想点熟悉一点的口味，就喝古茗的红茶底经典奶茶。",
+      "firstStep": "从古茗小程序点单，认准「古茗奶茶」原款。",
+      "primaryTag": "奶香", "theme": "古茗", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 9, "maxPrice": 14, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0204/2025020400012_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_guming_yunling_jasmine", "title": "云岭茉莉白", "brand": "古茗", "category": "MILK_TEA",
+      "change": "想喝花香比奶香更明显的轻乳茶，就试一杯茉莉白。",
+      "firstStep": "在古茗实际门店菜单搜「茉莉白」，核对是否有「云岭茉莉白」。",
+      "primaryTag": "花香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 12, "maxPrice": 18, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0204/2025020400012_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_guming_jasmine_pure", "title": "曲香茉莉", "brand": "古茗", "category": "PURE_TEA",
+      "change": "只喝一杯茉莉花茶，留一点花香，口感干净。",
+      "firstStep": "在古茗门店的纯茶菜单找「曲香茉莉」，确认能否选无糖。",
+      "primaryTag": "花香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 8, "maxPrice": 15, "dietTags": [],
+      "mapKeyword": "古茗", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0204/2025020400012_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_chabaidao_mango_pomelo", "title": "杨枝甘露", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝果肉较多、口感更接近甜品的一杯，可以选这款。",
+      "firstStep": "在茶百道点「杨枝甘露」，看杯型和门店可选的甜度。",
+      "primaryTag": "鲜甜", "theme": "茶百道", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 16, "maxPrice": 22, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www.chabaidao.com/home/product/index/id/2.html", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_chabaidao_green_grape_jasmine", "title": "青提茉莉", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "青提配茉莉茶底，水果香里带一点花香。",
+      "firstStep": "查看门店的果茶列表，选「青提茉莉」，核对是否有售。",
+      "primaryTag": "花香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 13, "maxPrice": 20, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www.chabaidao.com/home/product/index/id/2.html", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_chabaidao_taro_boba_milk_tea", "title": "招牌芋圆奶茶", "brand": "茶百道", "category": "MILK_TEA",
+      "change": "把珍珠换成芋圆，一口多一点软糯。",
+      "firstStep": "在茶百道菜单找「招牌芋圆奶茶」，看看标准杯是否符合预算。",
+      "primaryTag": "奶香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 12, "maxPrice": 19, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0415/2024041500023_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_chabaidao_jasmine_milk_tea", "title": "茉莉奶绿", "brand": "茶百道", "category": "MILK_TEA",
+      "change": "用一杯茉莉绿茶底奶茶代替浓厚的红茶奶茶。",
+      "firstStep": "到店查「茉莉奶绿」和门店菜单中鲜奶版本的区别，再选一杯。",
+      "primaryTag": "花香", "theme": "茶百道", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 10, "maxPrice": 16, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0415/2024041500023_c.pdf", "verifiedOn": "2026-11-30", "menuLabel": "品牌热销款"
+    },
+    {
+      "id": "chain_heytea_grape", "title": "多肉葡萄", "brand": "喜茶", "category": "FRUIT_TEA",
+      "change": "挑一杯喝得到葡萄果肉的茶，按口味选有没有芝士顶。",
+      "firstStep": "打开喜茶门店菜单查「多肉葡萄」，注意芝士款和标准杯的价格。",
+      "primaryTag": "鲜甜", "theme": "喜茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 17, "maxPrice": 24, "dietTags": ["含蛋奶"],
+      "mapKeyword": "喜茶", "sourceUrl": "https://winner.roifestival.com/cn/winners/detail/25c8bjmn?year=2020", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_heytea_jasmine_latte", "title": "小奶茉", "brand": "喜茶", "category": "MILK_TEA",
+      "change": "想喝清一点的奶茶，选带茉莉花香的小奶茉。",
+      "firstStep": "在喜茶门店菜单找现制「小奶茉」，用本店价格核对预算。",
+      "primaryTag": "花香", "theme": "喜茶", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 12, "maxPrice": 17, "dietTags": ["含蛋奶"],
+      "mapKeyword": "喜茶", "sourceUrl": "https://www.sina.cn/news/detail/5025174582460882.html", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_heytea_pure_jasmine", "title": "纯绿妍茶后", "brand": "喜茶", "category": "PURE_TEA",
+      "change": "用一杯清香的茉莉绿茶解腻，省去奶盖和额外小料。",
+      "firstStep": "从喜茶点单菜单找「纯绿妍茶后」，确认当天供应和甜度选项。",
+      "primaryTag": "花香", "theme": "喜茶", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 8, "maxPrice": 13, "dietTags": [],
+      "mapKeyword": "喜茶", "sourceUrl": "https://www.nckfhsm.com/products/chun-lv-yan-cha-hou", "verifiedOn": "2026-11-30", "menuLabel": "常见纯茶"
+    },
+    {
+      "id": "chain_molly_jasmine_milk_tea", "title": "茉莉奶白", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "第一次点这家，可以从同名的茉莉花香奶茶试起。",
+      "firstStep": "在茉莉奶白点一杯同名「茉莉奶白」，选择门店支持的温度。",
+      "primaryTag": "花香", "theme": "茉莉奶白", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 14, "maxPrice": 22, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://cn.mollytea.com/product/premium-jasmine-milk-tea-cn/", "verifiedOn": "2026-11-30", "menuLabel": "品牌招牌"
+    },
+    {
+      "id": "chain_molly_gardenia_milk_tea", "title": "栀子奶白", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "把常见的茉莉香换成栀子香，仍是偏轻盈的奶茶。",
+      "firstStep": "在茉莉奶白门店看看「栀子奶白」，选标准版本确认价格。",
+      "primaryTag": "花香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 22, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://cn.mollytea.com/product/gardenia-milk-tea-cn/", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_molly_jasmine_mango_pomelo", "title": "茉莉杨枝甘露", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "想试甜品口感的果茶，一杯喝到芒果、西柚和茉莉香。",
+      "firstStep": "在茉莉奶白的果茶菜单里找「茉莉杨枝甘露」，确认门店是否供应。",
+      "primaryTag": "鲜甜", "theme": "茉莉奶白", "novelty": "BOLD", "minutes": 10,
+      "minPrice": 19, "maxPrice": 29, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://cn.mollytea.com/product-categories-cn/", "verifiedOn": "2026-11-30", "menuLabel": "品牌代表款"
+    },
+    {
+      "id": "chain_molly_gardenia_iced_tea", "title": "栀子冰茶", "brand": "茉莉奶白", "category": "PURE_TEA",
+      "change": "想喝花香明显的纯茶，可以试试栀子花香的茶底。",
+      "firstStep": "去茉莉奶白的冰茶菜单找「栀子冰茶」，询问是否有无糖选项。",
+      "primaryTag": "花香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 11, "maxPrice": 18, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://cn.mollytea.com/product-categories-cn/", "verifiedOn": "2026-11-30", "menuLabel": "品牌纯茶"
+    },
+    {
+      "id": "chain_molly_jasmine_iced_tea", "title": "茉莉奶白冰茶", "brand": "茉莉奶白", "category": "PURE_TEA",
+      "change": "这款冰茶主打茉莉茶香，和同名的鲜奶茶是两种选择。",
+      "firstStep": "在茉莉奶白找带「冰茶」的同名单品，确认店里能否选择甜度。",
+      "primaryTag": "花香", "theme": "茉莉奶白", "novelty": "SAFE", "minutes": 10,
+      "minPrice": 10, "maxPrice": 17, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://cn.mollytea.com/product-categories-cn/", "verifiedOn": "2026-11-30", "menuLabel": "品牌纯茶"
+    }
+  ]
+}

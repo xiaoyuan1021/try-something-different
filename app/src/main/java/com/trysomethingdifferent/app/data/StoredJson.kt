@@ -4,9 +4,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 internal object StoredJson {
-    fun readCatalog(raw: String): ContentCatalog {
+    fun readCatalog(raw: String, chainMenu: String): ContentCatalog {
         val root = JSONObject(raw)
-        val items = root.objects("items").map(::item)
+        val menu = JSONObject(chainMenu)
+        val chainItems = menu.objects("items").map { item(it, Scene.FOOD) }
+        check(menu.getInt("version") > 0 && chainItems.isNotEmpty())
+        check(chainItems.all { !it.brand.isNullOrBlank() && it.foodCategory != null && !it.mapKeyword.isNullOrBlank() })
+        val items = root.objects("items").map { item(it) }.filterNot { it.scene == Scene.FOOD } + chainItems
         val puzzles = root.objects("puzzles").map(::puzzle)
         val version = root.getInt("version")
         val trialCity = root.stringOrNull("trialCity")
@@ -57,11 +61,14 @@ internal object StoredJson {
         put("verifiedOn", value.verifiedOn)
         put("distanceBand", value.distanceBand)
         put("familiarPlaceId", value.familiarPlaceId)
+        put("brand", value.brand)
+        put("category", value.foodCategory?.name)
+        put("menuLabel", value.menuLabel)
     }
 
-    private fun item(json: JSONObject): RecommendationItem = RecommendationItem(
+    private fun item(json: JSONObject, scene: Scene = Scene.valueOf(json.getString("scene"))): RecommendationItem = RecommendationItem(
         id = json.getString("id"),
-        scene = Scene.valueOf(json.getString("scene")),
+        scene = scene,
         title = json.getString("title"),
         change = json.getString("change"),
         firstStep = json.getString("firstStep"),
@@ -81,6 +88,9 @@ internal object StoredJson {
         verifiedOn = json.stringOrNull("verifiedOn"),
         distanceBand = json.intOrNull("distanceBand"),
         familiarPlaceId = json.stringOrNull("familiarPlaceId"),
+        brand = json.stringOrNull("brand"),
+        foodCategory = json.stringOrNull("category")?.let(FoodCategory::valueOf),
+        menuLabel = json.stringOrNull("menuLabel"),
     )
 
     fun puzzle(raw: String): Puzzle = puzzle(JSONObject(raw))
@@ -119,6 +129,8 @@ internal object StoredJson {
         put("district", value.district)
         put("novelty", value.novelty.name)
         put("placeType", value.placeType?.name)
+        put("foodCategory", value.foodCategory?.name)
+        put("foodBrand", value.foodBrand)
     }
 
     private fun session(json: JSONObject): SessionContext = SessionContext(
@@ -131,6 +143,8 @@ internal object StoredJson {
         district = json.stringOrNull("district"),
         novelty = json.stringOrNull("novelty")?.let(Novelty::valueOf) ?: Novelty.DIFFERENT,
         placeType = json.stringOrNull("placeType")?.let(PlaceType::valueOf),
+        foodCategory = json.stringOrNull("foodCategory")?.let(FoodCategory::valueOf),
+        foodBrand = json.stringOrNull("foodBrand"),
     )
 
     fun settings(value: Settings): String = JSONObject().apply {
@@ -148,6 +162,9 @@ internal object StoredJson {
         }))
         put("learningResetAt", value.learningResetAt)
         put("genericWeekend", value.genericWeekend)
+        put("foodBudget", value.foodBudget ?: JSONObject.NULL)
+        put("foodCategory", value.foodCategory.name)
+        put("foodBrand", value.foodBrand)
     }.toString()
 
     fun settings(raw: String): Settings {
@@ -167,6 +184,9 @@ internal object StoredJson {
             },
             learningResetAt = json.optLong("learningResetAt"),
             genericWeekend = json.optBoolean("genericWeekend"),
+            foodBudget = json.intOrNull(if (json.has("foodBudget")) "foodBudget" else "budget"),
+            foodCategory = json.stringOrNull("foodCategory")?.let(FoodCategory::valueOf) ?: FoodCategory.MEAL,
+            foodBrand = json.stringOrNull("foodBrand"),
         )
     }
 

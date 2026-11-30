@@ -117,6 +117,24 @@ class RecommendationEngineTest {
             .any { it.item.familiarPlaceId != null })
     }
 
+    @Test
+    fun brandCategoryAndBudgetConstrainEveryRandomizedSuggestion() {
+        val fruit = item("fruit").copy(brand = "古茗", foodCategory = FoodCategory.FRUIT_TEA)
+        val eligible = listOf(fruit, fruit.copy(id = "second"), fruit.copy(id = "third"))
+        val items = eligible + listOf(
+            fruit.copy(id = "other-brand", brand = "茶百道"),
+            fruit.copy(id = "milk", foodCategory = FoodCategory.MILK_TEA),
+            fruit.copy(id = "over-budget", maxPrice = 21),
+            fruit.copy(id = "unknown-price", maxPrice = null),
+        )
+        val context = food.copy(foodCategory = FoodCategory.FRUIT_TEA, foodBrand = "古茗", budget = 20)
+        val first = rank(items, context)
+        assertEquals(eligible.toSet(), first.map { it.item }.toSet())
+        assertEquals(first, rank(items, context))
+        val heads = (1..24).map { rank(items, context.copy(id = "session-$it")).first().item.id }.toSet()
+        assertTrue(heads.size > 1)
+    }
+
     private fun rank(
         items: List<RecommendationItem>,
         context: SessionContext = food,

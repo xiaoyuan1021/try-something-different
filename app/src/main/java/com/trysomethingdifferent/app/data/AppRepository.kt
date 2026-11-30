@@ -44,9 +44,7 @@ class AppRepository(context: Context) {
 
     suspend fun initialize() {
         val bundled = withContext(Dispatchers.IO) {
-            appContext.assets.open("content.json").bufferedReader(Charsets.UTF_8).use { reader ->
-                StoredJson.readCatalog(reader.readText())
-            }
+            StoredJson.readCatalog(readAsset("content.json"), readAsset("chain-menu.json"))
         }
         database.withTransaction {
             val storedVersion = dao.catalogVersion() ?: 0
@@ -63,6 +61,9 @@ class AppRepository(context: Context) {
             })
         }
     }
+
+    private fun readAsset(name: String): String = appContext.assets.open(name)
+        .bufferedReader(Charsets.UTF_8).use { it.readText() }
 
     suspend fun saveSettings(value: Settings) = updateSettings { value }
 
