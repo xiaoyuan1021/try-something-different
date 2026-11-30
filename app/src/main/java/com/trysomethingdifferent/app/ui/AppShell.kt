@@ -49,6 +49,7 @@ import com.trysomethingdifferent.app.AppState
 import com.trysomethingdifferent.app.AppViewModel
 import com.trysomethingdifferent.app.data.AttemptStatus
 import com.trysomethingdifferent.app.data.Scene
+import com.trysomethingdifferent.app.deals.DealsScreen
 
 @Composable
 internal fun DifferentApp(viewModel: AppViewModel) {
@@ -68,7 +69,7 @@ internal fun DifferentApp(viewModel: AppViewModel) {
         containerColor = Paper,
         snackbarHost = { SnackbarHost(snackbars) },
         bottomBar = {
-            if (state.screen in listOf(AppScreen.HOME, AppScreen.HISTORY, AppScreen.SETTINGS)) {
+            if (state.screen in listOf(AppScreen.HOME, AppScreen.DEALS, AppScreen.HISTORY, AppScreen.SETTINGS)) {
                 BottomBar(state.screen, viewModel)
             }
         },
@@ -103,6 +104,7 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                                 AppScreen.GAMES -> GameHub(viewModel::startDeduction, viewModel::startRelax)
                                 AppScreen.GAME -> GameScreen(state, viewModel)
                                 AppScreen.RELAX -> RelaxScreen(viewModel::returnToGames)
+                                AppScreen.DEALS -> DealsScreen()
                                 AppScreen.HISTORY -> HistoryScreen(state, viewModel)
                                 AppScreen.SETTINGS -> SettingsScreen(state, viewModel)
                             }
@@ -155,6 +157,7 @@ private fun BottomBar(current: AppScreen, viewModel: AppViewModel) {
         ) {
             val destinations = listOf(
                 Triple(AppScreen.HOME, Glyph.Home, viewModel::goHome),
+                Triple(AppScreen.DEALS, Glyph.Money, viewModel::openDeals),
                 Triple(AppScreen.HISTORY, Glyph.History, viewModel::openHistory),
                 Triple(AppScreen.SETTINGS, Glyph.Settings, viewModel::openSettings),
             )
@@ -172,7 +175,7 @@ private fun BottomBar(current: AppScreen, viewModel: AppViewModel) {
                             .background(if (active) Lilac else Color.Transparent),
                         contentAlignment = Alignment.Center,
                     ) { Mark(glyph, Modifier.size(19.dp), if (active) Plum else Muted) }
-                    Text(screen.header(), style = MaterialTheme.typography.bodySmall, color = if (active) Plum else Muted, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal)
+                    Text(if (screen == AppScreen.DEALS) "羊毛" else screen.header(), style = MaterialTheme.typography.bodySmall, color = if (active) Plum else Muted, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal)
                 }
             }
         }
@@ -249,6 +252,7 @@ private fun AppScreen.header(): String = when (this) {
     AppScreen.GAMES -> "玩一局"
     AppScreen.GAME -> "玩一局"
     AppScreen.RELAX -> "戳泡泡"
+    AppScreen.DEALS -> "羊毛搜集"
     AppScreen.HISTORY -> "历史"
     AppScreen.SETTINGS -> "偏好设置"
 }

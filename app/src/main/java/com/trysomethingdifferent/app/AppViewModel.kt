@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class AppScreen { HOME, BROWSE, DETAIL, GAMES, GAME, RELAX, HISTORY, SETTINGS }
+enum class AppScreen { HOME, BROWSE, DETAIL, GAMES, GAME, RELAX, DEALS, HISTORY, SETTINGS }
 
 enum class BrowseStatus { READY, EMPTY, EXHAUSTED }
 
@@ -122,8 +122,9 @@ class AppViewModel(
             showHistorical(historical)
         } else if (restoredScreen == AppScreen.GAME && storedGame != null && showGame(storedGame)) {
             return@action
-        } else if (restoredScreen in listOf(AppScreen.HISTORY, AppScreen.SETTINGS, AppScreen.GAMES, AppScreen.RELAX)) {
-            checkNotNull(restoredScreen)
+        } else if (restoredScreen != null && restoredScreen in listOf(
+                AppScreen.HISTORY, AppScreen.SETTINGS, AppScreen.GAMES, AppScreen.RELAX, AppScreen.DEALS,
+            )) {
             setScreen(restoredScreen)
         } else {
             val card = active
@@ -148,6 +149,8 @@ class AppViewModel(
     }
 
     fun goHome() = action { setScreen(AppScreen.HOME) }
+
+    fun openDeals() = action { setScreen(AppScreen.DEALS) }
 
     fun openHistory() = action {
         refreshHistory()
@@ -333,7 +336,7 @@ class AppViewModel(
     fun back() = action {
         when (current.screen) {
             AppScreen.HOME -> Unit
-            AppScreen.BROWSE, AppScreen.HISTORY -> setScreen(AppScreen.HOME)
+            AppScreen.BROWSE, AppScreen.DEALS, AppScreen.HISTORY -> setScreen(AppScreen.HOME)
             AppScreen.GAMES -> if (gamesReturn == AppScreen.BROWSE && current.session != null) {
                 setScreen(AppScreen.BROWSE)
             } else {

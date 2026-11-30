@@ -1,0 +1,209 @@
+[
+  {
+    "id": "mcd-monday",
+    "brand": "麦当劳",
+    "title": "周一麦麦省",
+    "details": "在麦当劳 App 登录会员查看周一券。点开券面确认适用产品、餐厅和取餐方式。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [1]},
+    "evidence": "OFFICIAL",
+    "channelUrl": "https://www.mcdonalds.com.cn/page/latest-benefits?is_preload=1",
+    "checkedOn": "2026-11-30"
+  },
+  {
+    "id": "kfc-thursday",
+    "brand": "肯德基",
+    "title": "疯狂星期四",
+    "details": "周四到肯德基 App 或小程序看当期商品，先选门店，再看堂食、外带或外送条件。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [4]},
+    "evidence": "OFFICIAL",
+    "sourceUrl": "https://apps.apple.com/cn/app/id587238847",
+    "channelUrl": "https://www.kfc.com.cn/",
+    "checkedOn": "2026-11-30"
+  },
+  {
+    "id": "kfc-weekend",
+    "brand": "肯德基",
+    "title": "周末疯狂拼",
+    "details": "周末查看肯德基 App 的到店组合买优惠。当期搭配和供货看所选餐厅。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [6, 7]},
+    "evidence": "OFFICIAL",
+    "sourceUrl": "https://ir.yumchina.com/static-files/600679c3-fa92-4319-8caf-8dcfe345e98b",
+    "channelUrl": "https://www.kfc.com.cn/",
+    "checkedOn": "2026-11-30"
+  },
+  {
+    "id": "kfc-monthly-20",
+    "brand": "肯德基",
+    "title": "每月 20 日 App 红包",
+    "details": "肯德基 App 的官方说明列有这个活动。具体金额、券面门槛和活动期去 App 看。",
+    "schedule": {"rhythm": "MONTHLY", "monthDay": 20},
+    "evidence": "OFFICIAL",
+    "sourceUrl": "https://apps.apple.com/cn/app/id587238847",
+    "channelUrl": "https://www.kfc.com.cn/",
+    "checkedOn": "2026-11-30"
+  },
+  {
+    "id": "pizza-wed",
+    "brand": "必胜客",
+    "title": "尖叫星期三",
+    "details": "品牌曾公开列出周三主题优惠。点单前到必胜客 App 核对本周的套餐、参加门店和渠道。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "evidence": "OFFICIAL",
+    "sourceUrl": "https://ir.yumchina.com/static-files/98cb00de-898c-45b5-a7ce-7f70ff40d3cd",
+    "channelUrl": "https://www.pizzahut.com.cn/",
+    "checkedOn": "2026-11-30"
+  },
+  {
+    "id": "mcd-points",
+    "brand": "麦当劳",
+    "title": "麦麦积分换优惠券",
+    "details": "官方会员渠道可查积分和兑换区。兑换前看积分消耗、券的使用期和适用门店。",
+    "schedule": {"rhythm": "UNSCHEDULED"},
+    "evidence": "OFFICIAL",
+    "channelUrl": "https://www.mcdonalds.com.cn/page/latest-benefits?is_preload=1",
+    "checkedOn": "2026-11-30"
+  },
+  {
+    "id": "heytea-delivery-mon",
+    "brand": "喜茶",
+    "title": "周一配送费券线索",
+    "details": "参考图记了周一免配送费。选定门店和外送地址后，到喜茶官方小程序核对配送规则。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [1]},
+    "evidence": "REFERENCE",
+    "channelUrl": "https://www.heytea.com/"
+  },
+  {
+    "id": "lawson-mon",
+    "brand": "罗森",
+    "title": "周一满减券线索",
+    "details": "参考图记录的旧券是满 15 元减 5 元。先在罗森会员渠道选择所在城市和门店，查看当期券包。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [1]},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "tastien-tue",
+    "brand": "塔斯汀",
+    "title": "周二会员日线索",
+    "details": "参考图记了会员日。打开官方点餐小程序，查看你所选门店当期的会员券。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [2]},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "heytea-toppings-tue",
+    "brand": "喜茶",
+    "title": "周二小料券线索",
+    "details": "在喜茶小程序的券包和点单页核对适用小料、规格和门店。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [2]},
+    "evidence": "REFERENCE",
+    "channelUrl": "https://www.heytea.com/"
+  },
+  {
+    "id": "coco-tue",
+    "brand": "CoCo 都可",
+    "title": "周二加小料线索",
+    "details": "参考图记了免费小料。查看所在地区的官方点单小程序是否有参加活动的门店。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [2]},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "dominos-midweek",
+    "brand": "达美乐",
+    "title": "周二、周三折扣线索",
+    "details": "参考图记录过折扣。选定门店和取餐方式后，看品牌官方 App 的当前菜单和活动。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [2, 3]},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "mixue-wed",
+    "brand": "蜜雪冰城",
+    "title": "周三满减券线索",
+    "details": "参考图记录的旧券是满 12 元减 2 元。以选店后看到的官方会员券包为准。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "evidence": "REFERENCE",
+    "channelUrl": "https://www.mxbc.com/"
+  },
+  {
+    "id": "chabaidao-wed",
+    "brand": "茶百道",
+    "title": "周三会员升杯线索",
+    "details": "参考图记了会员升杯。先在官方小程序查会员资格、参与杯型和门店。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "guming-wed",
+    "brand": "古茗",
+    "title": "周三限量领券线索",
+    "details": "参考图记录过中午抢券和买赠活动。关注古茗官方公众号或小程序，当天再核对领取时间和名额。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "evidence": "REFERENCE",
+    "channelUrl": "https://www.gumingnc.com/"
+  },
+  {
+    "id": "burgerking-wed",
+    "brand": "汉堡王",
+    "title": "周三国王日线索",
+    "details": "参考图记录过指定汉堡的单品券。到官方会员渠道选店，看当日券面菜品和适用条件。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "haidilao-wed",
+    "brand": "海底捞",
+    "title": "周三会员菜品线索",
+    "details": "参考图记了会员日菜品优惠，适用门店和是否需提前领券请问餐厅。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "evidence": "REFERENCE",
+    "channelUrl": "https://www.haidilao.com/"
+  },
+  {
+    "id": "wallace-fri",
+    "brand": "华莱士",
+    "title": "周五会员买赠线索",
+    "details": "先看官方点单小程序的当期会员券，核对参与门店、指定商品和领取方式。",
+    "schedule": {"rhythm": "WEEKLY", "weekDays": [5]},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "guming-monthly-20",
+    "brand": "古茗",
+    "title": "20 日会员日线索",
+    "details": "参考图记了每月 20 日会员日。当天在古茗官方小程序查你所在地区的活动。",
+    "schedule": {"rhythm": "MONTHLY", "monthDay": 20},
+    "evidence": "REFERENCE",
+    "channelUrl": "https://www.gumingnc.com/"
+  },
+  {
+    "id": "yht-monthly-18",
+    "brand": "益禾堂",
+    "title": "18 日会员券线索",
+    "details": "参考图记了折扣和买赠，选定门店后在益禾堂官方小程序看当前的会员权益。",
+    "schedule": {"rhythm": "MONTHLY", "monthDay": 18},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "haoxianglai-monthly-8",
+    "brand": "好想来",
+    "title": "8 日会员折扣线索",
+    "details": "参考图记了会员折扣。到店前打开品牌会员页面查看当期门店和商品限制。",
+    "schedule": {"rhythm": "MONTHLY", "monthDay": 8},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "dicos-monthly-18",
+    "brand": "德克士",
+    "title": "18 日买赠线索",
+    "details": "参考图记了买一送一。到官方会员小程序核对是否要领券、适用产品和领取次数。",
+    "schedule": {"rhythm": "MONTHLY", "monthDay": 18},
+    "evidence": "REFERENCE"
+  },
+  {
+    "id": "haidilao-student",
+    "brand": "海底捞",
+    "title": "大学生用餐优惠线索",
+    "details": "适用资格和工作日午后、夜间、周末等时段可能不同。认证后查券的说明，再向所选门店确认排队、开台或结账时间如何计算。",
+    "schedule": {"rhythm": "UNSCHEDULED"},
+    "evidence": "REFERENCE",
+    "channelUrl": "https://www.haidilao.com/"
+  }
+]
