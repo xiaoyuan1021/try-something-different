@@ -1,6 +1,14 @@
-# Try Something Different V0.1
+# Try Something Different V0.2
 
-「换一点」的安卓首版。首页提供吃饭建议、周末活动和「三句话找矛盾」小游戏。建议、游戏、体验历史和推荐学习可离线使用，设置和历史保存在手机本地。
+「换一点」是一个安卓应用，提供连锁餐饮建议、周末活动、小游戏和羊毛日历。随包推荐、小游戏、体验历史和羊毛收藏可离线使用。
+
+## V0.2 功能
+
+- **今天吃什么**按正餐、果茶、奶茶、纯茶和品牌筛选。选择预算后在符合条件的单品里轮换，标价为参考范围，门店点单页提供实际价格和在售情况。
+- **周末去哪**按看景点、拍照打卡和散步筛选。上海地点带随包攻略和交通提示，支持用地图规划公交、步行或驾车路线。
+- **攻略搜索**可以跳转抖音、小红书和全网搜索。想在应用内聚合公开索引结果，可在攻略页配置个人 Brave Search API 密钥。密钥仅在当前应用进程中保留，搜索范围取决于服务的公开索引。
+- **玩一局**提供「三句话找矛盾」和「戳泡泡」。
+- **羊毛搜集**支持查看今日、每周和每月或限时线索，可搜索、收藏及新增个人记录。来自参考图的历史线索标有「待核实」。
 
 ## 构建与安装
 
@@ -12,7 +20,7 @@
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，首版交付包位于 `dist/TrySomethingDifferent-v0.1.0-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
+调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.2 测试包位于 `dist/TrySomethingDifferent-v0.2.0-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
 
 在已配置的这台 Windows 电脑上，可复用项目下的 JDK 17 和 Gradle 缓存。
 
@@ -30,4 +38,4 @@ $env:ANDROID_USER_HOME = (Resolve-Path '.android-local/adb-home').Path
 - 完成一次体验后，在详情预览分享文字，再选择系统分享。地图由外部应用打开。
 - 试跑 7 天，记录从打开到选中的时间、是否实际尝试以及感受。首轮目标为至少 3 次实际尝试。
 
-内容与规则以《V0.1 开发文档》为准。地点核对来源和日期在随包内容中，Room 导出结构在 `app/schemas`。
+《V0.1 开发文档》记录了最初的产品目标和推荐规则。地点、菜单和优惠的出处在随包内容中，Room 导出结构在 `app/schemas`。

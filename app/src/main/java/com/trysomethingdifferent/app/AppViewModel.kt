@@ -131,8 +131,12 @@ class AppViewModel(
             if (card != null) {
                 val toDetail = restoredScreen == AppScreen.DETAIL ||
                     (restoredScreen == null && card.attemptId != null && !card.exhausted)
-                applyCard(card, if (toDetail) AppScreen.DETAIL else AppScreen.BROWSE)
-                if (restoredScreen == AppScreen.HOME) setScreen(AppScreen.HOME)
+                if (!toDetail && card.isOldFood() && restoredScreen != AppScreen.HOME) {
+                    begin(Scene.FOOD)
+                } else {
+                    applyCard(card, if (toDetail) AppScreen.DETAIL else AppScreen.BROWSE)
+                    if (restoredScreen == AppScreen.HOME) setScreen(AppScreen.HOME)
+                }
             } else {
                 setScreen(AppScreen.HOME)
             }
@@ -141,7 +145,7 @@ class AppViewModel(
 
     fun main() = action {
         val card = active
-        if (card == null || (card.item.scene == Scene.FOOD && card.item.foodCategory == null)) {
+        if (card == null || card.isOldFood()) {
             begin(Scene.FOOD)
         } else {
             applyCard(card, AppScreen.BROWSE)
@@ -354,7 +358,12 @@ class AppViewModel(
                     clearHistoricalDetail()
                     setScreen(historyReturn)
                 } else {
-                    active?.let { applyCard(it, AppScreen.BROWSE) } ?: setScreen(AppScreen.HOME)
+                    val card = active
+                    when {
+                        card == null -> setScreen(AppScreen.HOME)
+                        card.isOldFood() -> begin(Scene.FOOD)
+                        else -> applyCard(card, AppScreen.BROWSE)
+                    }
                 }
             }
         }
@@ -603,6 +612,7 @@ class AppViewModel(
     }
 
     private fun String?.clean() = this?.trim()?.takeIf(String::isNotEmpty)
+    private fun ActiveCard.isOldFood() = item.scene == Scene.FOOD && item.foodCategory == null
     private fun newId(): String = UUID.randomUUID().toString()
     private fun now(): Long = System.currentTimeMillis()
 }
