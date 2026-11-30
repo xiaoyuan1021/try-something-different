@@ -64,6 +64,7 @@ internal object StoredJson {
         put("brand", value.brand)
         put("category", value.foodCategory?.name)
         put("menuLabel", value.menuLabel)
+        put("purposes", JSONArray(value.outingPurposes.map { it.name }))
     }
 
     private fun item(json: JSONObject, scene: Scene = Scene.valueOf(json.getString("scene"))): RecommendationItem = RecommendationItem(
@@ -91,6 +92,7 @@ internal object StoredJson {
         brand = json.stringOrNull("brand"),
         foodCategory = json.stringOrNull("category")?.let(FoodCategory::valueOf),
         menuLabel = json.stringOrNull("menuLabel"),
+        outingPurposes = json.strings("purposes").map(OutingPurpose::valueOf).toSet(),
     )
 
     fun puzzle(raw: String): Puzzle = puzzle(JSONObject(raw))
@@ -131,6 +133,7 @@ internal object StoredJson {
         put("placeType", value.placeType?.name)
         put("foodCategory", value.foodCategory?.name)
         put("foodBrand", value.foodBrand)
+        put("outingPurpose", value.outingPurpose?.name)
     }
 
     private fun session(json: JSONObject): SessionContext = SessionContext(
@@ -145,6 +148,7 @@ internal object StoredJson {
         placeType = json.stringOrNull("placeType")?.let(PlaceType::valueOf),
         foodCategory = json.stringOrNull("foodCategory")?.let(FoodCategory::valueOf),
         foodBrand = json.stringOrNull("foodBrand"),
+        outingPurpose = json.stringOrNull("outingPurpose")?.let(OutingPurpose::valueOf),
     )
 
     fun settings(value: Settings): String = JSONObject().apply {
@@ -165,6 +169,7 @@ internal object StoredJson {
         put("foodBudget", value.foodBudget ?: JSONObject.NULL)
         put("foodCategory", value.foodCategory.name)
         put("foodBrand", value.foodBrand)
+        put("outingPurpose", value.outingPurpose?.name)
     }.toString()
 
     fun settings(raw: String): Settings {
@@ -187,6 +192,7 @@ internal object StoredJson {
             foodBudget = json.intOrNull(if (json.has("foodBudget")) "foodBudget" else "budget"),
             foodCategory = json.stringOrNull("foodCategory")?.let(FoodCategory::valueOf) ?: FoodCategory.MEAL,
             foodBrand = json.stringOrNull("foodBrand"),
+            outingPurpose = json.stringOrNull("outingPurpose")?.let(OutingPurpose::valueOf),
         )
     }
 

@@ -15,6 +15,7 @@ import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.GameProgress
 import com.trysomethingdifferent.app.data.InteractionEvent
 import com.trysomethingdifferent.app.data.Novelty
+import com.trysomethingdifferent.app.data.OutingPurpose
 import com.trysomethingdifferent.app.data.Period
 import com.trysomethingdifferent.app.data.PlaceType
 import com.trysomethingdifferent.app.data.Puzzle
@@ -179,6 +180,18 @@ class AppViewModel(
     fun chooseFoodBrand(brand: String?) = updateFood { it.copy(foodBrand = brand) }
 
     fun chooseFoodBudget(budget: Int?) = updateFood { it.copy(foodBudget = budget) }
+
+    fun chooseOutingPurpose(purpose: OutingPurpose?) = action {
+        if (purpose != current.settings.outingPurpose) {
+            saveSettings(current.settings.copy(outingPurpose = purpose))
+            val previous = browseSession
+            if (previous?.scene == Scene.WEEKEND && allowGeneric) {
+                browse(previous.copy(id = newId(), outingPurpose = purpose), generic = true)
+            } else {
+                begin(Scene.WEEKEND)
+            }
+        }
+    }
 
     private fun updateFood(transform: (Settings) -> Settings) = action {
         val settings = transform(current.settings)
@@ -549,6 +562,7 @@ class AppViewModel(
             placeType = placeType.takeIf { scene == Scene.WEEKEND },
             foodCategory = foodCategory.takeIf { scene == Scene.FOOD },
             foodBrand = foodBrand.takeIf { scene == Scene.FOOD },
+            outingPurpose = outingPurpose.takeIf { scene == Scene.WEEKEND },
         )
     }
 

@@ -4,6 +4,9 @@ enum class Scene { FOOD, WEEKEND, GAME }
 enum class FoodCategory(val label: String) {
     MEAL("正餐"), FRUIT_TEA("果茶"), MILK_TEA("奶茶"), PURE_TEA("纯茶"),
 }
+enum class OutingPurpose(val label: String) {
+    SCENIC("看景点"), PHOTO("拍照打卡"), WALK("散步"),
+}
 enum class Novelty { SAFE, DIFFERENT, BOLD }
 enum class Period { MORNING, LUNCH, AFTERNOON, EVENING }
 enum class Feedback { AGAIN, NEUTRAL, DISLIKE }
@@ -37,6 +40,7 @@ data class RecommendationItem(
     val brand: String? = null,
     val foodCategory: FoodCategory? = null,
     val menuLabel: String? = null,
+    val outingPurposes: Set<OutingPurpose> = emptySet(),
 ) {
     val hasVerifiedLocation: Boolean
         get() = listOf(placeName, city, district, mapKeyword, sourceUrl, verifiedOn)
@@ -55,6 +59,7 @@ data class SessionContext(
     val placeType: PlaceType? = null,
     val foodCategory: FoodCategory? = null,
     val foodBrand: String? = null,
+    val outingPurpose: OutingPurpose? = null,
 )
 
 data class Attempt(
@@ -119,6 +124,7 @@ data class Settings(
     val foodBudget: Int? = null,
     val foodCategory: FoodCategory = FoodCategory.MEAL,
     val foodBrand: String? = null,
+    val outingPurpose: OutingPurpose? = null,
 )
 
 data class FamiliarPlace(val id: String, val name: String)

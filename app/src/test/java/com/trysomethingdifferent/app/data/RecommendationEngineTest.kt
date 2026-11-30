@@ -135,6 +135,17 @@ class RecommendationEngineTest {
         assertTrue(heads.size > 1)
     }
 
+    @Test
+    fun outingPurposeIntersectsWithLocationAndBudget() {
+        val walk = place("walk", 1).copy(outingPurposes = setOf(OutingPurpose.WALK, OutingPurpose.PHOTO))
+        val scenic = place("museum", 1).copy(outingPurposes = setOf(OutingPurpose.SCENIC))
+        val generic = item("generic").copy(scene = Scene.WEEKEND, outingPurposes = setOf(OutingPurpose.WALK))
+        val results = listOf(walk, scenic, generic, walk.copy(id = "expensive", maxPrice = 40))
+        val context = weekend.copy(outingPurpose = OutingPurpose.WALK, budget = 20)
+        assertEquals(listOf(walk), rank(results, context).map { it.item })
+        assertEquals(listOf(generic), rank(results, context, allowGenericWeekend = true).map { it.item })
+    }
+
     private fun rank(
         items: List<RecommendationItem>,
         context: SessionContext = food,

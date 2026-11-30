@@ -112,7 +112,11 @@ object RecommendationEngine {
             if (context.foodCategory != null && item.foodCategory != context.foodCategory) return false
             if (context.foodBrand != null && item.brand != context.foodBrand) return false
         }
-        return item.scene != Scene.WEEKEND || context.placeType == null || item.placeType == context.placeType
+        if (item.scene == Scene.WEEKEND) {
+            if (context.placeType != null && item.placeType != context.placeType) return false
+            if (context.outingPurpose != null && context.outingPurpose !in item.outingPurposes) return false
+        }
+        return true
     }
 
     private fun matchesLocation(
@@ -227,6 +231,7 @@ object RecommendationEngine {
             context.district != null && item.district != null -> "位于你选择的" + item.district + "。"
             context.placeType == PlaceType.INDOOR -> "符合你选的室内活动。"
             context.placeType == PlaceType.OUTDOOR -> "符合你选的室外活动。"
+            context.outingPurpose != null -> "适合你这次想做的「${context.outingPurpose.label}」。"
             context.period == Period.LUNCH && item.scene == Scene.FOOD && (item.minutes ?: Int.MAX_VALUE) <= 25 ->
                 "午休时段优先推荐 25 分钟内的选择。"
             context.novelty == Novelty.SAFE -> "按你选的「稳一点」，优先从熟悉的做法开始。"

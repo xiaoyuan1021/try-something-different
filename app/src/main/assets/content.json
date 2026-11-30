@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "trialCity": "上海",
   "items": [
     {
@@ -143,7 +143,8 @@
       "minPrice": 12, "maxPrice": 28
     },
     {
-      "id": "weekend_shanghai_boku_used_books", "scene": "WEEKEND", "title": "去淘一本和你同年出版的书",
+      "id": "weekend_shanghai_boku_used_books",
+      "purposes": ["SCENIC"], "scene": "WEEKEND", "title": "去淘一本和你同年出版的书",
       "change": "按版权页上的年份逛书架，看看那一年的人在读什么。",
       "firstStep": "从一楼旧书专区挑一本看起来平常不会翻的书，打开版权页找年份。",
       "primaryTag": "阅读", "theme": "旧书", "novelty": "DIFFERENT", "minutes": 35,
@@ -152,7 +153,8 @@
       "sourceUrl": "https://www.xuhui.gov.cn/xwzx_zwxx/20260303/570205.html", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_shanghai_museum_east", "scene": "WEEKEND", "title": "挑一件古人的日用品细看",
+      "id": "weekend_shanghai_museum_east",
+      "purposes": ["SCENIC", "PHOTO"], "scene": "WEEKEND", "title": "挑一件古人的日用品细看",
       "change": "只逛一个常设厅，把注意力留给一件你能想象自己使用的器物。",
       "firstStep": "到东馆后选陶瓷馆，找一件碗或杯，先猜它的用途再读展签。",
       "primaryTag": "展览", "theme": "文物", "novelty": "SAFE", "minutes": 50,
@@ -161,7 +163,8 @@
       "sourceUrl": "https://www.shanghaimuseum.cn/mu/frontend/pg/m/service/visit-east", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_shanghai_natural_history", "scene": "WEEKEND", "title": "找一只和你差不多高的动物",
+      "id": "weekend_shanghai_natural_history",
+      "purposes": ["SCENIC"], "scene": "WEEKEND", "title": "找一只和你差不多高的动物",
       "change": "用自己的身高看标本，回家也能记住一只原本叫不出名字的动物。",
       "firstStep": "先在场馆官方渠道确认实名购票，再选一个常设展区，按身高找一只标本。",
       "primaryTag": "自然", "theme": "博物", "novelty": "DIFFERENT", "minutes": 60,
@@ -170,7 +173,8 @@
       "sourceUrl": "https://www.snhm.org.cn/cgfw/cgzx.htm", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_shanghai_power_station", "scene": "WEEKEND", "title": "给一件作品起个自己的名字",
+      "id": "weekend_shanghai_power_station",
+      "purposes": ["SCENIC", "PHOTO"], "scene": "WEEKEND", "title": "给一件作品起个自己的名字",
       "change": "先用你看到的颜色、形状或动作给作品起名，再去看原名。",
       "firstStep": "先看场馆展讯和票价，选一个开放的展厅，挑一件作品停五分钟。",
       "primaryTag": "展览", "theme": "当代艺术", "novelty": "BOLD", "minutes": 50,
@@ -179,7 +183,8 @@
       "sourceUrl": "https://www.powerstationofart.com/more/contact", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_shanghai_botanical_garden", "scene": "WEEKEND", "title": "在植物园找三种不同形状的叶子",
+      "id": "weekend_shanghai_botanical_garden",
+      "purposes": ["SCENIC", "PHOTO", "WALK"], "scene": "WEEKEND", "title": "在植物园找三种不同形状的叶子",
       "change": "散步时只留意叶形，看看眼前这一片绿里有多少种叶子。",
       "firstStep": "从上海植物园一号门进公共园区，选一小段路依次找针形、圆形和锯齿边的叶子。",
       "primaryTag": "自然", "theme": "植物", "novelty": "SAFE", "minutes": 50,
@@ -188,7 +193,8 @@
       "sourceUrl": "https://www.shanghai.gov.cn/nw17239/20250208/86806cb2b1ce471591d508cd731e8532.html", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_shanghai_north_bund_zhiyang", "scene": "WEEKEND", "title": "沿江走一段，记下三种声音",
+      "id": "weekend_shanghai_north_bund_zhiyang",
+      "purposes": ["PHOTO", "WALK"], "scene": "WEEKEND", "title": "沿江走一段，记下三种声音",
       "change": "给这次散步换一个目标，用听到的三种声音记住沿江的一小段。",
       "firstStep": "到北外滩置阳段的公共步道，从高阳路一端沿江走，找个不挡路的位置停一会儿。",
       "primaryTag": "散步", "theme": "滨江", "novelty": "SAFE", "minutes": 25,
@@ -197,7 +203,8 @@
       "sourceUrl": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230724/17ee6b8f-7ff7-4efe-ad4b-237af4173948.html", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_shanghai_yuyuan_road", "scene": "WEEKEND", "title": "沿愚园路找同一个字的三种写法",
+      "id": "weekend_shanghai_yuyuan_road",
+      "purposes": ["PHOTO", "WALK"], "scene": "WEEKEND", "title": "沿愚园路找同一个字的三种写法",
       "change": "只看招牌和门牌上的字，顺便发现一条熟悉路上的小变化。",
       "firstStep": "从愚园路定西路口沿公共人行道向江苏路走，先选一个常见的字。",
       "primaryTag": "散步", "theme": "街区", "novelty": "DIFFERENT", "minutes": 35,
@@ -206,7 +213,8 @@
       "sourceUrl": "https://www.shcn.gov.cn/col314/20251028/1300725.html", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_shanghai_yangpu_textile", "scene": "WEEKEND", "title": "拍下老纱厂屋顶的一串锯齿",
+      "id": "weekend_shanghai_yangpu_textile",
+      "purposes": ["SCENIC", "PHOTO", "WALK"], "scene": "WEEKEND", "title": "拍下老纱厂屋顶的一串锯齿",
       "change": "给滨江散步定一个拍摄主题，看看老厂房的屋顶是怎么借光的。",
       "firstStep": "到上海国际时尚中心外的公共滨江步道，找一处能看见锯齿形厂房的角度。",
       "primaryTag": "建筑", "theme": "工业遗存", "novelty": "BOLD", "minutes": 45,
@@ -215,42 +223,48 @@
       "sourceUrl": "https://www.shanghai.gov.cn/yangpu/index.html", "verifiedOn": "2026-11-30"
     },
     {
-      "id": "weekend_generic_read_three_pages", "scene": "WEEKEND", "title": "从平时跳过的书架选一本翻三页",
+      "id": "weekend_generic_read_three_pages",
+      "purposes": ["SCENIC"], "scene": "WEEKEND", "title": "从平时跳过的书架选一本翻三页",
       "change": "只试读三页，按风格随便挑一次，不用挑中一本适合自己的书。",
       "firstStep": "搜附近的公共图书馆，去没逛过的一排书架，打开第一本让你停下来的书。",
       "primaryTag": "阅读", "theme": "书架", "novelty": "SAFE", "minutes": 30,
       "minPrice": 0, "maxPrice": 0, "placeType": "INDOOR", "mapKeyword": "公共图书馆"
     },
     {
-      "id": "weekend_generic_free_exhibit", "scene": "WEEKEND", "title": "在一个小展里留下十分钟",
+      "id": "weekend_generic_free_exhibit",
+      "purposes": ["SCENIC", "PHOTO"], "scene": "WEEKEND", "title": "在一个小展里留下十分钟",
       "change": "只看让你想多站一会儿的一件作品，记住它的一个细节。",
       "firstStep": "搜文化馆或公共展厅，在开放公告中找一个免费小展。",
       "primaryTag": "展览", "theme": "当代艺术", "novelty": "DIFFERENT", "minutes": 40,
       "minPrice": 0, "maxPrice": 0, "placeType": "INDOOR", "mapKeyword": "公共文化馆 免费展览"
     },
     {
-      "id": "weekend_generic_green_loop", "scene": "WEEKEND", "title": "逆着平时的方向走一圈",
+      "id": "weekend_generic_green_loop",
+      "purposes": ["WALK"], "scene": "WEEKEND", "title": "逆着平时的方向走一圈",
       "change": "同一段公园路换个方向走，找出一个以前没留意的路牌。",
       "firstStep": "找一处有环路的公共公园，从入口选和往常不同的一侧出发。",
       "primaryTag": "散步", "theme": "公园", "novelty": "SAFE", "minutes": 20,
       "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "mapKeyword": "公共公园"
     },
     {
-      "id": "weekend_generic_street_color", "scene": "WEEKEND", "title": "挑一种颜色，沿街找五次",
+      "id": "weekend_generic_street_color",
+      "purposes": ["PHOTO", "WALK"], "scene": "WEEKEND", "title": "挑一种颜色，沿街找五次",
       "change": "把随便逛逛改成一个找颜色的游戏，留意店招、墙面和花盆。",
       "firstStep": "在地图上挑一段有公共人行道的老街，出发前选一种不太常见的颜色。",
       "primaryTag": "建筑", "theme": "街区", "novelty": "DIFFERENT", "minutes": 25,
       "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "mapKeyword": "历史街区 步行街"
     },
     {
-      "id": "weekend_generic_market_one_ingredient", "scene": "WEEKEND", "title": "去菜市场认一种没买过的菜",
+      "id": "weekend_generic_market_one_ingredient",
+      "purposes": ["SCENIC"], "scene": "WEEKEND", "title": "去菜市场认一种没买过的菜",
       "change": "给平时买菜多加一个任务，记住陌生蔬菜的名字和一种做法。",
       "firstStep": "找开放中的室内菜市场，选一种以前没买过的蔬菜，问摊主怎么吃。",
       "primaryTag": "烟火味", "theme": "菜市场", "novelty": "BOLD", "minutes": 30,
       "minPrice": 0, "maxPrice": 15, "placeType": "INDOOR", "mapKeyword": "室内菜市场"
     },
     {
-      "id": "weekend_generic_small_park_details", "scene": "WEEKEND", "title": "去小公园看三片不同的叶子",
+      "id": "weekend_generic_small_park_details",
+      "purposes": ["WALK", "PHOTO"], "scene": "WEEKEND", "title": "去小公园看三片不同的叶子",
       "change": "选一段二十分钟的散步，把注意力放在叶子边缘和纹路上。",
       "firstStep": "搜免费开放的公共绿地，在步道边找三种形状不同的叶子。",
       "primaryTag": "自然", "theme": "植物", "novelty": "BOLD", "minutes": 20,

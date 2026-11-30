@@ -44,11 +44,13 @@ import com.trysomethingdifferent.app.data.AttemptStatus
 import com.trysomethingdifferent.app.data.Feedback
 import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.Novelty
+import com.trysomethingdifferent.app.data.OutingPurpose
 import com.trysomethingdifferent.app.data.PlaceType
 import com.trysomethingdifferent.app.data.RecommendationItem
 import com.trysomethingdifferent.app.data.Scene
 import com.trysomethingdifferent.app.data.SessionContext
 import com.trysomethingdifferent.app.data.SkipReason
+import com.trysomethingdifferent.app.outings.OutingGuidePanel
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -66,6 +68,14 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
                 }, Modifier.weight(1f))
             }
             Choice("玩一局", false, viewModel::startGame, Modifier.weight(.79f))
+        }
+        if (session.scene == Scene.WEEKEND) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Choice("全部目的", session.outingPurpose == null, { viewModel.chooseOutingPurpose(null) })
+                OutingPurpose.entries.forEach { purpose ->
+                    Choice(purpose.label, session.outingPurpose == purpose, { viewModel.chooseOutingPurpose(purpose) })
+                }
+            }
         }
         if (!state.needsCity) {
             if (session.scene == Scene.FOOD) FoodFilters(state, session, viewModel)
@@ -125,7 +135,7 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
                 Secondary("换一个", viewModel::nextCard, Modifier.weight(1f), glyph = Glyph.Refresh)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = viewModel::openDetail) { Text("查看详情") }
+                TextButton(onClick = viewModel::openDetail) { Text(if (card.scene == Scene.WEEKEND) "攻略和交通" else "查看详情") }
                 TextButton(onClick = { skipping = true }) { Text("这次不合适") }
             }
         }
@@ -224,6 +234,7 @@ private fun RecommendationCard(item: RecommendationItem, reason: String?, modifi
                 item.minutes?.let { Tag(formatMinutes(it), Glyph.Time) } ?: Tag("时长待确认", Glyph.Time)
                 Tag(if (item.brand != null) "参考 ${item.priceLabel()}" else item.priceLabel(), Glyph.Money)
                 Tag(item.primaryTag)
+                item.outingPurposes.forEach { Tag(it.label) }
             }
             Panel(color = WhitePaper.copy(alpha = .71f)) {
                 Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -269,6 +280,9 @@ internal fun DetailScreen(state: AppState, viewModel: AppViewModel) {
             }
         }
     }
+    if (item.scene == Scene.WEEKEND) OutingGuidePanel(
+        item, state.session?.city, state.session?.district, state.session?.outingPurpose?.label,
+    )
 }
 
 @Composable

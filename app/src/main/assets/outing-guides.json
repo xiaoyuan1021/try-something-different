@@ -1,0 +1,105 @@
+{
+  "weekend_shanghai_boku_used_books": {
+    "topic": "淘旧书",
+    "tip": "先在一楼旧书区挑一个主题，再顺手翻翻文创和科普展架。若为活动专程前往，先确认当天安排。",
+    "transport": "导航到徐汇区宜山路515号，入口在沿街书城。在地图里比较地铁加步行和公交直达所需时间。",
+    "links": [
+      {"title": "博库书城旧书区", "publisher": "上海徐汇", "url": "https://www.xuhui.gov.cn/xwzx_zwxx/20260303/570205.html"},
+      {"title": "书城科普及休闲空间导览", "publisher": "上海徐汇", "url": "https://www.xuhui.gov.cn/gzfw-shdt/20260108/568103.html"}
+    ]
+  },
+  "weekend_shanghai_museum_east": {
+    "topic": "展馆攻略",
+    "tip": "先看馆方页面确认入馆与预约要求。时间短时选一个展厅，想拍照就先看馆内的拍摄提示。",
+    "transport": "地铁2号线到上海科技馆站，从8号口出站。地铁4号线到向城路站，从2号口出站也是可选路线。",
+    "links": [
+      {"title": "东馆参观须知与交通", "publisher": "上海博物馆", "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/m/service/visit-east"},
+      {"title": "东馆展厅与参观体验", "publisher": "抖音游记", "url": "https://www.douyin.com/video/7660104249150438568"}
+    ]
+  },
+  "weekend_shanghai_natural_history": {
+    "topic": "亲子展馆",
+    "tip": "照着楼层导览挑两个展区，先看最感兴趣的主题。有剧场或互动项目计划时提前查看可预约时间。",
+    "transport": "地铁13号线可到自然博物馆站，也可从1号线新闸路站或2号线南京西路站步行。",
+    "links": [
+      {"title": "参观方式、票价及交通", "publisher": "上海自然博物馆", "url": "https://www.snhm.org.cn/cgfw/cgzx.htm"},
+      {"title": "馆内楼层导览", "publisher": "上海自然博物馆", "url": "https://www.snhm.org.cn/cszl/index.htm"}
+    ]
+  },
+  "weekend_shanghai_power_station": {
+    "topic": "看展拍照",
+    "tip": "优先看当期展览与票务信息，再到现场挑一个展厅。想拍工业建筑，可以在出馆后找打开视野的位置。",
+    "transport": "目的地选黄浦区苗江路678号的主馆，避免选到同品牌的其他活动空间。展会期间可用地图核对最后一段步行路线。",
+    "links": [
+      {"title": "场馆地址与参观联系", "publisher": "上海当代艺术博物馆", "url": "https://www.powerstationofart.com/more/contact"},
+      {"title": "查看当期展览与活动", "publisher": "上海当代艺术博物馆", "url": "https://www.powerstationofart.com/"}
+    ]
+  },
+  "weekend_shanghai_botanical_garden": {
+    "topic": "公园散步和赏花",
+    "tip": "先按当天开放入口选一段园路，赏花路线可随季节调整。若计划参观专类园，另外核对费用和开放安排。",
+    "transport": "这张卡从徐汇区龙吴路1111号的1号门开始。选公共交通时，把具体园门设为终点，方便核对最后一段步行。",
+    "links": [
+      {"title": "园门地址和专类园提示", "publisher": "上海市政府", "url": "https://www.shanghai.gov.cn/nw17239/20250208/86806cb2b1ce471591d508cd731e8532.html"},
+      {"title": "在上海植物园步行观鸟", "publisher": "抖音游记", "url": "https://jingxuan.douyin.com/m/video/7553964155678641448"}
+    ]
+  },
+  "weekend_shanghai_north_bund_zhiyang": {
+    "topic": "滨江散步和日落拍照",
+    "tip": "从置阳段看向江对岸，沿公共滨江步道慢走。拍夜景可以先选一个方便折返的路口。",
+    "transport": "地铁12号线到提篮桥站，向高阳路的滨江入口步行。也可从12号线国际客运中心站沿滨江方向走过来。",
+    "links": [
+      {"title": "北外滩滨江步行打卡路线", "publisher": "上海虹口", "url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230724/17ee6b8f-7ff7-4efe-ad4b-237af4173948.html"},
+      {"title": "高阳路周边地铁和公交", "publisher": "上海虹口", "url": "https://www.shhk.gov.cn/xwzx/002014/20250430/a5bf8616-a020-4c24-bd14-7457629daf8d.html"}
+    ]
+  },
+  "weekend_shanghai_yuyuan_road": {
+    "topic": "街拍和城市漫步",
+    "tip": "先选一段街面观察门头、窗框和树影。拍照时留出人行道，经过居民弄堂以公共街面为主。",
+    "transport": "可从地铁2号线或11号线江苏路站进入愚园路，再沿街向定西路走。只想逛西段可比较中山公园站的步行路线。",
+    "links": [
+      {"title": "长宁城市漫步指南", "publisher": "上海长宁", "url": "https://www.shcn.gov.cn/col314/20251028/1300725.html"},
+      {"title": "乘地铁2号线游长宁", "publisher": "上海长宁", "url": "https://www.shcn.gov.cn/col6991/20241008/1269201.html"},
+      {"title": "把愚园路加进上海步行路线", "publisher": "抖音游记", "url": "https://jingxuan.douyin.com/m/video/7595814279312411919"}
+    ]
+  },
+  "weekend_shanghai_yangpu_textile": {
+    "topic": "工业遗产拍照和滨江漫步",
+    "tip": "先看旧纺织厂的立面和砖墙，再挑一段江边走。秀场和商户开放情况随活动变化，出发前核对当天安排。",
+    "transport": "导航到杨树浦路2866号。附近可比较地铁12号线爱国路站及隆昌路站的接驳方案，再决定步行或公交。",
+    "links": [
+      {"title": "上海国际时尚中心景区介绍", "publisher": "上海市政府", "url": "https://www.shanghai.gov.cn/yangpu/index.html"},
+      {"title": "杨浦滨江工业遗产漫步指南", "publisher": "上海杨浦", "url": "https://www.shyp.gov.cn/shypq/myyp/20250307/475621.html"}
+    ]
+  },
+  "weekend_generic_read_three_pages": {
+    "topic": "公共图书馆参观",
+    "tip": "选有公共阅览区的分馆，出发前查开放时间和当天活动。",
+    "transport": "在地图选定分馆后，把分馆的具体地址设为终点。"
+  },
+  "weekend_generic_free_exhibit": {
+    "topic": "免费展览和拍照",
+    "tip": "先看场馆公告的日期、预约入口、可拍摄区域和闭馆日。",
+    "transport": "确定展览的场馆和楼层，再导航到场馆入口。"
+  },
+  "weekend_generic_green_loop": {
+    "topic": "公园散步路线",
+    "tip": "选有环形步道的公园，从入口看导览图，想提前折返时找内侧支路。",
+    "transport": "选临近公交站或地铁站的园门，设置终点时写明园门名称。"
+  },
+  "weekend_generic_street_color": {
+    "topic": "历史街区街拍和散步",
+    "tip": "挑一到两个公共路口串起来，顺路看墙面、花盆和招牌。",
+    "transport": "把起点设在公交或地铁出口旁，终点选方便返程的另一个路口。"
+  },
+  "weekend_generic_market_one_ingredient": {
+    "topic": "本地菜市场逛吃攻略",
+    "tip": "先在地图上确认市场当天开放，再选一个平常不逛的摊区。",
+    "transport": "按市场全名导航到入口。路窄时，优先考虑公共交通加步行。"
+  },
+  "weekend_generic_small_park_details": {
+    "topic": "附近公园散步拍照",
+    "tip": "晴天找树荫步道，雨后在铺装较好的路段慢走，观察不同形状的叶子。",
+    "transport": "地图上找最近的公共入口；出发前看步行距离和过街路线。"
+  }
+}
