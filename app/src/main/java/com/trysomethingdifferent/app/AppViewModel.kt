@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class AppScreen { HOME, BROWSE, DETAIL, GAME, HISTORY, SETTINGS }
+enum class AppScreen { HOME, BROWSE, DETAIL, GAMES, GAME, RELAX, HISTORY, SETTINGS }
 
 enum class BrowseStatus { READY, EMPTY, EXHAUSTED }
 
@@ -78,6 +78,7 @@ class AppViewModel(
     private var historyReturn = AppScreen.HISTORY
     private var game: GameProgress? = null
     private var settingsReturn = AppScreen.HOME
+    private var gamesReturn = AppScreen.HOME
     private var working = false
 
     init { retry() }
@@ -92,8 +93,10 @@ class AppViewModel(
         val restoredScreen = AppScreen.entries.firstOrNull { it.name == restoredName }
         val restoredSettingsReturn: String? = savedState["settingsReturn"]
         val restoredHistoryReturn: String? = savedState["historyReturn"]
+        val restoredGamesReturn: String? = savedState["gamesReturn"]
         settingsReturn = AppScreen.entries.find { it.name == restoredSettingsReturn } ?: AppScreen.HOME
         historyReturn = AppScreen.entries.find { it.name == restoredHistoryReturn } ?: AppScreen.HISTORY
+        gamesReturn = AppScreen.entries.find { it.name == restoredGamesReturn } ?: AppScreen.HOME
         val history: List<Attempt> = repository.attempts.first()
         val settings = repository.settings.first()
         val puzzles = completedPuzzles()
@@ -119,7 +122,8 @@ class AppViewModel(
             showHistorical(historical)
         } else if (restoredScreen == AppScreen.GAME && storedGame != null && showGame(storedGame)) {
             return@action
-        } else if (restoredScreen == AppScreen.HISTORY || restoredScreen == AppScreen.SETTINGS) {
+        } else if (restoredScreen in listOf(AppScreen.HISTORY, AppScreen.SETTINGS, AppScreen.GAMES, AppScreen.RELAX)) {
+            checkNotNull(restoredScreen)
             setScreen(restoredScreen)
         } else {
             val card = active
@@ -160,7 +164,7 @@ class AppViewModel(
 
     fun chooseScene(scene: Scene) = action {
         if (scene == Scene.GAME) {
-            resumeOrStartGame()
+            openGameHub()
         } else {
             begin(scene)
         }
@@ -297,7 +301,13 @@ class AppViewModel(
         current.history.find { it.id == id }?.let(::showHistorical)
     }
 
-    fun startGame() = action { resumeOrStartGame() }
+    fun startGame() = action { openGameHub() }
+
+    fun startDeduction() = action { resumeOrStartGame() }
+
+    fun startRelax() = action { setScreen(AppScreen.RELAX) }
+
+    fun returnToGames() = action { setScreen(AppScreen.GAMES) }
 
     fun submit(optionId: String) = action {
         val progress = game ?: return@action
@@ -323,7 +333,13 @@ class AppViewModel(
     fun back() = action {
         when (current.screen) {
             AppScreen.HOME -> Unit
-            AppScreen.BROWSE, AppScreen.HISTORY, AppScreen.GAME -> setScreen(AppScreen.HOME)
+            AppScreen.BROWSE, AppScreen.HISTORY -> setScreen(AppScreen.HOME)
+            AppScreen.GAMES -> if (gamesReturn == AppScreen.BROWSE && current.session != null) {
+                setScreen(AppScreen.BROWSE)
+            } else {
+                setScreen(AppScreen.HOME)
+            }
+            AppScreen.GAME, AppScreen.RELAX -> setScreen(AppScreen.GAMES)
             AppScreen.SETTINGS -> if (settingsReturn == AppScreen.BROWSE && current.session == null) {
                 val scene = browseSession?.scene ?: active?.context?.scene ?: Scene.FOOD
                 begin(scene)
@@ -523,6 +539,12 @@ class AppViewModel(
         val stored = game
         if (stored != null && stored.selectedOptionId == null && showGame(stored)) return
         newGame()
+    }
+
+    private fun openGameHub() {
+        gamesReturn = current.screen.takeIf { it == AppScreen.BROWSE } ?: AppScreen.HOME
+        savedState["gamesReturn"] = gamesReturn.name
+        setScreen(AppScreen.GAMES)
     }
 
     private suspend fun newGame() {

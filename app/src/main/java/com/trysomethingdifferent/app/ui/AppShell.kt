@@ -100,7 +100,9 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                                 AppScreen.HOME -> HomeScreen(state, viewModel)
                                 AppScreen.BROWSE -> BrowseScreen(state, viewModel)
                                 AppScreen.DETAIL -> DetailScreen(state, viewModel)
+                                AppScreen.GAMES -> GameHub(viewModel::startDeduction, viewModel::startRelax)
                                 AppScreen.GAME -> GameScreen(state, viewModel)
+                                AppScreen.RELAX -> RelaxScreen(viewModel::returnToGames)
                                 AppScreen.HISTORY -> HistoryScreen(state, viewModel)
                                 AppScreen.SETTINGS -> SettingsScreen(state, viewModel)
                             }
@@ -244,7 +246,9 @@ private fun AppScreen.header(): String = when (this) {
     AppScreen.HOME -> "首页"
     AppScreen.BROWSE -> "给你的建议"
     AppScreen.DETAIL -> "建议详情"
+    AppScreen.GAMES -> "玩一局"
     AppScreen.GAME -> "玩一局"
+    AppScreen.RELAX -> "戳泡泡"
     AppScreen.HISTORY -> "历史"
     AppScreen.SETTINGS -> "偏好设置"
 }

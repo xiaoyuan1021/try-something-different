@@ -108,7 +108,7 @@ internal fun GameScreen(state: AppState, viewModel: AppViewModel) {
         Panel(color = Lilac) {
             Column(Modifier.padding(21.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SectionTitle("暂时没有可用题目")
-                Primary("重试", viewModel::startGame, glyph = Glyph.Refresh)
+                Primary("重试", viewModel::startDeduction, glyph = Glyph.Refresh)
                 Secondary("返回首页", viewModel::goHome)
             }
         }
