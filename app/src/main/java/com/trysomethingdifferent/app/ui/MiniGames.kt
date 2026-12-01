@@ -38,7 +38,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas as BitmapCanvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -57,12 +61,17 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.trysomethingdifferent.app.R
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 
@@ -144,6 +153,7 @@ internal fun RelaxScreen() {
     val haptics = LocalHapticFeedback.current
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val field = remember { BubbleField() }
+    val sprites = remember(density) { renderBubbleSprites(density) }
     // Mutating the simulation invalidates just the canvas, outside of composition and layout.
     val fieldFrame = remember(field) { mutableStateOf(field, neverEqualPolicy()) }
     var sound by remember { mutableStateOf<BubbleAudio?>(null) }
@@ -247,7 +257,7 @@ internal fun RelaxScreen() {
             ) {
                 val drawing = fieldFrame.value
                 for (bubble in drawing.bubbles) {
-                    drawBubble(bubble.colorIndex, Offset(bubble.x * density, bubble.y * density), bubble.radius * density)
+                    drawBubbleSprite(sprites[bubble.colorIndex], Offset(bubble.x * density, bubble.y * density), bubble.radius * density)
                 }
                 for (burst in drawing.bursts) {
                     drawBurst(burst.colorIndex, Offset(burst.x * density, burst.y * density), burst.radius * density, burst.progress)
@@ -257,7 +267,9 @@ internal fun RelaxScreen() {
                 GameMilestoneBanner(
                     reward.title, "已戳破 ${reward.count} 个。还可以慢慢玩。", WhitePaper,
                     Modifier.align(Alignment.BottomCenter).padding(12.dp).widthIn(max = 304.dp),
-                ) { BubbleArt(3, Modifier.size(30.dp)) }
+                ) {
+                    Canvas(Modifier.size(30.dp)) { drawBubbleSprite(sprites[3], center, size.minDimension * 0.46f) }
+                }
             }
         }
     }
@@ -266,6 +278,30 @@ internal fun RelaxScreen() {
 @Composable
 private fun BubbleArt(colorIndex: Int, modifier: Modifier) {
     Canvas(modifier) { drawBubble(colorIndex, center, size.minDimension * 0.46f) }
+}
+
+private fun renderBubbleSprites(density: Float): List<ImageBitmap> {
+    val side = (80f * density).roundToInt().coerceIn(64, 256)
+    val viewport = Size(side.toFloat(), side.toFloat())
+    val drawScope = CanvasDrawScope()
+    // Keep one sprite per colour. The translucent shading and highlights are painted once.
+    return bubbleColors.indices.map { index ->
+        ImageBitmap(side, side).also { bitmap ->
+            drawScope.draw(Density(density), LayoutDirection.Ltr, BitmapCanvas(bitmap), viewport) {
+                drawBubble(index, center, side / 2f)
+            }
+        }
+    }
+}
+
+private fun DrawScope.drawBubbleSprite(sprite: ImageBitmap, center: Offset, radius: Float) {
+    val diameter = (radius * 2f).roundToInt().coerceAtLeast(1)
+    drawImage(
+        image = sprite,
+        dstOffset = IntOffset((center.x - diameter / 2f).roundToInt(), (center.y - diameter / 2f).roundToInt()),
+        dstSize = IntSize(diameter, diameter),
+        filterQuality = FilterQuality.Low,
+    )
 }
 
 private fun DrawScope.drawBubble(colorIndex: Int, center: Offset, radius: Float) {
