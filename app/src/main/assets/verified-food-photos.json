@@ -1,0 +1,52 @@
+{
+  "photos": [
+    {
+      "sourceKey": "mixue_lemonade",
+      "itemId": "chain_mixue_lemonade",
+      "title": "冰鲜柠檬水",
+      "brand": "蜜雪冰城",
+      "serving": "冰饮单杯，正常冰和正常糖 · 2024 年东莞门店",
+      "asset": "verified-food-photos/mixue_lemonade.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%86%B0%E9%B2%9C%E6%9F%A0%E6%AA%AC%E6%B0%B4%EF%BC%882024%E5%B9%B411%E6%9C%8811%E6%97%A5%EF%BC%89.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/%E5%86%B0%E9%B2%9C%E6%9F%A0%E6%AA%AC%E6%B0%B4%EF%BC%882024%E5%B9%B411%E6%9C%8811%E6%97%A5%EF%BC%89.jpg",
+      "photoTitle": "冰鲜柠檬水（2024年11月11日）",
+      "author": "茅野ふたば",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "沿用 Thyj 已模糊订单信息的版本，缩放后重新编码；随包照片沿用 CC BY-SA 4.0。",
+      "sha256": "b5b5ff03cac7aace7ba690c30554f34490a0b4a1283b9c95773615f8f79e2762"
+    },
+    {
+      "sourceKey": "mixue_pearl_milk_tea",
+      "itemId": "chain_mixue_boba_milk_tea",
+      "title": "珍珠奶茶",
+      "brand": "蜜雪冰城",
+      "serving": "中杯冰饮，正常冰和正常糖 · 2024 年东莞门店",
+      "asset": "verified-food-photos/mixue_pearl_milk_tea.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8F%8D%E7%8F%A0%E5%A5%B6%E8%8C%B6%E4%B8%AD%E6%9D%AF%EF%BC%882024%E5%B9%B411%E6%9C%8811%E6%97%A5%EF%BC%89.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/%E7%8F%8D%E7%8F%A0%E5%A5%B6%E8%8C%B6%E4%B8%AD%E6%9D%AF%EF%BC%882024%E5%B9%B411%E6%9C%8811%E6%97%A5%EF%BC%89.jpg",
+      "photoTitle": "珍珠奶茶中杯（2024年11月11日）",
+      "author": "茅野ふたば",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "沿用 Thyj 已模糊订单信息的版本，缩放后重新编码；随包照片沿用 CC BY-SA 4.0。",
+      "sha256": "5bc7a8e63a3c46ac0b2742357b7ee46c17bf2eea1fd8017eaf38e49d6becbe96"
+    },
+    {
+      "sourceKey": "luckin_coconut_latte",
+      "itemId": "chain_luckin_coconut_latte",
+      "title": "生椰拿铁",
+      "brand": "瑞幸咖啡",
+      "serving": "冰饮单杯，不另外加糖，意式精萃 · 2024 年东莞门店",
+      "asset": "verified-food-photos/luckin_coconut_latte.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%91%9E%E5%B9%B8%E5%92%96%E5%95%A1%E7%94%9F%E6%A4%B0%E6%8B%BF%E9%93%81%EF%BC%882024%E5%B9%B411%E6%9C%8811%E6%97%A5%EF%BC%89.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/%E7%91%9E%E5%B9%B8%E5%92%96%E5%95%A1%E7%94%9F%E6%A4%B0%E6%8B%BF%E9%93%81%EF%BC%882024%E5%B9%B411%E6%9C%8811%E6%97%A5%EF%BC%89.jpg",
+      "photoTitle": "瑞幸咖啡生椰拿铁（2024年11月11日）",
+      "author": "茅野ふたば",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "按原图方向旋正，缩放后重新编码；随包照片沿用 CC BY-SA 4.0。",
+      "sha256": "c122be61e93895147be599a0538f04677562265869d3bb470567f0ff5d6a5127"
+    }
+  ]
+}

@@ -8,7 +8,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repo = 'xiaoyuan1021/try-something-different'
+. (Join-Path $PSScriptRoot 'publish-android-assets.ps1')
+$repo = $publishRepo
 $root = Split-Path $PSScriptRoot -Parent
 $notes = (Resolve-Path -LiteralPath $NotesFile).Path
 function Run([string]$Command, [string[]]$Arguments) {
@@ -17,11 +18,26 @@ function Run([string]$Command, [string[]]$Arguments) {
     $output
 }
 
-Push-Location $root
+function Find-ReleaseId {
+    $tagFilter = '.[] | select(.tag_name == "' + $Tag + '") | .id'
+    $ids = @(Run $GitHubCli @('api', '--hostname', 'github.com', '--paginate', "repos/$repo/releases?per_page=100", '--jq', $tagFilter))
+    if ($ids.Count -gt 1 -or ($ids.Count -eq 1 -and [string]$ids[0] -notmatch '^[1-9][0-9]*$')) {
+        throw "Unexpected release IDs for $Tag."
+    }
+    if ($ids.Count -eq 1) { [long]$ids[0] }
+}
+
+$mutex = [Threading.Mutex]::new($false, 'Local\TrySomethingDifferentPublishAndroid')
+$hasLock = $false
+$pushed = $false
 try {
+    try { $hasLock = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $hasLock = $true }
+    if (!$hasLock) { throw 'Another Android publish is active on this Windows session.' }
+    Push-Location $root
+    $pushed = $true
     if (Run git @('status', '--porcelain')) { throw 'Publish from a clean checkout.' }
     $commit = Run git @('rev-parse', 'HEAD')
-    $remote = Run $GitHubCli @('api', "repos/$repo/git/ref/heads/main", '--jq', '.object.sha')
+    $remote = Run $GitHubCli @('api', '--hostname', 'github.com', "repos/$repo/git/ref/heads/main", '--jq', '.object.sha')
     if ($remote -ne $commit) { throw 'Local HEAD must match main on GitHub.' }
     if ((Get-Content -Raw app/build.gradle.kts) -notmatch ('versionName\s*=\s*"' + [Regex]::Escape($Tag.Substring(1)) + '"')) {
         throw 'Release tag and Android versionName differ.'
@@ -74,43 +90,51 @@ try {
     $java = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin/java.exe' } else { 'java' }
     Run $java @('tools/SignUpdateManifest.java', $manifest, $signedManifest, (Join-Path $androidUserDir 'debug.keystore'), $signerFingerprint)
 
-    $refs = @(Run $GitHubCli @('api', "repos/$repo/git/matching-refs/tags/$Tag", '--jq', '.[] | [.ref,.object.sha] | @tsv'))
+    $refs = @(Run $GitHubCli @('api', '--hostname', 'github.com', "repos/$repo/git/matching-refs/tags/$Tag", '--jq', '.[] | [.ref,.object.sha] | @tsv'))
     foreach ($line in $refs) {
         $ref, $sha = $line.Split([char]9)
         if ($ref -ceq "refs/tags/$Tag" -and $sha -ne $commit) { throw "$Tag already targets another object." }
     }
-    $tagFilter = '.[] | select(.tag_name == "' + $Tag + '") | .id'
-    $releaseId = Run $GitHubCli @('api', '--paginate', "repos/$repo/releases?per_page=100", '--jq', $tagFilter)
+    $releaseId = Find-ReleaseId
     if (!$releaseId) {
-        Run $GitHubCli @('release', 'create', $Tag, '--repo', $repo, '--target', $commit, '--title', "换一点 $Tag", '--notes-file', $notes, '--draft')
-        $releaseId = Run $GitHubCli @('release', 'view', $Tag, '--repo', $repo, '--json', 'databaseId', '--jq', '.databaseId')
+        try {
+            Run $GitHubCli @('release', 'create', $Tag, '--repo', "github.com/$repo", '--target', $commit,
+                '--title', "换一点 $Tag", '--notes-file', $notes, '--draft')
+        } catch {
+            $releaseId = Find-ReleaseId
+            if (!$releaseId) { throw }
+        }
+        if (!$releaseId) { $releaseId = Find-ReleaseId }
+        if (!$releaseId) { throw "Draft ID unavailable for $Tag." }
     }
     $releasePath = "repos/$repo/releases/$releaseId"
-    $release = (Run $GitHubCli @('api', $releasePath)) | ConvertFrom-Json
-    if ($release.tag_name -cne $Tag -or ($release.draft -and $release.target_commitish -ne $commit)) {
-        throw 'Unexpected release tag or draft commit.'
-    }
+    $release = Get-AndroidRelease $GitHubCli $releaseId $Tag $commit
 
-    # A draft keeps verified uploads across retries, including after a network timeout.
-    foreach ($filePath in @($manifest, $signedManifest, $artifact)) {
+    $files = foreach ($filePath in @($manifest, $signedManifest, $artifact)) {
         $file = Get-Item -LiteralPath $filePath
-        $expectedHash = 'sha256:' + (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-        $existing = @($release.assets | Where-Object name -ceq $file.Name)
-        if (!$existing -and $release.draft) {
-            Run $GitHubCli @('release', 'upload', $Tag, $file.FullName, '--repo', $repo)
-            $release = (Run $GitHubCli @('api', $releasePath)) | ConvertFrom-Json
-            $existing = @($release.assets | Where-Object name -ceq $file.Name)
+        [pscustomobject]@{
+            Name = $file.Name
+            Path = $file.FullName
+            Size = $file.Length
+            Digest = 'sha256:' + (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
         }
-        if ($existing.Count -ne 1 -or $existing[0].state -ne 'uploaded' -or
-            $existing[0].size -ne $file.Length -or $existing[0].digest -ne $expectedHash) {
-            throw "Missing or mismatched release asset: $($file.Name)"
-        }
+    }
+    foreach ($file in $files) { Find-AndroidReleaseAsset $release $file | Out-Null }
+    foreach ($file in $files) { Sync-AndroidReleaseAsset $GitHubCli $releaseId $Tag $commit $file }
+    $release = Get-AndroidRelease $GitHubCli $releaseId $Tag $commit
+    foreach ($file in $files) {
+        if ((Find-AndroidReleaseAsset $release $file).state -cne 'uploaded') { throw "Asset not verified: $($file.Name)" }
     }
     if ($release.draft) {
-        Run $GitHubCli @('release', 'edit', $Tag, '--repo', $repo, '--draft=false', '--latest')
-        $release = (Run $GitHubCli @('api', $releasePath)) | ConvertFrom-Json
+        Run $GitHubCli @('api', '--hostname', 'github.com', '--method', 'PATCH', $releasePath,
+            '-F', 'draft=false', '-f', 'make_latest=true', '--silent')
+        $release = Get-AndroidRelease $GitHubCli $releaseId $Tag $commit
     }
-    $target = Run $GitHubCli @('api', "repos/$repo/git/ref/tags/$Tag", '--jq', '.object.sha')
+    $target = Run $GitHubCli @('api', '--hostname', 'github.com', "repos/$repo/git/ref/tags/$Tag", '--jq', '.object.sha')
     if ($target -ne $commit -or $release.draft -or $release.prerelease) { throw 'Release tag or status mismatch.' }
     Write-Host "$($release.html_url) $digest"
-} finally { Pop-Location }
+} finally {
+    if ($pushed) { Pop-Location }
+    if ($hasLock) { $mutex.ReleaseMutex() }
+    $mutex.Dispose()
+}

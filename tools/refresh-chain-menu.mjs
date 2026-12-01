@@ -65,8 +65,15 @@ export function readReport(html, source) {
   return { title: source.title, priceFen };
 }
 
-function readListedDish(html, source) {
-  if (!textOf(html).includes(source.title)) throw new Error("公开资料缺少对应菜品");
+export function readListedDish(html, source) {
+  if (source.listingHeading) {
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
+    if (heading == null || textOf(heading) !== source.listingHeading) throw new Error("商品主标题或规格变更");
+  } else {
+    const text = textOf(html);
+    if (!text.includes(source.title)) throw new Error("公开资料缺少对应菜品");
+    if (source.listingMarker && !text.includes(source.listingMarker)) throw new Error("公开商品供应条件变更");
+  }
   return { title: source.title, priceFen: null };
 }
 

@@ -51,6 +51,24 @@ class MenuPhotoSheetsTest {
     }
 
     @Test
+    fun feedCoverUsesOnlyOneReviewedCropForTheExactMenuTitle() {
+        val crop = rect(0.1, 0.1, 0.5, 0.7)
+        val product = MenuSheetProduct("molly-grape", "针王葡萄", crop, coverRect = crop)
+        val sheet = sheet("molly", "茉莉奶白", MenuSheetScene.DRINK, listOf(product))
+        val catalog = MenuSheetCatalog(listOf(sheet))
+        val item = RecommendationItem(id = product.itemId, title = product.label, brand = sheet.brand,
+            scene = Scene.FOOD, foodCategory = FoodCategory.FRUIT_TEA, change = "", firstStep = "", primaryTag = "",
+            theme = "", novelty = Novelty.SAFE)
+        assertEquals(MenuSheetMatch(sheet, product), catalog.coverFor(item))
+        assertNull(catalog.coverFor(item.copy(title = "针王葡萄（双杯）")))
+        assertNull(catalog.coverFor(item.copy(brand = "另一品牌")))
+        assertNull(catalog.coverFor(item.copy(id = "molly-peach")))
+        assertNull(catalog.coverFor(item.copy(foodCategory = FoodCategory.MEAL)))
+        assertNull(MenuSheetCatalog(listOf(sheet.copy(products = listOf(product.copy(coverRect = null))))).coverFor(item))
+        assertNull(MenuSheetCatalog(listOf(sheet, sheet.copy(id = "duplicate"))).coverFor(item))
+    }
+
+    @Test
     fun panIsBoundedByTheZoomedImageExterior() {
         val fit = IntSize(200, 300)
         val viewport = IntSize(320, 320)

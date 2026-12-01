@@ -210,13 +210,17 @@ class RecommendationEngineTest {
         )
         val cotti = luckin.copy(id = "cotti", brand = "库迪咖啡")
         val luckyCup = luckin.copy(id = "luckycup", brand = "幸运咖")
+        val starbucks = luckin.copy(id = "starbucks", title = "馥芮白", brand = "星巴克", dietTags = setOf("含蛋奶"))
         val grandpa = item("grandpa").copy(title = "塞外玫瑰烤奶", brand = "爷爷不泡茶", foodCategory = FoodCategory.MILK_TEA)
         val fruitTea = item("fruit").copy(foodCategory = FoodCategory.FRUIT_TEA)
-        val items = listOf(luckin, cotti, luckyCup, grandpa, fruitTea)
+        val items = listOf(luckin, cotti, luckyCup, starbucks, grandpa, fruitTea)
         val coffee = food.copy(foodCategory = FoodCategory.COFFEE)
 
-        assertEquals(setOf(luckin, cotti, luckyCup), rank(items, coffee).map { it.item }.toSet())
+        assertEquals(setOf(luckin, cotti, luckyCup, starbucks), rank(items, coffee).map { it.item }.toSet())
         assertEquals(listOf(cotti), rank(items, coffee.copy(foodBrand = "库迪咖啡")).map { it.item })
+        assertEquals(listOf(starbucks), rank(items, coffee.copy(foodBrand = "星巴克")).map { it.item })
+        assertTrue(rank(items, coffee.copy(foodBrand = "星巴克"),
+            settings = Settings(dietExclusions = setOf("含蛋奶"))).isEmpty())
         assertTrue(rank(items, coffee.copy(budgetFen = 1500)).isEmpty())
         assertEquals(listOf(grandpa), rank(items, food.copy(
             foodCategory = FoodCategory.MILK_TEA, foodBrand = "爷爷不泡茶",

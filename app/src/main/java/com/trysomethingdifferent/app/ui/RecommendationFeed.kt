@@ -211,7 +211,12 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
     val item = entry.item
     val guide = if (item.scene == Scene.WEEKEND) rememberOutingGuide(item.id) else null
     val photo = guide?.photo
-    val foodCover = hasFoodFeedCover(item)
+    val menuCover = if (item.scene == Scene.FOOD && item.brand != null) rememberMenuSheetCatalog()?.coverFor(item) else null
+    val productPhoto = rememberVerifiedPhoto(item)
+    val photoImage = productPhoto?.let { rememberVerifiedBitmap(it) }
+    val menuImage = if (photoImage == null && menuCover != null) rememberMenuCoverImage(menuCover) else null
+    val foodCover = photoImage != null || menuImage != null ||
+        (productPhoto == null && menuCover == null && hasFoodFeedCover(item))
     val tint = when {
         item.scene == Scene.WEEKEND -> Mint
         item.foodCategory == FoodCategory.MEAL -> Butter
@@ -235,7 +240,7 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
                 if (hasHero && photo != null) {
                     OutingPhotoCover(photo, detailed = false, modifier = Modifier.fillMaxWidth().weight(1f))
                 } else if (hasHero && foodCover) {
-                    FoodFeedCover(item, Modifier.fillMaxWidth().weight(1f))
+                    FoodFeedCover(item, menuImage, photoImage, Modifier.fillMaxWidth().weight(1f))
                 }
                 Column(
                     Modifier.fillMaxWidth().then(if (hasHero) Modifier else Modifier.weight(1f))

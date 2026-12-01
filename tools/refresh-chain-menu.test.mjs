@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { retiredBrands, sources } from "./chain-menu-sources.mjs";
-import { readPinnedPrice, readReport, readStoreMenu, readTea } from "./refresh-chain-menu.mjs";
+import { readListedDish, readPinnedPrice, readReport, readStoreMenu, readTea } from "./refresh-chain-menu.mjs";
 
 test("a documented historical price stays tied to the verified archive", () => {
   const verified = Buffer.from("price sheet for the original serving");
@@ -42,7 +42,7 @@ test("each of the original food and tea brands keeps a usable bundled menu", asy
 test("coffee has separate verified source records and Grandpa's milk tea stays selectable", async () => {
   const catalog = JSON.parse(await readFile(new URL("../app/src/main/assets/chain-menu.json", import.meta.url), "utf8"));
   const coffee = catalog.items.filter(({ category }) => category === "COFFEE");
-  const minimums = new Map([["瑞幸咖啡", 10], ["库迪咖啡", 5], ["幸运咖", 4]]);
+  const minimums = new Map([["瑞幸咖啡", 10], ["库迪咖啡", 5], ["幸运咖", 4], ["星巴克", 10]]);
   const registered = new Map(sources.filter(({ category }) => category === "COFFEE").map((source) => [source.id, source]));
   assert.ok(catalog.version > 10, "existing clients need to import the new catalog");
   assert.deepEqual(new Set(coffee.map(({ id }) => id)), new Set(registered.keys()));
@@ -62,6 +62,46 @@ test("coffee has separate verified source records and Grandpa's milk tea stays s
   }
   assert.ok(catalog.items.some(({ brand, category, title }) =>
     brand === "爷爷不泡茶" && category === "MILK_TEA" && title === "塞外玫瑰烤奶"));
+});
+
+test("Starbucks listings match mainland product names, URLs and serving details", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../app/src/main/assets/chain-menu.json", import.meta.url), "utf8"));
+  const starbucks = new Map(catalog.items.filter(({ brand }) => brand === "星巴克").map((item) => [item.id, item]));
+  assert.ok(catalog.version > 11, "installed catalogs must import the Starbucks records");
+  const espresso = [
+    ["caffe-americano", "美式咖啡", "热饮或冰饮"],
+    ["caffe-latte", "拿铁", "热饮或冰饮"],
+    ["flat-white", "馥芮白", "杯型待核对"],
+    ["cappuccino", "卡布奇诺", "热饮或冰饮"],
+    ["caramel-macchiato", "焦糖玛奇朵", "热饮或冰饮"],
+    ["caffe-mocha", "摩卡", "热饮或冰饮"],
+    ["espresso", "浓缩咖啡", "杯型待核对"],
+    ["hazelnut-flavored-latte", "榛果风味拿铁", "热饮或冰饮"],
+    ["vanilla-flavored-latte", "香草风味拿铁", "热饮或冰饮"],
+  ];
+  const base = "https://www.starbucks.com.cn/menu/beverages/";
+  for (const [slug, title, serving] of espresso) {
+    const item = starbucks.get("chain_starbucks_" + slug.replaceAll("-", "_"));
+    assert.equal(item.title, title);
+    assert.equal(item.sourceUrl, base + "espresso/" + slug + "/");
+    assert.ok(item.menuLabel.includes(" · " + serving + " · "), item.id);
+  }
+  const coldBrew = starbucks.get("chain_starbucks_cold_brew");
+  assert.equal(coldBrew.title, "冷萃冰咖啡");
+  assert.equal(coldBrew.sourceUrl, base + "cold-brew/");
+  assert.match(coldBrew.menuLabel, /冰饮 · 中国大陆限量供应/);
+});
+
+test("a product in a recommendation sidebar cannot verify a Starbucks listing", () => {
+  const americano = sources.find(({ id }) => id === "chain_starbucks_caffe_americano");
+  const matching = "<h1 class='display-1'>美式咖啡（热/冷）</h1>";
+  assert.deepEqual(readListedDish(matching, americano), { title: "美式咖啡", priceFen: null });
+  assert.throws(() => readListedDish("<h1>拿铁</h1><p>美式咖啡（热/冷）</p>", americano), /商品主标题/);
+  assert.throws(() => readListedDish(matching.replace("热/冷", "热饮"), americano), /规格变更/);
+
+  const coldBrew = sources.find(({ id }) => id === "chain_starbucks_cold_brew");
+  assert.equal(readListedDish("<h3>冷萃冰咖啡</h3><p>全国门店限量供应中</p>", coldBrew).priceFen, null);
+  assert.throws(() => readListedDish("<h3>冷萃冰咖啡</h3>", coldBrew), /供应条件变更/);
 });
 
 test("archived restaurant prices retain the source and do not count as current prices", async () => {

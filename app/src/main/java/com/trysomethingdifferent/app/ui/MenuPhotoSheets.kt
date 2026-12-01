@@ -63,7 +63,12 @@ internal data class MenuSheetRect private constructor(val x: Double, val y: Doub
     }
 }
 
-internal data class MenuSheetProduct(val itemId: String, val label: String, val rect: MenuSheetRect)
+internal data class MenuSheetProduct(
+    val itemId: String,
+    val label: String,
+    val rect: MenuSheetRect,
+    val coverRect: MenuSheetRect? = null,
+)
 
 internal data class MenuPhotoSheet(
     val id: String,
@@ -85,6 +90,14 @@ internal class MenuSheetCatalog(sheets: List<MenuPhotoSheet>) {
         .groupBy { it.product.itemId }
 
     fun pages(scene: MenuSheetScene): List<MenuPhotoSheet> = pages.filter { it.scene == scene }
+
+    fun coverFor(item: RecommendationItem): MenuSheetMatch? {
+        if (item.scene != Scene.FOOD || item.brand == null || item.deal != null) return null
+        return cropsByItem[item.id]?.singleOrNull {
+            it.product.coverRect != null && it.product.label == item.title &&
+                it.sheet.brand == item.brand && it.sheet.scene == MenuSheetScene.forCategory(item.foodCategory)
+        }
+    }
 
     fun match(item: RecommendationItem): MenuSheetMatch? {
         if (item.scene != Scene.FOOD || item.brand == null) return null
@@ -204,5 +217,10 @@ private fun JSONObject.menuProduct(): MenuSheetProduct? {
     val label = optString("label")
     val rect = optJSONArray("rect") ?: return null
     val bounds = MenuSheetRect.of((0 until rect.length()).map { rect.optDouble(it) }) ?: return null
-    return if (id.isBlank() || label.isBlank()) null else MenuSheetProduct(id, label, bounds)
+    val coverRect = if (optBoolean("cover")) {
+        if (has("coverRect")) optJSONArray("coverRect")?.let { crop ->
+            MenuSheetRect.of((0 until crop.length()).map { crop.optDouble(it) })
+        } else bounds
+    } else null
+    return if (id.isBlank() || label.isBlank()) null else MenuSheetProduct(id, label, bounds, coverRect)
 }

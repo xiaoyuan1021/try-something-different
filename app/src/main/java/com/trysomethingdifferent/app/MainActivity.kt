@@ -10,8 +10,14 @@ import androidx.lifecycle.ViewModelProvider
 import com.trysomethingdifferent.app.ui.DifferentApp
 import com.trysomethingdifferent.app.ui.DifferentTheme
 import com.trysomethingdifferent.app.ui.Paper
+import com.trysomethingdifferent.app.update.UpdateDownloads
 
 class MainActivity : ComponentActivity() {
+    override fun onResume() {
+        super.onResume()
+        UpdateDownloads.get(application).restoreInForeground()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Theme_TrySomethingDifferent)
         super.onCreate(savedInstanceState)

@@ -3,6 +3,8 @@ package com.trysomethingdifferent.app.update
 import java.io.EOFException
 import java.io.FileNotFoundException
 import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
 import java.net.ProtocolException
 import java.net.SocketException
 import java.net.SocketTimeoutException
@@ -42,6 +44,65 @@ internal class DownloadProgressReporter(
 }
 
 internal class DownloadStorageFailure : UpdateFailure("无法写入安装包，请检查可用存储空间。")
+
+private val byteRange = Regex("bytes ([0-9]+)-([0-9]+)/([0-9]+)")
+
+internal class UnexpectedDownloadRange : UpdateFailure("下载源返回了无效的断点范围。")
+
+internal data class ApkDownloadWindow(val offset: Long, val total: Long)
+
+internal fun apkDownloadWindow(
+    status: Int,
+    requested: Long,
+    total: Long,
+    contentRange: String?,
+    contentLength: Long,
+    encoding: String?,
+): ApkDownloadWindow {
+    if (encoding != null && !encoding.equals("identity", ignoreCase = true)) throw UnexpectedDownloadRange()
+    val offset = when (status) {
+        200 -> 0L
+        206 -> {
+            val range = byteRange.matchEntire(contentRange.orEmpty()) ?: throw UnexpectedDownloadRange()
+            val start = range.groupValues[1].toLongOrNull()
+            val end = range.groupValues[2].toLongOrNull()
+            val size = range.groupValues[3].toLongOrNull()
+            if (requested !in 1 until total || start != requested || end != total - 1 || size != total) {
+                throw UnexpectedDownloadRange()
+            }
+            requested
+        }
+        else -> throw UnexpectedDownloadRange()
+    }
+    if (contentLength >= 0 && contentLength != total - offset) throw UnexpectedDownloadRange()
+    return ApkDownloadWindow(offset, total)
+}
+
+internal fun writeApkSegment(
+    input: InputStream,
+    output: OutputStream,
+    window: ApkDownloadWindow,
+    onBytes: (Long) -> Unit,
+    checkCancelled: () -> Unit,
+) {
+    var written = window.offset
+    val buffer = ByteArray(64 * 1024)
+    while (true) {
+        checkCancelled()
+        val read = input.read(buffer)
+        checkCancelled()
+        if (read < 0) break
+        if (read.toLong() > window.total - written) throw UnexpectedDownloadRange()
+        try {
+            output.write(buffer, 0, read)
+        } catch (_: IOException) {
+            throw DownloadStorageFailure()
+        }
+        written += read
+        onBytes(written)
+    }
+    if (written != window.total) throw IncompleteUpdateDownload()
+}
 
 internal fun releaseDownloadFailure(label: String, status: Int): IOException {
     val message = "$label 下载失败（HTTP $status）。"

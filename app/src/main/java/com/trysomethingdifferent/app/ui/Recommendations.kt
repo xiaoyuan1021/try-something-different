@@ -455,6 +455,7 @@ internal fun DetailScreen(state: AppState, viewModel: AppViewModel) {
     var skipping by rememberSaveable { mutableStateOf(false) }
     RecommendationCard(item, state.reason, detailGuide = outing)
     if (item.scene == Scene.FOOD) {
+        VerifiedFoodPhotoDetails(item)
         MenuSheetProductButton(item)
         FoodPostLink(item.id)
     }

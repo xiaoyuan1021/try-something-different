@@ -679,11 +679,13 @@ const luckinCustomization = "https://www.lkcoffee.com/faq/customization";
 const cottiClassicCoffees = "https://www.sina.cn/news/detail/5370530208940621.html";
 const cottiCoffeeMenuLabel = "库迪咖啡官方发布 · 中国大陆单杯门店现价待查";
 const luckyCoffeeMenuLabel = "幸运咖官网产品介绍 · 中国大陆单杯门店现价待查";
+const starbucksDrinks = "https://www.starbucks.com.cn/menu/beverages/";
+const starbucksMenuLabel = "星巴克中国官网产品介绍 · 中国大陆";
 
 function coffees(brand, prefix, sourceUrl, menuLabel, entries) {
   return meals(brand, prefix, sourceUrl, "listed", menuLabel,
-    entries.map(([id, title, tag, change, dietTags = []]) => [
-      id, title, tag, change, ["含咖啡因", ...dietTags], { category: "COFFEE" },
+    entries.map(([id, title, tag, change, dietTags = [], evidence = {}]) => [
+      id, title, tag, change, ["含咖啡因", ...dietTags], { category: "COFFEE", ...evidence },
     ]),
   );
 }
@@ -722,6 +724,28 @@ const coffeeDrinks = [
   ...coffees("幸运咖", "luckycup", "https://www.sina.cn/news/detail/5290170514936793.html",
     "幸运咖官方发布 · 中国大陆单杯门店现价待查", [
       ["coconut_latte", "椰椰拿铁", "椰香", "想尝椰香和阿拉比卡咖啡的搭配，可以试这杯。"],
+    ]),
+  ...[
+    ["caffe_americano", "美式咖啡", "（热/冷）", "咖香", "想直接尝浓缩咖啡加水的风味，可以选美式。"],
+    ["caffe_latte", "拿铁", "（热/冷）", "奶香", "想喝浓缩咖啡、牛奶和轻奶泡搭配的经典奶咖，可以选拿铁。", ["含蛋奶"]],
+    ["flat_white", "馥芮白", "™", "咖香", "想试风味浓郁的精萃浓缩奶咖，可以选馥芮白。", ["含蛋奶"]],
+    ["cappuccino", "卡布奇诺", "（热/冷）", "奶香", "想换成奶泡更厚的咖啡，可以选卡布奇诺。", ["含蛋奶"]],
+    ["caramel_macchiato", "焦糖玛奇朵", "（热/冷）", "焦糖香", "喜欢有糖浆甜味的浓缩奶咖，可以看玛奇朵。", ["含蛋奶"]],
+    ["caffe_mocha", "摩卡", "（热/冷)", "巧克力香", "想在牛奶咖啡里加一点巧克力风味，可以选摩卡。", ["含蛋奶"]],
+    ["espresso", "浓缩咖啡", "", "咖香", "想直接尝咖啡的香气和尾韵，可以选一份浓缩。"],
+    ["hazelnut_flavored_latte", "榛果风味拿铁", "（热/冷）", "坚果香", "想在经典牛奶拿铁里加一点榛果风味，可以选这杯。", ["含蛋奶"]],
+    ["vanilla_flavored_latte", "香草风味拿铁", "（热/冷）", "香草香", "偏爱香草糖浆的甜香时，可以看看这款拿铁。", ["含蛋奶"]],
+  ].flatMap(([id, title, headingSuffix, tag, change, dietTags]) => {
+    const url = starbucksDrinks + "espresso/" + id.replaceAll("_", "-") + "/";
+    const serving = headingSuffix.includes("热/冷") ? "热饮或冰饮" : "杯型待核对";
+    return coffees("星巴克", "starbucks", url, starbucksMenuLabel + " · " + serving + " · 门店现价待查", [
+      [id, title, tag, change, dietTags, { listingHeading: title + headingSuffix }],
+    ]);
+  }),
+  ...coffees("星巴克", "starbucks", starbucksDrinks + "cold-brew/",
+    "星巴克中国官网冷萃系列 · 冰饮 · 中国大陆限量供应，门店现价待查", [
+      ["cold_brew", "冷萃冰咖啡", "咖香", "想尝低温慢萃的黑咖啡，可以先查看门店是否供应冷萃。", [],
+        { listingMarker: "全国门店限量供应中" }],
     ]),
 ];
 

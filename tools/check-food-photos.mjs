@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import "./check-verified-food-photos.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { jpegDimensions } from "./check-menu-sheets.mjs";
 

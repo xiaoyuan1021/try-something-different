@@ -60,12 +60,15 @@ class ChainMenuIndexTest {
     @Test fun coffeeSearchCanUseItemAndBrandWithoutShowingMilkTea() {
         val luckin = item("luckin", "标准美式", null).copy(brand = "瑞幸咖啡", foodCategory = FoodCategory.COFFEE)
         val luckyCup = luckin.copy(id = "luckycup", title = "摇摇冰椰美式", brand = "幸运咖")
+        val starbucks = luckin.copy(id = "starbucks", title = "美式咖啡", brand = "星巴克")
         val grandpa = item("grandpa", "塞外玫瑰烤奶", 1700).copy(brand = "爷爷不泡茶")
-        val items = listOf(luckin, luckyCup, grandpa)
+        val items = listOf(luckin, luckyCup, starbucks, grandpa)
         val coffee = ChainMenuIndex(items, FoodCategory.COFFEE, emptySet(), null, today, false, false)
 
         assertEquals(listOf("luckin"), coffee.ids("瑞幸 美式"))
         assertEquals(listOf("luckycup"), coffee.ids("美式", brand = "幸运咖"))
+        assertEquals(listOf("starbucks"), coffee.ids("星巴克 美式", brand = "星巴克"))
+        assertEquals(emptyList<String>(), coffee.ids("美式", brand = "星巴克", verified = true))
         assertEquals(emptyList<String>(), coffee.ids("爷爷不泡茶"))
         assertEquals(listOf("grandpa"), index(items).ids("玫瑰", brand = "爷爷不泡茶"))
         assertEquals(emptyList<String>(), index(items).ids("美式"))

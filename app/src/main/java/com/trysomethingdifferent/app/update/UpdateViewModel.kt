@@ -9,7 +9,10 @@ import java.io.IOException
 import java.net.SocketTimeoutException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
@@ -21,78 +24,93 @@ internal data class UpdateUiState(
     val pendingInstall: File? = null,
     val running: String? = null,
     val message: String? = null,
+    val downloadState: UpdateDownloadState = UpdateDownloadState.IDLE,
 )
 
 internal class UpdateViewModel(application: Application) : AndroidViewModel(application) {
     private val updater = GitHubUpdater(application)
+    private val downloads = UpdateDownloads.get(application)
     private val preferences = application.getSharedPreferences("app-updates", Context.MODE_PRIVATE)
     private val selectedLine = UpdateLine.entries.firstOrNull { it.name == preferences.getString("line", null) }
-    private val ui = MutableStateFlow(UpdateUiState(line = selectedLine ?: UpdateLine.AUTOMATIC))
-    private val downloadProgress = MutableStateFlow<DownloadProgress?>(null)
+    private val local = MutableStateFlow(UpdateUiState(line = selectedLine ?: UpdateLine.AUTOMATIC))
 
     val installedName = updater.installedName
-    val state = ui.asStateFlow()
-    val progress = downloadProgress.asStateFlow()
+    val state = combine(local, downloads.state) { ui, snapshot ->
+        val checked = ui.checked ?: snapshot.task?.takeIf { it.line == ui.line }?.release
+        val task = snapshot.task?.takeIf { it.update.digest == checked?.update?.digest }
+        ui.copy(
+            checked = checked,
+            downloadState = task?.phase ?: UpdateDownloadState.IDLE,
+            downloaded = task?.takeIf { it.phase == UpdateDownloadState.READY }?.let { readyUpdateFile(application, it.update) },
+            message = ui.message ?: task?.message,
+        )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, local.value)
+    val progress = downloads.state.map { it.progress }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     fun selectLine(line: UpdateLine) {
-        val current = ui.value
-        if (current.running != null || line == current.line) return
+        if (local.value.running != null || downloads.state.value.task?.phase?.active == true || line == local.value.line) return
         preferences.edit().putString("line", line.name).apply()
-        ui.value = UpdateUiState(line = line)
+        local.value = UpdateUiState(line = line)
     }
 
     fun check() = perform("正在检查正式版…") {
-        val check = updater.check(ui.value.line)
-        ui.update { previous ->
-            previous.copy(
-                checked = check,
-                downloaded = previous.downloaded.takeIf { check.update?.digest == previous.checked?.update?.digest },
-                message = when {
-                    check.update != null -> null
-                    check.source == DownloadSource.MIRROR -> "免费加速线路暂未找到新版。"
-                    else -> "当前已是最新正式版。"
-                },
-            )
+        val check = updater.check(local.value.line)
+        local.update {
+            it.copy(checked = check, message = when {
+                check.update != null -> null
+                check.source == DownloadSource.MIRROR -> "免费加速线路暂未找到新版。"
+                else -> "当前已是最新正式版。"
+            })
         }
     }
 
     fun download() {
-        val checked = ui.value.checked?.takeIf { it.update != null } ?: return
-        val line = ui.value.line
-        perform("正在连接下载源…", timeoutMs = 600_000L) {
-            val apk = updater.download(checked, line) { downloadProgress.value = it }
-            ui.update { it.copy(downloaded = apk, message = "安装包已通过校验。") }
-        }
+        if (local.value.running != null) return
+        val checked = local.value.checked ?: state.value.checked ?: return
+        if (checked.update == null) return
+        showMessage(null)
+        downloads.queue(checked, local.value.line)
     }
 
+    fun pauseDownload() {
+        showMessage(null)
+        downloads.pause()
+    }
+
+    fun resumeDownload() {
+        if (state.value.downloadState in setOf(UpdateDownloadState.PAUSED, UpdateDownloadState.FAILED)) download()
+    }
+
+    fun retryDownload() = resumeDownload()
+
     fun prepareInstall() {
-        val update = ui.value.checked?.update ?: return
-        val file = ui.value.downloaded ?: return
+        val update = state.value.checked?.update ?: return
+        val file = state.value.downloaded ?: return
         perform("正在复核安装包…") {
             try {
                 updater.verifyBeforeInstall(file, update)
             } catch (failure: UpdateFailure) {
-                ui.update { it.copy(downloaded = null) }
+                downloads.invalidateReady(update.digest)
                 throw failure
             }
-            ui.update { it.copy(pendingInstall = file) }
+            local.update { it.copy(pendingInstall = file) }
         }
     }
 
-    fun takeInstallRequest(): File? = ui.value.pendingInstall?.also {
-        ui.update { it.copy(pendingInstall = null) }
+    fun takeInstallRequest(): File? = local.value.pendingInstall?.also {
+        local.update { it.copy(pendingInstall = null) }
     }
 
     fun showMessage(message: String?) {
-        ui.update { it.copy(message = message) }
+        local.update { it.copy(message = message) }
     }
 
-    private fun perform(label: String, timeoutMs: Long = 120_000L, work: suspend () -> Unit) {
-        if (ui.value.running != null) return
-        ui.update { it.copy(running = label, message = null) }
+    private fun perform(label: String, work: suspend () -> Unit) {
+        if (local.value.running != null || downloads.state.value.task?.phase?.active == true) return
+        local.update { it.copy(running = label, message = null) }
         viewModelScope.launch {
             try {
-                withTimeout(timeoutMs) { work() }
+                withTimeout(120_000L) { work() }
             } catch (_: TimeoutCancellationException) {
                 showMessage("连接超时，请重试。")
             } catch (failure: UpdateFailure) {
@@ -104,8 +122,7 @@ internal class UpdateViewModel(application: Application) : AndroidViewModel(appl
             } catch (_: SecurityException) {
                 showMessage("系统限制了安装，可在系统设置中检查授权。")
             } finally {
-                downloadProgress.value = null
-                ui.update { it.copy(running = null) }
+                local.update { it.copy(running = null) }
             }
         }
     }

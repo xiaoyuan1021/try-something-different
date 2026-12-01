@@ -1,6 +1,9 @@
 package com.trysomethingdifferent.app.update
 
+import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.pm.PackageManager
+import android.os.Build
 import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
@@ -57,6 +60,18 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
             "请先在系统设置中允许从「换一点」安装应用。"
         })
     }
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        model.download()
+    }
+    var askedForNotifications by rememberSaveable { mutableStateOf(false) }
+    val startDownload = {
+        if (Build.VERSION.SDK_INT >= 33 && !askedForNotifications &&
+            app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            askedForNotifications = true
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else model.download()
+    }
     LaunchedEffect(state.pendingInstall) {
         if (state.pendingInstall != null) {
             val ready = model.takeInstallRequest() ?: return@LaunchedEffect
@@ -77,6 +92,7 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
     }
 
     val idle = state.running == null
+    val canCheck = idle && !state.downloadState.active
     Panel {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionTitle("应用更新")
@@ -87,7 +103,7 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
                     FilterChip(
                         selected = line == state.line,
                         onClick = { model.selectLine(line) },
-                        enabled = idle,
+                        enabled = canCheck,
                         label = { Text(line.label) },
                     )
                 }
@@ -97,9 +113,25 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
                 result.update?.let { update ->
                     Text("可更新到 ${update.tag}", color = Ink, style = MaterialTheme.typography.titleMedium)
                     MutedText("发布信息来自${result.source.label}")
-                    if (state.downloaded == null) {
+                    if (state.downloadState != UpdateDownloadState.READY) {
                         val mib = 1024L * 1024L
-                        Primary("下载更新 · ${(update.size + mib - 1) / mib} MB", model::download, enabled = idle)
+                        when (state.downloadState) {
+                            UpdateDownloadState.IDLE -> Primary("下载更新 · ${(update.size + mib - 1) / mib} MB", startDownload, enabled = idle)
+                            UpdateDownloadState.QUEUED, UpdateDownloadState.DOWNLOADING -> {
+                                UpdateOperationStatus("正在准备后台下载…", model)
+                                OutlinedButton(onClick = model::pauseDownload) { Text("暂停下载") }
+                                MutedText("离开此页或切到其他应用，下载会继续。")
+                            }
+                            UpdateDownloadState.PAUSED -> {
+                                UpdateOperationStatus("已暂停", model, "已暂停")
+                                Primary("继续下载", model::resumeDownload, enabled = idle)
+                            }
+                            UpdateDownloadState.FAILED -> {
+                                UpdateOperationStatus("下载中断", model, "下载中断")
+                                Primary("重试下载", model::retryDownload, enabled = idle)
+                            }
+                            UpdateDownloadState.READY -> Unit
+                        }
                     } else {
                         Primary("安装更新", {
                             if (app.packageManager.canRequestPackageInstalls()) {
@@ -110,21 +142,26 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
                                 } catch (_: ActivityNotFoundException) {
                                     model.showMessage("请在系统设置中允许从「换一点」安装应用。")
                                 } catch (_: SecurityException) {
-                                    model.showMessage("系统限制了浏览器访问。")
+                                    model.showMessage("请在系统设置中允许从「换一点」安装应用。")
                                 }
                             }
                         }, enabled = idle)
                     }
                 }
             }
-            state.running?.let { UpdateOperationStatus(it, model) }
+            state.running?.let { operation ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                    MutedText(operation)
+                }
+            }
             state.message?.let { MutedText(it) }
             state.checked?.update?.takeIf { it.notes.isNotBlank() }?.let { update ->
                 var expanded by rememberSaveable(update.tag) { mutableStateOf(false) }
                 TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "收起更新内容" else "查看更新内容") }
                 if (expanded) MutedText(update.notes)
             }
-            OutlinedButton(onClick = model::check, enabled = idle) { Text("检查更新") }
+            OutlinedButton(onClick = model::check, enabled = canCheck) { Text("检查更新") }
             TextButton(onClick = {
                 try {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/xiaoyuan1021/try-something-different/releases/latest")))
@@ -139,17 +176,17 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
 }
 
 @Composable
-private fun UpdateOperationStatus(operation: String, model: UpdateViewModel) {
+private fun UpdateOperationStatus(operation: String, model: UpdateViewModel, status: String? = null) {
     val snapshot by model.progress.collectAsStateWithLifecycle()
     val progress = snapshot
     if (progress == null) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+            if (status == null) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
             MutedText(operation)
         }
     } else {
         val format = remember { NumberFormat.getIntegerInstance() }
-        val step = when (progress.stage) {
+        val step = status ?: when (progress.stage) {
             DownloadStage.CONNECTING -> if (progress.attempt > 1) "正在重试" else "正在连接"
             DownloadStage.DOWNLOADING -> "正在下载"
             DownloadStage.VERIFYING -> "正在校验"

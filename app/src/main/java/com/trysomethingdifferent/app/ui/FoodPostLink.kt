@@ -13,6 +13,7 @@ private data class FoodPost(val videoId: String, val subject: String)
 
 // These public originals are references for the dish. Prices in past posts do not feed the menu.
 private val foodPosts = mapOf(
+    "chain_guming_cheese_grape" to FoodPost("7505965880725196084", "古茗超A芝士葡萄"),
     "chain_chagee_boya" to FoodPost("7708580728682954331", "大朗门店的伯牙绝弦"),
     "chain_coco_pearl_milk_tea" to FoodPost("7670494575114528422", "CoCo 步行街门店饮品合集"),
     "chain_mixue_lemonade" to FoodPost("7413668937520434495", "蜜雪冰城冰鲜柠檬水"),

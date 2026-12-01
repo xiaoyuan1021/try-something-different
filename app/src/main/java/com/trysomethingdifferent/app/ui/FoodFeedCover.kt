@@ -2,6 +2,10 @@ package com.trysomethingdifferent.app.ui
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.graphics.BitmapRegionDecoder
+import android.graphics.Rect
+import android.util.LruCache
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -79,7 +85,73 @@ private object FoodAtlas {
 }
 
 @Composable
-internal fun FoodFeedCover(item: RecommendationItem, modifier: Modifier = Modifier) {
+internal fun rememberMenuCoverImage(match: MenuSheetMatch): MenuCoverImage? = key(match) {
+    val context = LocalContext.current.applicationContext
+    val bitmap by produceState(MenuCoverImages.cached(match)) { value = MenuCoverImages.load(context, match) }
+    bitmap
+}
+
+@Composable
+internal fun FoodFeedCover(item: RecommendationItem, crop: MenuCoverImage?, photo: ImageBitmap?, modifier: Modifier = Modifier) {
+    if (photo == null && crop == null) {
+        IllustratedFoodCover(item, modifier)
+        return
+    }
+    val isPhoto = photo != null
+    val label = if (isPhoto) "同款实拍" else "菜单原图"
+    Box(modifier.background(if (isPhoto) Color(0xFFF8F5F1) else requireNotNull(crop).paper)) {
+        Image(photo ?: requireNotNull(crop).image, "${item.brand} · ${item.title}${if (isPhoto) "实拍" else "菜单图"}",
+            Modifier.fillMaxSize().padding(if (isPhoto) 0.dp else 8.dp), contentScale = ContentScale.Fit, alpha = 0.93f)
+        CoverLabel(label, Modifier.align(Alignment.BottomEnd))
+    }
+}
+
+internal data class MenuCoverImage(val image: ImageBitmap, val paper: Color)
+
+private object MenuCoverImages {
+    private val images = object : LruCache<MenuSheetMatch, MenuCoverImage>(8 * 1024 * 1024) {
+        override fun sizeOf(key: MenuSheetMatch, value: MenuCoverImage) = value.image.width * value.image.height * 4
+    }
+    private val locks = Array(4) { Mutex() }
+    fun cached(match: MenuSheetMatch): MenuCoverImage? = images.get(match)
+
+    @Suppress("DEPRECATION")
+    suspend fun load(context: Context, match: MenuSheetMatch): MenuCoverImage? {
+        val sheet = match.sheet
+        val bounds = match.product.coverRect ?: return null
+        return locks[(match.hashCode() and Int.MAX_VALUE) % locks.size].withLock {
+            cached(match) ?: withContext(Dispatchers.IO) {
+                try {
+                    context.assets.open("menu-sheets/${sheet.id}.jpg").use { stream ->
+                        val decoder = BitmapRegionDecoder.newInstance(stream, false) ?: return@use null
+                        try {
+                            if (decoder.width != sheet.width || decoder.height != sheet.height) return@use null
+                            val box = bounds.pixels(decoder.width, decoder.height)
+                            val rect = Rect(box.left, box.top, box.right, box.bottom)
+                            val bitmap = decoder.decodeRegion(rect, null) ?: return@use null
+                            val paper = Color(bitmap.getPixel(0, 0))
+                            MenuCoverImage(bitmap.asImageBitmap(), paper)
+                        } finally {
+                            decoder.recycle()
+                        }
+                    }
+                } catch (_: IOException) {
+                    null
+                }
+            }?.also { images.put(match, it) }
+        }
+    }
+}
+
+@Composable
+private fun CoverLabel(label: String, modifier: Modifier) {
+    Text(label, modifier = modifier.padding(8.dp)
+        .background(Color.Black.copy(alpha = 0.65f), RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 2.dp),
+        color = Color.White, style = MaterialTheme.typography.labelSmall)
+}
+
+@Composable
+private fun IllustratedFoodCover(item: RecommendationItem, modifier: Modifier) {
     val picture = pictureFor(item) ?: return
     val context = LocalContext.current.applicationContext
     val atlas by produceState(FoodAtlas.bitmap, context) { value = FoodAtlas.load(context) }
@@ -99,14 +171,10 @@ internal fun FoodFeedCover(item: RecommendationItem, modifier: Modifier = Modifi
                         picture.ordinal / 4 * height + (height - cropH) / 2),
                     srcSize = IntSize(cropW, cropH),
                     dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
-                    filterQuality = FilterQuality.Medium,
+                    alpha = 0.93f, filterQuality = FilterQuality.Medium,
                 )
             }
-            Text(
-                "风味示意", modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)
-                    .background(Color.Black.copy(alpha = 0.57f), RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 2.dp),
-                color = Color.White, style = MaterialTheme.typography.labelSmall,
-            )
+            CoverLabel("风味示意", Modifier.align(Alignment.BottomEnd))
         }
     }
 }

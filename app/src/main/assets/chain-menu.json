@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -3028,6 +3028,86 @@
       "primaryTag": "椰香", "theme": "幸运咖", "novelty": "DIFFERENT", "minutes": 10,
       "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
       "mapKeyword": "幸运咖", "sourceUrl": "https://www.sina.cn/news/detail/5290170514936793.html", "verifiedOn": "2026-12-01", "menuLabel": "幸运咖官方发布 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_caffe_americano", "title": "美式咖啡", "brand": "星巴克", "category": "COFFEE",
+      "change": "想直接尝浓缩咖啡加水的风味，可以选美式。",
+      "firstStep": "在星巴克菜单里找「美式咖啡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/caffe-americano/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 热饮或冰饮 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_caffe_latte", "title": "拿铁", "brand": "星巴克", "category": "COFFEE",
+      "change": "想喝浓缩咖啡、牛奶和轻奶泡搭配的经典奶咖，可以选拿铁。",
+      "firstStep": "在星巴克菜单里找「拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/caffe-latte/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 热饮或冰饮 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_flat_white", "title": "馥芮白", "brand": "星巴克", "category": "COFFEE",
+      "change": "想试风味浓郁的精萃浓缩奶咖，可以选馥芮白。",
+      "firstStep": "在星巴克菜单里找「馥芮白」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/flat-white/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 杯型待核对 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_cappuccino", "title": "卡布奇诺", "brand": "星巴克", "category": "COFFEE",
+      "change": "想换成奶泡更厚的咖啡，可以选卡布奇诺。",
+      "firstStep": "在星巴克菜单里找「卡布奇诺」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/cappuccino/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 热饮或冰饮 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_caramel_macchiato", "title": "焦糖玛奇朵", "brand": "星巴克", "category": "COFFEE",
+      "change": "喜欢有糖浆甜味的浓缩奶咖，可以看玛奇朵。",
+      "firstStep": "在星巴克菜单里找「焦糖玛奇朵」，核对门店供应和规格后再点单。",
+      "primaryTag": "焦糖香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/caramel-macchiato/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 热饮或冰饮 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_caffe_mocha", "title": "摩卡", "brand": "星巴克", "category": "COFFEE",
+      "change": "想在牛奶咖啡里加一点巧克力风味，可以选摩卡。",
+      "firstStep": "在星巴克菜单里找「摩卡」，核对门店供应和规格后再点单。",
+      "primaryTag": "巧克力香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/caffe-mocha/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 热饮或冰饮 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_espresso", "title": "浓缩咖啡", "brand": "星巴克", "category": "COFFEE",
+      "change": "想直接尝咖啡的香气和尾韵，可以选一份浓缩。",
+      "firstStep": "在星巴克菜单里找「浓缩咖啡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/espresso/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 杯型待核对 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_hazelnut_flavored_latte", "title": "榛果风味拿铁", "brand": "星巴克", "category": "COFFEE",
+      "change": "想在经典牛奶拿铁里加一点榛果风味，可以选这杯。",
+      "firstStep": "在星巴克菜单里找「榛果风味拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "坚果香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/hazelnut-flavored-latte/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 热饮或冰饮 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_vanilla_flavored_latte", "title": "香草风味拿铁", "brand": "星巴克", "category": "COFFEE",
+      "change": "偏爱香草糖浆的甜香时，可以看看这款拿铁。",
+      "firstStep": "在星巴克菜单里找「香草风味拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "香草香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/espresso/vanilla-flavored-latte/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网产品介绍 · 中国大陆 · 热饮或冰饮 · 门店现价待查"
+    },
+    {
+      "id": "chain_starbucks_cold_brew", "title": "冷萃冰咖啡", "brand": "星巴克", "category": "COFFEE",
+      "change": "想尝低温慢萃的黑咖啡，可以先查看门店是否供应冷萃。",
+      "firstStep": "在星巴克菜单里找「冷萃冰咖啡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/cold-brew/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网冷萃系列 · 冰饮 · 中国大陆限量供应，门店现价待查"
     }
   ]
 }

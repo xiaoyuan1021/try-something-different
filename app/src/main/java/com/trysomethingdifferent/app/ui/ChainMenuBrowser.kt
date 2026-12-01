@@ -199,6 +199,7 @@ private fun ChainMenuRow(item: RecommendationItem, expanded: Boolean, currentOff
     }
     if (expanded) {
         Column(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            VerifiedFoodPhotoDetails(item)
             MenuSheetProductButton(item)
             if (item.deal != null) {
                 DiningOfferDetails(item)

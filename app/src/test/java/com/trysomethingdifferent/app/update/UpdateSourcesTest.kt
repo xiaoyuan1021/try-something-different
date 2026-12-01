@@ -1,6 +1,7 @@
 package com.trysomethingdifferent.app.update
 
 import java.io.IOException
+import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 import java.net.SocketTimeoutException
 import java.net.URI
@@ -13,6 +14,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -240,6 +242,127 @@ class UpdateSourcesTest {
         assertThrows(DownloadStorageFailure::class.java) {
             verifyBytes(payload.inputStream(), fullDisk, payload.size.toLong(), digest, onBytes = { error("No data written") })
         }
+    }
+
+    @Test
+    fun rangeUsesAnExactSuffixButFallsBackToAWholeResponseWithoutAppending() {
+        assertEquals(ApkDownloadWindow(60, 100), apkDownloadWindow(206, 60, 100, "bytes 60-99/100", 40, "identity"))
+        assertEquals(ApkDownloadWindow(0, 100), apkDownloadWindow(200, 60, 100, null, 100, null))
+        assertEquals(ApkDownloadWindow(0, 100), apkDownloadWindow(200, 0, 100, null, -1, null))
+        for (range in listOf(null, "bytes 59-99/100", "bytes 60-98/100", "bytes 60-99/101", "bytes 60-99/*")) {
+            assertThrows(UnexpectedDownloadRange::class.java) { apkDownloadWindow(206, 60, 100, range, -1, null) }
+        }
+        assertThrows(UnexpectedDownloadRange::class.java) { apkDownloadWindow(206, 60, 100, "bytes 60-99/100", 39, null) }
+        assertThrows(UnexpectedDownloadRange::class.java) { apkDownloadWindow(200, 60, 100, null, 40, null) }
+        assertThrows(UnexpectedDownloadRange::class.java) { apkDownloadWindow(206, 0, 100, "bytes 0-99/100", 100, null) }
+        assertThrows(UnexpectedDownloadRange::class.java) { apkDownloadWindow(200, 0, 100, null, 100, "gzip") }
+    }
+
+    @Test
+    fun invalidResumeRetriesExactlyOnceAsAWholeResponse() {
+        val bytes = ByteArray(100) { it.toByte() }
+        for (firstStatus in listOf(206, 416)) {
+            val requests = mutableListOf<Long>()
+            val disk = ByteArrayOutputStream().apply { write(bytes.copyOf(60)) }
+            retryInvalidApkRange(60) { offset ->
+                requests.add(offset)
+                val window = if (offset > 0) {
+                    apkDownloadWindow(firstStatus, offset, 100, "bytes 59-99/100", -1, null)
+                } else {
+                    apkDownloadWindow(200, 0, 100, null, 100, null)
+                }
+                if (window.offset == 0L) disk.reset()
+                writeApkSegment(bytes.inputStream(), disk, window, {}, {})
+            }
+            assertEquals(listOf(60L, 0L), requests)
+            assertArrayEquals(bytes, disk.toByteArray())
+        }
+    }
+
+    @Test
+    fun malformedWholeResponseAndCancellationDoNotRepeatTheRequest() {
+        val requests = mutableListOf<Long>()
+        assertThrows(UnexpectedDownloadRange::class.java) {
+            retryInvalidApkRange(60) { offset ->
+                requests.add(offset)
+                throw UnexpectedDownloadRange()
+            }
+        }
+        assertEquals(listOf(60L, 0L), requests)
+        requests.clear()
+        assertThrows(UnexpectedDownloadRange::class.java) {
+            retryInvalidApkRange(0) { offset ->
+                requests.add(offset)
+                writeApkSegment(ByteArray(101).inputStream(), ByteArrayOutputStream(), ApkDownloadWindow(0, 100), {}, {})
+            }
+        }
+        assertEquals(listOf(0L), requests)
+        requests.clear()
+        assertThrows(CancellationException::class.java) {
+            retryInvalidApkRange(60) { offset ->
+                requests.add(offset)
+                throw CancellationException()
+            }
+        }
+        assertEquals(listOf(60L), requests)
+    }
+
+    @Test
+    fun interruptedBytesCanResumeAndTheDigestChecksTheEntireApk() {
+        val bytes = ByteArray(100) { it.toByte() }
+        val expected = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        val disk = ByteArrayOutputStream()
+        assertThrows(IncompleteUpdateDownload::class.java) {
+            writeApkSegment(bytes.copyOf(61).inputStream(), disk, ApkDownloadWindow(0, 100), {}, {})
+        }
+        assertEquals(61, disk.size())
+        val resumedAt = disk.size()
+        val progress = mutableListOf<Long>()
+        writeApkSegment(bytes.copyOfRange(resumedAt, bytes.size).inputStream(), disk,
+            ApkDownloadWindow(resumedAt.toLong(), 100), progress::add) {}
+        assertEquals(listOf(100L), progress)
+        verifyBytes(disk.toByteArray().inputStream(), null, 100, expected)
+
+        val alienPrefix = disk.toByteArray().apply { this[0] = 9 }
+        assertThrows(UpdateFailure::class.java) { verifyBytes(alienPrefix.inputStream(), null, 100, expected) }
+    }
+
+    @Test
+    fun cancellationDuringAReadDoesNotWriteMoreBytes() {
+        val disk = ByteArrayOutputStream()
+        var checks = 0
+        assertThrows(CancellationException::class.java) {
+            writeApkSegment(ByteArray(100).inputStream(), disk, ApkDownloadWindow(0, 100), {}) {
+                if (++checks == 2) throw CancellationException()
+            }
+        }
+        assertEquals(0, disk.size())
+    }
+
+    @Test
+    fun taskRecordsRestoreTheirTrustedReleaseAndCorrectLifecycleState() {
+        val update = exampleUpdate().copy(notes = "修复更新\n继续下载 = 可用")
+        val task = UpdateDownloadTask("a2f503a4-a43a-4319-b4ff-bc7558454220",
+            ReleaseCheck(update, DownloadSource.MIRROR), UpdateLine.AUTOMATIC, UpdateDownloadState.DOWNLOADING)
+        val restored = requireNotNull(restoreDownload(task.encode(), "0.7.0"))
+        assertEquals(task, restored)
+        assertEquals(UpdateDownloadState.QUEUED, restored.reconcileAfterRestore(0).phase)
+        assertTrue(restored.acceptsTransfer(null))
+        assertTrue(restored.acceptsTransfer(task.id))
+        assertFalse(restored.acceptsTransfer("interrupted-older-attempt"))
+        for (phase in listOf(UpdateDownloadState.PAUSED, UpdateDownloadState.FAILED)) {
+            val waiting = task.copy(phase = phase, message = "连接中断")
+            assertEquals(waiting, restoreDownload(waiting.encode(), "0.7.0")?.reconcileAfterRestore(0))
+            assertFalse(waiting.acceptsTransfer(null))
+        }
+        val ready = task.copy(phase = UpdateDownloadState.READY)
+        val restoredReady = requireNotNull(restoreDownload(ready.encode(), "0.7.0"))
+        assertEquals(ready, restoredReady.reconcileAfterRestore(update.size))
+        assertEquals(UpdateDownloadState.FAILED, restoredReady.reconcileAfterRestore(0).phase)
+        assertNull(restoreDownload(task.encode(), "0.8.0"))
+        assertNull(restoreDownload(task.copy(line = UpdateLine.GITHUB).encode(), "0.7.0"))
+        assertNull(restoreDownload(task.encode().replace("github.com", "unexpected.test"), "0.7.0"))
+        assertNull(restoreDownload(task.encode().replace(update.digest, "too-short"), "0.7.0"))
     }
 
     private val mirrorReleaseAsset = "$PUBLIC_RELEASE_MIRROR/https://release-assets.githubusercontent.com/" +

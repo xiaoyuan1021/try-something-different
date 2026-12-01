@@ -34,11 +34,20 @@ export function jpegDimensions(bytes, id) {
   assert.fail(`JPEG dimensions unavailable for ${id}`);
 }
 
+function checkRectangle(rect, id) {
+  assert(Array.isArray(rect) && rect.length === 4 && rect.every(Number.isFinite),
+    `Invalid coordinates for ${id}`);
+  const [x, y, width, height] = rect;
+  assert(x >= 0 && x < 1 && y >= 0 && y < 1 && width > 0 && height > 0 &&
+    x + width <= 1.000001 && y + height <= 1.000001, `Crop falls outside ${id}`);
+}
+
 assert(Array.isArray(pages) && pages.length > 0, "The menu gallery has no pages");
 const files = new Set(readdirSync(directory));
 const presentScenes = new Set();
 const hashes = new Set();
 const matchedProducts = new Set();
+const coverProducts = new Set();
 let crops = 0;
 
 for (const page of pages) {
@@ -66,15 +75,29 @@ for (const page of pages) {
     assert(!pageItems.has(crop.itemId), `Repeated product in ${page.id} / ${crop.itemId}`);
     pageItems.add(crop.itemId);
     assert(typeof crop.label === "string" && crop.label.trim().length > 0, `Missing crop label for ${crop.itemId}`);
-    assert(Array.isArray(crop.rect) && crop.rect.length === 4 && crop.rect.every(Number.isFinite),
-      `Invalid coordinates for ${crop.itemId}`);
-    const [x, y, w, h] = crop.rect;
-    assert(x >= 0 && x < 1 && y >= 0 && y < 1 && w > 0 && h > 0 && x + w <= 1.000001 && y + h <= 1.000001,
-      `Crop falls outside ${page.id} / ${crop.itemId}`);
+    const id = `${page.id} / ${crop.itemId}`;
+    checkRectangle(crop.rect, id);
+    if (Object.hasOwn(crop, "cover")) assert.equal(typeof crop.cover, "boolean", `Invalid cover flag for ${id}`);
+    if (Object.hasOwn(crop, "coverRect")) {
+      assert.equal(crop.cover, true, `Cover rectangle is not enabled for ${id}`);
+      checkRectangle(crop.coverRect, `${id} cover`);
+    }
+    if (crop.cover === true) {
+      assert.equal(crop.label, item.title, `Cover title does not match the catalog product for ${id}`);
+      assert(!coverProducts.has(crop.itemId), `Multiple covers for ${crop.itemId}`);
+      const [x, y, w, h] = crop.coverRect ?? crop.rect;
+      assert(Math.round(w * width) >= 160 && Math.round(h * height) >= 210, `Cover is too small for ${id}`);
+      const [detailX, detailY, detailW, detailH] = crop.rect;
+      const centerX = detailX + detailW / 2;
+      const centerY = detailY + detailH / 2;
+      assert(centerX >= x && centerX <= x + w && centerY >= y && centerY <= y + h,
+        `Cover does not contain the linked product center for ${id}`);
+      coverProducts.add(crop.itemId);
+    }
     matchedProducts.add(crop.itemId);
     crops += 1;
   }
 }
 assert.equal(files.size, 0, `Unlisted menu sheets: ${[...files].join(", ")}`);
 assert.deepEqual(presentScenes, scenes, "Both food and drink must have gallery pages");
-console.log(`${pages.length} menu sheets and ${crops} crops for ${matchedProducts.size} distinct products passed validation.`);
+console.log(`${pages.length} menu sheets, ${crops} links for ${matchedProducts.size} products, and ${coverProducts.size} cover crops passed validation.`);
