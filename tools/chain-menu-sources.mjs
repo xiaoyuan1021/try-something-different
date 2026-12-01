@@ -830,10 +830,10 @@ const menuSheetSources = [
   ...menuSheet("茉莉奶白", "molly", "PURE_TEA", "molly-05",
     "80362d2acf227562645812415b25a41535ab50c4e641b166ce098eebe017d2a9", [
       ["zhenwang_iced_tea", "针王冰茶", "茶香", "想喝针王系列的冰茶，可以看这杯。"],
-      ["jasmine_coconut_iced_tea", "茉莉椰冰茶", "椰香", "想在茉莉冰茶里尝到椰香，可以找这款。"],
     ]),
   ...menuSheet("茉莉奶白", "molly", "FRUIT_TEA", "molly-05",
     "80362d2acf227562645812415b25a41535ab50c4e641b166ce098eebe017d2a9", [
+      ["jasmine_coconut_iced_tea", "茉莉椰冰茶", "椰香", "想在茉莉冰茶里尝到椰香，可以找这款。"],
       ["zhenwang_longan_amla", "针王龙眼油柑", "龙眼", "想试龙眼配油柑的果茶，可以选针王龙眼油柑。"],
       ["green_mango_wampee_iced_tea", "青芒黄皮冰茶", "青芒", "想尝青芒和黄皮搭配的果香，可以看看这款冰茶。"],
       ["green_mango_pomelo_olive", "青芒香柚橄榄", "青芒", "想换一杯青芒配香柚和橄榄的饮品，可以看看这款。"],

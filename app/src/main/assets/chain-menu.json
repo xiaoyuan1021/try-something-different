@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -3414,7 +3414,7 @@
       "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-05.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
     },
     {
-      "id": "chain_molly_jasmine_coconut_iced_tea", "title": "茉莉椰冰茶", "brand": "茉莉奶白", "category": "PURE_TEA",
+      "id": "chain_molly_jasmine_coconut_iced_tea", "title": "茉莉椰冰茶", "brand": "茉莉奶白", "category": "FRUIT_TEA",
       "change": "想在茉莉冰茶里尝到椰香，可以找这款。",
       "firstStep": "在茉莉奶白菜单里找「茉莉椰冰茶」，核对门店供应和规格后再点单。",
       "primaryTag": "椰香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,

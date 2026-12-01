@@ -72,7 +72,8 @@ test("Molly menu-sheet drinks stay in their own drink filters", async () => {
     assert.equal(stored.sourceUrl, source.sourceUrl);
     assert.deepEqual([stored.menuPriceFen, stored.minPrice, stored.maxPrice], [null, null, null]);
   }
-  assert.deepEqual(counts, { MILK_TEA: 10, FRUIT_TEA: 8, PURE_TEA: 2 });
+  assert.equal(byId.get("chain_molly_jasmine_coconut_iced_tea").category, "FRUIT_TEA");
+  assert.deepEqual(counts, { MILK_TEA: 10, FRUIT_TEA: 9, PURE_TEA: 1 });
 });
 
 test("the price parser requires the registered serving and a unique posted price", () => {
