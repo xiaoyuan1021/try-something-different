@@ -22,11 +22,23 @@ const pizzaHutLabel = "必胜客宅急送官方参考菜单 · 实际外送价�
 const dicosPost = (id) => `https://www.sina.cn/news/detail/${id}.html`;
 const dicosSpringReport = "https://www.36kr.com/p/3717146241808009";
 const weijiaMealsReport = "https://news.ifeng.com/c/8vIMRZ8YP1t";
+const jiangningNoodles = "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm";
+const shaxianSampleMenu = "https://m.gzxdfpr.com/csxw/2755.html";
+const shaxianChickenLeg = "https://www.zspx8.com/pro/234.html";
+const shaxianJd = "https://dir.jd.com/guide/jd-geo-guide-sha-xian-xiao-chi-jing-dong-wai-mai-sha-xian-xiao-chi-zhi-v1";
+const kfcShanghaiMenu = "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans";
+const mcdBurgerMenu = "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers";
+const mcdDipping = "https://www.mcdonalds.com.cn/news/20261130-Dipping/";
+const mcdWings = "https://www.mcdonalds.com.cn/know_your_icon/McSpicy-Wings-Star-Product";
+const weijiaMenu = "https://www.weijia1999.com/html/brand/264.html";
+const laoxiangjiFreshDishes = "https://www.bjnews.com.cn/detail/1781071451129000.html";
+const dominoHarbin = "https://app.xinhuanet.com/news/article.html?articleId=20260720302daa5d4e194e9db563b0098aeec14f";
+const dominoMainDishes = "https://app.xinhuanet.com/news/article.html?articleId=5579d5a135d519a8eb78c4b25d6aac4e";
 const historicalPriceSources = new Set([
   weijiaReport, weijiaMealsReport, laoxiangjiReport, laoxiangjiFoodHall, laoxiangjiReceipt, dicosSpringReport,
 ]);
 
-function tea(brand, prefix, category, entries) {
+function tea(brand, prefix, category, entries, recordServing = false) {
   return entries.map(([id, slug, primaryTag, change, dietTags, menuLabel]) => ({
     id: "chain_" + prefix + "_" + id,
     brand,
@@ -37,6 +49,7 @@ function tea(brand, prefix, category, entries) {
     sourceUrl: teaBase + slug,
     parser: "tea",
     menuLabel: menuLabel ?? teaMenuLabel,
+    ...(recordServing ? { recordServing } : {}),
   }));
 }
 
@@ -211,6 +224,145 @@ const teas = [
   ]),
 ];
 
+const expandedTeas = [
+  ...tea("茶百道", "chabaidao", "FRUIT_TEA", [
+    ["mang_mang_nai_lv_50589", "mang-mang-nai-lv-50589", "果香", "芒果风味搭配茉莉奶绿。", ["含蛋奶"]],
+  ], true),
+  ...tea("茶百道", "chabaidao", "MILK_TEA", [
+    ["xiao_huang_you_wei_na_si", "xiao-huang-you-wei-na-si", "奶香", "想试黄油和乌龙茶的搭配，可以选维纳斯风味。"],
+    ["xiao_huang_you_xi_lan", "xiao-huang-you-xi-lan", "奶香", "锡兰红茶配黄油与焦糖，奶香更突出。"],
+    ["fu_de_liu_you", "fu-de-liu-you", "奶香", "用麻薯、黑糖珍珠和芋泥增加口感。", []],
+  ], true),
+  ...tea("蜜雪冰城", "mixue", "MILK_TEA", [
+    ["xue_wang_xue_ding_mo_cha", "xue-wang-xue-ding-mo-cha", "奶香", "抹茶搭配冰淇淋，想喝有雪顶的可以试这杯。"],
+  ], true),
+  ...tea("蜜雪冰城", "mixue", "FRUIT_TEA", [
+    ["you_gan_xiang_ning_cha", "you-gan-xiang-ning-cha", "果香", "试试油柑的回甘和香水柠檬的酸香。"],
+    ["mei_gui_xiang_ning_cha", "mei-gui-xiang-ning-cha", "花香", "想让柠檬茶多一层玫瑰花香，可以选这款。"],
+    ["tao_tao_san_hua_li", "tao-tao-san-hua-li", "果香", "用三华李的果味换掉常见的柠檬口味。"],
+  ], true),
+  ...tea("古茗", "guming", "MILK_TEA", [
+    ["dian_hong_ti_la_mi_su", "dian-hong-ti-la-mi-su", "奶香", "滇红风味配芝士、奶油和黑糖珍珠。"],
+    ["qian_li_mu_shan_hong", "qian-li-mu-shan-hong", "茶香", "想喝岩茶风味的奶茶，可以试大红袍与牛乳搭配的这款。"],
+    ["hong_yan_tao_jiao_dun_nai", "hong-yan-tao-jiao-dun-nai", "奶香", "岩茶、桃胶和牛乳是这杯的主要搭配。"],
+  ], true),
+  ...tea("茉莉奶白", "molinaibai", "MILK_TEA", [
+    ["li_zi_xiang_yu_xian_lao_ru", "li-zi-xiang-yu-xian-lao-ru", "奶香", "试试板栗、香芋与咸酪乳的组合。"],
+    ["bei_cha_fen_guo_cui_mai_mai", "bei-cha-fen-guo-cui-mai-mai", "茶香", "想换成焙茶风味并尝一点软糯配料时可以选它。"],
+  ], true),
+  ...tea("茉莉奶白", "molinaibai", "FRUIT_TEA", [
+    ["bu_chi_ku_zhen_wang_ku_gua_guo_shu_cha", "bu-chi-ku-zhen-wang-ku-gua-guo-shu-cha", "果香", "青提、苦瓜和黄柠檬搭配茉莉绿茶。"],
+  ], true),
+  ...tea("喜茶", "heytea", "MILK_TEA", [
+    ["shou_da_mi_nuo_nuo_niu_ru_cha", "shou-da-mi-nuo-nuo-niu-ru-cha", "奶香", "想喝有软糯口感的牛乳茶，可以选这杯。"],
+    ["dan_hong_chuan_tong_ru_cha", "dan-hong-chuan-tong-ru-cha", "茶香", "想喝偏红茶和焦糖风味的乳茶时可以选它。"],
+    ["re_mu_chun_huang_cha_shou_zhu_ru_cha", "re-mu-chun-huang-cha-shou-zhu-ru-cha", "茶香", "这款热乳茶以黄茶和炒米为风味。"],
+    ["re_juan_shan_hua_xian_mo_li", "re-juan-shan-hua-xian-mo-li", "花香", "想喝热奶茶又喜欢茉莉和玫瑰香时可以试它。"],
+  ], true),
+  ...tea("霸王茶姬", "chagee", "MILK_TEA", [
+    ["tai_nai_yun_duo_guo_guo", "tai-nai-yun-duo-guo-guo", "奶香", "想尝泰式红茶风味与芝士的组合，可以选这杯。"],
+    ["cheng_qiao_ke_ke", "cheng-qiao-ke-ke", "奶香", "想试橙香和可可的组合，可以选这杯红茶饮。"],
+  ], true),
+  ...tea("霸王茶姬", "chagee", "PURE_TEA", [
+    ["wan_shan_hong_wu", "wan-shan-hong-wu", "茶香", "想喝偏乌龙茶香，可以看这款铁观音风味。"],
+  ], true),
+  ...tea("沪上阿姨", "auntea", "FRUIT_TEA", [
+    ["bo_luo_wan_shan_zhu", "bo-luo-wan-shan-zhu", "果香", "想换一种热带水果搭配，可以看看菠萝和山竹。"],
+    ["bao_duo_rou_che_li_mei_mei", "bao-duo-rou-che-li-mei-mei", "果香", "把车厘子、莓果和茉莉绿茶搭在一杯。"],
+    ["wen_chao_die_cao_mei_da_fu", "wen-chao-die-cao-mei-da-fu", "果香", "喜欢草莓、米麻薯和奶冻时，可以看看温饮款。", ["含蛋奶"]],
+  ], true),
+  ...tea("沪上阿姨", "auntea", "MILK_TEA", [
+    ["yi_mo_xiang_si_hong_dou_mo_cha", "yi-mo-xiang-si-hong-dou-mo-cha", "茶香", "想要抹茶配红豆的风味，可以看看这款。", []],
+    ["tang_kao_ban_li_xi_lan_nai_cha", "tang-kao-ban-li-xi-lan-nai-cha", "奶香", "想喝有烤栗香的锡兰奶茶，可以选这杯。"],
+  ], true),
+  ...tea("一点点", "yidiandian", "FRUIT_TEA", [
+    ["yang_le_duo_lv", "yang-le-duo-lv", "清爽", "用养乐多的酸甜搭配茉莉绿茶。", ["含蛋奶"]],
+    ["gan_zhe_ma_ti_qing", "gan-zhe-ma-ti-qing", "清爽", "想喝带马蹄口感的乌龙茶，可以试这款。"],
+  ], true),
+  ...tea("一点点", "yidiandian", "MILK_TEA", [
+    ["hu_po_tai_fei_nai_cha", "hu-po-tai-fei-nai-cha", "奶香", "想喝太妃糖风味的奶茶，可以看看这杯。"],
+    ["guan_yin_ning_meng_nai_cha", "guan-yin-ning-meng-nai-cha", "果香", "用香水柠檬和乌龙茶搭出不同的奶茶风味。"],
+  ], true),
+  ...tea("一点点", "yidiandian", "PURE_TEA", [
+    ["gui_hua_qi_yun_guan_yin", "gui-hua-qi-yun-guan-yin", "花香", "喜欢桂花香时，可以用它搭配铁观音。"],
+  ], true),
+  ...tea("奈雪的茶", "nayuki", "FRUIT_TEA", [
+    ["chu_xue_yun_lao_lan_mei", "chu-xue-yun-lao-lan-mei", "果香", "想喝莓果配芝士奶盖时，可以看蓝莓版。", ["含蛋奶"]],
+    ["chu_xue_yun_lao_ba_le", "chu-xue-yun-lao-ba-le", "果香", "芭乐、茉莉和芝士奶盖是这杯的搭配。", ["含蛋奶"]],
+    ["chu_xue_yun_lao_ping_guo", "chu-xue-yun-lao-ping-guo", "果香", "想要苹果汁带来的酸甜，可以选这里的苹果版。", ["含蛋奶"]],
+    ["chu_xue_yun_lao_pu_tao", "chu-xue-yun-lao-pu-tao", "果香", "喜欢葡萄茶和芝士奶盖时，可以试这杯。", ["含蛋奶"]],
+  ], true),
+  ...tea("乐乐茶", "leletea", "MILK_TEA", [
+    ["xi_lan_mu_shu_sui_sui_bing_huang_xin_mu_shu", "xi-lan-mu-shu-sui-sui-bing-huang-xin-mu-shu", "奶香", "想喝有黄心木薯配料的锡兰冰饮，可以试这款。"],
+    ["jiao_tang_nuo_ban_li_shuang_chong_jiao_tang_ban_li_xiang", "jiao-tang-nuo-ban-li-shuang-chong-jiao-tang-ban-li-xiang", "奶香", "用板栗、焦糖和麻薯给红茶底增加口感。"],
+  ], true),
+  ...tea("乐乐茶", "leletea", "FRUIT_TEA", [
+    ["cao_mei_ma_shu_sheng_da_ye_ren_qi_hui_gui", "cao-mei-ma-shu-sheng-da-ye-ren-qi-hui-gui", "果香", "用草莓、椰乳和麻薯搭一杯。"],
+    ["sheng_nai_lao_tian_cao_mei_xue_bing_qing_ying_ma_si_ka_peng", "sheng-nai-lao-tian-cao-mei-xue-bing-qing-ying-ma-si-ka-peng", "果香", "想喝草莓配马斯卡彭奶酪，可以选这杯雪冰。", ["含蛋奶"]],
+  ], true),
+  ...tea("CoCo都可", "coco", "MILK_TEA", [
+    ["xian_lao_chun_cha", "xian-lao-chun-cha", "奶香", "想用一层咸酪配茶底，可以看看这杯。"],
+    ["xue_yu_xian_lao_qing_ke_nai_cha", "xue-yu-xian-lao-qing-ke-nai-cha", "奶香", "大红袍、青稞和咸酪奶盖做成的奶茶。"],
+    ["xue_yu_xian_lao_qing_ke_niu_ru_cha", "xue-yu-xian-lao-qing-ke-niu-ru-cha", "奶香", "想喝加牛乳的咸酪青稞款，可以选这一版。"],
+  ], true),
+  ...tea("CoCo都可", "coco", "FRUIT_TEA", [
+    ["ba_le_bing_sha_coco_dou_ke", "ba-le-bing-sha-coco-dou-ke", "果香", "用芭乐和茉莉绿茶换一种冰沙果味。"],
+  ], true),
+  ...tea("书亦烧仙草", "shuyi", "MILK_TEA", [
+    ["hei_wu_long_ma_shu", "hei-wu-long-ma-shu", "茶香", "想喝牛乳乌龙茶并加米麻薯，可以选这一杯。"],
+    ["yi_tong_yan_mai_nai_shao_xian_cao", "yi-tong-yan-mai-nai-shao-xian-cao", "奶香", "适合想试仙草、珍珠、红豆多种配料的一杯。", ["含蛋奶", "含坚果"]],
+    ["mo_bai", "mo-bai", "花香", "牛乳配茉莉绿茶，可以尝一尝花香明显的口味。"],
+    ["you_lan_shu_yi_shao_xian_cao", "you-lan-shu-yi-shao-xian-cao", "茶香", "喜欢铁观音底的牛乳茶，可以试幽兰。"],
+    ["zhi_xia_shu_yi_shao_xian_cao", "zhi-xia-shu-yi-shao-xian-cao", "花香", "想换一杯栀子花风味的牛乳茶，可以看看栀夏。"],
+  ], true),
+  ...tea("爷爷不泡茶", "grandpa", "FRUIT_TEA", [
+    ["hai_yan_ning_meng_nai", "hai-yan-ning-meng-nai", "果香", "想试柠檬、海盐和芝士奶盖的搭配，可以看看这款。", ["含蛋奶"]],
+    ["xing_yun_xiao_hong_shi", "xing-yun-xiao-hong-shi", "果香", "红柿、黄杏、桂花和碧螺春是这杯的搭配。"],
+  ], true),
+  ...tea("爷爷不泡茶", "grandpa", "MILK_TEA", [
+    ["chong_ban_mei_gui", "chong-ban-mei-gui", "花香", "选这杯可以尝到玫瑰与茉莉绿茶的花香。"],
+    ["wu_han_mo_li", "wu-han-mo-li", "花香", "想喝茉莉茶底和牛乳的组合时，可以选这一杯。"],
+    ["mo_cha_bai_lan_xiao_wan_zi", "mo-cha-bai-lan-xiao-wan-zi", "茶香", "想尝一点抹茶味和小丸子的口感，可以看看它。"],
+  ], true),
+  ...tea("柠檬向右", "lemonright", "FRUIT_TEA", [
+    ["xin_xiang_shi_cheng_ning_meng_cha", "xin-xiang-shi-cheng-ning-meng-cha", "果香", "柠檬、橙子和苹果风味搭在一杯。"],
+  ], true),
+  ...tea("柠檬向右", "lemonright", "MILK_TEA", [
+    ["zhi_li_hong_pu_tao_nai_cha", "zhi-li-hong-pu-tao-nai-cha", "果香", "想尝红葡萄和奶香的搭配，可以选这杯。"],
+    ["xin_xiang_shi_cheng_qing_ru_cha", "xin-xiang-shi-cheng-qing-ru-cha", "果香", "想在橙子果味中加一点牛乳时，可以试轻乳茶款。"],
+    ["hei_yao_qi_shi_bo_bo_nai_cha", "hei-yao-qi-shi-bo-bo-nai-cha", "奶香", "想喝黑糖珍珠和牛乳的搭配时，可以选它。"],
+  ], true),
+  ...tea("KOI", "koi", "MILK_TEA", [
+    ["shui_jing_fen_jiao_cao_mei_nai_lv", "shui-jing-fen-jiao-cao-mei-nai-lv", "果香", "草莓、茉莉奶绿和水晶粉角搭配。"],
+    ["gui_mi_ru_lao_jin_wu_long_nai_cha", "gui-mi-ru-lao-jin-wu-long-nai-cha", "花香", "桂花蜂蜜配金乌龙和乳酪，可以尝一尝。"],
+    ["gui_mi_ru_lao_tan_wu_long_nai_cha", "gui-mi-ru-lao-tan-wu-long-nai-cha", "花香", "想用碳乌龙换掉金乌龙时，可以对比这个规格。"],
+    ["fen_jiao_gui_mi_tan_wu_long_nai_cha", "fen-jiao-gui-mi-tan-wu-long-nai-cha", "花香", "想用粉角配桂蜜和碳乌龙，可以看看这杯。"],
+  ], true),
+  ...tea("KOI", "koi", "FRUIT_TEA", [
+    ["san_chong_cao_mei_qing_guan_yin", "san-chong-cao-mei-qing-guan-yin", "果香", "想喝草莓口味又不点奶茶时，可以看青观音款。"],
+  ], true),
+  ...tea("7分甜", "sevenfen", "FRUIT_TEA", [
+    ["bao_zhi_da_ju_7_fen_tian", "bao-zhi-da-ju-7-fen-tian", "果香", "用橙子、香柚和绿茶搭一杯。"],
+    ["xiang_cao_nai_you_ju_zi", "xiang-cao-nai-you-ju-zi", "果香", "喜欢柑橘加奶油和香草籽的口味时，可以看这款。", ["含蛋奶"]],
+    ["duo_mei_you_you_nai_fu", "duo-mei-you-you-nai-fu", "果香", "想喝草莓、蓝莓和柚子搭配的饮品，可以选它。", ["含蛋奶"]],
+    ["ning_lao_ning_meng_bing_nai", "ning-lao-ning-meng-bing-nai", "果香", "用香水柠檬和冰牛乳换一种柠檬饮口感。", ["含蛋奶"]],
+  ], true),
+  ...tea("7分甜", "sevenfen", "MILK_TEA", [
+    ["duo_mei_xiang_cao_zi", "duo-mei-xiang-cao-zi", "果香", "想尝草莓、香草籽和牛乳时，可以选这款。"],
+  ], true),
+  ...tea("益禾堂", "yihetang", "FRUIT_TEA", [
+    ["pu_tao_xiao_wan_zi_yi_he_tang", "pu-tao-xiao-wan-zi-yi-he-tang", "果香", "葡萄风味和小丸子是一杯里两种口感。"],
+    ["tai_nai_yang_zhi_gan_lu", "tai-nai-yang-zhi-gan-lu", "果香", "想把芒果、西米与泰式红茶搭配起来，可以看看这款。"],
+  ], true),
+  ...tea("益禾堂", "yihetang", "MILK_TEA", [
+    ["mo_xiang_xian_mi_ru", "mo-xiang-xian-mi-ru", "花香", "牛乳、茉莉茶底和米麻薯的搭配。"],
+  ], true),
+  ...tea("益禾堂", "yihetang", "PURE_TEA", [
+    ["cui_feng_mo_li_ba_wang_tong", "cui-feng-mo-li-ba-wang-tong", "花香", "想选大杯的茉莉绿茶，可以看看桶装。"],
+    ["ri_zhao_hong_cha_ba_wang_tong", "ri-zhao-hong-cha-ba-wang-tong", "茶香", "想把桶装绿茶换成红茶，可以对比这一杯。"],
+  ], true),
+];
+
 function meals(brand, prefix, sourceUrl, parser, menuLabel, entries) {
   return entries.map(([id, title, primaryTag, change, dietTags, extra]) => ({
     id: "chain_" + prefix + "_" + id,
@@ -239,7 +391,119 @@ function historicalMeals(brand, prefix, sourceUrl, menuLabel, evidenceUrl, evide
 }
 
 const restaurants = [
+  ...meals("麦当劳", "mcd", mcdBurgerMenu, "listed", "麦当劳中国官方汉堡单品页 · 门店现价待查", [
+    ["filet_o_fish", "麦香鱼", "清鲜", "想把牛肉或鸡肉换成鱼肉，可以看这款。", ["含肉", "含麸质"]],
+    ["grilled_chicken_burger", "板烧鸡腿堡", "酱香", "想换成板烧鸡腿肉，可以看看这份单品。", ["含肉", "含麸质"]],
+    ["mcchicken", "麦香鸡", "咸香", "想吃炸鸡肉汉堡时，可以选麦香鸡。", ["含肉", "含麸质"]],
+    ["double_beef_and_sausage", "不素之霸双层牛堡", "咸香", "想选双层牛肉堡时，可以看这份单品。", ["含肉", "含麸质"]],
+    ["single_cheeseburger", "吉士汉堡包", "奶香", "想点单层牛肉和芝士时，可以看看这款。", ["含肉", "含麸质", "含蛋奶"]],
+  ]),
+  ...meals("麦当劳", "mcd", mcdWings, "listed", "麦当劳中国官方单品介绍 · 份量及门店现价待查", [
+    ["mcspicy_wings", "麦辣鸡翅", "香辣", "想给主餐加带辣味的鸡翅，可以看这道。", ["含肉", "辣", "含麸质"]],
+  ]),
+  ...meals("麦当劳", "mcd", mcdDipping, "listed", "2026-11-30 麦当劳中国新品发布 · 份量及门店现价待查", [
+    ["dipping_chicken_strips", "蘸蘸脆鸡柳", "咸香", "想加一份适合蘸酱的鸡肉小食时，可以看这道。", ["含肉", "含麸质"]],
+    ["spicy_chicken_strips", "麦辣脆鸡柳", "香辣", "想给鸡肉小食加一点辣味时，可以看麦辣款。", ["含肉", "含麸质", "辣"]],
+  ]),
+  ...meals("魏家凉皮", "weijia", weijiaMenu, "listed", "魏家餐饮官方魏家凉皮菜单 · 单份门店现价待查", [
+    ["eight_treasure_porridge", "八宝粥", "清淡", "想配一碗杂粮粥时，可以点八宝粥。", []],
+    ["preserved_egg_pork_congee", "皮蛋瘦肉粥", "咸香", "想吃咸口粥，可以点皮蛋配瘦肉。", ["含肉", "含蛋奶"]],
+    ["roujiamo", "肉夹馍", "咸香", "想用一份馍夹肉替代米饭主食时，可以看看它。", ["含肉", "含麸质"]],
+    ["pumpkin_porridge", "南瓜粥", "清淡", "想给凉皮或肉夹馍搭配热粥时，可以选南瓜口味。", []],
+  ]),
+  ...meals("老乡鸡", "laoxiangji", laoxiangjiFreshDishes, "listed", "2026-06-10 新京报报道老乡鸡门店现做菜品 · 单份现价待查", [
+    ["farmhouse_pork_stir_fry", "农家小炒肉", "咸香", "想加一份小炒肉配饭时，可以看看这道菜。", ["含肉"]],
+    ["preserved_mustard_pork", "梅菜扣肉", "酱香", "想把下饭菜换成梅干菜和扣肉时，可以试这道。", ["含肉"]],
+  ]),
+  ...meals("德克士", "dicos", "https://www.sina.cn/media/2245171881", "listed", "2026-11-30 品牌官方夜肆新品发布 · 夜间供应，单份售价待查", [
+    ["night_spicy_chicken_bites", "夜肆热辣馋嘴鸡贝贝", "香辣", "想给夜宵配一份香辣鸡肉小食时，可以看看这款。", ["含肉", "辣"]],
+    ["night_cumin_chicken_skewers", "夜肆孜然爆汁鸡肉串", "孜然", "想换成孜然口味的鸡肉小食，可以看每份三串的新品。", ["含肉"]],
+  ]),
+  ...meals("德克士", "dicos", dicosPost("5370892411733490"), "listed", "2026-11-30 品牌官方新品发布 · 单堡售价待查", [
+    ["cheesy_angus_beef_burger", "芝士安格斯现煎厚牛堡", "奶香", "想吃煎牛肉加双重芝士的汉堡，可以选安格斯这款。", ["含肉", "含蛋奶", "含麸质"]],
+  ]),
+  ...meals("德克士", "dicos", dicosPost("5357121672581957"), "listed", "2026-10 品牌官方发布 · 单份售价及门店供应待查", [
+    ["spicy_cheese_chicken_rice_burger", "辣芝士煎鸡黄金米汉堡", "香辣", "想把汉堡胚换成米饼，可以试辣芝士配煎鸡腿。", ["含肉", "含蛋奶", "辣"]],
+  ]),
+  ...meals("达美乐", "dominos", dominoHarbin, "listed", "2026-07 哈尔滨哈西万达开店菜单 · 规格及单份现价待查", [
+    ["salted_egg_chicken_pizza", "金沙咸蛋黄嫩鸡比萨", "咸香", "想吃带一点咸蛋黄风味的鸡肉比萨，可以看这款。", ["含肉", "含蛋奶", "含麸质"]],
+    ["wagyu_mushroom_pizza", "和牛芝香菌菇比萨", "奶香", "想换成牛肉、芝士和菌菇搭配，可以选它。", ["含肉", "含麸质", "含蛋奶"]],
+  ]),
+  ...meals("达美乐", "dominos", dominoMainDishes, "listed", "2026-03 达美乐中国主食菜单发布 · 单份门店现价待查", [
+    ["porcini_bacon_pasta", "法式牛肝菌白汁培根意面", "奶香", "想吃白汁意面时，可以试培根和牛肝菌的组合。", ["含肉", "含麸质"]],
+    ["italian_bolognese_pasta", "意大利风情肉酱面", "酱香", "想把比萨换成肉酱意面时，可以试这款。", ["含肉", "含麸质"]],
+    ["curry_brisket_baked_rice", "咖喱牛腩焗饭", "酱香", "喜欢咖喱牛腩拌米饭时，可以看这份焗饭。", ["含肉"]],
+    ["teriyaki_chicken_egg_rice", "日式照烧鸡腿肉蛋炒饭", "咸香", "想吃鸡腿肉、鸡蛋和照烧风味的饭时，可以选它。", ["含肉", "含蛋奶"]],
+  ]),
+  ...meals("兰州拉面", "lanzhou", jiangningNoodles, "report",
+    "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查", [
+      ["sliced_beef_knife_noodles", "干切牛肉刀削面", "刀削面", "想换掉细拉面，可以试厚一些的刀削面搭配牛肉片。", ["含肉", "含麸质"],
+        { sourceDish: "干切牛肉刀削" }],
+      ["pickled_beef_knife_noodles", "酸菜牛肉刀削面", "酸香", "用酸菜的咸酸味搭配牛肉刀削面。", ["含肉", "含麸质"],
+        { sourceDish: "酸菜牛肉刀削" }],
+      ["braised_beef_knife_noodles", "红烧牛肉刀削面", "酱香", "想吃酱香重一点的汤面，可以选红烧牛肉刀削。", ["含肉", "含麸质"],
+        { sourceDish: "红烧牛肉刀削" }],
+      ["beef_fried_knife_noodles", "牛肉炒刀削面", "炒刀削面", "想吃干炒面，可以选牛肉和刀削面一起炒。", ["含肉", "含麸质"]],
+      ["egg_fried_knife_noodles", "鸡蛋炒刀削面", "炒刀削面", "用炒鸡蛋搭配厚面条，想换掉牛肉浇头时可以看这款。", ["含蛋奶", "含麸质"]],
+      ["chicken_fried_knife_noodles", "鸡肉炒刀削面", "炒刀削面", "想要一份干炒刀削时，可以把牛肉换成鸡肉。", ["含肉", "含麸质"]],
+      ["egg_knife_noodles", "鸡蛋刀削面", "刀削面", "想吃带鸡蛋的刀削面时，可以先确认浇头和汤底。", ["含蛋奶", "含麸质"],
+        { sourceDish: "鸡蛋刀削" }],
+      ["beef_fried_pulled_noodles", "牛肉炒拉面", "炒面", "用牛肉干炒拉面换掉清汤牛肉面。", ["含肉", "含麸质"]],
+      ["egg_fried_pulled_noodles", "鸡蛋炒拉面", "炒面", "想尝鸡蛋和拉面的组合，可以换成干炒。", ["含蛋奶", "含麸质"]],
+      ["chicken_fried_pulled_noodles", "鸡肉炒拉面", "炒面", "想换一种干炒面，可以试试鸡肉口味的炒拉面。", ["含肉", "含麸质"]],
+      ["tomato_egg_fried_noodles", "西红柿鸡蛋炒面", "酸香", "用番茄和鸡蛋给炒面加一点酸甜。", ["含蛋奶", "含麸质"]],
+      ["braised_beef_fried_noodles", "红烧牛肉炒面", "酱香", "既想吃干炒面又喜欢红烧牛肉，可以选这款。", ["含肉", "含麸质"]],
+    ].map(([id, title, tag, change, dietTags, extra = {}]) => [
+      id, title, tag, change, dietTags, {
+        pageMarker: "兰州拉面、刀削面系列",
+        pricePattern: (extra.sourceDish ?? title) + "\\s+(\\d+(?:\\.\\d{1,2})?)\\s",
+        priceHistorical: true,
+      },
+    ])),
+  ...meals("沙县小吃", "shaxian", shaxianSampleMenu, "listed", "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查", [
+    ["fried_noodles", "炒面", "炒面", "想吃干炒的面条，可以先确认这家门店的配菜。", ["含麸质"]],
+    ["egg_fried_rice", "蛋炒饭", "炒饭", "想吃简简单单的一碗饭，可以点鸡蛋炒饭。", ["含蛋奶"]],
+    ["fried_rice_noodles", "炒细米粉", "炒粉", "想把面条换成细米粉，可以看看门店的炒粉。", []],
+    ["fried_flat_rice_noodles", "炒河粉", "炒粉", "想换宽一些的米粉，可以点炒河粉。", []],
+    ["egg_fried_noodles", "蛋炒面", "炒面", "保留炒面的吃法，加鸡蛋换一种口感。", ["含蛋奶", "含麸质"]],
+    ["sausage_fried_rice", "香肠炒饭", "炒饭", "想要带点香肠咸香的炒饭，可以选这道。", ["含肉"]],
+    ["beef_fried_rice", "牛肉炒饭", "炒饭", "想让炒饭里多一份牛肉，先确认门店有供应。", ["含肉"]],
+    ["beef_fried_noodles", "牛肉炒面", "炒面", "想吃牛肉配干炒面，可以看看这一道。", ["含肉", "含麸质"]],
+    ["braised_pork_rice", "卤肉饭", "卤味盖饭", "想用卤肉和卤汁拌米饭，可以看看店里的配菜。", ["含肉"]],
+    ["pork_cutlet_rice", "大排饭", "盖饭", "想吃一块大排配饭，可以看看这家的大小和配菜。", ["含肉"]],
+    ["duck_leg_rice", "鸭腿饭", "卤味盖饭", "想把鸡腿换成鸭腿时，可以看一下店里的鸭腿饭。", ["含肉"]],
+  ]),
+  ...meals("沙县小吃", "shaxian", shaxianChickenLeg, "listed", "沙县小吃加盟方产品页 · 鸡腿饭单份 · 门店现价待查", [
+    ["chicken_leg_rice", "鸡腿饭", "鸡腿盖饭", "想吃鸡腿配米饭时，可以先看看所选门店附哪些配菜。", ["含肉"]],
+  ]),
+  ...meals("沙县小吃", "shaxian", shaxianJd, "report", "2026-10 杭州沙小龙·沙县浙大森林店 · 京东外卖历史常规单份价", [
+    ["low_fat_chicken_leg_rice", "低脂鸡腿饭（沙小龙门店样本）", "鸡腿盖饭", "想点鸡腿配饭时，这一份是沙小龙示例门店的线上品项。", ["含肉"], {
+      pageMarker: "沙小龙·沙县（浙大森林店）",
+      pricePattern: "沙小龙·沙县（浙大森林店）\\s*——\\s*低脂鸡腿饭\\s*常规\\s*(\\d+(?:\\.\\d{1,2})?)元",
+      priceHistorical: true,
+    }],
+  ]),
+  ...meals("肯德基", "kfc", kfcShanghaiMenu, "storeMenu", "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照", [
+    ["orleans_chicken_burger", "新奥尔良烤鸡腿堡", "酱香", "想换烤鸡腿肉，可以看新奥尔良风味的汉堡。", ["含肉", "含麸质"]],
+    ["crispy_chicken_burger", "劲脆鸡腿堡", "咸香", "想吃脆皮炸鸡腿堡时，可以看看劲脆口味。", ["含肉", "含麸质"]],
+    ["double_tender_beef_burger", "汁汁双层嫩牛堡美式", "咸香", "想用双层牛肉换掉鸡腿堡，可以比较这份单品价。", ["含肉", "含麸质"]],
+    ["golden_nuggets_five", "黄金鸡块（5块）", "咸香", "想给主餐加几块鸡块，可以选这一份五块装。", ["含肉", "含麸质"], "黄金鸡块(5块)"],
+    ["hot_wings_two", "香辣鸡翅（2块）", "香辣", "想吃带辣味的炸翅，可以选这份两块装。", ["辣", "含肉", "含麸质"], "二块香辣鸡翅"],
+    ["orleans_wings", "新奥尔良烤翅", "酱香", "不想吃裹粉炸翅时，可以看看烤翅。", ["含肉"]],
+    ["popcorn_chicken", "劲爆鸡米花", "咸香", "想加一份方便分着吃的小食，可以试鸡米花。", ["含肉", "含麸质"]],
+    ["red_bean_pie", "红豆派", "甜香", "想给正餐加一份豆沙甜点，可以选红豆派。", ["含麸质"]],
+    ["lemon_black_tea", "柠檬红茶", "果香", "想用柠檬酸香解腻，可以选红茶底的这杯。", ["含咖啡因"], "柠檬红茶", "FRUIT_TEA"],
+    ["brown_sugar_boba_milk_tea", "黑糖珍珠轻乳茶（冷热可选）", "奶香", "想喝有珍珠的茶饮，可以先挑冷饮或热饮。", ["含蛋奶"],
+      "黑糖珍珠轻乳茶(冷热可选)", "MILK_TEA"],
+  ].map(([id, title, tag, change, dietTags, sourceDish = title, category = "MEAL"]) => [
+    id, title, tag, change, dietTags, { category, sourceDish, pageMarker: "郭守敬路498号6幢一层" },
+  ])),
   ...meals("必胜客", "pizzahut", pizzaHutPizza, "pizzaHut", pizzaHutLabel, [
+    ["curry_seafood_regular", "主厨葡式咖喱海鲜比萨", "清鲜", "想把咖喱鸡肉换成海鲜口味，可以试这一款。", ["含肉", "含麸质"], { productId: "223442", serving: "普装" }],
+    ["cream_spinach_chicken_regular", "奶油菠菜鸡肉比萨", "奶香", "想用奶油和菠菜配鸡肉，可以看看这款。", ["含肉", "含麸质", "含蛋奶"], { productId: "223454", serving: "普装" }],
+    ["cream_spinach_beef_regular", "奶油菠菜菲力牛肉比萨", "奶香", "想把奶油菠菜比萨上的鸡肉换成牛肉，可以点菲力款。", ["含肉", "含麸质", "含蛋奶"], { productId: "223448", serving: "普装" }],
+    ["roasted_beef_regular", "炙烤牛肉比萨", "咸香", "想吃以炙烤牛肉为主的普装比萨，可以选这一款。", ["含肉", "含麸质"], { productId: "203943", serving: "普装" }],
+    ["spicy_seafood_regular", "鲜香麻辣海鲜比萨", "香辣", "想给海鲜比萨换个麻辣味时，可以选这款。", ["含肉", "含麸质", "辣"], { productId: "223445", serving: "普装" }],
     ["supreme_small", "超级至尊比萨", "咸香", "一个人想吃比萨时，可以从小装开始。", ["含肉", "含麸质", "含蛋奶"], { productId: "23719", serving: "小装" }],
     ["supreme_regular", "超级至尊比萨", "咸香", "想和朋友分享香肠、牛肉和蔬菜口味，可以点普装。", ["含肉", "含麸质", "含蛋奶"], { productId: "23713", serving: "普装" }],
     ["supreme_large", "超级至尊比萨", "咸香", "多人一起吃时，可以看一下招牌大装规格。", ["含肉", "含麸质", "含蛋奶"], { productId: "36178", serving: "大装" }],
@@ -368,6 +632,10 @@ const restaurants = [
       ["beef_burger", "多汁牛肉中国汉堡", "咸香", "试试手擀饼胚和牛肉的搭配。", ["含肉", "含麸质"], 16],
       ["spicy_wings", "香辣鸡翅", "香辣", "配汉堡时可以加一份香辣鸡翅，数量以门店规格为准。", ["辣", "含肉", "含麸质"], 9],
       ["rough_fries", "粗薯", "咸香", "想给主餐加点炸薯条时可以看看这一份。", [], 10],
+      ["tata_nuggets", "塔塔鸡块", "咸香", "想加些方便分享的炸鸡块，可以看看这一份。", ["含肉"], 8],
+      ["salty_popcorn_chicken", "盐酥鸡米花", "咸香", "想点方便分着吃的鸡肉小食，可以选鸡米花。", ["含肉"], 9],
+      ["orleans_roasted_wings", "奥尔良烤翅", "酱香", "想给主餐加鸡翅时，可以看看奥尔良口味。", ["含肉"], 11],
+      ["grilled_pineapple_burger", "板烧凤梨中国汉堡", "果香", "想试凤梨的酸甜搭配堡胚，可以看看这款。", ["含麸质"], 17],
     ]),
   ...historicalMeals("达美乐", "dominos", dominoLaunch, "2026-03 至 04 中国大陆活动海报 · 9 寸单份历史价",
     dominoPizzaPoster, "fe9e70ed423bb43ff05806b3298bb9309fbf042f16460644d940a54423e8840e", "image/jpeg", [
@@ -400,7 +668,10 @@ const restaurants = [
       ["shrimp_paste_70g", "招牌大颗粒虾滑（70克）", "清鲜", "想加一份虾滑时可以看这一小份规格。", ["含肉"], 37],
       ["lamb_roll_100g", "新西兰羔羊羊排卷（100克）", "鲜香", "想将牛肉换成羊肉时可以试这个规格。", ["含肉"], 39],
       ["fresh_beef_100g", "鲜切嫩肉（100克）", "清鲜", "想比较鲜切肉与牛肉卷的口感，可以选这里的分量。", ["含肉"], 38],
+      ["marinated_beef_200g", "捞派滑牛肉（200克）", "鲜香", "想多加一点滑牛肉，可以和同伴分着涮这份。", ["含肉"], 74],
+      ["fresh_hanging_tender_100g", "鲜切吊龙（100克）", "清鲜", "想尝更薄的鲜切牛肉时，可以看看吊龙规格。", ["含肉"], 42],
+      ["crispy_omasum_100g", "脆脆千层毛肚（100克）", "脆爽", "想换成千层毛肚时，可以选一小份试口感。", ["含肉"], 44],
     ]),
 ];
 
-export const sources = [...teas, ...restaurants];
+export const sources = [...teas, ...expandedTeas, ...restaurants];

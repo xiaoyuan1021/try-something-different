@@ -26,9 +26,16 @@ import com.trysomethingdifferent.app.data.SessionContext
 import com.trysomethingdifferent.app.data.Settings
 import com.trysomethingdifferent.app.data.SkipReason
 import com.trysomethingdifferent.app.data.StoredJson
+import com.trysomethingdifferent.app.data.chinaDate
+import com.trysomethingdifferent.app.data.focusOn
+import com.trysomethingdifferent.app.data.hasCurrentOffer
+import com.trysomethingdifferent.app.data.redeemableAt
+import com.trysomethingdifferent.app.data.restoreFeedOrder
 import com.trysomethingdifferent.app.data.outingCityKey
 import java.time.LocalTime
 import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,11 +43,20 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class AppScreen { HOME, BROWSE, DETAIL, GAMES, RELAX, MERGE, DEALS, HISTORY, SETTINGS }
+enum class AppScreen { HOME, BROWSE, DETAIL, GAMES, RELAX, MERGE, STAR_LETTERS, DEALS, HISTORY, SETTINGS }
 
 enum class BrowseStatus { READY, EMPTY, EXHAUSTED }
 
 data class CompletedPuzzle(val title: String, val completedAt: Long)
+
+private enum class FeedOperation { SELECT, OPEN, ACCEPT, REJECT, BACK }
+
+private data class FeedWork(
+    val operation: FeedOperation,
+    val sessionId: String? = null,
+    val itemId: String? = null,
+    val reason: SkipReason? = null,
+)
 
 data class AppState(
     val loading: Boolean = true,
@@ -56,6 +72,7 @@ data class AppState(
     val notice: String? = null,
     val availableItems: List<RecommendationItem> = emptyList(),
     val outingCities: List<String> = emptyList(),
+    val feedItems: List<RankedRecommendation> = emptyList(),
     val outingGallery: List<RankedRecommendation>? = null,
     val needsCity: Boolean = false,
     val completedPuzzles: List<CompletedPuzzle> = emptyList(),
@@ -79,6 +96,8 @@ class AppViewModel(
     private var settingsReturn = AppScreen.HOME
     private var gamesReturn = AppScreen.HOME
     private var working = false
+    private val pendingFeedWork = ArrayDeque<FeedWork>()
+    private var runningFeedWork: FeedWork? = null
 
     init { retry() }
 
@@ -122,7 +141,7 @@ class AppViewModel(
         if (restoredScreen == AppScreen.DETAIL && historical != null) {
             showHistorical(historical)
         } else if (restoredScreen != null && restoredScreen in listOf(
-                AppScreen.HISTORY, AppScreen.SETTINGS, AppScreen.GAMES, AppScreen.RELAX, AppScreen.MERGE, AppScreen.DEALS,
+                AppScreen.HISTORY, AppScreen.SETTINGS, AppScreen.GAMES, AppScreen.RELAX, AppScreen.MERGE, AppScreen.STAR_LETTERS, AppScreen.DEALS,
             )) {
             setScreen(restoredScreen)
         } else if (persistedCard != null) {
@@ -253,6 +272,77 @@ class AppViewModel(
 
     fun nextCard() = action { advance(EventAction.NEXT) }
 
+    fun selectFeedItem(sessionId: String, id: String) = enqueueFeedWork(FeedWork(FeedOperation.SELECT, sessionId, id))
+
+    fun openFeedItem(sessionId: String, id: String) = enqueueFeedWork(FeedWork(FeedOperation.OPEN, sessionId, id))
+
+    fun acceptFeedItem(sessionId: String, id: String) = enqueueFeedWork(FeedWork(FeedOperation.ACCEPT, sessionId, id))
+
+    fun skipFeedItem(sessionId: String, id: String, reason: SkipReason?) =
+        enqueueFeedWork(FeedWork(FeedOperation.REJECT, sessionId, id, reason))
+
+    fun backFromFeed(sessionId: String, id: String?) {
+        if (current.session?.id != sessionId) return
+        if (id != null) selectFeedItem(sessionId, id)
+        back()
+    }
+
+    private fun feedEntry(work: FeedWork): RankedRecommendation? {
+        val state = current
+        if (state.screen != AppScreen.BROWSE || state.session?.id != work.sessionId) return null
+        return state.feedItems.firstOrNull { it.item.id == work.itemId }
+    }
+
+    private fun enqueueFeedWork(work: FeedWork) {
+        if (work.operation != FeedOperation.BACK && feedEntry(work) == null) return
+        if (work.operation == FeedOperation.SELECT) {
+            // Coalesce consecutive settlements without moving them past a deliberate click or back press.
+            if (pendingFeedWork.lastOrNull()?.operation == FeedOperation.SELECT) pendingFeedWork.removeLast()
+            if (pendingFeedWork.isEmpty() && work == runningFeedWork) return
+        } else if (work == runningFeedWork || work in pendingFeedWork) {
+            return
+        }
+        pendingFeedWork.addLast(work)
+        dispatchFeedWork()
+    }
+
+    private fun dispatchFeedWork() {
+        if (working) return
+        val work = pendingFeedWork.removeFirstOrNull() ?: return
+        runningFeedWork = work
+        action {
+            if (work.operation == FeedOperation.BACK) {
+                navigateBack()
+                return@action
+            }
+            val entry = feedEntry(work) ?: return@action
+            val card = focusFeedItem(work, entry) ?: return@action
+            when (work.operation) {
+                FeedOperation.OPEN -> showCardDetail(card)
+                FeedOperation.ACCEPT -> acceptCard(card)
+                FeedOperation.REJECT -> advance(EventAction.REJECT, work.reason)
+                FeedOperation.SELECT, FeedOperation.BACK -> Unit
+            }
+        }
+    }
+
+    private suspend fun focusFeedItem(work: FeedWork, entry: RankedRecommendation): ActiveCard? {
+        val card = active?.takeIf { it.context.id == work.sessionId } ?: return null
+        if (card.item.id == entry.item.id && !card.exhausted) return card
+        val time = now()
+        val periods = entry.item.deal?.periods.orEmpty()
+        if (!entry.item.hasCurrentOffer(chinaDate(time)) || !entry.item.redeemableAt(time) ||
+            (periods.isNotEmpty() && period() !in periods)
+        ) {
+            browse(card.context.copy(id = newId(), period = period()), card.allowGenericWeekend)
+            return null
+        }
+        val next = card.focusOn(entry, current.history)
+        repository.setActiveCard(next, cardEvent(card, EventAction.NEXT))
+        applyCard(next, AppScreen.BROWSE)
+        return next
+    }
+
     fun restartBrowse() = action {
         val session = browseSession ?: active?.context
         if (session != null) browse(session.copy(id = newId(), period = period()), allowGeneric)
@@ -262,12 +352,6 @@ class AppViewModel(
         saveSettings(current.settings.copy(genericWeekend = true))
         val session = sessionFor(Scene.WEEKEND).copy(district = null)
         browse(session, generic = true)
-    }
-
-    fun openDetail() = action {
-        val card = active ?: return@action
-        if (card.exhausted) return@action
-        showCardDetail(card)
     }
 
     fun openOutingGallery() = action {
@@ -287,14 +371,7 @@ class AppViewModel(
         val previous = active ?: return@action
         val gallery = current.outingGallery ?: return@action
         val selected = gallery.firstOrNull { it.item.id == id } ?: return@action
-        val card = previous.copy(
-            item = selected.item,
-            attemptId = previous.attemptId.takeIf { previous.item.id == id },
-            reason = selected.reason,
-            seenIds = previous.seenIds + id,
-            exhausted = false,
-            orderedIds = gallery.map { it.item.id },
-        )
+        val card = previous.focusOn(selected, current.history)
         repository.setActiveCard(card)
         showCardDetail(card)
     }
@@ -311,8 +388,11 @@ class AppViewModel(
         }
         if (historyDetailId != null) return@action
         val card = active ?: return@action
-        if (card.exhausted) return@action
-        if (refreshChangedFood(card)) return@action
+        acceptCard(card)
+    }
+
+    private suspend fun acceptCard(card: ActiveCard) {
+        if (card.exhausted || refreshChangedFood(card)) return
         if (card.item.scene == Scene.GAME) {
             openGameHub()
         } else {
@@ -348,6 +428,7 @@ class AppViewModel(
 
     fun startGame() = action { openGameHub() }
 
+    fun startStarLetters() = action { setScreen(AppScreen.STAR_LETTERS) }
     fun startMerge() = action { setScreen(AppScreen.MERGE) }
 
     fun startRelax() = action { setScreen(AppScreen.RELAX) }
@@ -361,7 +442,12 @@ class AppViewModel(
         mutableState.update { it.copy(notice = "学习记录已清除，体验仍可在历史里查看") }
     }
 
-    fun back() = action {
+    fun back() {
+        if (runningFeedWork != null || pendingFeedWork.isNotEmpty()) enqueueFeedWork(FeedWork(FeedOperation.BACK))
+        else action { navigateBack() }
+    }
+
+    private suspend fun navigateBack() {
         when (current.screen) {
             AppScreen.HOME -> Unit
             AppScreen.BROWSE, AppScreen.DEALS, AppScreen.HISTORY -> setScreen(AppScreen.HOME)
@@ -370,7 +456,7 @@ class AppViewModel(
             } else {
                 setScreen(AppScreen.HOME)
             }
-            AppScreen.RELAX, AppScreen.MERGE -> setScreen(AppScreen.GAMES)
+            AppScreen.RELAX, AppScreen.MERGE, AppScreen.STAR_LETTERS -> setScreen(AppScreen.GAMES)
             AppScreen.SETTINGS -> if (settingsReturn == AppScreen.BROWSE) {
                 resumeBrowse()
             } else {
@@ -387,9 +473,11 @@ class AppViewModel(
         }
     }
 
-    fun presented() {
+    fun presented(sessionId: String, itemId: String) {
         val card = active ?: return
-        if (current.screen != AppScreen.BROWSE || card.exhausted || current.card?.id != card.item.id) return
+        if (current.screen != AppScreen.BROWSE || card.exhausted || card.context.id != sessionId ||
+            card.item.id != itemId || current.card?.id != itemId
+        ) return
         viewModelScope.launch {
             try {
                 logCard(card, EventAction.IMPRESSION, key = "visible")
@@ -413,7 +501,9 @@ class AppViewModel(
                 Log.e("TrySomethingDifferent", "Unable to update app state", failure)
                 mutableState.update { it.copy(loading = false, error = "暂时未能读取或保存数据，请重试。") }
             } finally {
+                runningFeedWork = null
                 working = false
+                dispatchFeedWork()
             }
         }
     }
@@ -455,7 +545,7 @@ class AppViewModel(
                 orderedIds = ranked.map { it.item.id },
             )
             repository.setActiveCard(card)
-            applyCard(card, screen)
+            applyCard(card, screen, ranked)
         }
     }
 
@@ -486,7 +576,18 @@ class AppViewModel(
                 browse(session.copy(id = newId()), generic = true)
             card != null && card.attemptId == null && catalog.items.any { it.id == card.item.id && it != card.item } ->
                 browse(card.context.copy(id = newId()), card.allowGenericWeekend)
-            card != null -> applyCard(card, AppScreen.BROWSE)
+            card != null -> {
+                val feed = restoreFeedOrder(rank(card.context, card.allowGenericWeekend), card.orderedIds)
+                val selected = feed.firstOrNull { it.item.id == card.item.id }
+                if (selected == null) {
+                    browse(card.context.copy(id = newId()), card.allowGenericWeekend)
+                } else {
+                    val ids = feed.map { it.item.id }
+                    val restored = card.copy(item = selected.item, reason = selected.reason, orderedIds = ids)
+                    if (restored != card) repository.setActiveCard(restored)
+                    applyCard(restored, AppScreen.BROWSE, feed)
+                }
+            }
             session != null -> applyEmptyBrowse(session, allowGeneric, AppScreen.BROWSE)
             else -> begin(Scene.FOOD)
         }
@@ -507,6 +608,7 @@ class AppViewModel(
             it.copy(
                 session = session,
                 card = null,
+                feedItems = emptyList(),
                 reason = null,
                 attempt = null,
                 browseStatus = BrowseStatus.EMPTY,
@@ -539,7 +641,7 @@ class AppViewModel(
             orderedIds = queue,
         )
         repository.setActiveCard(newCard)
-        applyCard(newCard, AppScreen.BROWSE)
+        applyCard(newCard, AppScreen.BROWSE, restoreFeedOrder(ranked, queue))
     }
 
     private suspend fun rerankQueue() {
@@ -548,15 +650,20 @@ class AppViewModel(
         val reordered = card.copy(orderedIds = ranked.map { it.item.id })
         repository.setActiveCard(reordered)
         active = reordered
+        mutableState.update { it.copy(feedItems = ranked) }
     }
 
-    private suspend fun rank(session: SessionContext, generic: Boolean): List<RankedRecommendation> =
-        RecommendationEngine.rank(
-            catalog.items, if (session.scene == Scene.FOOD) session.copy(period = period()) else session, current.settings, current.history, repository.events.first(), now(),
-            allowGenericWeekend = generic,
-        )
+    private suspend fun rank(session: SessionContext, generic: Boolean): List<RankedRecommendation> {
+        val events = repository.events.first()
+        val state = current
+        val items = catalog.items
+        val context = if (session.scene == Scene.FOOD) session.copy(period = period()) else session
+        return withContext(Dispatchers.Default) {
+            RecommendationEngine.rank(items, context, state.settings, state.history, events, now(), allowGenericWeekend = generic)
+        }
+    }
 
-    private fun applyCard(value: ActiveCard, screen: AppScreen) {
+    private fun applyCard(value: ActiveCard, screen: AppScreen, feed: List<RankedRecommendation> = current.feedItems) {
         clearHistoricalDetail()
         savedState.remove<Bundle>("emptyBrowse")
         active = value
@@ -567,6 +674,7 @@ class AppViewModel(
             it.copy(
                 session = value.context,
                 card = value.item.takeUnless { value.exhausted },
+                feedItems = feed,
                 reason = value.reason.takeUnless { value.exhausted },
                 attempt = attempt.takeUnless { value.exhausted },
                 browseStatus = if (value.exhausted) BrowseStatus.EXHAUSTED else BrowseStatus.READY,
@@ -613,7 +721,9 @@ class AppViewModel(
         action: EventAction,
         reason: SkipReason? = null,
         key: String? = null,
-    ) = repository.logEvent(
+    ) = repository.logEvent(cardEvent(card, action, reason, key))
+
+    private fun cardEvent(card: ActiveCard, action: EventAction, reason: SkipReason? = null, key: String? = null) =
         InteractionEvent(
             id = key?.let { "${card.context.id}:${card.item.id}:$it" } ?: newId(),
             context = card.context,
@@ -622,8 +732,7 @@ class AppViewModel(
             at = now(),
             reason = reason,
             attemptId = card.attemptId,
-        ),
-    )
+        )
 
     private fun openGameHub() {
         gamesReturn = current.screen.takeIf { it == AppScreen.BROWSE } ?: AppScreen.HOME

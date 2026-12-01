@@ -2,6 +2,8 @@ package com.trysomethingdifferent.app.outings
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.os.Trace
+import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -16,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +28,10 @@ import com.trysomethingdifferent.app.ui.Mark
 import com.trysomethingdifferent.app.ui.Plum
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import org.json.JSONException
 import org.json.JSONObject
@@ -69,32 +76,24 @@ internal data class OutingPhoto(
 
 @Composable
 internal fun rememberOutingGuide(id: String): OutingGuide? {
-    val guides = rememberOutingGuidesJson()
-    return remember(guides, id) { guides?.optJSONObject(id)?.let(::outingGuide) }
+    return rememberOutingGuideCatalog()[id]
 }
 
 @Composable
 internal fun rememberOutingGuides(ids: List<String>): Map<String, OutingGuide> {
-    val guides = rememberOutingGuidesJson()
+    val guides = rememberOutingGuideCatalog()
     return remember(guides, ids) {
-        ids.mapNotNull { id -> guides?.optJSONObject(id)?.let(::outingGuide)?.let { id to it } }.toMap()
+        ids.mapNotNull { id -> guides[id]?.let { id to it } }.toMap()
     }
 }
 
 @Composable
-private fun rememberOutingGuidesJson(): JSONObject? {
-    val context = LocalContext.current
-    return remember(context) {
-        try {
-            context.assets.open("outing-guides.json").bufferedReader(Charsets.UTF_8).use {
-                JSONObject(it.readText())
-            }
-        } catch (_: IOException) {
-            null
-        } catch (_: JSONException) {
-            null
-        }
+private fun rememberOutingGuideCatalog(): Map<String, OutingGuide> {
+    val context = LocalContext.current.applicationContext
+    val catalog by produceState(OutingAssets.cachedGuides.orEmpty(), context) {
+        value = OutingAssets.guides(context)
     }
+    return catalog
 }
 
 private fun outingGuide(entry: JSONObject): OutingGuide? = try {
@@ -161,13 +160,18 @@ private fun outingPhoto(entry: JSONObject): OutingPhoto? {
 }
 
 @Composable
-internal fun OutingPhotoCover(photo: OutingPhoto, detailed: Boolean, thumbnail: Boolean = false) = key(photo.asset) {
-    val context = LocalContext.current
-    val bitmap by produceState<ImageBitmap?>(null, context, photo.asset, thumbnail) {
-        value = withContext(Dispatchers.IO) { readPhoto(context, photo.asset, thumbnail) }
+internal fun OutingPhotoCover(
+    photo: OutingPhoto,
+    detailed: Boolean,
+    thumbnail: Boolean = false,
+    modifier: Modifier = Modifier.fillMaxWidth().aspectRatio(if (detailed) 1.65f else 2.2f),
+) = key(photo.asset, thumbnail) {
+    val context = LocalContext.current.applicationContext
+    val bitmap by produceState(OutingAssets.cachedPhoto(photo.asset, thumbnail), context, photo.asset, thumbnail) {
+        value = OutingAssets.photo(context, photo.asset, thumbnail)
     }
     Box(
-        Modifier.fillMaxWidth().aspectRatio(if (detailed) 1.65f else 2.2f).background(Lilac),
+        modifier.background(Lilac),
         contentAlignment = Alignment.Center,
     ) {
         val image = bitmap
@@ -184,9 +188,64 @@ internal fun OutingPhotoCover(photo: OutingPhoto, detailed: Boolean, thumbnail: 
     }
 }
 
-private fun readPhoto(context: Context, name: String, thumbnail: Boolean): ImageBitmap? = try {
-    val options = BitmapFactory.Options().apply { inSampleSize = if (thumbnail) 2 else 1 }
-    context.assets.open("outing-photos/$name").use { BitmapFactory.decodeStream(it, null, options)?.asImageBitmap() }
-} catch (_: IOException) {
-    null
+private object OutingAssets {
+    @Volatile
+    var cachedGuides: Map<String, OutingGuide>? = null
+        private set
+    private val guideLock = Mutex()
+    private data class PhotoKey(val name: String, val thumbnail: Boolean)
+    private val photoLocks = Array(8) { Mutex() }
+    private val decodeSlots = Semaphore(2)
+
+    // Keep both gallery thumbnails and recently visited full covers within one byte budget.
+    private val photoBytes = minOf(Runtime.getRuntime().maxMemory() / 12, 24L * 1024 * 1024).toInt()
+    private val photos = object : LruCache<PhotoKey, ImageBitmap>(photoBytes) {
+        override fun sizeOf(key: PhotoKey, value: ImageBitmap): Int = value.asAndroidBitmap().allocationByteCount
+    }
+
+    suspend fun guides(context: Context): Map<String, OutingGuide> = cachedGuides ?: guideLock.withLock {
+        cachedGuides ?: withContext(Dispatchers.IO) {
+            Trace.beginSection("Outing guides file")
+            val loaded = try {
+                val document = context.assets.open("outing-guides.json").bufferedReader(Charsets.UTF_8).use {
+                    JSONObject(it.readText())
+                }
+                document.keys().asSequence().mapNotNull { id ->
+                    document.optJSONObject(id)?.let(::outingGuide)?.let { id to it }
+                }.toMap()
+            } catch (_: IOException) {
+                emptyMap()
+            } catch (_: JSONException) {
+                emptyMap()
+            } finally {
+                Trace.endSection()
+            }
+            cachedGuides = loaded
+            loaded
+        }
+    }
+
+    fun cachedPhoto(name: String, thumbnail: Boolean): ImageBitmap? = photos.get(PhotoKey(name, thumbnail))
+
+    suspend fun photo(context: Context, name: String, thumbnail: Boolean): ImageBitmap? {
+        val key = PhotoKey(name, thumbnail)
+        photos.get(key)?.let { return it }
+        return photoLocks[(key.hashCode() and Int.MAX_VALUE) % photoLocks.size].withLock {
+            photos.get(key) ?: decodeSlots.withPermit {
+                withContext(Dispatchers.IO) {
+                    val options = BitmapFactory.Options().apply { inSampleSize = if (thumbnail) 2 else 1 }
+                    Trace.beginSection("Outing photo decode")
+                    try {
+                        context.assets.open("outing-photos/$name").use { stream ->
+                            BitmapFactory.decodeStream(stream, null, options)?.asImageBitmap()
+                        }?.also { photos.put(key, it) }
+                    } catch (_: IOException) {
+                        null
+                    } finally {
+                        Trace.endSection()
+                    }
+                }
+            }
+        }
+    }
 }

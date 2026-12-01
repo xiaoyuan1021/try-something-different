@@ -4,14 +4,23 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.net.URI
+import java.security.GeneralSecurityException
 import java.security.MessageDigest
+import java.security.PublicKey
+import java.security.Signature
+import java.util.Base64
 
 internal const val RELEASES_API =
     "https://api.github.com/repos/xiaoyuan1021/try-something-different/releases/latest"
 internal const val FALLBACK_RELEASE_MANIFEST =
     "https://github.com/xiaoyuan1021/try-something-different/releases/latest/download/update.json"
+internal const val PUBLIC_RELEASE_MIRROR = "https://gh-proxy.org"
+internal const val SIGNED_RELEASE_MANIFEST =
+    "https://github.com/xiaoyuan1021/try-something-different/releases/latest/download/update.signed.json"
+internal const val RELEASE_METADATA_LIMIT = 1024 * 1024
 internal const val MAX_APK_BYTES = 256L * 1024 * 1024
 private const val DOWNLOAD_PATH = "/xiaoyuan1021/try-something-different/releases/download"
+private val mirrorHost = URI(PUBLIC_RELEASE_MIRROR).host
 private val releaseTag = Regex("v?(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})")
 private val sha256 = Regex("sha256:([0-9a-fA-F]{64})")
 private val releaseHosts = setOf(
@@ -55,7 +64,37 @@ internal data class AppUpdate(
     val size: Long,
 )
 
-internal class UpdateFailure(message: String) : IOException(message)
+internal open class UpdateFailure(message: String) : IOException(message)
+
+internal class IncompleteUpdateDownload : UpdateFailure("APK 下载不完整，请重试。")
+
+internal enum class UpdateLine { AUTOMATIC, MIRROR, GITHUB }
+
+internal enum class DownloadSource { MIRROR, GITHUB, CACHE }
+
+internal data class ReleaseCheck(val update: AppUpdate?, val source: DownloadSource)
+
+internal fun checkReleaseSources(
+    line: UpdateLine,
+    mirror: () -> AppUpdate?,
+    github: () -> AppUpdate?,
+): ReleaseCheck {
+    if (line == UpdateLine.MIRROR) return ReleaseCheck(mirror(), DownloadSource.MIRROR)
+    if (line == UpdateLine.GITHUB) return ReleaseCheck(github(), DownloadSource.GITHUB)
+
+    val mirrored = try {
+        ReleaseCheck(mirror(), DownloadSource.MIRROR)
+    } catch (_: IOException) {
+        null
+    }
+    if (mirrored?.update != null) return mirrored
+
+    return try {
+        ReleaseCheck(github(), DownloadSource.GITHUB)
+    } catch (failure: IOException) {
+        mirrored ?: throw failure
+    }
+}
 
 internal fun releaseApiFailure(status: Int): IOException {
     val message = "检查发布版本失败（HTTP $status）。"
@@ -98,6 +137,49 @@ internal fun selectUpdate(metadata: ReleaseMetadata, installedName: String): App
 
 internal fun isReleaseDownload(uri: URI): Boolean = isHttpsHost(uri, releaseHosts)
 
+internal fun isProjectReleaseRedirect(uri: URI): Boolean = isReleaseDownload(uri) &&
+    (!uri.host.equals("github.com", ignoreCase = true) ||
+        (uri.rawPath.startsWith("/xiaoyuan1021/try-something-different/releases/") && uri.normalize() == uri &&
+            uri.rawPath == uri.path && uri.rawQuery == null))
+
+internal fun isMirrorReleaseEndpoint(uri: URI): Boolean = isHttpsHost(uri, setOf(mirrorHost)) &&
+    uri.rawQuery == null && uri.rawPath.startsWith("/https://github.com/xiaoyuan1021/try-something-different/releases/") &&
+    uri.rawPath == uri.path && uri.rawPath.split('/').none { it == "." || it == ".." }
+
+internal fun mirrorAssetUrl(update: AppUpdate): URI {
+    val uri = update.downloadUrl
+    val name = uri.rawPath.orEmpty().substringAfterLast('/')
+    if (!isHttpsHost(uri, setOf("github.com")) || uri.rawQuery != null || Version.parse(update.tag) == null ||
+        (name != "TrySomethingDifferent-${update.tag}.apk" && name != "TrySomethingDifferent-${update.tag}-debug.apk") ||
+        uri.rawPath != "$DOWNLOAD_PATH/${update.tag}/$name"
+    ) throw UpdateFailure("加速线路只接受本项目的正式安装包地址。")
+    return mirrorUrl(uri)
+}
+
+internal fun mirrorManifestUrl(): URI = mirrorUrl(URI(SIGNED_RELEASE_MANIFEST))
+
+private fun mirrorUrl(official: URI): URI = URI("$PUBLIC_RELEASE_MIRROR/${official.toASCIIString()}")
+
+internal fun verifySignedReleasePayload(payload: String, signature: String, publicKey: PublicKey): ByteArray {
+    val decoder = Base64.getDecoder()
+    try {
+        val body = decoder.decode(payload)
+        val proof = decoder.decode(signature)
+        if (body.isEmpty() || body.size > RELEASE_METADATA_LIMIT || proof.isEmpty()) {
+            throw UpdateFailure("加速线路发布清单大小无效。")
+        }
+        val verifier = Signature.getInstance("SHA256withRSA")
+        verifier.initVerify(publicKey)
+        verifier.update(body)
+        if (!verifier.verify(proof)) throw UpdateFailure("加速线路发布清单签名未通过。")
+        return body
+    } catch (_: IllegalArgumentException) {
+        throw UpdateFailure("加速线路发布清单编码无效。")
+    } catch (_: GeneralSecurityException) {
+        throw UpdateFailure("加速线路发布清单签名未通过。")
+    }
+}
+
 private fun isHttpsHost(uri: URI, hosts: Set<String>): Boolean =
     uri.scheme.equals("https", ignoreCase = true) && uri.host?.lowercase() in hosts &&
         uri.port in setOf(-1, 443) && uri.userInfo == null && uri.fragment == null
@@ -115,6 +197,7 @@ internal fun verifyBytes(
     output: OutputStream?,
     expectedSize: Long,
     expectedDigest: String,
+    onBytes: (Long) -> Unit = {},
     checkCancelled: () -> Unit = {},
 ) {
     val digest = MessageDigest.getInstance("SHA-256")
@@ -127,9 +210,14 @@ internal fun verifyBytes(
         size += read
         if (size > expectedSize) throw UpdateFailure("APK 下载大小异常。")
         digest.update(buffer, 0, read)
-        output?.write(buffer, 0, read)
+        try {
+            output?.write(buffer, 0, read)
+        } catch (_: IOException) {
+            throw DownloadStorageFailure()
+        }
+        onBytes(size)
     }
-    if (size != expectedSize) throw UpdateFailure("APK 下载不完整，请重试。")
+    if (size != expectedSize) throw IncompleteUpdateDownload()
     val expected = expectedDigest.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
     if (!MessageDigest.isEqual(digest.digest(), expected)) throw UpdateFailure("APK 的 SHA-256 校验未通过。")
 }

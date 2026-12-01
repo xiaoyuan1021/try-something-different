@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,7 +63,7 @@ internal fun DifferentApp(viewModel: AppViewModel) {
         }
     }
     BackHandler(enabled = state.screen != AppScreen.HOME, onBack = viewModel::back)
-    val cardKey = state.card?.id?.takeIf { state.screen == AppScreen.BROWSE || state.screen == AppScreen.DETAIL }
+    val cardKey = state.card?.id?.takeIf { state.screen == AppScreen.DETAIL }
 
     Scaffold(
         containerColor = Paper,
@@ -91,23 +92,28 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                         Primary("重试", viewModel::retry, glyph = Glyph.Refresh)
                     }
                     else -> key(state.screen, cardKey) {
-                        val scrolling = if (state.screen == AppScreen.RELAX) {
+                        val feed = state.screen == AppScreen.BROWSE
+                        val scrolling = if (feed || state.screen == AppScreen.RELAX) {
                             Modifier
                         } else {
                             Modifier.verticalScroll(rememberScrollState())
                         }
                         Column(
                             Modifier.fillMaxWidth().weight(1f).then(scrolling)
-                                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 28.dp),
+                                .padding(
+                                    start = if (feed) 12.dp else 20.dp, end = if (feed) 12.dp else 20.dp,
+                                    top = if (feed) 4.dp else 12.dp, bottom = if (feed) 8.dp else 28.dp,
+                                ),
                             verticalArrangement = Arrangement.spacedBy(20.dp),
                         ) {
                             when (state.screen) {
                                 AppScreen.HOME -> HomeScreen(state, viewModel)
                                 AppScreen.BROWSE -> BrowseScreen(state, viewModel)
                                 AppScreen.DETAIL -> DetailScreen(state, viewModel)
-                                AppScreen.GAMES -> GameHub(viewModel::startRelax, viewModel::startMerge)
+                                AppScreen.GAMES -> GameHub(viewModel::startRelax, viewModel::startMerge, viewModel::startStarLetters)
                                 AppScreen.RELAX -> RelaxScreen()
                                 AppScreen.MERGE -> MergeScreen()
+                                AppScreen.STAR_LETTERS -> StarLettersScreen()
                                 AppScreen.DEALS -> DealsScreen()
                                 AppScreen.HISTORY -> HistoryScreen(state, viewModel)
                                 AppScreen.SETTINGS -> SettingsScreen(state, viewModel)
@@ -201,14 +207,26 @@ private fun HomeScreen(state: AppState, viewModel: AppViewModel) {
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            GlyphTile("今天吃什么", "连锁正餐", Glyph.Food, Butter, viewModel::openMeals)
-            GlyphTile("今天喝什么", "果茶、奶茶、纯茶", Glyph.Drink, Salmon, viewModel::openDrinks)
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            GlyphTile("周末去哪", "景点、路线、当地美食", Glyph.Weekend, Mint, viewModel::openOutings)
-            GlyphTile("玩一局", "茶饮 2048、戳泡泡", Glyph.Game, Lilac, viewModel::startGame)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val compact = maxWidth < 310.dp || LocalDensity.current.fontScale > 1.3f
+        val entries = listOf(
+            HomeEntry("今天吃什么", "连锁正餐", Glyph.Food, Butter, viewModel::openMeals),
+            HomeEntry("今天喝什么", "果茶、奶茶、纯茶", Glyph.Drink, Salmon, viewModel::openDrinks),
+            HomeEntry("周末去哪", "景点、路线、当地美食", Glyph.Weekend, Mint, viewModel::openOutings),
+            HomeEntry("玩一局", "星河来信、2048、戳泡泡", Glyph.Game, Lilac, viewModel::startGame),
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (compact) {
+                entries.forEach { entry -> CompactHomeTile(entry) }
+            } else {
+                entries.chunked(2).forEach { pair ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        pair.forEach { entry ->
+                            GlyphTile(entry.title, entry.description, entry.glyph, entry.color, entry.open)
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -227,6 +245,31 @@ private fun HomeScreen(state: AppState, viewModel: AppViewModel) {
     }
 }
 
+private data class HomeEntry(
+    val title: String,
+    val description: String,
+    val glyph: Glyph,
+    val color: Color,
+    val open: () -> Unit,
+)
+
+@Composable
+private fun CompactHomeTile(entry: HomeEntry) {
+    Row(
+        Modifier.fillMaxWidth().clip(Corner).background(entry.color)
+            .clickable(role = Role.Button, onClick = entry.open).padding(horizontal = 14.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Mark(entry.glyph, Modifier.size(24.dp), Plum)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(entry.title, style = MaterialTheme.typography.titleMedium, color = PlumDark)
+            Text(entry.description, style = MaterialTheme.typography.bodySmall, color = PlumDark)
+        }
+        Mark(Glyph.Arrow, color = Plum)
+    }
+}
+
 internal fun formatMinutes(minutes: Int): String = when {
     minutes < 60 -> "$minutes 分钟"
     minutes % 60 == 0 -> "${minutes / 60} 小时"
@@ -240,6 +283,7 @@ private fun AppScreen.header(): String = when (this) {
     AppScreen.GAMES -> "玩一局"
     AppScreen.RELAX -> "戳泡泡"
     AppScreen.MERGE -> "茶饮进化 · 2048"
+    AppScreen.STAR_LETTERS -> "星河来信"
     AppScreen.DEALS -> "羊毛搜集"
     AppScreen.HISTORY -> "历史"
     AppScreen.SETTINGS -> "偏好设置"

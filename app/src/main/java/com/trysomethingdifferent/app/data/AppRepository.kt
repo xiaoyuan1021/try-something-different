@@ -1,6 +1,7 @@
 package com.trysomethingdifferent.app.data
 
 import android.content.Context
+import android.util.JsonReader
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -41,6 +42,10 @@ class AppRepository(context: Context) {
         .map { it?.snapshot?.let(StoredJson::activeCard) }
 
     suspend fun initialize() {
+        val packagedVersion = withContext(Dispatchers.IO) {
+            StoredJson.catalogVersion(assetVersion("content.json"), assetVersion("chain-menu.json"), assetVersion("dining-deals.json"))
+        }
+        if ((dao.catalogVersion() ?: 0) >= packagedVersion) return
         val bundled = withContext(Dispatchers.IO) {
             StoredJson.readCatalog(readAsset("content.json"), readAsset("chain-menu.json"), readAsset("dining-deals.json"))
         }
@@ -57,6 +62,16 @@ class AppRepository(context: Context) {
         }
     }
 
+    private fun assetVersion(name: String): Int = appContext.assets.open(name).bufferedReader(Charsets.UTF_8).use { input ->
+        val header = JsonReader(input)
+        header.beginObject()
+        while (header.hasNext()) {
+            if (header.nextName() == "version") return@use header.nextInt()
+            header.skipValue()
+        }
+        error("Missing catalog version in $name")
+    }
+
     private fun readAsset(name: String): String = appContext.assets.open(name)
         .bufferedReader(Charsets.UTF_8).use { it.readText() }
 
@@ -69,8 +84,9 @@ class AppRepository(context: Context) {
         }
     }
 
-    suspend fun setActiveCard(value: ActiveCard?) {
+    suspend fun setActiveCard(value: ActiveCard?, event: InteractionEvent? = null) {
         database.withTransaction {
+            if (event != null) dao.insertEvent(event.toRow())
             if (value == null) {
                 dao.removeState(ACTIVE_CARD)
             } else {

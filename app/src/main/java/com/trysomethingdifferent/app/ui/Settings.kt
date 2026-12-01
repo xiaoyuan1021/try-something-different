@@ -53,8 +53,9 @@ internal fun ConditionDialog(
 ) {
     var minutes by rememberSaveable { mutableStateOf(initialMinutes?.toString().orEmpty()) }
     var budget by rememberSaveable { mutableStateOf(initialBudgetFen?.yuanText().orEmpty()) }
-    var city by rememberSaveable { mutableStateOf(initialCity.orEmpty()) }
-    var district by rememberSaveable { mutableStateOf(initialDistrict.orEmpty()) }
+    val startingCity = initialCity.takeUnless { weekend && state.settings.genericWeekend }
+    var city by rememberSaveable { mutableStateOf(startingCity.orEmpty()) }
+    var district by rememberSaveable { mutableStateOf(initialDistrict.takeIf { !startingCity.isNullOrBlank() }.orEmpty()) }
     var noveltyName by rememberSaveable { mutableStateOf(initialNovelty.name) }
     var placeTypeName by rememberSaveable { mutableStateOf(initialPlaceType?.name) }
     val selectedCity = outingCityKey(city)
@@ -178,7 +179,7 @@ internal fun ConditionDialog(
 @Composable
 internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
     val settings = state.settings
-    val outingCity = settings.city ?: state.outingCities.firstOrNull().takeUnless { settings.genericWeekend }
+    val outingCity = (settings.city ?: state.outingCities.firstOrNull()).takeUnless { settings.genericWeekend }
     var editConditions by rememberSaveable { mutableStateOf(false) }
     var addingPlace by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }

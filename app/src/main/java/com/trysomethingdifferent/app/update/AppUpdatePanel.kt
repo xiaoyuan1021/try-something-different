@@ -7,22 +7,26 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -30,146 +34,144 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.trysomethingdifferent.app.ui.Ink
 import com.trysomethingdifferent.app.ui.MutedText
 import com.trysomethingdifferent.app.ui.Panel
 import com.trysomethingdifferent.app.ui.Primary
 import com.trysomethingdifferent.app.ui.SectionTitle
-import java.io.File
-import java.io.IOException
-import java.net.SocketTimeoutException
-import java.net.URI
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeout
+import java.text.NumberFormat
 
 internal class UpdateFileProvider : FileProvider()
 
-private val savedUpdate = listSaver<AppUpdate?, Any>(
-    save = { update ->
-        update?.let { listOf(it.tag, it.notes, it.downloadUrl.toString(), it.digest, it.size) }.orEmpty()
-    },
-    restore = { values ->
-        val tag = values[0] as String
-        Version.parse(tag)?.let {
-            AppUpdate(tag, it, values[1] as String, URI(values[2] as String), values[3] as String, values[4] as Long)
-        }
-    },
-)
-
 @Composable
-internal fun AppUpdatePanel() {
+internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
     val context = LocalContext.current
     val app = context.applicationContext
-    val updater = remember(app) { GitHubUpdater(app) }
-    val scope = rememberCoroutineScope()
-    var available by rememberSaveable(stateSaver = savedUpdate) { mutableStateOf<AppUpdate?>(null) }
-    var downloadedPath by rememberSaveable { mutableStateOf<String?>(null) }
-    var running by remember { mutableStateOf<String?>(null) }
-    var message by remember { mutableStateOf<String?>(null) }
+    val state by model.state.collectAsStateWithLifecycle()
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        message = if (app.packageManager.canRequestPackageInstalls()) {
+        model.showMessage(if (app.packageManager.canRequestPackageInstalls()) {
             "已允许安装，点「安装更新」继续。"
         } else {
             "请先在系统设置中允许从「换一点」安装应用。"
-        }
+        })
     }
-
-    fun perform(label: String, work: suspend () -> Unit) {
-        if (running != null) return
-        running = label
-        message = null
-        scope.launch {
+    LaunchedEffect(state.pendingInstall) {
+        if (state.pendingInstall != null) {
+            val ready = model.takeInstallRequest() ?: return@LaunchedEffect
             try {
-                withTimeout(120_000) { work() }
-            } catch (_: TimeoutCancellationException) {
-                message = "连接超时，请重试。"
-            } catch (failure: UpdateFailure) {
-                message = failure.message
-            } catch (_: SocketTimeoutException) {
-                message = "连接超时，请重试。"
-            } catch (_: IOException) {
-                message = "更新未完成，请检查网络连接或存储空间后重试。"
+                val uri = FileProvider.getUriForFile(app, "${app.packageName}.updates", ready)
+                context.startActivity(Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(uri, "application/vnd.android.package-archive")
+                    clipData = ClipData.newRawUri("应用更新", uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                })
+                model.showMessage("请在系统界面确认安装。")
             } catch (_: ActivityNotFoundException) {
-                message = "系统暂时无法打开安装界面。"
+                model.showMessage("系统暂时无法打开安装界面。")
             } catch (_: SecurityException) {
-                message = "系统限制了安装，可在系统设置中检查授权。"
-            } finally {
-                running = null
+                model.showMessage("系统限制了安装，可在系统设置中检查授权。")
             }
         }
     }
 
+    val idle = state.running == null
     Panel {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionTitle("应用更新")
-            MutedText("当前版本 ${updater.installedName}")
-            available?.let { update ->
-                Text("可更新到 ${update.tag}", color = Ink, style = MaterialTheme.typography.titleMedium)
-                if (update.notes.isNotBlank()) MutedText(update.notes)
-                val ready = downloadedPath?.let(::File)
-                if (ready == null) {
-                    val mib = 1024L * 1024L
-                    Primary("下载更新 · ${(update.size + mib - 1) / mib} MB", {
-                        perform("正在下载并校验…") {
-                            downloadedPath = updater.download(update).absolutePath
-                            message = "安装包已通过校验。"
-                        }
-                    }, enabled = running == null)
-                } else {
-                    Primary("安装更新", {
-                        if (app.packageManager.canRequestPackageInstalls()) {
-                            perform("正在复核安装包…") {
-                                try {
-                                    updater.verifyBeforeInstall(ready, update)
-                                } catch (failure: UpdateFailure) {
-                                    downloadedPath = null
-                                    throw failure
-                                }
-                                val uri = FileProvider.getUriForFile(app, "${app.packageName}.updates", ready)
-                                context.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                                    setDataAndType(uri, "application/vnd.android.package-archive")
-                                    clipData = ClipData.newRawUri("应用更新", uri)
-                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                })
-                                message = "请在系统界面确认安装。"
-                            }
-                        } else {
-                            try {
-                                permission.launch(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}")))
-                            } catch (_: ActivityNotFoundException) {
-                                message = "请在系统设置中允许从「换一点」安装应用。"
-                            } catch (_: SecurityException) {
-                                message = "系统限制了安装，可在系统设置中检查授权。"
-                            }
-                        }
-                    }, enabled = running == null)
+            MutedText("当前版本 ${model.installedName}")
+            MutedText("下载线路")
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                UpdateLine.entries.forEach { line ->
+                    FilterChip(
+                        selected = line == state.line,
+                        onClick = { model.selectLine(line) },
+                        enabled = idle,
+                        label = { Text(line.label) },
+                    )
                 }
             }
-            OutlinedButton(onClick = {
-                perform("正在检查正式版…") {
-                    val release = updater.check()
-                    if (available?.digest != release?.digest) downloadedPath = null
-                    available = release
-                    if (release == null) message = "当前已是最新正式版。"
+            if (state.line == UpdateLine.AUTOMATIC) MutedText("免费加速失败时切换到 GitHub 官方线路。")
+            state.checked?.let { result ->
+                result.update?.let { update ->
+                    Text("可更新到 ${update.tag}", color = Ink, style = MaterialTheme.typography.titleMedium)
+                    MutedText("发布信息来自${result.source.label}")
+                    if (state.downloaded == null) {
+                        val mib = 1024L * 1024L
+                        Primary("下载更新 · ${(update.size + mib - 1) / mib} MB", model::download, enabled = idle)
+                    } else {
+                        Primary("安装更新", {
+                            if (app.packageManager.canRequestPackageInstalls()) {
+                                model.prepareInstall()
+                            } else {
+                                try {
+                                    permission.launch(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}")))
+                                } catch (_: ActivityNotFoundException) {
+                                    model.showMessage("请在系统设置中允许从「换一点」安装应用。")
+                                } catch (_: SecurityException) {
+                                    model.showMessage("系统限制了浏览器访问。")
+                                }
+                            }
+                        }, enabled = idle)
+                    }
                 }
-            }, enabled = running == null) { Text("检查更新") }
+            }
+            state.running?.let { UpdateOperationStatus(it, model) }
+            state.message?.let { MutedText(it) }
+            state.checked?.update?.takeIf { it.notes.isNotBlank() }?.let { update ->
+                var expanded by rememberSaveable(update.tag) { mutableStateOf(false) }
+                TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "收起更新内容" else "查看更新内容") }
+                if (expanded) MutedText(update.notes)
+            }
+            OutlinedButton(onClick = model::check, enabled = idle) { Text("检查更新") }
             TextButton(onClick = {
                 try {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/xiaoyuan1021/try-something-different/releases/latest")))
                 } catch (_: ActivityNotFoundException) {
-                    message = "系统暂时无法打开 GitHub 发布页。"
+                    model.showMessage("系统暂时无法打开 GitHub 发布页。")
                 } catch (_: SecurityException) {
-                    message = "系统限制了浏览器访问。"
+                    model.showMessage("系统限制了浏览器访问。")
                 }
             }) { Text("在 GitHub 查看发布") }
-            running?.let { step ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                    MutedText(step)
-                }
-            }
-            message?.let { MutedText(it) }
         }
     }
 }
+
+@Composable
+private fun UpdateOperationStatus(operation: String, model: UpdateViewModel) {
+    val snapshot by model.progress.collectAsStateWithLifecycle()
+    val progress = snapshot
+    if (progress == null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+            MutedText(operation)
+        }
+    } else {
+        val format = remember { NumberFormat.getIntegerInstance() }
+        val step = when (progress.stage) {
+            DownloadStage.CONNECTING -> if (progress.attempt > 1) "正在重试" else "正在连接"
+            DownloadStage.DOWNLOADING -> "正在下载"
+            DownloadStage.VERIFYING -> "正在校验"
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            MutedText("${progress.source.label} · $step")
+            LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
+            MutedText("${format.format(progress.bytes)} / ${format.format(progress.total)} 字节 · ${progress.percent}%")
+        }
+    }
+}
+
+private val UpdateLine.label: String
+    get() = when (this) {
+        UpdateLine.AUTOMATIC -> "自动"
+        UpdateLine.MIRROR -> "免费加速"
+        UpdateLine.GITHUB -> "GitHub 官方"
+    }
+
+private val DownloadSource.label: String
+    get() = when (this) {
+        DownloadSource.MIRROR -> "免费加速线路"
+        DownloadSource.GITHUB -> "GitHub 官方线路"
+        DownloadSource.CACHE -> "本地安装包"
+    }

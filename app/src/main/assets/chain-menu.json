@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -1702,6 +1702,1180 @@
       "minPrice": 38, "maxPrice": 38, "menuPriceFen": 3800, "dietTags": ["含肉"],
       "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
       "priceHistorical": true
+    },
+    {
+      "id": "chain_chabaidao_mang_mang_nai_lv_50589", "title": "芒果冰奶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "芒果风味搭配茉莉奶绿。",
+      "firstStep": "在茶百道菜单里找「芒果冰奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www.nckfhsm.com/products/mang-mang-nai-lv-50589", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_chabaidao_xiao_huang_you_wei_na_si", "title": "小黄油维纳斯", "brand": "茶百道", "category": "MILK_TEA",
+      "change": "想试黄油和乌龙茶的搭配，可以选维纳斯风味。",
+      "firstStep": "在茶百道菜单里找「小黄油维纳斯」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www.nckfhsm.com/products/xiao-huang-you-wei-na-si", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 475–600 mL"
+    },
+    {
+      "id": "chain_chabaidao_xiao_huang_you_xi_lan", "title": "小黄油锡兰", "brand": "茶百道", "category": "MILK_TEA",
+      "change": "锡兰红茶配黄油与焦糖，奶香更突出。",
+      "firstStep": "在茶百道菜单里找「小黄油锡兰」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www.nckfhsm.com/products/xiao-huang-you-xi-lan", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 475–600 mL"
+    },
+    {
+      "id": "chain_chabaidao_fu_de_liu_you", "title": "“富”得流油", "brand": "茶百道", "category": "MILK_TEA",
+      "change": "用麻薯、黑糖珍珠和芋泥增加口感。",
+      "firstStep": "在茶百道菜单里找「“富”得流油」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www.nckfhsm.com/products/fu-de-liu-you", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 475–520 mL"
+    },
+    {
+      "id": "chain_mixue_xue_wang_xue_ding_mo_cha", "title": "雪王雪顶抹茶", "brand": "蜜雪冰城", "category": "MILK_TEA",
+      "change": "抹茶搭配冰淇淋，想喝有雪顶的可以试这杯。",
+      "firstStep": "在蜜雪冰城菜单里找「雪王雪顶抹茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 8, "maxPrice": 8, "menuPriceFen": 800, "dietTags": ["含蛋奶"],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www.nckfhsm.com/products/xue-wang-xue-ding-mo-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 505 mL"
+    },
+    {
+      "id": "chain_mixue_you_gan_xiang_ning_cha", "title": "油柑香柠茶", "brand": "蜜雪冰城", "category": "FRUIT_TEA",
+      "change": "试试油柑的回甘和香水柠檬的酸香。",
+      "firstStep": "在蜜雪冰城菜单里找「油柑香柠茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 7, "maxPrice": 7, "menuPriceFen": 700, "dietTags": [],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www.nckfhsm.com/products/you-gan-xiang-ning-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 505 mL"
+    },
+    {
+      "id": "chain_mixue_mei_gui_xiang_ning_cha", "title": "玫瑰香柠茶", "brand": "蜜雪冰城", "category": "FRUIT_TEA",
+      "change": "想让柠檬茶多一层玫瑰花香，可以选这款。",
+      "firstStep": "在蜜雪冰城菜单里找「玫瑰香柠茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 8, "maxPrice": 8, "menuPriceFen": 800, "dietTags": [],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www.nckfhsm.com/products/mei-gui-xiang-ning-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 660 mL"
+    },
+    {
+      "id": "chain_mixue_tao_tao_san_hua_li", "title": "桃桃三华李", "brand": "蜜雪冰城", "category": "FRUIT_TEA",
+      "change": "用三华李的果味换掉常见的柠檬口味。",
+      "firstStep": "在蜜雪冰城菜单里找「桃桃三华李」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 10, "maxPrice": 10, "menuPriceFen": 1000, "dietTags": [],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://www.nckfhsm.com/products/tao-tao-san-hua-li", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 660 mL"
+    },
+    {
+      "id": "chain_guming_dian_hong_ti_la_mi_su", "title": "滇红提拉米苏", "brand": "古茗", "category": "MILK_TEA",
+      "change": "滇红风味配芝士、奶油和黑糖珍珠。",
+      "firstStep": "在古茗菜单里找「滇红提拉米苏」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www.nckfhsm.com/products/dian-hong-ti-la-mi-su", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_guming_qian_li_mu_shan_hong", "title": "千里暮山红", "brand": "古茗", "category": "MILK_TEA",
+      "change": "想喝岩茶风味的奶茶，可以试大红袍与牛乳搭配的这款。",
+      "firstStep": "在古茗菜单里找「千里暮山红」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 14, "maxPrice": 14, "menuPriceFen": 1400, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www.nckfhsm.com/products/qian-li-mu-shan-hong", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500–645 mL"
+    },
+    {
+      "id": "chain_guming_hong_yan_tao_jiao_dun_nai", "title": "红岩桃胶炖奶", "brand": "古茗", "category": "MILK_TEA",
+      "change": "岩茶、桃胶和牛乳是这杯的主要搭配。",
+      "firstStep": "在古茗菜单里找「红岩桃胶炖奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www.nckfhsm.com/products/hong-yan-tao-jiao-dun-nai", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500–645 mL"
+    },
+    {
+      "id": "chain_molinaibai_li_zi_xiang_yu_xian_lao_ru", "title": "栗子香芋咸酪乳", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "试试板栗、香芋与咸酪乳的组合。",
+      "firstStep": "在茉莉奶白菜单里找「栗子香芋咸酪乳」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://www.nckfhsm.com/products/li-zi-xiang-yu-xian-lao-ru", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_molinaibai_bei_cha_fen_guo_cui_mai_mai", "title": "焙茶粉粿脆麦麦", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想换成焙茶风味并尝一点软糯配料时可以选它。",
+      "firstStep": "在茉莉奶白菜单里找「焙茶粉粿脆麦麦」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://www.nckfhsm.com/products/bei-cha-fen-guo-cui-mai-mai", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_molinaibai_bu_chi_ku_zhen_wang_ku_gua_guo_shu_cha", "title": "不吃苦·针王苦瓜果蔬茶", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "青提、苦瓜和黄柠檬搭配茉莉绿茶。",
+      "firstStep": "在茉莉奶白菜单里找「不吃苦·针王苦瓜果蔬茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 20, "maxPrice": 20, "menuPriceFen": 2000, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://www.nckfhsm.com/products/bu-chi-ku-zhen-wang-ku-gua-guo-shu-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_heytea_shou_da_mi_nuo_nuo_niu_ru_cha", "title": "手打米糯糯·牛乳茶", "brand": "喜茶", "category": "MILK_TEA",
+      "change": "想喝有软糯口感的牛乳茶，可以选这杯。",
+      "firstStep": "在喜茶菜单里找「手打米糯糯·牛乳茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "喜茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 25, "maxPrice": 25, "menuPriceFen": 2500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "喜茶", "sourceUrl": "https://www.nckfhsm.com/products/shou-da-mi-nuo-nuo-niu-ru-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_heytea_dan_hong_chuan_tong_ru_cha", "title": "丹红传统乳茶", "brand": "喜茶", "category": "MILK_TEA",
+      "change": "想喝偏红茶和焦糖风味的乳茶时可以选它。",
+      "firstStep": "在喜茶菜单里找「丹红传统乳茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "喜茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 22, "maxPrice": 22, "menuPriceFen": 2200, "dietTags": ["含蛋奶"],
+      "mapKeyword": "喜茶", "sourceUrl": "https://www.nckfhsm.com/products/dan-hong-chuan-tong-ru-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 330 mL"
+    },
+    {
+      "id": "chain_heytea_re_mu_chun_huang_cha_shou_zhu_ru_cha", "title": "热暮春黄茶·手煮乳茶", "brand": "喜茶", "category": "MILK_TEA",
+      "change": "这款热乳茶以黄茶和炒米为风味。",
+      "firstStep": "在喜茶菜单里找「热暮春黄茶·手煮乳茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "喜茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "喜茶", "sourceUrl": "https://www.nckfhsm.com/products/re-mu-chun-huang-cha-shou-zhu-ru-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_heytea_re_juan_shan_hua_xian_mo_li", "title": "热娟姗·花仙茉莉", "brand": "喜茶", "category": "MILK_TEA",
+      "change": "想喝热奶茶又喜欢茉莉和玫瑰香时可以试它。",
+      "firstStep": "在喜茶菜单里找「热娟姗·花仙茉莉」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "喜茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": ["含蛋奶"],
+      "mapKeyword": "喜茶", "sourceUrl": "https://www.nckfhsm.com/products/re-juan-shan-hua-xian-mo-li", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_chagee_tai_nai_yun_duo_guo_guo", "title": "泰奶云朵粿粿", "brand": "霸王茶姬", "category": "MILK_TEA",
+      "change": "想尝泰式红茶风味与芝士的组合，可以选这杯。",
+      "firstStep": "在霸王茶姬菜单里找「泰奶云朵粿粿」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "霸王茶姬", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "霸王茶姬", "sourceUrl": "https://www.nckfhsm.com/products/tai-nai-yun-duo-guo-guo", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_chagee_cheng_qiao_ke_ke", "title": "橙巧可可", "brand": "霸王茶姬", "category": "MILK_TEA",
+      "change": "想试橙香和可可的组合，可以选这杯红茶饮。",
+      "firstStep": "在霸王茶姬菜单里找「橙巧可可」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "霸王茶姬", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 21, "maxPrice": 21, "menuPriceFen": 2100, "dietTags": ["含蛋奶"],
+      "mapKeyword": "霸王茶姬", "sourceUrl": "https://www.nckfhsm.com/products/cheng-qiao-ke-ke", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_chagee_wan_shan_hong_wu", "title": "晚山红雾", "brand": "霸王茶姬", "category": "PURE_TEA",
+      "change": "想喝偏乌龙茶香，可以看这款铁观音风味。",
+      "firstStep": "在霸王茶姬菜单里找「晚山红雾」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "霸王茶姬", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": [],
+      "mapKeyword": "霸王茶姬", "sourceUrl": "https://www.nckfhsm.com/products/wan-shan-hong-wu", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_auntea_bo_luo_wan_shan_zhu", "title": "菠萝挽山竹", "brand": "沪上阿姨", "category": "FRUIT_TEA",
+      "change": "想换一种热带水果搭配，可以看看菠萝和山竹。",
+      "firstStep": "在沪上阿姨菜单里找「菠萝挽山竹」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "沪上阿姨", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": [],
+      "mapKeyword": "沪上阿姨", "sourceUrl": "https://www.nckfhsm.com/products/bo-luo-wan-shan-zhu", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_auntea_bao_duo_rou_che_li_mei_mei", "title": "爆多肉车厘莓莓", "brand": "沪上阿姨", "category": "FRUIT_TEA",
+      "change": "把车厘子、莓果和茉莉绿茶搭在一杯。",
+      "firstStep": "在沪上阿姨菜单里找「爆多肉车厘莓莓」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "沪上阿姨", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 19, "maxPrice": 19, "menuPriceFen": 1900, "dietTags": [],
+      "mapKeyword": "沪上阿姨", "sourceUrl": "https://www.nckfhsm.com/products/bao-duo-rou-che-li-mei-mei", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_auntea_wen_chao_die_cao_mei_da_fu", "title": "（温）超嗲草莓大福", "brand": "沪上阿姨", "category": "FRUIT_TEA",
+      "change": "喜欢草莓、米麻薯和奶冻时，可以看看温饮款。",
+      "firstStep": "在沪上阿姨菜单里找「（温）超嗲草莓大福」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "沪上阿姨", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 20, "maxPrice": 20, "menuPriceFen": 2000, "dietTags": ["含蛋奶"],
+      "mapKeyword": "沪上阿姨", "sourceUrl": "https://www.nckfhsm.com/products/wen-chao-die-cao-mei-da-fu", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_auntea_yi_mo_xiang_si_hong_dou_mo_cha", "title": "一抹相思（红豆抹茶）", "brand": "沪上阿姨", "category": "MILK_TEA",
+      "change": "想要抹茶配红豆的风味，可以看看这款。",
+      "firstStep": "在沪上阿姨菜单里找「一抹相思（红豆抹茶）」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "沪上阿姨", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": [],
+      "mapKeyword": "沪上阿姨", "sourceUrl": "https://www.nckfhsm.com/products/yi-mo-xiang-si-hong-dou-mo-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_auntea_tang_kao_ban_li_xi_lan_nai_cha", "title": "糖烤板栗锡兰奶茶", "brand": "沪上阿姨", "category": "MILK_TEA",
+      "change": "想喝有烤栗香的锡兰奶茶，可以选这杯。",
+      "firstStep": "在沪上阿姨菜单里找「糖烤板栗锡兰奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "沪上阿姨", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "沪上阿姨", "sourceUrl": "https://www.nckfhsm.com/products/tang-kao-ban-li-xi-lan-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_yidiandian_yang_le_duo_lv", "title": "养乐多绿", "brand": "一点点", "category": "FRUIT_TEA",
+      "change": "用养乐多的酸甜搭配茉莉绿茶。",
+      "firstStep": "在一点点菜单里找「养乐多绿」，核对门店供应和规格后再点单。",
+      "primaryTag": "清爽", "theme": "一点点", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "一点点", "sourceUrl": "https://www.nckfhsm.com/products/yang-le-duo-lv", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–640 mL"
+    },
+    {
+      "id": "chain_yidiandian_gan_zhe_ma_ti_qing", "title": "甘蔗马蹄青", "brand": "一点点", "category": "FRUIT_TEA",
+      "change": "想喝带马蹄口感的乌龙茶，可以试这款。",
+      "firstStep": "在一点点菜单里找「甘蔗马蹄青」，核对门店供应和规格后再点单。",
+      "primaryTag": "清爽", "theme": "一点点", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 13, "maxPrice": 13, "menuPriceFen": 1300, "dietTags": [],
+      "mapKeyword": "一点点", "sourceUrl": "https://www.nckfhsm.com/products/gan-zhe-ma-ti-qing", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–640 mL"
+    },
+    {
+      "id": "chain_yidiandian_hu_po_tai_fei_nai_cha", "title": "琥珀太妃奶茶", "brand": "一点点", "category": "MILK_TEA",
+      "change": "想喝太妃糖风味的奶茶，可以看看这杯。",
+      "firstStep": "在一点点菜单里找「琥珀太妃奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "一点点", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 13, "maxPrice": 13, "menuPriceFen": 1300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "一点点", "sourceUrl": "https://www.nckfhsm.com/products/hu-po-tai-fei-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–640 mL"
+    },
+    {
+      "id": "chain_yidiandian_guan_yin_ning_meng_nai_cha", "title": "观音柠檬奶茶", "brand": "一点点", "category": "MILK_TEA",
+      "change": "用香水柠檬和乌龙茶搭出不同的奶茶风味。",
+      "firstStep": "在一点点菜单里找「观音柠檬奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "一点点", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 14, "maxPrice": 14, "menuPriceFen": 1400, "dietTags": ["含蛋奶"],
+      "mapKeyword": "一点点", "sourceUrl": "https://www.nckfhsm.com/products/guan-yin-ning-meng-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–640 mL"
+    },
+    {
+      "id": "chain_yidiandian_gui_hua_qi_yun_guan_yin", "title": "桂花奇韵观音", "brand": "一点点", "category": "PURE_TEA",
+      "change": "喜欢桂花香时，可以用它搭配铁观音。",
+      "firstStep": "在一点点菜单里找「桂花奇韵观音」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "一点点", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 10, "maxPrice": 10, "menuPriceFen": 1000, "dietTags": [],
+      "mapKeyword": "一点点", "sourceUrl": "https://www.nckfhsm.com/products/gui-hua-qi-yun-guan-yin", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–640 mL"
+    },
+    {
+      "id": "chain_nayuki_chu_xue_yun_lao_lan_mei", "title": "初雪云酪蓝莓", "brand": "奈雪的茶", "category": "FRUIT_TEA",
+      "change": "想喝莓果配芝士奶盖时，可以看蓝莓版。",
+      "firstStep": "在奈雪的茶菜单里找「初雪云酪蓝莓」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "奈雪的茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "奈雪的茶", "sourceUrl": "https://www.nckfhsm.com/products/chu-xue-yun-lao-lan-mei", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 650 mL"
+    },
+    {
+      "id": "chain_nayuki_chu_xue_yun_lao_ba_le", "title": "初雪云酪芭乐", "brand": "奈雪的茶", "category": "FRUIT_TEA",
+      "change": "芭乐、茉莉和芝士奶盖是这杯的搭配。",
+      "firstStep": "在奈雪的茶菜单里找「初雪云酪芭乐」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "奈雪的茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "奈雪的茶", "sourceUrl": "https://www.nckfhsm.com/products/chu-xue-yun-lao-ba-le", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 650 mL"
+    },
+    {
+      "id": "chain_nayuki_chu_xue_yun_lao_ping_guo", "title": "初雪云酪苹果", "brand": "奈雪的茶", "category": "FRUIT_TEA",
+      "change": "想要苹果汁带来的酸甜，可以选这里的苹果版。",
+      "firstStep": "在奈雪的茶菜单里找「初雪云酪苹果」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "奈雪的茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "奈雪的茶", "sourceUrl": "https://www.nckfhsm.com/products/chu-xue-yun-lao-ping-guo", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 650 mL"
+    },
+    {
+      "id": "chain_nayuki_chu_xue_yun_lao_pu_tao", "title": "初雪云酪葡萄", "brand": "奈雪的茶", "category": "FRUIT_TEA",
+      "change": "喜欢葡萄茶和芝士奶盖时，可以试这杯。",
+      "firstStep": "在奈雪的茶菜单里找「初雪云酪葡萄」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "奈雪的茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "奈雪的茶", "sourceUrl": "https://www.nckfhsm.com/products/chu-xue-yun-lao-pu-tao", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 650 mL"
+    },
+    {
+      "id": "chain_leletea_xi_lan_mu_shu_sui_sui_bing_huang_xin_mu_shu", "title": "锡兰木薯碎碎冰「黄心木薯」", "brand": "乐乐茶", "category": "MILK_TEA",
+      "change": "想喝有黄心木薯配料的锡兰冰饮，可以试这款。",
+      "firstStep": "在乐乐茶菜单里找「锡兰木薯碎碎冰「黄心木薯」」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "乐乐茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 19, "maxPrice": 19, "menuPriceFen": 1900, "dietTags": ["含蛋奶"],
+      "mapKeyword": "乐乐茶", "sourceUrl": "https://www.nckfhsm.com/products/xi-lan-mu-shu-sui-sui-bing-huang-xin-mu-shu", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_leletea_jiao_tang_nuo_ban_li_shuang_chong_jiao_tang_ban_li_xiang", "title": "焦糖糯板栗「双重焦糖板栗香」", "brand": "乐乐茶", "category": "MILK_TEA",
+      "change": "用板栗、焦糖和麻薯给红茶底增加口感。",
+      "firstStep": "在乐乐茶菜单里找「焦糖糯板栗「双重焦糖板栗香」」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "乐乐茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 24, "maxPrice": 24, "menuPriceFen": 2400, "dietTags": ["含蛋奶"],
+      "mapKeyword": "乐乐茶", "sourceUrl": "https://www.nckfhsm.com/products/jiao-tang-nuo-ban-li-shuang-chong-jiao-tang-ban-li-xiang", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 470–500 mL"
+    },
+    {
+      "id": "chain_leletea_cao_mei_ma_shu_sheng_da_ye_ren_qi_hui_gui", "title": "草莓麻薯生打椰「人气回归」", "brand": "乐乐茶", "category": "FRUIT_TEA",
+      "change": "用草莓、椰乳和麻薯搭一杯。",
+      "firstStep": "在乐乐茶菜单里找「草莓麻薯生打椰「人气回归」」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "乐乐茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 24, "maxPrice": 24, "menuPriceFen": 2400, "dietTags": [],
+      "mapKeyword": "乐乐茶", "sourceUrl": "https://www.nckfhsm.com/products/cao-mei-ma-shu-sheng-da-ye-ren-qi-hui-gui", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 470–500 mL"
+    },
+    {
+      "id": "chain_leletea_sheng_nai_lao_tian_cao_mei_xue_bing_qing_ying_ma_si_ka_peng", "title": "生奶酪甜草莓雪冰「轻盈马斯卡彭」", "brand": "乐乐茶", "category": "FRUIT_TEA",
+      "change": "想喝草莓配马斯卡彭奶酪，可以选这杯雪冰。",
+      "firstStep": "在乐乐茶菜单里找「生奶酪甜草莓雪冰「轻盈马斯卡彭」」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "乐乐茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 26, "maxPrice": 26, "menuPriceFen": 2600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "乐乐茶", "sourceUrl": "https://www.nckfhsm.com/products/sheng-nai-lao-tian-cao-mei-xue-bing-qing-ying-ma-si-ka-peng", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_coco_xian_lao_chun_cha", "title": "咸酪 · 纯茶", "brand": "CoCo都可", "category": "MILK_TEA",
+      "change": "想用一层咸酪配茶底，可以看看这杯。",
+      "firstStep": "在CoCo都可菜单里找「咸酪 · 纯茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "CoCo都可", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 9, "maxPrice": 10, "menuPriceFen": 950, "dietTags": ["含蛋奶"],
+      "mapKeyword": "CoCo都可", "sourceUrl": "https://www.nckfhsm.com/products/xian-lao-chun-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500–630 mL"
+    },
+    {
+      "id": "chain_coco_xue_yu_xian_lao_qing_ke_nai_cha", "title": "雪域咸酪青稞奶茶", "brand": "CoCo都可", "category": "MILK_TEA",
+      "change": "大红袍、青稞和咸酪奶盖做成的奶茶。",
+      "firstStep": "在CoCo都可菜单里找「雪域咸酪青稞奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "CoCo都可", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "CoCo都可", "sourceUrl": "https://www.nckfhsm.com/products/xue-yu-xian-lao-qing-ke-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_coco_xue_yu_xian_lao_qing_ke_niu_ru_cha", "title": "雪域咸酪青稞牛乳茶", "brand": "CoCo都可", "category": "MILK_TEA",
+      "change": "想喝加牛乳的咸酪青稞款，可以选这一版。",
+      "firstStep": "在CoCo都可菜单里找「雪域咸酪青稞牛乳茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "CoCo都可", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 19, "maxPrice": 19, "menuPriceFen": 1900, "dietTags": ["含蛋奶"],
+      "mapKeyword": "CoCo都可", "sourceUrl": "https://www.nckfhsm.com/products/xue-yu-xian-lao-qing-ke-niu-ru-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_coco_ba_le_bing_sha_coco_dou_ke", "title": "芭乐冰沙", "brand": "CoCo都可", "category": "FRUIT_TEA",
+      "change": "用芭乐和茉莉绿茶换一种冰沙果味。",
+      "firstStep": "在CoCo都可菜单里找「芭乐冰沙」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "CoCo都可", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": [],
+      "mapKeyword": "CoCo都可", "sourceUrl": "https://www.nckfhsm.com/products/ba-le-bing-sha-coco-dou-ke", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 500 mL"
+    },
+    {
+      "id": "chain_shuyi_hei_wu_long_ma_shu", "title": "黑乌龙麻薯", "brand": "书亦烧仙草", "category": "MILK_TEA",
+      "change": "想喝牛乳乌龙茶并加米麻薯，可以选这一杯。",
+      "firstStep": "在书亦烧仙草菜单里找「黑乌龙麻薯」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "书亦烧仙草", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 13, "maxPrice": 13, "menuPriceFen": 1300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "书亦烧仙草", "sourceUrl": "https://www.nckfhsm.com/products/hei-wu-long-ma-shu", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_shuyi_yi_tong_yan_mai_nai_shao_xian_cao", "title": "一桶燕麦奶烧仙草", "brand": "书亦烧仙草", "category": "MILK_TEA",
+      "change": "适合想试仙草、珍珠、红豆多种配料的一杯。",
+      "firstStep": "在书亦烧仙草菜单里找「一桶燕麦奶烧仙草」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "书亦烧仙草", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶", "含坚果"],
+      "mapKeyword": "书亦烧仙草", "sourceUrl": "https://www.nckfhsm.com/products/yi-tong-yan-mai-nai-shao-xian-cao", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_shuyi_mo_bai", "title": "茉白", "brand": "书亦烧仙草", "category": "MILK_TEA",
+      "change": "牛乳配茉莉绿茶，可以尝一尝花香明显的口味。",
+      "firstStep": "在书亦烧仙草菜单里找「茉白」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "书亦烧仙草", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含蛋奶"],
+      "mapKeyword": "书亦烧仙草", "sourceUrl": "https://www.nckfhsm.com/products/mo-bai", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_shuyi_you_lan_shu_yi_shao_xian_cao", "title": "幽兰", "brand": "书亦烧仙草", "category": "MILK_TEA",
+      "change": "喜欢铁观音底的牛乳茶，可以试幽兰。",
+      "firstStep": "在书亦烧仙草菜单里找「幽兰」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "书亦烧仙草", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含蛋奶"],
+      "mapKeyword": "书亦烧仙草", "sourceUrl": "https://www.nckfhsm.com/products/you-lan-shu-yi-shao-xian-cao", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_shuyi_zhi_xia_shu_yi_shao_xian_cao", "title": "栀夏", "brand": "书亦烧仙草", "category": "MILK_TEA",
+      "change": "想换一杯栀子花风味的牛乳茶，可以看看栀夏。",
+      "firstStep": "在书亦烧仙草菜单里找「栀夏」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "书亦烧仙草", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含蛋奶"],
+      "mapKeyword": "书亦烧仙草", "sourceUrl": "https://www.nckfhsm.com/products/zhi-xia-shu-yi-shao-xian-cao", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_grandpa_hai_yan_ning_meng_nai", "title": "海盐柠檬奶", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "想试柠檬、海盐和芝士奶盖的搭配，可以看看这款。",
+      "firstStep": "在爷爷不泡茶菜单里找「海盐柠檬奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://www.nckfhsm.com/products/hai-yan-ning-meng-nai", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_grandpa_xing_yun_xiao_hong_shi", "title": "杏运小红柿", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "红柿、黄杏、桂花和碧螺春是这杯的搭配。",
+      "firstStep": "在爷爷不泡茶菜单里找「杏运小红柿」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://www.nckfhsm.com/products/xing-yun-xiao-hong-shi", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_grandpa_chong_ban_mei_gui", "title": "重瓣玫瑰", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "选这杯可以尝到玫瑰与茉莉绿茶的花香。",
+      "firstStep": "在爷爷不泡茶菜单里找「重瓣玫瑰」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://www.nckfhsm.com/products/chong-ban-mei-gui", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_grandpa_wu_han_mo_li", "title": "武汉茉莉", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "想喝茉莉茶底和牛乳的组合时，可以选这一杯。",
+      "firstStep": "在爷爷不泡茶菜单里找「武汉茉莉」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://www.nckfhsm.com/products/wu-han-mo-li", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_grandpa_mo_cha_bai_lan_xiao_wan_zi", "title": "抹茶白兰小丸子", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "想尝一点抹茶味和小丸子的口感，可以看看它。",
+      "firstStep": "在爷爷不泡茶菜单里找「抹茶白兰小丸子」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://www.nckfhsm.com/products/mo-cha-bai-lan-xiao-wan-zi", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_lemonright_xin_xiang_shi_cheng_ning_meng_cha", "title": "心想事橙柠檬茶", "brand": "柠檬向右", "category": "FRUIT_TEA",
+      "change": "柠檬、橙子和苹果风味搭在一杯。",
+      "firstStep": "在柠檬向右菜单里找「心想事橙柠檬茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "柠檬向右", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": [],
+      "mapKeyword": "柠檬向右", "sourceUrl": "https://www.nckfhsm.com/products/xin-xiang-shi-cheng-ning-meng-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_lemonright_zhi_li_hong_pu_tao_nai_cha", "title": "智利红葡萄奶茶", "brand": "柠檬向右", "category": "MILK_TEA",
+      "change": "想尝红葡萄和奶香的搭配，可以选这杯。",
+      "firstStep": "在柠檬向右菜单里找「智利红葡萄奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "柠檬向右", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": ["含蛋奶"],
+      "mapKeyword": "柠檬向右", "sourceUrl": "https://www.nckfhsm.com/products/zhi-li-hong-pu-tao-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_lemonright_xin_xiang_shi_cheng_qing_ru_cha", "title": "心想事橙轻乳茶", "brand": "柠檬向右", "category": "MILK_TEA",
+      "change": "想在橙子果味中加一点牛乳时，可以试轻乳茶款。",
+      "firstStep": "在柠檬向右菜单里找「心想事橙轻乳茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "柠檬向右", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 14, "maxPrice": 14, "menuPriceFen": 1400, "dietTags": ["含蛋奶"],
+      "mapKeyword": "柠檬向右", "sourceUrl": "https://www.nckfhsm.com/products/xin-xiang-shi-cheng-qing-ru-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_lemonright_hei_yao_qi_shi_bo_bo_nai_cha", "title": "黑曜骑士啵啵奶茶", "brand": "柠檬向右", "category": "MILK_TEA",
+      "change": "想喝黑糖珍珠和牛乳的搭配时，可以选它。",
+      "firstStep": "在柠檬向右菜单里找「黑曜骑士啵啵奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "柠檬向右", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": ["含蛋奶"],
+      "mapKeyword": "柠檬向右", "sourceUrl": "https://www.nckfhsm.com/products/hei-yao-qi-shi-bo-bo-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_koi_shui_jing_fen_jiao_cao_mei_nai_lv", "title": "水晶粉角草莓奶绿", "brand": "KOI", "category": "MILK_TEA",
+      "change": "草莓、茉莉奶绿和水晶粉角搭配。",
+      "firstStep": "在KOI菜单里找「水晶粉角草莓奶绿」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "KOI", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 23, "maxPrice": 23, "menuPriceFen": 2300, "dietTags": ["含蛋奶"],
+      "mapKeyword": "KOI", "sourceUrl": "https://www.nckfhsm.com/products/shui-jing-fen-jiao-cao-mei-nai-lv", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–600 mL"
+    },
+    {
+      "id": "chain_koi_gui_mi_ru_lao_jin_wu_long_nai_cha", "title": "桂蜜乳酪金乌龙奶茶", "brand": "KOI", "category": "MILK_TEA",
+      "change": "桂花蜂蜜配金乌龙和乳酪，可以尝一尝。",
+      "firstStep": "在KOI菜单里找「桂蜜乳酪金乌龙奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "KOI", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 25, "maxPrice": 25, "menuPriceFen": 2500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "KOI", "sourceUrl": "https://www.nckfhsm.com/products/gui-mi-ru-lao-jin-wu-long-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–600 mL"
+    },
+    {
+      "id": "chain_koi_gui_mi_ru_lao_tan_wu_long_nai_cha", "title": "桂蜜乳酪碳乌龙奶茶", "brand": "KOI", "category": "MILK_TEA",
+      "change": "想用碳乌龙换掉金乌龙时，可以对比这个规格。",
+      "firstStep": "在KOI菜单里找「桂蜜乳酪碳乌龙奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "KOI", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 31, "maxPrice": 31, "menuPriceFen": 3100, "dietTags": ["含蛋奶"],
+      "mapKeyword": "KOI", "sourceUrl": "https://www.nckfhsm.com/products/gui-mi-ru-lao-tan-wu-long-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–600 mL"
+    },
+    {
+      "id": "chain_koi_fen_jiao_gui_mi_tan_wu_long_nai_cha", "title": "粉角桂蜜碳乌龙奶茶", "brand": "KOI", "category": "MILK_TEA",
+      "change": "想用粉角配桂蜜和碳乌龙，可以看看这杯。",
+      "firstStep": "在KOI菜单里找「粉角桂蜜碳乌龙奶茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "KOI", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 28, "maxPrice": 28, "menuPriceFen": 2800, "dietTags": ["含蛋奶"],
+      "mapKeyword": "KOI", "sourceUrl": "https://www.nckfhsm.com/products/fen-jiao-gui-mi-tan-wu-long-nai-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–600 mL"
+    },
+    {
+      "id": "chain_koi_san_chong_cao_mei_qing_guan_yin", "title": "三重草莓青观音", "brand": "KOI", "category": "FRUIT_TEA",
+      "change": "想喝草莓口味又不点奶茶时，可以看青观音款。",
+      "firstStep": "在KOI菜单里找「三重草莓青观音」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "KOI", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 24, "maxPrice": 24, "menuPriceFen": 2400, "dietTags": [],
+      "mapKeyword": "KOI", "sourceUrl": "https://www.nckfhsm.com/products/san-chong-cao-mei-qing-guan-yin", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 480–600 mL"
+    },
+    {
+      "id": "chain_sevenfen_bao_zhi_da_ju_7_fen_tian", "title": "爆汁大橘", "brand": "7分甜", "category": "FRUIT_TEA",
+      "change": "用橙子、香柚和绿茶搭一杯。",
+      "firstStep": "在7分甜菜单里找「爆汁大橘」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "7分甜", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": [],
+      "mapKeyword": "7分甜", "sourceUrl": "https://www.nckfhsm.com/products/bao-zhi-da-ju-7-fen-tian", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_sevenfen_xiang_cao_nai_you_ju_zi", "title": "香草奶油橘子", "brand": "7分甜", "category": "FRUIT_TEA",
+      "change": "喜欢柑橘加奶油和香草籽的口味时，可以看这款。",
+      "firstStep": "在7分甜菜单里找「香草奶油橘子」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "7分甜", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": ["含蛋奶"],
+      "mapKeyword": "7分甜", "sourceUrl": "https://www.nckfhsm.com/products/xiang-cao-nai-you-ju-zi", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_sevenfen_duo_mei_you_you_nai_fu", "title": "多莓柚柚奶芙", "brand": "7分甜", "category": "FRUIT_TEA",
+      "change": "想喝草莓、蓝莓和柚子搭配的饮品，可以选它。",
+      "firstStep": "在7分甜菜单里找「多莓柚柚奶芙」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "7分甜", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": ["含蛋奶"],
+      "mapKeyword": "7分甜", "sourceUrl": "https://www.nckfhsm.com/products/duo-mei-you-you-nai-fu", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 490 mL"
+    },
+    {
+      "id": "chain_sevenfen_ning_lao_ning_meng_bing_nai", "title": "柠酪·柠檬冰奶", "brand": "7分甜", "category": "FRUIT_TEA",
+      "change": "用香水柠檬和冰牛乳换一种柠檬饮口感。",
+      "firstStep": "在7分甜菜单里找「柠酪·柠檬冰奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "7分甜", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "7分甜", "sourceUrl": "https://www.nckfhsm.com/products/ning-lao-ning-meng-bing-nai", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 414–490 mL"
+    },
+    {
+      "id": "chain_sevenfen_duo_mei_xiang_cao_zi", "title": "多莓香草籽", "brand": "7分甜", "category": "MILK_TEA",
+      "change": "想尝草莓、香草籽和牛乳时，可以选这款。",
+      "firstStep": "在7分甜菜单里找「多莓香草籽」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "7分甜", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "7分甜", "sourceUrl": "https://www.nckfhsm.com/products/duo-mei-xiang-cao-zi", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 参考容量 414–490 mL"
+    },
+    {
+      "id": "chain_yihetang_pu_tao_xiao_wan_zi_yi_he_tang", "title": "葡萄小丸子", "brand": "益禾堂", "category": "FRUIT_TEA",
+      "change": "葡萄风味和小丸子是一杯里两种口感。",
+      "firstStep": "在益禾堂菜单里找「葡萄小丸子」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "益禾堂", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 9, "maxPrice": 9, "menuPriceFen": 900, "dietTags": [],
+      "mapKeyword": "益禾堂", "sourceUrl": "https://www.nckfhsm.com/products/pu-tao-xiao-wan-zi-yi-he-tang", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_yihetang_tai_nai_yang_zhi_gan_lu", "title": "泰奶杨枝甘露", "brand": "益禾堂", "category": "FRUIT_TEA",
+      "change": "想把芒果、西米与泰式红茶搭配起来，可以看看这款。",
+      "firstStep": "在益禾堂菜单里找「泰奶杨枝甘露」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "益禾堂", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 13, "maxPrice": 13, "menuPriceFen": 1300, "dietTags": [],
+      "mapKeyword": "益禾堂", "sourceUrl": "https://www.nckfhsm.com/products/tai-nai-yang-zhi-gan-lu", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_yihetang_mo_xiang_xian_mi_ru", "title": "茉香鲜米乳", "brand": "益禾堂", "category": "MILK_TEA",
+      "change": "牛乳、茉莉茶底和米麻薯的搭配。",
+      "firstStep": "在益禾堂菜单里找「茉香鲜米乳」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "益禾堂", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 10, "maxPrice": 10, "menuPriceFen": 1000, "dietTags": ["含蛋奶"],
+      "mapKeyword": "益禾堂", "sourceUrl": "https://www.nckfhsm.com/products/mo-xiang-xian-mi-ru", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_yihetang_cui_feng_mo_li_ba_wang_tong", "title": "翠峰茉莉霸王桶", "brand": "益禾堂", "category": "PURE_TEA",
+      "change": "想选大杯的茉莉绿茶，可以看看桶装。",
+      "firstStep": "在益禾堂菜单里找「翠峰茉莉霸王桶」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "益禾堂", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 8, "maxPrice": 8, "menuPriceFen": 800, "dietTags": [],
+      "mapKeyword": "益禾堂", "sourceUrl": "https://www.nckfhsm.com/products/cui-feng-mo-li-ba-wang-tong", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_yihetang_ri_zhao_hong_cha_ba_wang_tong", "title": "日照红茶霸王桶", "brand": "益禾堂", "category": "PURE_TEA",
+      "change": "想把桶装绿茶换成红茶，可以对比这一杯。",
+      "firstStep": "在益禾堂菜单里找「日照红茶霸王桶」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "益禾堂", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 8, "maxPrice": 8, "menuPriceFen": 800, "dietTags": [],
+      "mapKeyword": "益禾堂", "sourceUrl": "https://www.nckfhsm.com/products/ri-zhao-hong-cha-ba-wang-tong", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店 · 容量未列"
+    },
+    {
+      "id": "chain_mcd_filet_o_fish", "title": "麦香鱼", "brand": "麦当劳", "category": "MEAL",
+      "change": "想把牛肉或鸡肉换成鱼肉，可以看这款。",
+      "firstStep": "在麦当劳菜单里找「麦香鱼」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "麦当劳", "novelty": "SAFE", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-12-01", "menuLabel": "麦当劳中国官方汉堡单品页 · 门店现价待查"
+    },
+    {
+      "id": "chain_mcd_grilled_chicken_burger", "title": "板烧鸡腿堡", "brand": "麦当劳", "category": "MEAL",
+      "change": "想换成板烧鸡腿肉，可以看看这份单品。",
+      "firstStep": "在麦当劳菜单里找「板烧鸡腿堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-12-01", "menuLabel": "麦当劳中国官方汉堡单品页 · 门店现价待查"
+    },
+    {
+      "id": "chain_mcd_mcchicken", "title": "麦香鸡", "brand": "麦当劳", "category": "MEAL",
+      "change": "想吃炸鸡肉汉堡时，可以选麦香鸡。",
+      "firstStep": "在麦当劳菜单里找「麦香鸡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-12-01", "menuLabel": "麦当劳中国官方汉堡单品页 · 门店现价待查"
+    },
+    {
+      "id": "chain_mcd_double_beef_and_sausage", "title": "不素之霸双层牛堡", "brand": "麦当劳", "category": "MEAL",
+      "change": "想选双层牛肉堡时，可以看这份单品。",
+      "firstStep": "在麦当劳菜单里找「不素之霸双层牛堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-12-01", "menuLabel": "麦当劳中国官方汉堡单品页 · 门店现价待查"
+    },
+    {
+      "id": "chain_mcd_single_cheeseburger", "title": "吉士汉堡包", "brand": "麦当劳", "category": "MEAL",
+      "change": "想点单层牛肉和芝士时，可以看看这款。",
+      "firstStep": "在麦当劳菜单里找「吉士汉堡包」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/product/mcdonalds/hamburgers", "verifiedOn": "2026-12-01", "menuLabel": "麦当劳中国官方汉堡单品页 · 门店现价待查"
+    },
+    {
+      "id": "chain_mcd_mcspicy_wings", "title": "麦辣鸡翅", "brand": "麦当劳", "category": "MEAL",
+      "change": "想给主餐加带辣味的鸡翅，可以看这道。",
+      "firstStep": "在麦当劳菜单里找「麦辣鸡翅」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣", "含麸质"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/know_your_icon/McSpicy-Wings-Star-Product", "verifiedOn": "2026-12-01", "menuLabel": "麦当劳中国官方单品介绍 · 份量及门店现价待查"
+    },
+    {
+      "id": "chain_mcd_dipping_chicken_strips", "title": "蘸蘸脆鸡柳", "brand": "麦当劳", "category": "MEAL",
+      "change": "想加一份适合蘸酱的鸡肉小食时，可以看这道。",
+      "firstStep": "在麦当劳菜单里找「蘸蘸脆鸡柳」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/news/20261130-Dipping/", "verifiedOn": "2026-12-01", "menuLabel": "2026-11-30 麦当劳中国新品发布 · 份量及门店现价待查"
+    },
+    {
+      "id": "chain_mcd_spicy_chicken_strips", "title": "麦辣脆鸡柳", "brand": "麦当劳", "category": "MEAL",
+      "change": "想给鸡肉小食加一点辣味时，可以看麦辣款。",
+      "firstStep": "在麦当劳菜单里找「麦辣脆鸡柳」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "麦当劳", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质", "辣"],
+      "mapKeyword": "麦当劳", "sourceUrl": "https://www.mcdonalds.com.cn/news/20261130-Dipping/", "verifiedOn": "2026-12-01", "menuLabel": "2026-11-30 麦当劳中国新品发布 · 份量及门店现价待查"
+    },
+    {
+      "id": "chain_weijia_eight_treasure_porridge", "title": "八宝粥", "brand": "魏家凉皮", "category": "MEAL",
+      "change": "想配一碗杂粮粥时，可以点八宝粥。",
+      "firstStep": "在魏家凉皮菜单里找「八宝粥」，核对门店供应和规格后再点单。",
+      "primaryTag": "清淡", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.weijia1999.com/html/brand/264.html", "verifiedOn": "2026-12-01", "menuLabel": "魏家餐饮官方魏家凉皮菜单 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_weijia_preserved_egg_pork_congee", "title": "皮蛋瘦肉粥", "brand": "魏家凉皮", "category": "MEAL",
+      "change": "想吃咸口粥，可以点皮蛋配瘦肉。",
+      "firstStep": "在魏家凉皮菜单里找「皮蛋瘦肉粥」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含蛋奶"],
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.weijia1999.com/html/brand/264.html", "verifiedOn": "2026-12-01", "menuLabel": "魏家餐饮官方魏家凉皮菜单 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_weijia_roujiamo", "title": "肉夹馍", "brand": "魏家凉皮", "category": "MEAL",
+      "change": "想用一份馍夹肉替代米饭主食时，可以看看它。",
+      "firstStep": "在魏家凉皮菜单里找「肉夹馍」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.weijia1999.com/html/brand/264.html", "verifiedOn": "2026-12-01", "menuLabel": "魏家餐饮官方魏家凉皮菜单 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_weijia_pumpkin_porridge", "title": "南瓜粥", "brand": "魏家凉皮", "category": "MEAL",
+      "change": "想给凉皮或肉夹馍搭配热粥时，可以选南瓜口味。",
+      "firstStep": "在魏家凉皮菜单里找「南瓜粥」，核对门店供应和规格后再点单。",
+      "primaryTag": "清淡", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.weijia1999.com/html/brand/264.html", "verifiedOn": "2026-12-01", "menuLabel": "魏家餐饮官方魏家凉皮菜单 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_laoxiangji_farmhouse_pork_stir_fry", "title": "农家小炒肉", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想加一份小炒肉配饭时，可以看看这道菜。",
+      "firstStep": "在老乡鸡菜单里找「农家小炒肉」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://www.bjnews.com.cn/detail/1781071451129000.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-06-10 新京报报道老乡鸡门店现做菜品 · 单份现价待查"
+    },
+    {
+      "id": "chain_laoxiangji_preserved_mustard_pork", "title": "梅菜扣肉", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想把下饭菜换成梅干菜和扣肉时，可以试这道。",
+      "firstStep": "在老乡鸡菜单里找「梅菜扣肉」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://www.bjnews.com.cn/detail/1781071451129000.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-06-10 新京报报道老乡鸡门店现做菜品 · 单份现价待查"
+    },
+    {
+      "id": "chain_dicos_cheesy_angus_beef_burger", "title": "芝士安格斯现煎厚牛堡", "brand": "德克士", "category": "MEAL",
+      "change": "想吃煎牛肉加双重芝士的汉堡，可以选安格斯这款。",
+      "firstStep": "在德克士菜单里找「芝士安格斯现煎厚牛堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含蛋奶", "含麸质"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5370892411733490.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-11-30 品牌官方新品发布 · 单堡售价待查"
+    },
+    {
+      "id": "chain_dicos_spicy_cheese_chicken_rice_burger", "title": "辣芝士煎鸡黄金米汉堡", "brand": "德克士", "category": "MEAL",
+      "change": "想把汉堡胚换成米饼，可以试辣芝士配煎鸡腿。",
+      "firstStep": "在德克士菜单里找「辣芝士煎鸡黄金米汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含蛋奶", "辣"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5357121672581957.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-10 品牌官方发布 · 单份售价及门店供应待查"
+    },
+    {
+      "id": "chain_dominos_salted_egg_chicken_pizza", "title": "金沙咸蛋黄嫩鸡比萨", "brand": "达美乐", "category": "MEAL",
+      "change": "想吃带一点咸蛋黄风味的鸡肉比萨，可以看这款。",
+      "firstStep": "在达美乐菜单里找「金沙咸蛋黄嫩鸡比萨」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含蛋奶", "含麸质"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://app.xinhuanet.com/news/article.html?articleId=20260720302daa5d4e194e9db563b0098aeec14f", "verifiedOn": "2026-12-01", "menuLabel": "2026-07 哈尔滨哈西万达开店菜单 · 规格及单份现价待查"
+    },
+    {
+      "id": "chain_dominos_wagyu_mushroom_pizza", "title": "和牛芝香菌菇比萨", "brand": "达美乐", "category": "MEAL",
+      "change": "想换成牛肉、芝士和菌菇搭配，可以选它。",
+      "firstStep": "在达美乐菜单里找「和牛芝香菌菇比萨」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://app.xinhuanet.com/news/article.html?articleId=20260720302daa5d4e194e9db563b0098aeec14f", "verifiedOn": "2026-12-01", "menuLabel": "2026-07 哈尔滨哈西万达开店菜单 · 规格及单份现价待查"
+    },
+    {
+      "id": "chain_dominos_porcini_bacon_pasta", "title": "法式牛肝菌白汁培根意面", "brand": "达美乐", "category": "MEAL",
+      "change": "想吃白汁意面时，可以试培根和牛肝菌的组合。",
+      "firstStep": "在达美乐菜单里找「法式牛肝菌白汁培根意面」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://app.xinhuanet.com/news/article.html?articleId=5579d5a135d519a8eb78c4b25d6aac4e", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 达美乐中国主食菜单发布 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_dominos_italian_bolognese_pasta", "title": "意大利风情肉酱面", "brand": "达美乐", "category": "MEAL",
+      "change": "想把比萨换成肉酱意面时，可以试这款。",
+      "firstStep": "在达美乐菜单里找「意大利风情肉酱面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://app.xinhuanet.com/news/article.html?articleId=5579d5a135d519a8eb78c4b25d6aac4e", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 达美乐中国主食菜单发布 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_dominos_curry_brisket_baked_rice", "title": "咖喱牛腩焗饭", "brand": "达美乐", "category": "MEAL",
+      "change": "喜欢咖喱牛腩拌米饭时，可以看这份焗饭。",
+      "firstStep": "在达美乐菜单里找「咖喱牛腩焗饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://app.xinhuanet.com/news/article.html?articleId=5579d5a135d519a8eb78c4b25d6aac4e", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 达美乐中国主食菜单发布 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_dominos_teriyaki_chicken_egg_rice", "title": "日式照烧鸡腿肉蛋炒饭", "brand": "达美乐", "category": "MEAL",
+      "change": "想吃鸡腿肉、鸡蛋和照烧风味的饭时，可以选它。",
+      "firstStep": "在达美乐菜单里找「日式照烧鸡腿肉蛋炒饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含蛋奶"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://app.xinhuanet.com/news/article.html?articleId=5579d5a135d519a8eb78c4b25d6aac4e", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 达美乐中国主食菜单发布 · 单份门店现价待查"
+    },
+    {
+      "id": "chain_lanzhou_sliced_beef_knife_noodles", "title": "干切牛肉刀削面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "想换掉细拉面，可以试厚一些的刀削面搭配牛肉片。",
+      "firstStep": "在兰州拉面菜单里找「干切牛肉刀削面」，核对门店供应和规格后再点单。",
+      "primaryTag": "刀削面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 10, "maxPrice": 10, "menuPriceFen": 1000, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_pickled_beef_knife_noodles", "title": "酸菜牛肉刀削面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "用酸菜的咸酸味搭配牛肉刀削面。",
+      "firstStep": "在兰州拉面菜单里找「酸菜牛肉刀削面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸香", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_braised_beef_knife_noodles", "title": "红烧牛肉刀削面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "想吃酱香重一点的汤面，可以选红烧牛肉刀削。",
+      "firstStep": "在兰州拉面菜单里找「红烧牛肉刀削面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 13, "maxPrice": 13, "menuPriceFen": 1300, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_beef_fried_knife_noodles", "title": "牛肉炒刀削面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "想吃干炒面，可以选牛肉和刀削面一起炒。",
+      "firstStep": "在兰州拉面菜单里找「牛肉炒刀削面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒刀削面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_egg_fried_knife_noodles", "title": "鸡蛋炒刀削面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "用炒鸡蛋搭配厚面条，想换掉牛肉浇头时可以看这款。",
+      "firstStep": "在兰州拉面菜单里找「鸡蛋炒刀削面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒刀削面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 10, "maxPrice": 10, "menuPriceFen": 1000, "dietTags": ["含蛋奶", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_chicken_fried_knife_noodles", "title": "鸡肉炒刀削面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "想要一份干炒刀削时，可以把牛肉换成鸡肉。",
+      "firstStep": "在兰州拉面菜单里找「鸡肉炒刀削面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒刀削面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 10, "maxPrice": 10, "menuPriceFen": 1000, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_egg_knife_noodles", "title": "鸡蛋刀削面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "想吃带鸡蛋的刀削面时，可以先确认浇头和汤底。",
+      "firstStep": "在兰州拉面菜单里找「鸡蛋刀削面」，核对门店供应和规格后再点单。",
+      "primaryTag": "刀削面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 8, "maxPrice": 8, "menuPriceFen": 800, "dietTags": ["含蛋奶", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_beef_fried_pulled_noodles", "title": "牛肉炒拉面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "用牛肉干炒拉面换掉清汤牛肉面。",
+      "firstStep": "在兰州拉面菜单里找「牛肉炒拉面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_egg_fried_pulled_noodles", "title": "鸡蛋炒拉面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "想尝鸡蛋和拉面的组合，可以换成干炒。",
+      "firstStep": "在兰州拉面菜单里找「鸡蛋炒拉面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含蛋奶", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_chicken_fried_pulled_noodles", "title": "鸡肉炒拉面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "想换一种干炒面，可以试试鸡肉口味的炒拉面。",
+      "firstStep": "在兰州拉面菜单里找「鸡肉炒拉面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒面", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_tomato_egg_fried_noodles", "title": "西红柿鸡蛋炒面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "用番茄和鸡蛋给炒面加一点酸甜。",
+      "firstStep": "在兰州拉面菜单里找「西红柿鸡蛋炒面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸香", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含蛋奶", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_lanzhou_braised_beef_fried_noodles", "title": "红烧牛肉炒面", "brand": "兰州拉面", "category": "MEAL",
+      "change": "既想吃干炒面又喜欢红烧牛肉，可以选这款。",
+      "firstStep": "在兰州拉面菜单里找「红烧牛肉炒面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "兰州拉面", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 13, "maxPrice": 13, "menuPriceFen": 1300, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "兰州拉面", "sourceUrl": "https://hgc.njmu.edu.cn/_t1705/2024/0628/c2448a266829/page.htm", "verifiedOn": "2026-12-01", "menuLabel": "2024-07 南京医科大学江宁校区民族餐厅 · 同类窗口历史单份样本；街边门店售价待查",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_shaxian_fried_noodles", "title": "炒面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃干炒的面条，可以先确认这家门店的配菜。",
+      "firstStep": "在沙县小吃菜单里找「炒面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒面", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_egg_fried_rice", "title": "蛋炒饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃简简单单的一碗饭，可以点鸡蛋炒饭。",
+      "firstStep": "在沙县小吃菜单里找「蛋炒饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_fried_rice_noodles", "title": "炒细米粉", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想把面条换成细米粉，可以看看门店的炒粉。",
+      "firstStep": "在沙县小吃菜单里找「炒细米粉」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒粉", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_fried_flat_rice_noodles", "title": "炒河粉", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想换宽一些的米粉，可以点炒河粉。",
+      "firstStep": "在沙县小吃菜单里找「炒河粉」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒粉", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_egg_fried_noodles", "title": "蛋炒面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "保留炒面的吃法，加鸡蛋换一种口感。",
+      "firstStep": "在沙县小吃菜单里找「蛋炒面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒面", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_sausage_fried_rice", "title": "香肠炒饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想要带点香肠咸香的炒饭，可以选这道。",
+      "firstStep": "在沙县小吃菜单里找「香肠炒饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_beef_fried_rice", "title": "牛肉炒饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想让炒饭里多一份牛肉，先确认门店有供应。",
+      "firstStep": "在沙县小吃菜单里找「牛肉炒饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_beef_fried_noodles", "title": "牛肉炒面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃牛肉配干炒面，可以看看这一道。",
+      "firstStep": "在沙县小吃菜单里找「牛肉炒面」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒面", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_braised_pork_rice", "title": "卤肉饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想用卤肉和卤汁拌米饭，可以看看店里的配菜。",
+      "firstStep": "在沙县小吃菜单里找「卤肉饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "卤味盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_pork_cutlet_rice", "title": "大排饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃一块大排配饭，可以看看这家的大小和配菜。",
+      "firstStep": "在沙县小吃菜单里找「大排饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_duck_leg_rice", "title": "鸭腿饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想把鸡腿换成鸭腿时，可以看一下店里的鸭腿饭。",
+      "firstStep": "在沙县小吃菜单里找「鸭腿饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "卤味盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://m.gzxdfpr.com/csxw/2755.html", "verifiedOn": "2026-12-01", "menuLabel": "2022-04 赣州烹饪学校公开菜名示例 · 分店供应及现价待查"
+    },
+    {
+      "id": "chain_shaxian_chicken_leg_rice", "title": "鸡腿饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃鸡腿配米饭时，可以先看看所选门店附哪些配菜。",
+      "firstStep": "在沙县小吃菜单里找「鸡腿饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "鸡腿盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://www.zspx8.com/pro/234.html", "verifiedOn": "2026-12-01", "menuLabel": "沙县小吃加盟方产品页 · 鸡腿饭单份 · 门店现价待查"
+    },
+    {
+      "id": "chain_shaxian_low_fat_chicken_leg_rice", "title": "低脂鸡腿饭（沙小龙门店样本）", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想点鸡腿配饭时，这一份是沙小龙示例门店的线上品项。",
+      "firstStep": "在沙县小吃菜单里找「低脂鸡腿饭（沙小龙门店样本）」，核对门店供应和规格后再点单。",
+      "primaryTag": "鸡腿盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 8, "maxPrice": 9, "menuPriceFen": 808, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-sha-xian-xiao-chi-jing-dong-wai-mai-sha-xian-xiao-chi-zhi-v1", "verifiedOn": "2026-12-01", "menuLabel": "2026-10 杭州沙小龙·沙县浙大森林店 · 京东外卖历史常规单份价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_kfc_orleans_chicken_burger", "title": "新奥尔良烤鸡腿堡", "brand": "肯德基", "category": "MEAL",
+      "change": "想换烤鸡腿肉，可以看新奥尔良风味的汉堡。",
+      "firstStep": "在肯德基菜单里找「新奥尔良烤鸡腿堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 21, "maxPrice": 21, "menuPriceFen": 2100, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_crispy_chicken_burger", "title": "劲脆鸡腿堡", "brand": "肯德基", "category": "MEAL",
+      "change": "想吃脆皮炸鸡腿堡时，可以看看劲脆口味。",
+      "firstStep": "在肯德基菜单里找「劲脆鸡腿堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 20, "maxPrice": 21, "menuPriceFen": 2050, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_double_tender_beef_burger", "title": "汁汁双层嫩牛堡美式", "brand": "肯德基", "category": "MEAL",
+      "change": "想用双层牛肉换掉鸡腿堡，可以比较这份单品价。",
+      "firstStep": "在肯德基菜单里找「汁汁双层嫩牛堡美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 21, "maxPrice": 22, "menuPriceFen": 2150, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_golden_nuggets_five", "title": "黄金鸡块（5块）", "brand": "肯德基", "category": "MEAL",
+      "change": "想给主餐加几块鸡块，可以选这一份五块装。",
+      "firstStep": "在肯德基菜单里找「黄金鸡块（5块）」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 13, "maxPrice": 14, "menuPriceFen": 1350, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_hot_wings_two", "title": "香辣鸡翅（2块）", "brand": "肯德基", "category": "MEAL",
+      "change": "想吃带辣味的炸翅，可以选这份两块装。",
+      "firstStep": "在肯德基菜单里找「香辣鸡翅（2块）」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 13, "maxPrice": 14, "menuPriceFen": 1350, "dietTags": ["辣", "含肉", "含麸质"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_orleans_wings", "title": "新奥尔良烤翅", "brand": "肯德基", "category": "MEAL",
+      "change": "不想吃裹粉炸翅时，可以看看烤翅。",
+      "firstStep": "在肯德基菜单里找「新奥尔良烤翅」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 14, "maxPrice": 14, "menuPriceFen": 1400, "dietTags": ["含肉"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_popcorn_chicken", "title": "劲爆鸡米花", "brand": "肯德基", "category": "MEAL",
+      "change": "想加一份方便分着吃的小食，可以试鸡米花。",
+      "firstStep": "在肯德基菜单里找「劲爆鸡米花」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_red_bean_pie", "title": "红豆派", "brand": "肯德基", "category": "MEAL",
+      "change": "想给正餐加一份豆沙甜点，可以选红豆派。",
+      "firstStep": "在肯德基菜单里找「红豆派」，核对门店供应和规格后再点单。",
+      "primaryTag": "甜香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 7, "maxPrice": 7, "menuPriceFen": 700, "dietTags": ["含麸质"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_lemon_black_tea", "title": "柠檬红茶", "brand": "肯德基", "category": "FRUIT_TEA",
+      "change": "想用柠檬酸香解腻，可以选红茶底的这杯。",
+      "firstStep": "在肯德基菜单里找「柠檬红茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含咖啡因"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_kfc_brown_sugar_boba_milk_tea", "title": "黑糖珍珠轻乳茶（冷热可选）", "brand": "肯德基", "category": "MILK_TEA",
+      "change": "想喝有珍珠的茶饮，可以先挑冷饮或热饮。",
+      "firstStep": "在肯德基菜单里找「黑糖珍珠轻乳茶（冷热可选）」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "肯德基", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "肯德基", "sourceUrl": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1391?lang=zh-hans", "verifiedOn": "2026-12-01", "menuLabel": "上海浦东郭守敬路498号门店 · 肯德基 App 自取标价快照",
+      "priceHistorical": false
+    },
+    {
+      "id": "chain_pizzahut_curry_seafood_regular", "title": "主厨葡式咖喱海鲜比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想把咖喱鸡肉换成海鲜口味，可以试这一款。",
+      "firstStep": "在必胜客菜单里找「主厨葡式咖喱海鲜比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "必胜客", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 69, "maxPrice": 69, "menuPriceFen": 6900, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_cream_spinach_chicken_regular", "title": "奶油菠菜鸡肉比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想用奶油和菠菜配鸡肉，可以看看这款。",
+      "firstStep": "在必胜客菜单里找「奶油菠菜鸡肉比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 59, "maxPrice": 59, "menuPriceFen": 5900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_cream_spinach_beef_regular", "title": "奶油菠菜菲力牛肉比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想把奶油菠菜比萨上的鸡肉换成牛肉，可以点菲力款。",
+      "firstStep": "在必胜客菜单里找「奶油菠菜菲力牛肉比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 69, "maxPrice": 69, "menuPriceFen": 6900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_roasted_beef_regular", "title": "炙烤牛肉比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想吃以炙烤牛肉为主的普装比萨，可以选这一款。",
+      "firstStep": "在必胜客菜单里找「炙烤牛肉比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 69, "maxPrice": 69, "menuPriceFen": 6900, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_spicy_seafood_regular", "title": "鲜香麻辣海鲜比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想给海鲜比萨换个麻辣味时，可以选这款。",
+      "firstStep": "在必胜客菜单里找「鲜香麻辣海鲜比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 69, "maxPrice": 69, "menuPriceFen": 6900, "dietTags": ["含肉", "含麸质", "辣"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_tastien_tata_nuggets", "title": "塔塔鸡块", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想加些方便分享的炸鸡块，可以看看这一份。",
+      "firstStep": "在塔斯汀菜单里找「塔塔鸡块」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 8, "maxPrice": 8, "menuPriceFen": 800, "dietTags": ["含肉"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_salty_popcorn_chicken", "title": "盐酥鸡米花", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想点方便分着吃的鸡肉小食，可以选鸡米花。",
+      "firstStep": "在塔斯汀菜单里找「盐酥鸡米花」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 9, "maxPrice": 9, "menuPriceFen": 900, "dietTags": ["含肉"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_orleans_roasted_wings", "title": "奥尔良烤翅", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想给主餐加鸡翅时，可以看看奥尔良口味。",
+      "firstStep": "在塔斯汀菜单里找「奥尔良烤翅」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含肉"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_grilled_pineapple_burger", "title": "板烧凤梨中国汉堡", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想试凤梨的酸甜搭配堡胚，可以看看这款。",
+      "firstStep": "在塔斯汀菜单里找「板烧凤梨中国汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": ["含麸质"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_marinated_beef_200g", "title": "捞派滑牛肉（200克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想多加一点滑牛肉，可以和同伴分着涮这份。",
+      "firstStep": "在海底捞菜单里找「捞派滑牛肉（200克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜香", "theme": "海底捞", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 74, "maxPrice": 74, "menuPriceFen": 7400, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_fresh_hanging_tender_100g", "title": "鲜切吊龙（100克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想尝更薄的鲜切牛肉时，可以看看吊龙规格。",
+      "firstStep": "在海底捞菜单里找「鲜切吊龙（100克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "海底捞", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 42, "maxPrice": 42, "menuPriceFen": 4200, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_crispy_omasum_100g", "title": "脆脆千层毛肚（100克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想换成千层毛肚时，可以选一小份试口感。",
+      "firstStep": "在海底捞菜单里找「脆脆千层毛肚（100克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "脆爽", "theme": "海底捞", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 44, "maxPrice": 44, "menuPriceFen": 4400, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_dicos_night_spicy_chicken_bites", "title": "夜肆热辣馋嘴鸡贝贝", "brand": "德克士", "category": "MEAL",
+      "change": "想给夜宵配一份香辣鸡肉小食时，可以看看这款。",
+      "firstStep": "在德克士菜单里找「夜肆热辣馋嘴鸡贝贝」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/media/2245171881", "verifiedOn": "2026-12-01", "menuLabel": "2026-11-30 品牌官方夜肆新品发布 · 夜间供应，单份售价待查"
+    },
+    {
+      "id": "chain_dicos_night_cumin_chicken_skewers", "title": "夜肆孜然爆汁鸡肉串", "brand": "德克士", "category": "MEAL",
+      "change": "想换成孜然口味的鸡肉小食，可以看每份三串的新品。",
+      "firstStep": "在德克士菜单里找「夜肆孜然爆汁鸡肉串」，核对门店供应和规格后再点单。",
+      "primaryTag": "孜然", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/media/2245171881", "verifiedOn": "2026-12-01", "menuLabel": "2026-11-30 品牌官方夜肆新品发布 · 夜间供应，单份售价待查"
     }
   ]
 }

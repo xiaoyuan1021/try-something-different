@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.Build
+import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
@@ -79,7 +80,15 @@ private val bubbleBrushes = bubbleColors.map { tint ->
 private val fieldBrush = Brush.verticalGradient(listOf(Color(0xFF192638), Color(0xFF285051)))
 
 @Composable
-internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit) {
+internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit, onStarLetters: () -> Unit) {
+    Panel(color = Lilac) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SectionTitle("星河来信")
+            MutedText("翻开两张相同的星座卡，让夜空亮起一封信。")
+            Primary("去看星星", onStarLetters, glyph = Glyph.Spark)
+        }
+    }
+
     Panel(color = Butter) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(
@@ -147,14 +156,17 @@ internal fun RelaxScreen() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackType.Confirm
             else HapticFeedbackType.VirtualKey,
         )
-        if (soundEnabled) sound?.play(burst.radius)
+        if (soundEnabled && lifecycleState == Lifecycle.State.RESUMED) sound?.play(burst.radius)
     }
     val popVisible = {
         field.popVisible()?.also(confirmPop) != null
     }
 
     LaunchedEffect(field, lifecycleState) {
-        if (lifecycleState != Lifecycle.State.RESUMED) return@LaunchedEffect
+        if (lifecycleState != Lifecycle.State.RESUMED) {
+            sound?.stopActive()
+            return@LaunchedEffect
+        }
         var previous = withFrameNanos { it }
         while (true) {
             withFrameNanos { now ->
@@ -171,7 +183,10 @@ internal fun RelaxScreen() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("已戳破 $poppedCount", Modifier.weight(1f), color = Ink, style = MaterialTheme.typography.titleMedium)
-            TextButton(onClick = { soundEnabled = !soundEnabled }) {
+            TextButton(onClick = {
+                soundEnabled = !soundEnabled
+                if (!soundEnabled) sound?.stopActive()
+            }) {
                 Text(if (soundEnabled) "音效开" else "音效关")
             }
             TextButton(onClick = {
@@ -267,25 +282,54 @@ private fun DrawScope.drawBurst(colorIndex: Int, center: Offset, radius: Float, 
     }
 }
 
+private const val BUBBLE_VOICES = 4
+private const val BUBBLE_COMBO_WINDOW_MS = 360L
+// Each source peaks below 47%, leaving headroom for four overlapping pops.
+private const val BUBBLE_POP_VOLUME = 0.45f
+private val bubbleComboPitch = floatArrayOf(1f, 1.025f, 1.05f, 1.08f, 1.06f, 1.03f)
+
 private class BubbleAudio(context: Context) {
-    private val pool = SoundPool.Builder().setMaxStreams(4)
+    private val pool = SoundPool.Builder().setMaxStreams(BUBBLE_VOICES)
         .setAudioAttributes(
             AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_GAME)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build(),
         ).build()
-    private var ready = false
-    private val sample: Int
+    private val ready = mutableSetOf<Int>()
+    private val samples: IntArray
+    private val streams = IntArray(BUBBLE_VOICES)
+    private var streamSlot = 0
+    private var nextSample = 0
+    private var comboStep = 0
+    private var lastPopAt = -BUBBLE_COMBO_WINDOW_MS - 1L
 
     init {
-        pool.setOnLoadCompleteListener { _, _, status -> ready = status == 0 }
-        sample = pool.load(context, R.raw.bubble_pop, 1)
+        pool.setOnLoadCompleteListener { _, sample, status -> if (status == 0) ready.add(sample) }
+        samples = intArrayOf(
+            pool.load(context, R.raw.bubble_pop, 1),
+            pool.load(context, R.raw.bubble_pop_alt, 1),
+        )
     }
 
     fun play(radius: Float) {
-        val pitch = (1.28f - radius * 0.012f).coerceIn(0.8f, 1.15f)
-        if (ready) pool.play(sample, 0.5f, 0.5f, 1, 0, pitch)
+        val sample = samples[nextSample].takeIf { it in ready } ?: samples.firstOrNull { it in ready } ?: return
+        val now = SystemClock.elapsedRealtime()
+        comboStep = if (now - lastPopAt <= BUBBLE_COMBO_WINDOW_MS) (comboStep + 1) % bubbleComboPitch.size else 0
+        lastPopAt = now
+        val sizePitch = (1.26f - radius * 0.011f).coerceIn(0.82f, 1.11f)
+        val stream = pool.play(sample, BUBBLE_POP_VOLUME, BUBBLE_POP_VOLUME, 1, 0, sizePitch * bubbleComboPitch[comboStep])
+        if (stream != 0) {
+            streams[streamSlot] = stream
+            streamSlot = (streamSlot + 1) % streams.size
+            nextSample = (nextSample + 1) % samples.size
+        }
+    }
+
+    fun stopActive() {
+        streams.forEach { if (it != 0) pool.stop(it) }
+        streams.fill(0)
+        lastPopAt = -BUBBLE_COMBO_WINDOW_MS - 1L
     }
 
     fun release() {

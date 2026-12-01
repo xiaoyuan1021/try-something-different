@@ -29,7 +29,7 @@ function linkedData(html) {
     .map((match) => JSON.parse(match[1]));
 }
 
-function readTea(html, sourceUrl, expectedBrand) {
+export function readTea(html, sourceUrl, expectedBrand, servingLabel) {
   const product = linkedData(html).find((json) => json["@type"] === "Product" && json.url === sourceUrl);
   if (!product || !isText(product.brand?.name) || (expectedBrand && product.brand.name !== expectedBrand) ||
       product.offers?.priceCurrency !== "CNY" || !isText(product.name)) {
@@ -41,7 +41,14 @@ function readTea(html, sourceUrl, expectedBrand) {
   const properties = product.additionalProperty ?? [];
   const scope = properties.filter((property) => property.name === "标签").map((property) => property.value).join(" ");
   if (/限定|专供/.test(product.name + scope)) throw new Error("商品为限定供应");
-  return { title: product.name, priceFen: toFen(product.offers.price), brand: product.brand.name };
+  const listing = { title: product.name, priceFen: toFen(product.offers.price), brand: product.brand.name };
+  if (servingLabel) {
+    const capacity = product.description?.match(/容量\s*(\d+(?:\.\d+)?(?:\s*[~～–-]\s*\d+(?:\.\d+)?)?)\s*ml\b/i)?.[1];
+    listing.menuLabel = capacity
+      ? `${servingLabel} · 参考容量 ${capacity.replace(/\s+/g, "").replace(/[~～-]/g, "–")} mL`
+      : `${servingLabel} · 容量未列`;
+  }
+  return listing;
 }
 
 export function readReport(html, source) {
@@ -61,6 +68,29 @@ export function readReport(html, source) {
 function readListedDish(html, source) {
   if (!textOf(html).includes(source.title)) throw new Error("公开资料缺少对应菜品");
   return { title: source.title, priceFen: null };
+}
+
+export function readStoreMenu(html, source, today = checkedOn) {
+  const heading = textOf(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
+  const sectionAt = html.indexOf("含价格的完整菜单");
+  if (!heading.includes(source.pageMarker) || sectionAt < 0) {
+    throw new Error("门店标题或完整菜单与来源配置不匹配");
+  }
+  const section = html.slice(sectionAt);
+  const table = section.match(/<table\b[^>]*>([\s\S]*?)<\/table>/i);
+  const observedOn = textOf(section.slice(0, table?.index ?? 0)).match(/自取价格来自KFC应用，核查于(\d{4}-\d{2}-\d{2})/i)?.[1];
+  const timestamp = Date.parse(observedOn);
+  if (!table || !Number.isFinite(timestamp) || new Date(timestamp).toISOString().slice(0, 10) !== observedOn ||
+      observedOn > today) {
+    throw new Error("缺少可核验的门店自取报价日期");
+  }
+  const matches = [...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
+    .map(([, tr]) => [...tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(([, td]) => textOf(td)))
+    .filter(([title]) => title === source.sourceDish);
+  const value = matches[0]?.[1]?.match(/^[¥￥]\s*(\d+(?:\.\d{1,2})?)$/)?.[1];
+  if (matches.length !== 1 || !value) throw new Error("缺少门店单品的唯一人民币价目");
+  const priceHistorical = Date.parse(today) - timestamp > 30 * 86_400_000;
+  return { title: source.title, priceFen: toFen(value), observedOn, priceHistorical };
 }
 
 function readPizzaHut(html, source) {
@@ -166,7 +196,7 @@ function makeItem(source, listing, previous) {
   const isMeal = source.category === "MEAL";
   const mapKeyword = previous?.mapKeyword ?? source.brand;
   const firstStep = `在${source.brand}菜单里找「${title}」，核对门店供应和规格后再点单。`;
-  const priceHistorical = source.priceHistorical ?? previous?.priceHistorical;
+  const priceHistorical = listing.priceHistorical ?? source.priceHistorical ?? previous?.priceHistorical;
   const menuArchived = source.menuArchived ?? previous?.menuArchived;
   const item = {
     id: source.id,
@@ -185,13 +215,13 @@ function makeItem(source, listing, previous) {
     dietTags: source.dietTags,
     mapKeyword,
     sourceUrl: source.sourceUrl,
-    verifiedOn: previous?.verifiedOn ?? checkedOn,
+    verifiedOn: listing.observedOn ?? source.observedOn ?? previous?.verifiedOn ?? checkedOn,
     menuLabel: listing.menuLabel ?? source.menuLabel,
     ...(priceHistorical != null ? { priceHistorical } : {}),
     ...(menuArchived != null ? { menuArchived } : {}),
   };
   const changed = Object.entries(item).some(([key, value]) => JSON.stringify(previous?.[key]) !== JSON.stringify(value));
-  return changed ? { ...item, verifiedOn: checkedOn } : previous;
+  return changed ? { ...item, verifiedOn: listing.observedOn ?? source.observedOn ?? checkedOn } : previous;
 }
 
 async function discoverTea(address) {
@@ -252,9 +282,10 @@ export async function refresh(catalog, original, dryRun, selectedSources) {
       const html = await articles.get(address);
       let listing;
       switch (source.parser) {
-        case "tea": listing = readTea(html, source.sourceUrl, source.brand); break;
+        case "tea": listing = readTea(html, source.sourceUrl, source.brand, source.recordServing ? source.menuLabel : undefined); break;
         case "pizzaHut": listing = readPizzaHut(html, source); break;
         case "listed": listing = readListedDish(html, source); break;
+        case "storeMenu": listing = readStoreMenu(html, source); break;
         case "report": listing = readReport(html, source); break;
         case "pinnedPrice": listing = readPinnedPrice(html, source); break;
         default: throw new Error("未配置菜单来源解析器");
@@ -302,18 +333,24 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (option === "--discover" && argument && !rest.length) {
       await discoverMenu(argument);
     } else if ((!argument && [undefined, "--check", "--dry-run"].includes(option)) ||
+        (option === "--new-only" && !rest.length && (!argument || argument === "--dry-run")) ||
         (option === "--brand" && argument && (!rest.length || (rest.length === 1 && rest[0] === "--dry-run")))) {
       const original = await readFile(asset, "utf8");
       const catalog = JSON.parse(original);
       validateCatalog(catalog);
       if (option === "--check") console.log(`菜单版本 ${catalog.version}，${catalog.items.length} 项通过校验`);
       else {
-        const selectedSources = option === "--brand" ? sources.filter((source) => source.brand === argument) : sources;
-        if (!selectedSources.length) throw new Error(`未配置品牌来源（${argument}）`);
-        await refresh(catalog, original, option === "--dry-run" || rest[0] === "--dry-run", selectedSources);
+        const knownIds = new Set(catalog.items.map(({ id }) => id));
+        const selectedSources = option === "--brand" ? sources.filter((source) => source.brand === argument)
+          : option === "--new-only" ? sources.filter((source) => !knownIds.has(source.id)) : sources;
+        if (!selectedSources.length && option === "--new-only") console.log("没有尚未收录的菜单来源");
+        else {
+          if (!selectedSources.length) throw new Error(`未配置品牌来源（${argument}）`);
+          await refresh(catalog, original, option === "--dry-run" || argument === "--dry-run" || rest[0] === "--dry-run", selectedSources);
+        }
       }
     } else {
-      throw new Error("用法  node tools/refresh-chain-menu.mjs [--check | --dry-run | --brand 品牌 [--dry-run] | --discover 公开菜单URL]");
+      throw new Error("用法  node tools/refresh-chain-menu.mjs [--check | --dry-run | --new-only [--dry-run] | --brand 品牌 [--dry-run] | --discover 公开菜单URL]");
     }
   } catch (error) {
     console.error(error.message);

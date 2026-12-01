@@ -4,6 +4,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 internal object StoredJson {
+    // Menu revision 1 shipped with the original content-only catalog.
+    fun catalogVersion(content: Int, menu: Int, deals: Int): Int {
+        require(content > 0 && menu > 0 && deals > 0)
+        return Math.addExact(Math.addExact(content, menu - 1), deals)
+    }
+
     fun readCatalog(raw: String, chainMenu: String, diningDeals: String): ContentCatalog {
         val root = JSONObject(raw)
         val menu = JSONObject(chainMenu)
@@ -16,8 +22,7 @@ internal object StoredJson {
         check(contentVersion > 0 && menuVersion > 0 && chainItems.isNotEmpty())
         check(chainItems.all { !it.brand.isNullOrBlank() && it.foodCategory != null && !it.mapKeyword.isNullOrBlank() })
         val items = root.objects("items").map { item(it) }.filterNot { it.scene == Scene.FOOD } + chainItems
-        // Menu revision 1 was bundled with the original content-only catalog revision.
-        val version = Math.addExact(Math.addExact(contentVersion, menuVersion - 1), deals.getInt("version"))
+        val version = catalogVersion(contentVersion, menuVersion, deals.getInt("version"))
         val trialCity = root.stringOrNull("trialCity")
         check(items.distinctBy { it.id }.size == items.size)
         for (item in items) {
