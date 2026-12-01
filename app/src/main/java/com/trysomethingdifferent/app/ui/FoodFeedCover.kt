@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,8 +25,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -99,9 +102,15 @@ internal fun FoodFeedCover(item: RecommendationItem, crop: MenuCoverImage?, phot
     }
     val isPhoto = photo != null
     val label = if (isPhoto) "同款实拍" else "菜单原图"
-    Box(modifier.background(if (isPhoto) Color(0xFFF8F5F1) else requireNotNull(crop).paper)) {
-        Image(photo ?: requireNotNull(crop).image, "${item.brand} · ${item.title}${if (isPhoto) "实拍" else "菜单图"}",
-            Modifier.fillMaxSize().padding(if (isPhoto) 0.dp else 8.dp), contentScale = ContentScale.Fit, alpha = 0.93f)
+    val image = photo ?: requireNotNull(crop).image
+    val imageModifier = if (isPhoto) Modifier.fillMaxSize() else with(LocalDensity.current) {
+        Modifier.sizeIn(maxWidth = (image.width * 2.6f).toDp(), maxHeight = (image.height * 2.6f).toDp())
+            .fillMaxSize().padding(6.dp)
+    }
+    Box(modifier.background(if (isPhoto) Color(0xFFF8F5F1) else requireNotNull(crop).paper),
+        contentAlignment = Alignment.Center) {
+        Image(image, "${item.brand} · ${item.title}${if (isPhoto) "实拍" else "菜单图"}",
+            imageModifier, contentScale = ContentScale.Fit, alpha = 0.93f)
         CoverLabel(label, Modifier.align(Alignment.BottomEnd))
     }
 }
@@ -129,7 +138,12 @@ private object MenuCoverImages {
                             val box = bounds.pixels(decoder.width, decoder.height)
                             val rect = Rect(box.left, box.top, box.right, box.bottom)
                             val bitmap = decoder.decodeRegion(rect, null) ?: return@use null
-                            val paper = Color(bitmap.getPixel(0, 0))
+                            // Sample the paper along both page edges; a single corner may contain a poster border.
+                            val edgeColors = listOf(0.1f, 0.3f, 0.5f, 0.7f, 0.9f).flatMap { point ->
+                                val x = ((bitmap.width - 1) * point).roundToInt()
+                                listOf(Color(bitmap.getPixel(x, 0)), Color(bitmap.getPixel(x, bitmap.height - 1)))
+                            }.sortedBy { it.luminance() }
+                            val paper = edgeColors[edgeColors.size * 2 / 3]
                             MenuCoverImage(bitmap.asImageBitmap(), paper)
                         } finally {
                             decoder.recycle()
