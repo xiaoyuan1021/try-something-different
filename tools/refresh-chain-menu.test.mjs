@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { retiredBrands, sources } from "./chain-menu-sources.mjs";
+import { checkProductTarget } from "./check-menu-sheets.mjs";
 import { readListedDish, readMenuSheet, readPinnedPrice, readReport, readStoreMenu, readTea } from "./refresh-chain-menu.mjs";
 
 test("a documented historical price stays tied to the verified archive", () => {
@@ -32,6 +33,29 @@ test("every menu-sheet listing links to its product on the reviewed original", a
     assert.equal(item.title, source.title, source.id);
     assert.equal(item.sourceUrl, source.sourceUrl, source.id);
     assert.equal(item.category, source.category, source.id);
+    assert.deepEqual([item.menuPriceFen, item.minPrice, item.maxPrice], [null, null, null], source.id);
+  }
+});
+
+test("store menu rows require an exact title and cannot supply a cover", async () => {
+  const assets = new URL("../app/src/main/assets/", import.meta.url);
+  const pages = JSON.parse(await readFile(new URL("menu-sheets.json", assets), "utf8"));
+  const catalog = JSON.parse(await readFile(new URL("chain-menu.json", assets), "utf8"));
+  const cases = [
+    ["chabaidao-menu", "chain_chabaidao_mango_pomelo"],
+    ["yeye-menu", "chain_grandpa_fresh_strawberry_rice_brew"],
+  ];
+  for (const [pageId, id] of cases) {
+    const page = pages.find(({ id }) => id === pageId);
+    const item = catalog.items.find((item) => item.id === id);
+    const product = page.products.find(({ itemId }) => itemId === id);
+    assert.equal(product.target, "menuRow");
+    assert.doesNotThrow(() => checkProductTarget(product, page, item));
+    assert.throws(() => checkProductTarget(product, { ...page, kind: "图鉴" }, item), /store price list/);
+    assert.throws(() => checkProductTarget({ ...product, label: `${item.title}（大杯）` }, page, item), /title does not match/);
+    assert.throws(() => checkProductTarget({ ...product, cover: true }, page, item), /cannot be a cover/);
+    assert.throws(() => checkProductTarget({ ...product, coverRect: product.rect }, page, item), /cannot be a cover/);
+    assert.throws(() => checkProductTarget({ ...product, target: "unknown" }, page, item), /Unknown product target/);
   }
 });
 

@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -3941,6 +3941,118 @@
       "primaryTag": "草莓茉莉", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
       "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
       "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_garlic_scape_pork_slivers", "title": "蒜黄炒肉丝", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃蒜黄搭配肉丝，可以看看这道带辣味的炒菜。",
+      "firstStep": "在老乡鸡菜单里找「蒜黄炒肉丝」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_chestnut_braised_chicken", "title": "金秋板栗烧鸡", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃带板栗的烧鸡，可以先问门店当餐的供应。",
+      "firstStep": "在老乡鸡菜单里找「金秋板栗烧鸡」，核对门店供应和规格后再点单。",
+      "primaryTag": "板栗烧鸡", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_stir_fried_chicken_dice", "title": "小炒鸡丁", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想单点一份鸡丁下饭，可以找菜牌上的小炒鸡丁。",
+      "firstStep": "在老乡鸡菜单里找「小炒鸡丁」，核对门店供应和规格后再点单。",
+      "primaryTag": "鸡丁小炒", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_broccoli_chicken_breast", "title": "西兰花炒鸡胸肉", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想点一份鸡胸肉和西兰花搭配的炒菜，可以看看这道。",
+      "firstStep": "在老乡鸡菜单里找「西兰花炒鸡胸肉」，核对门店供应和规格后再点单。",
+      "primaryTag": "西兰花", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_pineapple_sweet_sour_pork", "title": "菠萝咕咾肉", "brand": "老乡鸡", "category": "MEAL",
+      "change": "喜欢菠萝和酸甜肉菜搭配，可以看看这一款。",
+      "firstStep": "在老乡鸡菜单里找「菠萝咕咾肉」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸甜", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_golden_broth_pickled_fish", "title": "金汤酸菜鱼", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想要金汤里的酸菜和鱼，可以按菜牌全名找。",
+      "firstStep": "在老乡鸡菜单里找「金汤酸菜鱼」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸辣", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_spicy_chicken_giblets", "title": "香辣鸡杂", "brand": "老乡鸡", "category": "MEAL",
+      "change": "喜欢辣味明显的鸡杂，可以单点这道菜，再搭主食。",
+      "firstStep": "在老乡鸡菜单里找「香辣鸡杂」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_chicken_stock_spicy_fish", "title": "鸡汁辣鱼", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想点一道带辣味的鱼菜，可以看看鸡汁辣鱼。",
+      "firstStep": "在老乡鸡菜单里找「鸡汁辣鱼」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_chopped_chili_fish_head", "title": "剁椒鱼头", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃剁椒鱼头，可先问门店当餐是否供应。",
+      "firstStep": "在老乡鸡菜单里找「剁椒鱼头」，核对门店供应和规格后再点单。",
+      "primaryTag": "剁椒", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_laoxiangji_garlic_vermicelli_shrimp", "title": "蒜蓉粉丝虾", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃虾和粉丝的搭配，可以找蒜蓉粉丝虾。",
+      "firstStep": "在老乡鸡菜单里找「蒜蓉粉丝虾」，核对门店供应和规格后再点单。",
+      "primaryTag": "蒜香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/homestyle-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的老乡鸡门店菜牌照片 · 拍摄日期不详，门店现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_mulberry_yogurt_shake", "title": "活菌·桑葚酸奶昔", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝桑葚风味的酸奶昔，可以对照门店图里的这款。",
+      "firstStep": "在茶百道菜单里找「活菌·桑葚酸奶昔」，核对门店供应和规格后再点单。",
+      "primaryTag": "桑葚酸奶昔", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的茶百道门店菜单照片 · 品名参考，供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_strawberry_milk_jelly", "title": "草莓奶冻", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝加奶冻的草莓饮，可以找图里这款。",
+      "firstStep": "在茶百道菜单里找「草莓奶冻」，核对门店供应和规格后再点单。",
+      "primaryTag": "草莓奶冻", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的茶百道门店菜单照片 · 品名参考，供应及现价待核对"
+    },
+    {
+      "id": "chain_grandpa_lychee_rice_brew", "title": "荔枝冰酿", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "想尝荔枝配米酿，可以按图中的完整品名找。",
+      "firstStep": "在爷爷不泡茶菜单里找「荔枝冰酿」，核对门店供应和规格后再点单。",
+      "primaryTag": "荔枝米酿", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的爷爷不泡茶门店菜单照片 · 品名参考，供应及现价待核对"
+    },
+    {
+      "id": "chain_grandpa_kongshan_gardenia", "title": "空山栀子", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "想试栀子花香的轻乳茶时，可以看看这款。",
+      "firstStep": "在爷爷不泡茶菜单里找「空山栀子」，核对门店供应和规格后再点单。",
+      "primaryTag": "栀子轻乳茶", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-menu.jpg", "verifiedOn": "2026-12-02", "menuLabel": "用户提供的爷爷不泡茶门店菜单照片 · 品名参考，供应及现价待核对"
     }
   ]
 }

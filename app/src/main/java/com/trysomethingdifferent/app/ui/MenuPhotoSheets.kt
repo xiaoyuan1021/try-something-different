@@ -68,7 +68,10 @@ internal data class MenuSheetProduct(
     val label: String,
     val rect: MenuSheetRect,
     val coverRect: MenuSheetRect? = null,
-)
+    val menuRow: Boolean = false,
+) {
+    val locationCaption: String get() = if (menuRow) "已标出${label}的价目行" else "图中已标出$label"
+}
 
 internal data class MenuPhotoSheet(
     val id: String,
@@ -94,20 +97,26 @@ internal class MenuSheetCatalog(sheets: List<MenuPhotoSheet>) {
     fun coverFor(item: RecommendationItem): MenuSheetMatch? {
         if (item.scene != Scene.FOOD || item.brand == null || item.deal != null) return null
         return cropsByItem[item.id]?.singleOrNull {
-            it.product.coverRect != null && it.product.label == item.title &&
+            !it.product.menuRow && it.product.coverRect != null && it.product.label == item.title &&
                 it.sheet.brand == item.brand && it.sheet.scene == MenuSheetScene.forCategory(item.foodCategory)
         }
     }
 
-    fun match(item: RecommendationItem): MenuSheetMatch? {
-        if (item.scene != Scene.FOOD || item.brand == null) return null
+    fun sourcesFor(item: RecommendationItem): List<MenuSheetMatch> {
+        if (item.scene != Scene.FOOD || item.brand == null) return emptyList()
         val matches = cropsByItem[item.id].orEmpty().filter {
             it.sheet.brand == item.brand && it.sheet.scene == MenuSheetScene.forCategory(item.foodCategory)
         }
         val exact = matches.filter { it.product.label == item.title }
-        return coverFor(item) ?: exact.firstOrNull { it.sheet.kind == MenuSheetKind.PRICE_LIST }
-            ?: exact.firstOrNull() ?: matches.firstOrNull()
+        if (exact.isEmpty()) return matches.take(1)
+        val cover = coverFor(item)
+        return exact.sortedWith(compareBy<MenuSheetMatch>(
+            { it != cover }, { it.product.menuRow }, { it.sheet.kind != MenuSheetKind.PRICE_LIST },
+        ))
     }
+
+    fun match(item: RecommendationItem): MenuSheetMatch? = sourcesFor(item).firstOrNull()
+
 }
 
 @Composable
@@ -118,10 +127,6 @@ internal fun rememberMenuSheetCatalog(): MenuSheetCatalog? {
     }
     return catalog
 }
-
-@Composable
-internal fun rememberMenuSheetMatch(item: RecommendationItem): MenuSheetMatch? =
-    if (item.scene == Scene.FOOD && item.brand != null) rememberMenuSheetCatalog()?.match(item) else null
 
 @Composable
 internal fun rememberMenuSheetImage(sheet: MenuPhotoSheet?): ImageBitmap? {
@@ -211,11 +216,16 @@ private fun JSONObject.menuSheet(): MenuPhotoSheet? {
     ) return null
     val products = optJSONArray("products") ?: JSONArray()
     return MenuPhotoSheet(id, brand, title, kind, credit, scene, width, height,
-        (0 until products.length()).mapNotNull { products.optJSONObject(it)?.menuProduct() }.distinctBy { it.itemId },
+        (0 until products.length()).mapNotNull { products.optJSONObject(it)?.menuProduct(kind) }.distinctBy { it.itemId },
     )
 }
 
-private fun JSONObject.menuProduct(): MenuSheetProduct? {
+private fun JSONObject.menuProduct(kind: MenuSheetKind): MenuSheetProduct? {
+    val menuRow = when {
+        !has("target") -> false
+        optString("target") == "menuRow" && kind == MenuSheetKind.PRICE_LIST && !optBoolean("cover") && !has("coverRect") -> true
+        else -> return null
+    }
     val id = optString("itemId")
     val label = optString("label")
     val rect = optJSONArray("rect") ?: return null
@@ -225,5 +235,5 @@ private fun JSONObject.menuProduct(): MenuSheetProduct? {
             MenuSheetRect.of((0 until crop.length()).map { crop.optDouble(it) })
         } else bounds
     } else null
-    return if (id.isBlank() || label.isBlank()) null else MenuSheetProduct(id, label, bounds, coverRect)
+    return if (id.isBlank() || label.isBlank()) null else MenuSheetProduct(id, label, bounds, coverRect, menuRow)
 }

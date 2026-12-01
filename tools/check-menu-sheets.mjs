@@ -42,6 +42,15 @@ function checkRectangle(rect, id) {
     x + width <= 1.000001 && y + height <= 1.000001, `Crop falls outside ${id}`);
 }
 
+export function checkProductTarget(crop, page, item) {
+  if (!Object.hasOwn(crop, "target")) return;
+  const id = `${page.id} / ${crop.itemId}`;
+  assert.equal(crop.target, "menuRow", `Unknown product target for ${id}`);
+  assert.equal(page.kind, "门店价目表", `Menu row must belong to a store price list for ${id}`);
+  assert.equal(crop.label, item.title, `Menu row title does not match the catalog product for ${id}`);
+  assert(crop.cover !== true && !Object.hasOwn(crop, "coverRect"), `Menu row cannot be a cover for ${id}`);
+}
+
 assert(Array.isArray(pages) && pages.length > 0, "The menu gallery has no pages");
 const files = new Set(readdirSync(directory));
 const presentScenes = new Set();
@@ -49,6 +58,7 @@ const hashes = new Set();
 const matchedProducts = new Set();
 const coverProducts = new Set();
 let crops = 0;
+let menuRows = 0;
 
 for (const page of pages) {
   assert(typeof page.id === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(page.id), "Invalid menu sheet ID");
@@ -78,6 +88,8 @@ for (const page of pages) {
     assert(typeof crop.label === "string" && crop.label.trim().length > 0, `Missing crop label for ${crop.itemId}`);
     const id = `${page.id} / ${crop.itemId}`;
     checkRectangle(crop.rect, id);
+    checkProductTarget(crop, page, item);
+    if (crop.target === "menuRow") menuRows += 1;
     if (Object.hasOwn(crop, "cover")) assert.equal(typeof crop.cover, "boolean", `Invalid cover flag for ${id}`);
     if (Object.hasOwn(crop, "coverRect")) {
       assert.equal(crop.cover, true, `Cover rectangle is not enabled for ${id}`);
@@ -101,4 +113,4 @@ for (const page of pages) {
 }
 assert.equal(files.size, 0, `Unlisted menu sheets: ${[...files].join(", ")}`);
 assert.deepEqual(presentScenes, scenes, "Both food and drink must have gallery pages");
-console.log(`${pages.length} menu sheets, ${crops} links for ${matchedProducts.size} products, and ${coverProducts.size} cover crops passed validation.`);
+console.log(`${pages.length} menu sheets, ${crops} links for ${matchedProducts.size} products (${menuRows} menu rows), and ${coverProducts.size} cover crops passed validation.`);

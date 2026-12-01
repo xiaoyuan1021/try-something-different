@@ -547,7 +547,94 @@
     "scene": "drink",
     "width": 1440,
     "height": 1043,
-    "products": [],
+    "products": [
+      {
+        "itemId": "chain_chabaidao_mulberry_yogurt_shake",
+        "label": "活菌·桑葚酸奶昔",
+        "rect": [
+          0.05625,
+          0.378715,
+          0.119444,
+          0.151486
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_strawberry_milk_jelly",
+        "label": "草莓奶冻",
+        "rect": [
+          0.066667,
+          0.663471,
+          0.1125,
+          0.154362
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_taro_boba_milk_tea",
+        "label": "招牌芋圆奶茶",
+        "rect": [
+          0.243056,
+          0.77373,
+          0.21875,
+          0.03164
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_chabaidao_jasmine_milk_tea",
+        "label": "茉莉奶绿",
+        "rect": [
+          0.24375,
+          0.801534,
+          0.296528,
+          0.028763
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_chabaidao_soy_oolong",
+        "label": "豆乳玉麒麟",
+        "rect": [
+          0.24375,
+          0.830297,
+          0.299306,
+          0.027804
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_chabaidao_green_grape_jasmine",
+        "label": "青提茉莉",
+        "rect": [
+          0.623611,
+          0.728667,
+          0.286806,
+          0.028763
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_chabaidao_mango_pomelo",
+        "label": "杨枝甘露",
+        "rect": [
+          0.625,
+          0.784276,
+          0.288194,
+          0.030681
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_chabaidao_super_fruit_tea",
+        "label": "超级杯水果茶",
+        "rect": [
+          0.625694,
+          0.842761,
+          0.218056,
+          0.029722
+        ],
+        "target": "menuRow"
+      }
+    ],
     "sha256": "6918ee2912ab57368493cdc44b621ddcaa025cd7e11dced5ce44d3536cb14d6d"
   },
   {
@@ -1300,7 +1387,126 @@
     "scene": "drink",
     "width": 1440,
     "height": 908,
-    "products": [],
+    "products": [
+      {
+        "itemId": "chain_grandpa_lychee_rice_brew",
+        "label": "荔枝冰酿",
+        "rect": [
+          0.041667,
+          0.455947,
+          0.066667,
+          0.098018
+        ]
+      },
+      {
+        "itemId": "chain_grandpa_kongshan_gardenia",
+        "label": "空山栀子",
+        "rect": [
+          0.170139,
+          0.447137,
+          0.061806,
+          0.10793
+        ]
+      },
+      {
+        "itemId": "chain_grandpa_red_apple",
+        "label": "红苹果",
+        "rect": [
+          0.05,
+          0.810573,
+          0.059722,
+          0.096916
+        ]
+      },
+      {
+        "itemId": "chain_grandpa_fresh_strawberry_rice_brew",
+        "label": "鲜草莓冰酿",
+        "rect": [
+          0.276389,
+          0.487885,
+          0.167361,
+          0.04185
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_grandpa_wu_han_mo_li",
+        "label": "武汉茉莉",
+        "rect": [
+          0.475694,
+          0.491189,
+          0.161806,
+          0.037445
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_grandpa_xianning_osmanthus",
+        "label": "咸宁桂花",
+        "rect": [
+          0.475,
+          0.598018,
+          0.163194,
+          0.039648
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_grandpa_apple_rice_brew",
+        "label": "苹果冰酿",
+        "rect": [
+          0.667361,
+          0.549559,
+          0.158333,
+          0.036344
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_grandpa_fresh_strawberry_qingshan",
+        "label": "鲜草莓青山",
+        "rect": [
+          0.856944,
+          0.495595,
+          0.143056,
+          0.04185
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_grandpa_fresh_strawberry_jasmine",
+        "label": "鲜草莓茉莉",
+        "rect": [
+          0.85625,
+          0.547357,
+          0.14375,
+          0.04185
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_grandpa_first_love_rose_green_grape",
+        "label": "初恋玫瑰青提",
+        "rect": [
+          0.852083,
+          0.682819,
+          0.147917,
+          0.039648
+        ],
+        "target": "menuRow"
+      },
+      {
+        "itemId": "chain_grandpa_apple_pomelo_fresh_tea",
+        "label": "苹果香柚鲜茶",
+        "rect": [
+          0.85,
+          0.785242,
+          0.15,
+          0.037445
+        ],
+        "target": "menuRow"
+      }
+    ],
     "sha256": "a3f1643dcfde89af1f6cb842fcae262defc61ee43d9a15c1352231579bb3f3a4"
   },
   {
@@ -1673,33 +1879,133 @@
     "height": 857,
     "products": [
       {
-        "itemId": "chain_laoxiangji_black_bean_fish",
-        "label": "豉汁鱼块",
+        "itemId": "chain_laoxiangji_garlic_scape_pork_slivers",
+        "label": "蒜黄炒肉丝",
         "rect": [
-          0.45,
-          0.553092,
-          0.111806,
-          0.135356
+          0.095972,
+          0.176429,
+          0.140694,
+          0.358926
         ]
       },
       {
-        "itemId": "chain_laoxiangji_preserved_mustard_pork",
-        "label": "梅菜扣肉",
+        "itemId": "chain_laoxiangji_chestnut_braised_chicken",
+        "label": "金秋板栗烧鸡",
         "rect": [
-          0.615972,
-          0.570595,
-          0.098611,
-          0.13769
+          0.07375,
+          0.541657,
+          0.156667,
+          0.34259
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_stir_fried_chicken_dice",
+        "label": "小炒鸡丁",
+        "rect": [
+          0.258472,
+          0.209102,
+          0.157361,
+          0.340257
         ]
       },
       {
         "itemId": "chain_laoxiangji_pickled_beef",
         "label": "酸菜爆炒牛肉",
         "rect": [
-          0.272222,
-          0.663944,
-          0.129167,
-          0.236873
+          0.241111,
+          0.563827,
+          0.154583,
+          0.334422
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_broccoli_chicken_breast",
+        "label": "西兰花炒鸡胸肉",
+        "rect": [
+          0.427917,
+          0.231272,
+          0.145556,
+          0.232905
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_black_bean_fish",
+        "label": "豉汁鱼块",
+        "rect": [
+          0.416111,
+          0.469312,
+          0.148333,
+          0.223571
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_pineapple_sweet_sour_pork",
+        "label": "菠萝咕咾肉",
+        "rect": [
+          0.401528,
+          0.699183,
+          0.143472,
+          0.215403
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_golden_broth_pickled_fish",
+        "label": "金汤酸菜鱼",
+        "rect": [
+          0.587639,
+          0.252275,
+          0.144167,
+          0.231739
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_preserved_mustard_pork",
+        "label": "梅菜扣肉",
+        "rect": [
+          0.569583,
+          0.487981,
+          0.145556,
+          0.227071
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_spicy_chicken_giblets",
+        "label": "香辣鸡杂",
+        "rect": [
+          0.559861,
+          0.716686,
+          0.144167,
+          0.215403
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_chicken_stock_spicy_fish",
+        "label": "鸡汁辣鱼",
+        "rect": [
+          0.738333,
+          0.275613,
+          0.143472,
+          0.228238
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_chopped_chili_fish_head",
+        "label": "剁椒鱼头",
+        "rect": [
+          0.724444,
+          0.505484,
+          0.144167,
+          0.223571
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_garlic_vermicelli_shrimp",
+        "label": "蒜蓉粉丝虾",
+        "rect": [
+          0.71125,
+          0.731855,
+          0.143472,
+          0.217736
         ]
       }
     ],

@@ -83,6 +83,30 @@ class MenuPhotoSheetsTest {
     }
 
     @Test
+    fun storeRowsAreSecondaryToProductPhotosAndNeverUsedAsCovers() {
+        val bounds = rect(0.2, 0.4, 0.3, 0.03)
+        val product = MenuSheetProduct("drink", "武汉茉莉", bounds)
+        val photo = sheet("cup", "爷爷不泡茶", MenuSheetScene.DRINK, listOf(product))
+        val row = product.copy(menuRow = true)
+        val board = photo.copy(id = "board", kind = MenuSheetKind.PRICE_LIST, products = listOf(row))
+        val wrong = board.copy(id = "other-title", products = listOf(row.copy(label = "武汉茉莉双杯")))
+        val item = RecommendationItem(id = product.itemId, title = product.label, brand = photo.brand,
+            scene = Scene.FOOD, foodCategory = FoodCategory.MILK_TEA, change = "", firstStep = "",
+            primaryTag = "", theme = "", novelty = Novelty.SAFE)
+        val catalog = MenuSheetCatalog(listOf(wrong, board, photo))
+        assertEquals(listOf(photo, board), catalog.sourcesFor(item).map { it.sheet })
+        assertEquals("已标出武汉茉莉的价目行", row.locationCaption)
+        assertNull(MenuSheetCatalog(listOf(board.copy(products = listOf(row.copy(coverRect = bounds))))).coverFor(item))
+    }
+
+    @Test
+    fun focusedPriceRowFitsAcrossTheScreen() {
+        val size = IntSize(400, 400)
+        val (zoom, _) = menuSheetFocus(rect(0.72, 0.9, 0.25, 0.025), size, size, menuRow = true)
+        assertEquals(352f, 400 * 0.25f * zoom, 0.01f)
+    }
+
+    @Test
     fun focusingNearTheEdgeKeepsTheProductInViewWithoutShowingOutsideTheImage() {
         val size = IntSize(400, 400)
         val (zoom, pan) = menuSheetFocus(rect(0.8, 0.0, 0.2, 0.2), size, size)

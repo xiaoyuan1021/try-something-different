@@ -83,13 +83,33 @@ internal fun MenuPhotoSheetsButton(
 
 @Composable
 internal fun MenuSheetProductButton(item: RecommendationItem) {
-    val match = rememberMenuSheetMatch(item) ?: return
-    var open by rememberSaveable(item.id) { mutableStateOf(false) }
-    TextButton(onClick = { open = true }) { Text("查看图鉴整页") }
-    if (open) MenuPhotoGallery(
-        match.sheet.scene, match.sheet.brand, match.sheet.id,
-        selectedProduct = match.product.takeIf { it.label == item.title && item.deal == null },
-    ) { open = false }
+    val catalog = rememberMenuSheetCatalog()
+    val sources = remember(catalog, item) { catalog?.sourcesFor(item).orEmpty() }
+    val first = sources.firstOrNull() ?: return
+    var openSheetId by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
+    var expanded by remember(item.id) { mutableStateOf(false) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = { openSheetId = first.sheet.id }) { Text("查看图鉴整页") }
+        if (sources.size > 1) {
+            Box {
+                TextButton(onClick = { expanded = true }) { Text("其他来源") }
+                DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
+                    sources.drop(1).forEach { source ->
+                        DropdownMenuItem(text = { Text(source.sheet.title) }, onClick = {
+                            expanded = false
+                            openSheetId = source.sheet.id
+                        })
+                    }
+                }
+            }
+        }
+    }
+    sources.firstOrNull { it.sheet.id == openSheetId }?.let { match ->
+        MenuPhotoGallery(
+            match.sheet.scene, match.sheet.brand, match.sheet.id,
+            selectedProduct = match.product.takeIf { it.label == item.title && item.deal == null },
+        ) { openSheetId = null }
+    }
 }
 
 @Composable
@@ -225,7 +245,7 @@ private fun MenuSheetPager(
             }
         }
     }
-    val selectedLabel = selectedProduct?.label?.takeIf { page.id == initialSheetId }
+    val locationCaption = selectedProduct?.locationCaption?.takeIf { page.id == initialSheetId }
     val paging: @Composable () -> Unit = {
         MenuSheetPaging(current, pages.size, compact = wide, onMove = { move(it) })
     }
@@ -241,7 +261,7 @@ private fun MenuSheetPager(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     brandPicker()
-                    MenuSheetDetails(page, selectedLabel, compact = true)
+                    MenuSheetDetails(page, locationCaption, compact = true)
                     MutedText("图片中的口味、热量和价格供参考。")
                 }
                 paging()
@@ -253,14 +273,14 @@ private fun MenuSheetPager(
             header()
             brandPicker()
             viewer(Modifier.fillMaxWidth().weight(1f))
-            MenuSheetDetails(page, selectedLabel, compact = false)
+            MenuSheetDetails(page, locationCaption, compact = false)
             paging()
         }
     }
 }
 
 @Composable
-private fun MenuSheetDetails(page: MenuPhotoSheet, selectedLabel: String?, compact: Boolean) {
+private fun MenuSheetDetails(page: MenuPhotoSheet, locationCaption: String?, compact: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             page.title, Modifier.semantics { heading() }, color = Ink,
@@ -268,7 +288,7 @@ private fun MenuSheetDetails(page: MenuPhotoSheet, selectedLabel: String?, compa
             maxLines = if (compact) Int.MAX_VALUE else 2,
             overflow = TextOverflow.Ellipsis,
         )
-        MutedText(if (selectedLabel == null) "${page.brand} · ${page.kind.label}" else "${page.brand} · 图中已标出$selectedLabel")
+        MutedText("${page.brand} · ${locationCaption ?: page.kind.label}")
         MutedText(page.credit)
     }
 }
@@ -324,10 +344,10 @@ internal fun menuSheetPan(offset: Offset, zoom: Float, fit: IntSize, viewport: I
     )
 }
 
-internal fun menuSheetFocus(rect: MenuSheetRect, fit: IntSize, viewport: IntSize): Pair<Float, Offset> {
+internal fun menuSheetFocus(rect: MenuSheetRect, fit: IntSize, viewport: IntSize, menuRow: Boolean = false): Pair<Float, Offset> {
     if (viewport.width <= 0 || viewport.height <= 0) return 1f to Offset.Zero
     val zoom = minOf(viewport.width / (fit.width * rect.w), viewport.height / (fit.height * rect.h))
-        .times(0.65).toFloat().coerceIn(1f, 5f)
+        .times(if (menuRow) 0.88 else 0.65).toFloat().coerceIn(1f, 5f)
     val center = Offset(((0.5 - rect.x - rect.w / 2) * fit.width * zoom).toFloat(),
         ((0.5 - rect.y - rect.h / 2) * fit.height * zoom).toFloat())
     return zoom to menuSheetPan(center, zoom, fit, viewport)
@@ -371,7 +391,7 @@ private fun MenuSheetZoomPage(
                     Modifier.fillMaxSize().clipToBounds().onSizeChanged { viewport = it }
                         .transformable(gesture, canPan = { zoom > 1f })
                         .semantics {
-                            contentDescription = product?.let { "${sheet.title} · 图中已标出${it.label}" } ?: sheet.title
+                            contentDescription = product?.let { "${sheet.title} · ${it.locationCaption}" } ?: sheet.title
                             stateDescription = "${(zoom * 100).roundToInt()}% 缩放"
                             customActions = if (zoom > 1f) listOf(
                                 CustomAccessibilityAction("查看左侧") { transform(zoom, Offset(viewport.width * .3f, 0f)); true },
@@ -412,8 +432,8 @@ private fun MenuSheetZoomPage(
                 transform(zoom / 1.5f, Offset.Zero)
             }
             if (product != null && zoom == 1f) {
-                MenuSheetZoomButton("定位此款", "◎", compact, enabled = image != null && viewport.width > 0) {
-                    val (scale, pan) = menuSheetFocus(product.rect, fit, viewport)
+                MenuSheetZoomButton(if (product.menuRow) "定位价目行" else "定位此款", "◎", compact, enabled = image != null && viewport.width > 0) {
+                    val (scale, pan) = menuSheetFocus(product.rect, fit, viewport, product.menuRow)
                     offset = Offset.Zero
                     transform(scale, pan)
                 }
