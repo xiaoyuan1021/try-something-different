@@ -242,13 +242,12 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        TextButton(onClick = { checkingDeals = true }) { Text("查附近团购" + (session.city?.let { " · $it" } ?: "")) }
+        TextButton(onClick = { checkingDeals = true }) { Text("团购套餐" + (session.city?.let { " · $it" } ?: "")) }
         if (state.availableItems.any { it.foodCategory == category && it.deal?.requiresMembership == true }) {
             Choice("含会员价", state.settings.includeMemberOffers, { viewModel.includeMemberOffers(!state.settings.includeMemberOffers) })
         }
     }
-    if (checkingDeals) DiningSearchDialog(session.foodBrand, session.city, category, onDismiss = { checkingDeals = false })
-    if (browsingMenu) ChainMenuBrowser(
+    if (checkingDeals || browsingMenu) ChainMenuBrowser(
         items = state.availableItems,
         category = category,
         initialBrand = session.foodBrand,
@@ -256,7 +255,8 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
         city = session.city,
         budgetFen = session.spendingLimitFen,
         dietExclusions = state.settings.dietExclusions,
-        onDismiss = { browsingMenu = false },
+        packagesOnly = checkingDeals,
+        onDismiss = { checkingDeals = false; browsingMenu = false },
     )
     if (choosingBrand) AlertDialog(
         onDismissRequest = { choosingBrand = false },
@@ -532,7 +532,7 @@ private fun MapPanel(item: RecommendationItem, sessionCity: String?) {
                         else -> "商品资料"
                     }
                     Text("$label $verified", style = MaterialTheme.typography.bodySmall, color = Muted)
-                    item.sourceUrl?.let { source ->
+                    item.sourceUrl?.takeIf { item.deal == null }?.let { source ->
                         TextButton(onClick = { mapFailed = !openLink(context, source) }) { Text("查看来源") }
                     }
                 }

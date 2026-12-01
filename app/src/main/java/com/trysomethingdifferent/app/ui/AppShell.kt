@@ -208,7 +208,7 @@ private fun HomeScreen(state: AppState, viewModel: AppViewModel) {
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             GlyphTile("周末去哪", "景点、路线、当地美食", Glyph.Weekend, Mint, viewModel::openOutings)
-            GlyphTile("玩一局", "2048、戳泡泡", Glyph.Game, Lilac, viewModel::startGame)
+            GlyphTile("玩一局", "茶饮 2048、戳泡泡", Glyph.Game, Lilac, viewModel::startGame)
         }
     }
 
@@ -239,7 +239,7 @@ private fun AppScreen.header(): String = when (this) {
     AppScreen.DETAIL -> "建议详情"
     AppScreen.GAMES -> "玩一局"
     AppScreen.RELAX -> "戳泡泡"
-    AppScreen.MERGE -> "慢慢合 · 2048"
+    AppScreen.MERGE -> "茶饮进化 · 2048"
     AppScreen.DEALS -> "羊毛搜集"
     AppScreen.HISTORY -> "历史"
     AppScreen.SETTINGS -> "偏好设置"

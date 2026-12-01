@@ -96,7 +96,12 @@ class AppViewModel(
         historyReturn = AppScreen.entries.find { it.name == restoredHistoryReturn } ?: AppScreen.HISTORY
         gamesReturn = AppScreen.entries.find { it.name == restoredGamesReturn } ?: AppScreen.HOME
         val history: List<Attempt> = repository.attempts.first()
-        val settings = repository.settings.first()
+        val previousSettings = repository.settings.first()
+        val settings = previousSettings.copy(
+            foodBrand = availableBrand(previousSettings.foodBrand, FoodCategory.MEAL),
+            drinkBrand = availableBrand(previousSettings.drinkBrand, previousSettings.drinkCategory),
+        )
+        if (settings != previousSettings) repository.saveSettings(settings)
         val puzzles = completedPuzzles()
         mutableState.update {
             it.copy(
@@ -456,7 +461,10 @@ class AppViewModel(
 
     private suspend fun refreshChangedFood(card: ActiveCard): Boolean {
         if (card.item.scene != Scene.FOOD || card.attemptId != null) return false
-        val context = card.context.copy(period = period())
+        val context = card.context.copy(
+            period = period(),
+            foodBrand = availableBrand(card.context.foodBrand, card.context.foodCategory),
+        )
         val currentItem = rank(context, false).firstOrNull { it.item.id == card.item.id }?.item
         if (currentItem == card.item) return false
         browse(context.copy(id = newId()), generic = false)
@@ -468,6 +476,8 @@ class AppViewModel(
         val card = active
         val session = browseSession
         when {
+            session?.scene == Scene.FOOD && availableBrand(session.foodBrand, session.foodCategory) != session.foodBrand ->
+                begin(Scene.FOOD, category = session.foodCategory ?: FoodCategory.MEAL)
             card?.isOldFood() == true -> begin(Scene.FOOD)
             card != null && refreshChangedFood(card) -> Unit
             session?.scene == Scene.WEEKEND && allowGeneric && !current.settings.genericWeekend && isCuratedCity(session.city) ->
@@ -480,6 +490,10 @@ class AppViewModel(
             session != null -> applyEmptyBrowse(session, allowGeneric, AppScreen.BROWSE)
             else -> begin(Scene.FOOD)
         }
+    }
+
+    private fun availableBrand(brand: String?, category: FoodCategory?): String? = brand?.takeIf { name ->
+        catalog.items.any { it.brand == name && it.foodCategory == category }
     }
 
     private fun isCuratedCity(city: String?): Boolean = outingCityKey(city) in catalog.outingCities

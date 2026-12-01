@@ -82,9 +82,19 @@ private val fieldBrush = Brush.verticalGradient(listOf(Color(0xFF192638), Color(
 internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit) {
     Panel(color = Butter) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            SectionTitle("慢慢合 · 2048")
-            MutedText("滑动相同数字，把它们合在一起。不限时，可以撤销，离开后也能续玩。")
-            Primary("玩 2048", onMerge, glyph = Glyph.Game)
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SectionTitle("茶饮进化 · 2048", Modifier.weight(1f))
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    TeaTilePreview(32, Modifier.size(34.dp))
+                    TeaTilePreview(2048, Modifier.size(39.dp))
+                }
+            }
+            MutedText("滑动相同茶饮，从嫩茶芽合到星光茶盏。不计时，可以撤销和续玩。")
+            Primary("开玩茶饮 2048", onMerge, glyph = Glyph.Game)
         }
     }
 

@@ -7,7 +7,6 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import java.io.IOException
 import java.time.LocalDate
-import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -33,12 +32,12 @@ internal data class DealCollection(
 private val Context.dealsDataStore by preferencesDataStore("deals")
 private val favoriteIdsKey = stringPreferencesKey("favorite_ids")
 private val personalDealsKey = stringPreferencesKey("personal_deals")
-private val benefitChecksKey = stringPreferencesKey("benefit_checks")
-private val lastBenefitAttemptKey = longPreferencesKey("last_benefit_attempt")
+private val benefitOffersKey = stringPreferencesKey("benefit_offers_v2")
+private val lastBenefitAttemptKey = longPreferencesKey("last_offer_attempt_v2")
 private val benefitRefreshMutex = Mutex()
 private const val automaticRefreshIntervalMs = 12L * 60 * 60 * 1000
 
-internal data class BenefitRefreshResult(val deals: List<Deal>, val checked: Int, val total: Int)
+internal data class BenefitRefreshResult(val deals: List<Deal>, val checked: Int, val total: Int, val added: Int)
 
 internal class DealStore(private val context: Context) {
     val collection = context.dealsDataStore.data.map {
@@ -51,49 +50,64 @@ internal class DealStore(private val context: Context) {
     }
 
     suspend fun bundled(): List<Deal> = withContext(Dispatchers.IO) {
-        val items = context.assets.open("deals.json").bufferedReader().use { JSONArray(it.readText()).readDeals() }
-        val checks = try {
-            readBenefitCache(context.dealsDataStore.data.first()[benefitChecksKey])
+        val items = readBundledDeals()
+        val cached = try {
+            readBenefitCache(context.dealsDataStore.data.first()[benefitOffersKey])
         } catch (_: IOException) {
-            emptyMap()
+            emptyList()
         }
-        applyBenefitChecks(items, checks)
+        mergeBenefitCatalog(items, cached)
     }
 
     suspend fun refreshBenefits(items: List<Deal>, manual: Boolean): BenefitRefreshResult? = withContext(Dispatchers.IO) {
         benefitRefreshMutex.withLock {
-            val candidates = items.filter { it.probe?.allowed() == true }
-            if (candidates.isEmpty()) return@withLock null
             val store = context.dealsDataStore
             val start = System.currentTimeMillis()
             val prefs = store.data.first()
             val elapsed = prefs[lastBenefitAttemptKey]?.let { start - it }
             if (!manual && elapsed != null && elapsed in 0 until automaticRefreshIntervalMs) return@withLock null
             store.edit { it[lastBenefitAttemptKey] = start }
-            val today = LocalDate.now(ZoneId.of("Asia/Shanghai"))
-            val checks = coroutineScope {
+            val today = LocalDate.now(chinaBenefitZone)
+            val (sources, bankOffers, communityOffers) = coroutineScope {
                 val slots = Semaphore(4)
-                candidates.map { item ->
+                val feeds = benefitFeeds.map { url ->
+                    async {
+                        try { parseBenefitFeed(fetchBenefitDocument(url), today) }
+                        catch (_: IOException) { null }
+                    }
+                }
+                val bank = async {
+                    try { readSpdbTeaOffers(fetchBenefitDocument(spdbTeaUrl), today) }
+                    catch (_: IOException) { null }
+                }
+                val received = feeds.awaitAll().filterNotNull()
+                val community = received.flatten().distinctBy(BenefitCandidate::id).map { candidate ->
                     async {
                         slots.withPermit {
-                            val probe = checkNotNull(item.probe)
-                            val verified = try {
-                                verifyBenefitDocument(probe, fetchBenefitDocument(probe), today)
-                            } catch (_: IOException) {
-                                null
-                            } catch (_: JSONException) {
-                                null
-                            }
-                            verified?.let { item.id to it }
+                            try { readCommunityOffer(candidate, fetchBenefitDocument(candidate.sourceUrl), today) }
+                            catch (_: IOException) { null }
                         }
                     }
-                }.awaitAll().filterNotNull().toMap()
+                }.awaitAll().filterNotNull()
+                val bankItems = bank.await()
+                Triple(received.size + if (bankItems == null) 0 else 1, bankItems.orEmpty(), community)
             }
-            val allChecks = readBenefitCache(prefs[benefitChecksKey]) + checks
-            if (checks.isNotEmpty()) store.edit { it[benefitChecksKey] = writeBenefitCache(allChecks) }
-            BenefitRefreshResult(applyBenefitChecks(items, allChecks), checks.size, candidates.size)
+            val total = benefitFeeds.size + 1
+            val fetched = bankOffers + communityOffers
+            if (fetched.isEmpty()) return@withLock BenefitRefreshResult(items, sources, total, 0)
+            val saved = JSONArray(prefs[favoriteIdsKey] ?: "[]").stringValues()
+            val cached = readBenefitCache(prefs[benefitOffersKey])
+            val next = mergeBenefitCatalog(cached, fetched).filter { deal ->
+                deal.id in saved || deal.schedule.end?.isBefore(today.minusDays(30)) != true
+            }
+            val latest = mergeBenefitCatalog(readBundledDeals(), next)
+            store.edit { it[benefitOffersKey] = next.toStoredJson() }
+            BenefitRefreshResult(latest, sources, total, (latest.map(Deal::id).toSet() - items.map(Deal::id).toSet()).size)
         }
     }
+
+    private fun readBundledDeals(): List<Deal> = context.assets.open("deals.json").bufferedReader()
+        .use { JSONArray(it.readText()).readDeals() }
 
     suspend fun toggleSaved(id: String) {
         context.dealsDataStore.edit { values ->
@@ -130,23 +144,14 @@ internal const val PERSONAL_PREFIX = "personal:"
 
 private fun JSONArray.stringValues(): Set<String> = (0 until length()).mapTo(linkedSetOf(), ::getString)
 
-private fun readBenefitCache(raw: String?): Map<String, BenefitVerification> = try {
-    val root = JSONObject(raw ?: "{}")
-    root.keys().asSequence().mapNotNull { id ->
-        val item = root.optJSONObject(id) ?: return@mapNotNull null
-        val date = dateOrNull(item.optString("checkedOn")) ?: return@mapNotNull null
-        id to BenefitVerification(item.getString("key"), date, item.optString("releaseTag").ifBlank { null })
-    }.toMap()
+private fun readBenefitCache(raw: String?): List<Deal> = try {
+    JSONArray(raw ?: "[]").readDeals()
 } catch (_: JSONException) {
-    emptyMap()
+    emptyList()
 }
 
-private fun writeBenefitCache(checks: Map<String, BenefitVerification>): String = JSONObject().apply {
-    checks.forEach { (id, result) ->
-        put(id, JSONObject().put("key", result.key).put("checkedOn", result.checkedOn.toString())
-            .put("releaseTag", result.releaseTag))
-    }
-}.toString()
+private inline fun <reified T : Enum<T>> JSONObject.enumOrNull(field: String): T? =
+    enumValues<T>().firstOrNull { it.name == optString(field) }
 
 private fun JSONArray.readDeals(evidence: DealEvidence? = null): List<Deal> = (0 until length()).map { index ->
     val item = getJSONObject(index)
@@ -165,6 +170,8 @@ private fun JSONArray.readDeals(evidence: DealEvidence? = null): List<Deal> = (0
             start = dateOrNull(schedule.optString("start")),
             end = dateOrNull(schedule.optString("end")),
             monthDays = monthDays?.let { (0 until it.length()).mapTo(linkedSetOf(), it::getInt) }.orEmpty(),
+            dailyStartsAt = timeOrNull(schedule.optString("dailyStartsAt")),
+            lastDayEndsAt = timeOrNull(schedule.optString("lastDayEndsAt")),
         ),
         evidence = evidence ?: DealEvidence.valueOf(item.getString("evidence")),
         sourceUrl = dealHttpsUrl(item.optString("sourceUrl")),
@@ -173,12 +180,13 @@ private fun JSONArray.readDeals(evidence: DealEvidence? = null): List<Deal> = (0
         benefit = item.optString("benefit"),
         eligibility = item.optString("eligibility"),
         steps = item.optJSONArray("steps")?.stringValues()?.toList().orEmpty(),
-        digital = item.optBoolean("digital"),
-        probe = item.optJSONObject("probe")?.let { probe ->
-            BenefitProbe(probe.optString("url"), probe.optJSONArray("markers")?.stringValues()?.toList().orEmpty(),
-                probe.optBoolean("release")).takeIf(BenefitProbe::allowed)
-        },
-        latestVersion = item.optString("latestVersion").ifBlank { null },
+        kind = item.enumOrNull<DealKind>("kind") ?: DealKind.OTHER,
+        status = item.enumOrNull<DealStatus>("status"),
+        scope = item.optString("scope"),
+        sourceLabel = item.optString("sourceLabel"),
+        claimChannel = item.optString("claimChannel"),
+        collector = item.optString("collector").ifBlank { null },
+        campaignKey = item.optString("campaignKey").ifBlank { null },
     )
 }
 
@@ -189,11 +197,26 @@ private fun List<Deal>.toStoredJson(): String = JSONArray(map { deal ->
         .put("title", deal.title)
         .put("details", deal.details)
         .put("evidence", deal.evidence.name)
+        .put("sourceUrl", deal.sourceUrl)
         .put("channelUrl", deal.channelUrl)
+        .put("checkedOn", deal.checkedOn?.toString())
+        .put("benefit", deal.benefit)
+        .put("eligibility", deal.eligibility)
+        .put("steps", JSONArray(deal.steps))
+        .put("kind", deal.kind.name)
+        .put("status", deal.status?.name)
+        .put("scope", deal.scope)
+        .put("sourceLabel", deal.sourceLabel)
+        .put("claimChannel", deal.claimChannel)
+        .put("collector", deal.collector)
+        .put("campaignKey", deal.campaignKey)
         .put("schedule", JSONObject()
             .put("rhythm", deal.schedule.rhythm.name)
             .put("weekDays", JSONArray(deal.schedule.weekDays))
+            .put("monthDays", JSONArray(deal.schedule.monthDays))
             .put("monthDay", deal.schedule.monthDay)
             .put("start", deal.schedule.start?.toString())
-            .put("end", deal.schedule.end?.toString()))
+            .put("end", deal.schedule.end?.toString())
+            .put("dailyStartsAt", deal.schedule.dailyStartsAt?.toString())
+            .put("lastDayEndsAt", deal.schedule.lastDayEndsAt?.toString()))
 }).toString()

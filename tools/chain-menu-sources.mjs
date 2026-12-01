@@ -1,7 +1,13 @@
 const teaBase = "https://www.nckfhsm.com/products/";
-export const ikeaMenu = "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/";
+const tastienStudy = "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52";
+const haidilaoStudy = "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf";
+const haidilaoStudyMirror = "https://hk-official.cmbi.info/upload/53551a1d-b46f-457d-8bf2-b50a558076fa.pdf";
+const dominoLaunch = "https://news.sina.com.cn/sx/2026-03-16/detail-inhreeev8868863.shtml";
+const dominoPizzaPoster = "https://k.sinaimg.cn/n/business/crawl/584/w550h834/20260317/de7e-e67561ad00c802ec07f9e526cecc9982.jpg/w700d1q75cms.jpg?by=cms_fixed_width";
+const dominoMealsPoster = "https://k.sinaimg.cn/n/business/crawl/584/w550h834/20260317/8d1a-bda35574bbe6c947ef80474f7103f8d9.jpg/w700d1q75cms.jpg?by=cms_fixed_width";
+export const retiredBrands = new Set(["宜家餐厅", "Shake Shack"]);
+
 export const teaMenuLabel = "中国大陆饮品资料库 · 默认规格 · 未指定门店";
-export const ikeaMenuLabel = "宜家中国官方菜单 · 各商场供应和价格可能不同";
 const weijiaReport = "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html";
 const laoxiangjiReport = "https://static.cdsb.com/micropub/Articles/202605/f56b9700877084d6cd89fa9c0556496a.html";
 const laoxiangjiDinner = "https://feng.ifeng.com/c/8xA2hr7H9GR";
@@ -16,10 +22,8 @@ const pizzaHutLabel = "必胜客宅急送官方参考菜单 · 实际外送价�
 const dicosPost = (id) => `https://www.sina.cn/news/detail/${id}.html`;
 const dicosSpringReport = "https://www.36kr.com/p/3717146241808009";
 const weijiaMealsReport = "https://news.ifeng.com/c/8vIMRZ8YP1t";
-const shakeShackMenu = "https://seeat.ai/zh/menus/cn/shake-shack";
-const shakeShackPhoto = "https://storage.googleapis.com/seeat-webapp-production-images/website-menu-pages/source-pages/16f45574a94163b7c79829ed168c22cf30e544adc6a6f52156d5824522bcaaaa.jpg";
 const historicalPriceSources = new Set([
-  weijiaReport, weijiaMealsReport, laoxiangjiReport, laoxiangjiFoodHall, laoxiangjiReceipt, shakeShackMenu, dicosSpringReport,
+  weijiaReport, weijiaMealsReport, laoxiangjiReport, laoxiangjiFoodHall, laoxiangjiReceipt, dicosSpringReport,
 ]);
 
 function tea(brand, prefix, category, entries) {
@@ -224,6 +228,16 @@ function meals(brand, prefix, sourceUrl, parser, menuLabel, entries) {
   }));
 }
 
+// Archived menus and posters can be rechecked byte for byte without substituting new prices.
+function historicalMeals(brand, prefix, sourceUrl, menuLabel, evidenceUrl, evidenceSha256, evidenceMime, entries) {
+  return meals(brand, prefix, sourceUrl, "pinnedPrice", menuLabel,
+    entries.map(([slug, title, tag, change, dietTags, evidencePrice]) => [
+      slug, title, tag, change, dietTags,
+      { evidenceUrl, evidenceSha256, evidenceMime, evidencePrice, priceHistorical: true },
+    ]),
+  );
+}
+
 const restaurants = [
   ...meals("必胜客", "pizzahut", pizzaHutPizza, "pizzaHut", pizzaHutLabel, [
     ["supreme_small", "超级至尊比萨", "咸香", "一个人想吃比萨时，可以从小装开始。", ["含肉", "含麸质", "含蛋奶"], { productId: "23719", serving: "小装" }],
@@ -257,28 +271,6 @@ const restaurants = [
     ["cheesy_tteokbokki", "明洞小馆风甜辣鸡肉年糕芝士锅", "香辣", "喜欢甜辣年糕，可以试鸡肉加芝士的搭配。", ["含肉", "含蛋奶", "辣"]],
     ["lava_cheeseburger", "必胜熔岩肉酱芝士秘汁牛堡", "酱香", "想从披萨换成牛肉汉堡，可以试肉酱芝士款。", ["含肉", "含麸质", "含蛋奶"]],
     ["madrid_pasta", "马德里风味浓情红烩意面", "酱香", "想换一份红烩酱意面，可以看看秋季菜单这款。", ["含麸质"]],
-  ]),
-  ...meals("宜家餐厅", "ikea", ikeaMenu, "ikea", ikeaMenuLabel, [
-    ["swedish_meatballs", "瑞典式肉丸", "咸香", "想吃肉丸，又想用土豆泥换掉米饭时可以试试。", ["含肉", "含蛋奶"]],
-    ["salmon_vegetables", "香烤三文鱼配时蔬", "清鲜", "一份烤鱼配时蔬，想换淡一点的正餐可以选它。", ["含肉"]],
-    ["steak_potatoes", "香烤牛排配V薯", "咸香", "用烤牛排和薯块换一顿西式主餐。", ["含肉"]],
-    ["lamb_vegetables", "炙烤羊排配时蔬", "咸香", "想从牛肉换成羊肉时，可以选羊排配蔬菜。", ["含肉"]],
-    ["pork_knuckle", "香烤猪肘配土豆泥和蔬菜", "咸香", "想吃份带土豆泥的烤肉主餐时选这道。", ["含肉", "含蛋奶"]],
-    ["salmon_wellington", "惠灵顿三文鱼", "清鲜", "试试酥皮包裹鱼肉的口感。", ["含肉", "含麸质", "含蛋奶"]],
-    ["beef_rice", "暖暖红烩牛肉饭", "酱香", "用带酱汁的红烩牛肉拌饭。", ["含肉"]],
-    ["pork_rice", "经典卤肉饭", "酱香", "想点米饭主餐，可以选卤肉口味。", ["含肉"]],
-    ["cod_potatoes", "鳕鱼V薯", "清鲜", "想换成鱼肉搭配薯块，可以点这道。", ["含肉", "含麸质"]],
-    ["cheese_meat_pasta", "意式芝士肉酱面", "酱香", "想吃奶酪和肉酱，可以选意面。", ["含肉", "含麸质", "含蛋奶"]],
-    ["plant_meatballs", "植物蛋白素肉丸", "咸香", "想尝植物蛋白做的丸子，可以选这份。", []],
-    ["curry_plant_meatballs", "咖喱植物蛋白素肉丸", "酱香", "用咖喱丸子配饭，换一份不一样的主食。", []],
-    ["smoked_salmon", "热熏三文鱼", "清鲜", "换成烟熏风味的三文鱼，搭配喜欢的配菜。", ["含肉"]],
-    ["salmon_wrap", "烟熏三文鱼卷", "清鲜", "想吃轻便一点的主食，可以选烟熏鱼卷。", ["含肉", "含麸质"]],
-    ["beef_cheese_wrap", "牛肉芝士卷", "咸香", "用薄饼把牛肉和芝士卷起来，换掉米饭主食。", ["含肉", "含麸质", "含蛋奶"]],
-    ["chicken_caesar", "鸡肉凯撒色拉", "清鲜", "想换成菜叶和鸡肉搭配的轻食时可以选它。", ["含肉"]],
-    ["plant_burger", "植物基迷你汉堡", "咸香", "想试试小份植物基汉堡的人可以点它。", ["含麸质"]],
-    ["falafel", "鹰嘴豆泥丸", "豆香", "想换一种豆类为主的搭配，可以试试鹰嘴豆泥丸。", []],
-    ["chicken_leg", "香烤鸡腿", "咸香", "喜欢烤制鸡肉的口感，可以点鸡腿再搭配主食。", ["含肉"]],
-    ["plant_chicken_pasta", "植物素鸡块意面儿童餐", "酱香", "想给孩子换一份意面，可以看看这份植物素鸡块搭配。", ["含麸质"]],
   ]),
   ...meals("魏家凉皮", "weijia", weijiaReport, "report", "2026-07-31 公开门店调价报道 · 上海门店有价格调整", [
     ["sesame_cold_noodles", "麻酱凉皮", "酱香", "想吃凉口主食时，可以点一份麻酱凉皮。", ["含麸质", "含坚果"], {
@@ -322,15 +314,15 @@ const restaurants = [
     ["fried_chicken_cutlet", "炸鸡排", "咸香", "喜欢咬开外壳的酥脆感，可以单点鸡排搭餐。", ["含肉", "含麸质"]],
     ["fried_chicken_leg", "炸鸡腿", "咸香", "想吃整只炸鸡腿，可以看看门店晚餐小食。", ["含肉", "含麸质"]],
   ]),
-  ...meals("老乡鸡", "laoxiangji", laoxiangjiReceipt, "photoReceipt", "2026-10-26 公开堂食订单照片 · 门店未公开", [
+  ...meals("老乡鸡", "laoxiangji", laoxiangjiReceipt, "pinnedPrice", "2026-10-26 公开堂食订单照片 · 门店未公开", [
     ["pickled_beef", "酸菜爆炒牛肉", "酱香", "想吃酸菜牛肉当下饭菜，可以单点这道小碗菜。", ["含肉"], {
-      receiptUrl: laoxiangjiReceiptImage, receiptSha256: laoxiangjiReceiptSha256, receiptPrice: 22,
+      evidenceUrl: laoxiangjiReceiptImage, evidenceSha256: laoxiangjiReceiptSha256, evidencePrice: 22,
     }],
     ["braised_eggplant", "红烧茄子", "酱香", "想加一道软嫩的配菜，可以点红烧茄子。", [], {
-      receiptUrl: laoxiangjiReceiptImage, receiptSha256: laoxiangjiReceiptSha256, receiptPrice: 9,
+      evidenceUrl: laoxiangjiReceiptImage, evidenceSha256: laoxiangjiReceiptSha256, evidencePrice: 9,
     }],
     ["steamed_egg", "农家蒸蛋", "清鲜", "喜欢嫩蛋，可以单点一小碗蒸蛋配饭。", ["含蛋奶"], {
-      receiptUrl: laoxiangjiReceiptImage, receiptSha256: laoxiangjiReceiptSha256, receiptPrice: 6,
+      evidenceUrl: laoxiangjiReceiptImage, evidenceSha256: laoxiangjiReceiptSha256, evidencePrice: 6,
     }],
   ]),
   ...meals("老乡鸡", "laoxiangji", laoxiangjiFoodHall, "report", "2026-01 上海张江会员食集店探店 · 历史堂食价", [
@@ -367,18 +359,48 @@ const restaurants = [
       menuArchived: true,
     }],
   ]),
-  ...meals("Shake Shack", "shakeshack", shakeShackMenu, "menuSnapshot", "秦皇岛阿那亚门店 · 2026-10 上传菜单照片", [
-    ["shackburger_single", "招牌牛肉堡（单层）", "咸香", "想换成一份带芝士和蔬菜的牛肉汉堡，可以从单层开始。", ["含肉", "含麸质", "含蛋奶"], {
-      photoUrl: shakeShackPhoto,
-      menuTitle: "招牌牛肉堡",
-      offerName: "单层",
-    }],
-    ["shackburger_double", "招牌牛肉堡（双层）", "咸香", "想吃双层牛肉饼时，可以点这份招牌汉堡。", ["含肉", "含麸质", "含蛋奶"], {
-      photoUrl: shakeShackPhoto,
-      menuTitle: "招牌牛肉堡",
-      offerName: "双层",
+  ...historicalMeals("塔斯汀", "tastien", tastienStudy + "#page=23", "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+    tastienStudy, "88ac1388c1a621568bc37b875152b2c2e5da01e29fc348c0f747f3e60d60d41e", "application/pdf", [
+      ["spicy_chicken_burger", "香辣鸡腿中国汉堡", "香辣", "想吃现烤堡胚夹炸鸡腿时，试试香辣口味。", ["辣", "含肉", "含麸质", "含蛋奶"], 12],
+      ["sichuan_pepper_chicken_burger", "藤椒鸡腿中国汉堡", "藤椒", "换成藤椒调味的鸡腿堡，尝试不同的麻香。", ["辣", "含肉", "含麸质", "含蛋奶"], 12],
+      ["beijing_duck_burger", "北京烤鸭中国汉堡", "酱香", "想尝中式馅料的汉堡，可以找北京烤鸭款。", ["含肉", "含麸质"], 18],
+      ["bacon_egg_burger", "培根煎蛋中国汉堡", "咸香", "想用煎蛋和培根搭配手擀堡胚，可以选这款。", ["含肉", "含麸质", "含蛋奶"], 13],
+      ["beef_burger", "多汁牛肉中国汉堡", "咸香", "试试手擀饼胚和牛肉的搭配。", ["含肉", "含麸质"], 16],
+      ["spicy_wings", "香辣鸡翅", "香辣", "配汉堡时可以加一份香辣鸡翅，数量以门店规格为准。", ["辣", "含肉", "含麸质"], 9],
+      ["rough_fries", "粗薯", "咸香", "想给主餐加点炸薯条时可以看看这一份。", [], 10],
+    ]),
+  ...historicalMeals("达美乐", "dominos", dominoLaunch, "2026-03 至 04 中国大陆活动海报 · 9 寸单份历史价",
+    dominoPizzaPoster, "fe9e70ed423bb43ff05806b3298bb9309fbf042f16460644d940a54423e8840e", "image/jpeg", [
+      ["meat_sauce_plus_nine", "意式肉酱肉肉PLUS比萨（9寸）", "酱香", "在番茄肉酱基础上加了腊肠和肉粒，适合想吃咸香肉馅的人。", ["含肉", "含麸质", "含蛋奶"], 49],
+    ]),
+  ...historicalMeals("达美乐", "dominos", dominoLaunch, "2026-03 至 04 中国大陆活动海报 · 每份历史价",
+    dominoMealsPoster, "7e39b330a9ec22a030e34d925582e4f4d7d64438f47b4fbd2d0ceaf8fe56d5f4", "image/jpeg", [
+      ["satay_chicken_pasta", "南洋椰风沙嗲炸鸡意面", "沙嗲", "不点比萨时可以选椰香沙嗲意面配炸鸡。", ["含肉", "含麸质", "含坚果"], 22],
+      ["bacon_cheese_rice", "醇香肉酱培根芝士焗饭", "奶香", "把比萨换成芝士和培根覆盖的焗饭。", ["含肉", "含蛋奶"], 22],
+    ]),
+  ...meals("达美乐", "dominos", "https://www.smzdm.com/p/172890220/", "report", "2026-04 中国大陆美团外卖样本 · 9 寸券前标价，门店未披露", [
+    ["snowball_margherita_nine", "雪球芝士玛格丽特比萨（9寸）", "奶香", "想吃番茄酱和芝士的经典搭配时，可以查这款。", ["含麸质", "含蛋奶"], {
+      pageMarker: "达美乐 雪球芝士玛格丽特比萨 9寸",
+      pricePattern: "店铺【雪球芝士玛格丽特比萨】售价(\\d+(?:\\.\\d{1,2})?)元",
+      priceHistorical: true,
     }],
   ]),
+  ...meals("达美乐", "dominos", "https://www.smzdm.com/p/171811892/", "report", "2026-04 中国大陆美团外卖样本 · 9 寸券前标价，门店未披露", [
+    ["four_cheese_nine", "四重芝士大满贯比萨（9寸）", "奶香", "想对比几种芝士的味道时，可以选这一款。", ["含麸质", "含蛋奶"], {
+      pageMarker: "四重芝士大满贯披萨 9寸",
+      pricePattern: "店铺【四重芝士大满贯披萨】售价(\\d+(?:\\.\\d{1,2})?)元",
+      priceHistorical: true,
+    }],
+  ]),
+  ...historicalMeals("海底捞", "haidilao", haidilaoStudy + "#page=20", "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+    haidilaoStudyMirror, "6356d305f08835ec686a7ddf5b89ccde06d7d0d27cdb8ee60a14b0c812f4ecb9", "application/pdf", [
+      ["beef_roll_100g", "捞派肥牛卷（100克）", "鲜香", "想加一小份涮肉时先看这个规格。", ["含肉"], 37],
+      ["beef_roll_200g", "捞派肥牛卷（200克）", "鲜香", "想和同伴分涮时可以看较大规格。", ["含肉"], 74],
+      ["tripe_100g", "捞派脆脆毛肚（100克）", "脆爽", "想在牛肉之外换一种脆爽口感，可以点毛肚。", ["含肉"], 44],
+      ["shrimp_paste_70g", "招牌大颗粒虾滑（70克）", "清鲜", "想加一份虾滑时可以看这一小份规格。", ["含肉"], 37],
+      ["lamb_roll_100g", "新西兰羔羊羊排卷（100克）", "鲜香", "想将牛肉换成羊肉时可以试这个规格。", ["含肉"], 39],
+      ["fresh_beef_100g", "鲜切嫩肉（100克）", "清鲜", "想比较鲜切肉与牛肉卷的口感，可以选这里的分量。", ["含肉"], 38],
+    ]),
 ];
 
 export const sources = [...teas, ...restaurants];

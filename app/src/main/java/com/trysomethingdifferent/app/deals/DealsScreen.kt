@@ -52,13 +52,15 @@ import com.trysomethingdifferent.app.ui.SectionTitle
 import com.trysomethingdifferent.app.ui.Tag
 import java.io.IOException
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZonedDateTime
 import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONException
 
 private enum class DealFilter(val label: String) {
-    TODAY("今天"), WEEK("按星期"), MONTHLY("月度 / 限时"), DIGITAL("数码学习"), ALL("全部"),
+    CLAIMABLE("可参与"), UPCOMING("待开领"), LEADS("仅线索"), CLOSED("领完 / 过期"), PERSONAL("我的记录"), ALL("全部"),
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -70,9 +72,9 @@ fun DealsScreen() {
     val jobScope = rememberCoroutineScope()
     var bundled by remember { mutableStateOf<List<Deal>?>(null) }
     var bundleError by remember { mutableStateOf(false) }
-    var today by remember { mutableStateOf(LocalDate.now()) }
-    var filter by rememberSaveable { mutableStateOf(DealFilter.TODAY) }
-    var weekday by rememberSaveable { mutableIntStateOf(0) }
+    var now by remember { mutableStateOf(ZonedDateTime.now(chinaBenefitZone)) }
+    var filter by rememberSaveable { mutableStateOf(DealFilter.CLAIMABLE) }
+    var kind by rememberSaveable { mutableStateOf<DealKind?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
     var favoritesOnly by rememberSaveable { mutableStateOf(false) }
     var editId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -91,12 +93,14 @@ fun DealsScreen() {
             val result = store.refreshBenefits(items, manual) ?: return
             bundled = result.deals
             sourceNotice = when (result.checked) {
-                0 -> "公开来源暂时无法核对，继续显示上次记录。"
-                result.total -> "已核对 ${result.checked} 项 GitHub 公开来源。"
-                else -> "已核对 ${result.checked}/${result.total} 项，其他权益保留上次记录。"
+                0 -> "暂时无法读取来源，显示已取得的活动。"
+                result.total -> if (result.added > 0) "已读取 ${result.checked} 个来源，新增 ${result.added} 条活动。" else "已读取 ${result.checked} 个活动来源。"
+                else -> "已读取 ${result.checked}/${result.total} 个来源，其余沿用已有记录。"
             }
         } catch (_: IOException) {
             sourceNotice = "刷新失败，继续显示上次记录。"
+        } catch (_: JSONException) {
+            sourceNotice = "来源格式暂时无法读取，继续显示上次记录。"
         } finally {
             updating = false
         }
@@ -117,7 +121,7 @@ fun DealsScreen() {
     }
     LaunchedEffect(Unit) {
         while (true) {
-            today = LocalDate.now()
+            now = ZonedDateTime.now(chinaBenefitZone)
             delay(30_000)
         }
     }
@@ -149,29 +153,27 @@ fun DealsScreen() {
     }
 
     val current = collection ?: DealCollection()
-    val todayDate = today
+    val todayDate = now.toLocalDate()
+    val time = now.toLocalTime()
     val allDeals = current.personal + bundled.orEmpty()
-    val visible = remember(allDeals, query, filter, favoritesOnly, weekday, todayDate, current.saved) {
+    val missingFavorites = current.saved.size - allDeals.count { it.id in current.saved }
+    val visible = remember(allDeals, query, filter, kind, favoritesOnly, todayDate, time, current.saved) {
         val terms = query.trim().split(Regex("\\s+")).filter(String::isNotBlank)
-        val monday = todayDate.minusDays((todayDate.dayOfWeek.value - 1).toLong())
         allDeals.filter { deal ->
             val saved = deal.id in current.saved
-            (!favoritesOnly || saved) && deal.isDiscoverable(todayDate, favoritesOnly && saved) &&
-                terms.all(deal::matches) && when (filter) {
-                DealFilter.TODAY -> deal.evidence != DealEvidence.REFERENCE &&
-                    (deal.schedule.includes(todayDate) || deal.digital)
-                DealFilter.WEEK -> if (weekday == 0) {
-                    (0L..6L).any { deal.schedule.includes(monday.plusDays(it)) }
-                } else {
-                    deal.schedule.includes(monday.plusDays((weekday - 1).toLong()))
+            val status = deal.statusAt(todayDate, time)
+            (!favoritesOnly || saved) && (kind == null || deal.kind == kind) && terms.all(deal::matches) &&
+                when (filter) {
+                    DealFilter.CLAIMABLE -> status == DealStatus.CLAIMABLE
+                    DealFilter.UPCOMING -> status == DealStatus.UPCOMING
+                    DealFilter.LEADS -> status == DealStatus.LEAD
+                    DealFilter.CLOSED -> status == DealStatus.SOLD_OUT || status == DealStatus.EXPIRED
+                    DealFilter.PERSONAL -> status == DealStatus.PERSONAL
+                    DealFilter.ALL -> favoritesOnly || (status != DealStatus.SOLD_OUT && status != DealStatus.EXPIRED)
                 }
-                DealFilter.MONTHLY -> deal.schedule.rhythm in setOf(DealRhythm.MONTHLY, DealRhythm.DATE_RANGE)
-                DealFilter.DIGITAL -> deal.digital
-                DealFilter.ALL -> true
-            }
-        }.sortedWith(compareBy({ it.schedule.expired(todayDate) }, { it.evidence == DealEvidence.REFERENCE }))
+        }.sortedWith(compareBy({ it.statusAt(todayDate, time).ordinal }, { it.schedule.end ?: LocalDate.MAX }, { it.kind.ordinal }))
     }
-    var limit by remember(filter, weekday, query, favoritesOnly) { mutableIntStateOf(12) }
+    var limit by remember(filter, kind, query, favoritesOnly) { mutableIntStateOf(12) }
 
     Panel(color = Butter) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -188,11 +190,11 @@ fun DealsScreen() {
                 )
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                MutedText(sourceNotice ?: "会员优惠与可领取的数码权益", Modifier.weight(1f))
+                MutedText(sourceNotice ?: "饮品免单、买赠与优惠券", Modifier.weight(1f))
                 TextButton(
                     onClick = { bundled?.let { items -> jobScope.launch { refresh(items, manual = true) } } },
                     enabled = bundled != null && !updating && !bundleError,
-                ) { Text(if (updating) "核对中" else "更新权益") }
+                ) { Text(if (updating) "搜集中" else "搜集优惠") }
             }
         }
     }
@@ -203,7 +205,7 @@ fun DealsScreen() {
             query = it.take(80)
         },
         modifier = Modifier.fillMaxWidth(),
-        label = { Text("搜索品牌、收益或领取条件") },
+        label = { Text("搜索品牌、优惠或门店") },
         singleLine = true,
         trailingIcon = if (query.isNotBlank()) {
             { TextButton(onClick = { query = "" }) { Text("清空") } }
@@ -213,31 +215,42 @@ fun DealsScreen() {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             DealFilter.entries.forEach { entry -> Choice(entry.label, filter == entry, { filter = entry }) }
         }
-        if (filter == DealFilter.WEEK) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                Choice("整周", weekday == 0, { weekday = 0 })
-                (1..7).forEach { day -> Choice(weekDayLabel(day), weekday == day, { weekday = day }) }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Choice("不限类型", kind == null, { kind = null })
+            DealKind.entries.filter { it != DealKind.OTHER }.forEach { value ->
+                Choice(value.label, kind == value, { kind = value })
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            MutedText("${visible.size} 条权益与优惠")
+            MutedText("${visible.size} 条优惠")
             Choice(if (favoritesOnly) "已收藏" else "只看收藏", favoritesOnly, {
                 favoritesOnly = !favoritesOnly
-                if (favoritesOnly) filter = DealFilter.ALL
+                if (favoritesOnly) {
+                    filter = DealFilter.ALL
+                    kind = null
+                }
             })
         }
     }
     if (bundleError) MutedText("暂时无法读取内置优惠。")
     if (current.readFailed) MutedText("暂时无法读取本机记录，重新打开此页面可重试。")
     if (notice != null) MutedText(notice.orEmpty())
+    if (favoritesOnly && missingFavorites > 0 && query.isBlank()) {
+        Panel {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                SectionTitle("旧版收藏 $missingFavorites 条")
+                MutedText("收藏记录已保留，原活动详情目前无法展示。")
+            }
+        }
+    }
 
     when {
         collection == null || bundled == null -> CircularProgressIndicator(Modifier.padding(8.dp))
         visible.isEmpty() -> Panel {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 SectionTitle(if (favoritesOnly && current.saved.isEmpty()) "这里还没有收藏" else "暂时没有符合条件的优惠")
-                if (filter != DealFilter.ALL || query.isNotBlank()) {
-                    TextButton(onClick = { filter = DealFilter.ALL; query = "" }) { Text("清除时间和搜索筛选") }
+                if (filter != DealFilter.ALL || kind != null || query.isNotBlank()) {
+                    TextButton(onClick = { filter = DealFilter.ALL; kind = null; query = "" }) { Text("清除筛选") }
                 }
             }
         }
@@ -245,7 +258,7 @@ fun DealsScreen() {
             visible.take(limit).forEach { deal ->
                 key(deal.id) {
                     DealCard(
-                        deal, todayDate, deal.id in current.saved, !current.readFailed && !busy,
+                        deal, todayDate, time, deal.id in current.saved, !current.readFailed && !busy,
                         onSave = { write({ store.toggleSaved(deal.id) }) },
                         onEdit = { editId = deal.id },
                         onDelete = { deleteId = deal.id },
@@ -266,7 +279,8 @@ fun DealsScreen() {
                 onDismiss = { if (!busy) editId = null },
                 onSave = { deal -> write({ store.save(deal) }) {
                     editId = null
-                    filter = DealFilter.ALL
+                    filter = DealFilter.PERSONAL
+                    kind = null
                     favoritesOnly = false
                     query = ""
                     notice = "已保存到本机"
@@ -312,6 +326,7 @@ fun DealsScreen() {
 private fun DealCard(
     deal: Deal,
     today: LocalDate,
+    time: LocalTime,
     saved: Boolean,
     enabled: Boolean,
     onSave: () -> Unit,
@@ -319,16 +334,18 @@ private fun DealCard(
     onDelete: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
+    val status = deal.statusAt(today, time)
+    val ended = status == DealStatus.EXPIRED || status == DealStatus.SOLD_OUT
     Panel {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Tag(if (deal.digital) "长期权益" else deal.schedule.label(), Glyph.Time, Lilac)
-                Tag(deal.evidence.label, color = when (deal.evidence) {
-                    DealEvidence.OFFICIAL -> Mint
-                    DealEvidence.REFERENCE -> Butter
-                    DealEvidence.PERSONAL -> Lilac
+                Tag(status.label, color = when (status) {
+                    DealStatus.CLAIMABLE -> Mint
+                    DealStatus.SOLD_OUT, DealStatus.EXPIRED, DealStatus.LEAD -> Butter
+                    else -> Lilac
                 })
-                if (deal.schedule.expired(today)) Tag("已过期", color = Butter)
+                if (deal.kind != DealKind.OTHER) Tag(deal.kind.label)
+                if (deal.schedule.rhythm != DealRhythm.UNSCHEDULED) Tag(deal.schedule.label(), Glyph.Time, Lilac)
             }
             Eyebrow(deal.brand)
             SectionTitle(deal.title)
@@ -339,26 +356,28 @@ private fun DealCard(
                 Eyebrow("领取条件")
                 Text(deal.eligibility, style = MaterialTheme.typography.bodyMedium, color = Ink)
             }
+            if (deal.scope.isNotBlank()) MutedText("适用范围  ${deal.scope}")
+            if (deal.claimChannel.isNotBlank()) MutedText("领取渠道  ${deal.claimChannel}")
             if (deal.steps.isNotEmpty()) {
                 Eyebrow("领取步骤")
                 deal.steps.forEachIndexed { index, step -> MutedText("${index + 1}. $step") }
             }
-            deal.latestVersion?.let { version -> MutedText("GitHub 最新正式版 $version") }
             if (deal.details.isNotBlank()) Text(deal.details, style = MaterialTheme.typography.bodyMedium, color = Ink)
-            deal.checkedOn?.let { checked ->
-                if (deal.evidence == DealEvidence.OFFICIAL) MutedText("来源核对于 $checked")
-            }
+            if (deal.evidence != DealEvidence.PERSONAL) MutedText(listOfNotNull(
+                deal.sourceLabel.ifBlank { deal.evidence.label },
+                deal.checkedOn?.let { if (deal.collector == "community") "线索发布 $it" else "记录日期 $it" },
+            ).joinToString(" · "))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = onSave, enabled = enabled) { Text(if (saved) "取消收藏" else "收藏") }
-                deal.channelUrl?.let { url ->
+                deal.channelUrl?.takeIf { !ended }?.let { url ->
                     val text = when (deal.evidence) {
-                        DealEvidence.OFFICIAL -> if (deal.schedule.expired(today)) "查看原活动" else "打开领取渠道"
+                        DealEvidence.OFFICIAL -> if (status == DealStatus.UPCOMING) "查看开领规则" else "打开领取渠道"
                         DealEvidence.REFERENCE -> "去官方核对"
                         DealEvidence.PERSONAL -> "打开链接"
                     }
                     TextButton(onClick = { onOpen(url) }) { Text(text) }
                 }
-                deal.sourceUrl?.takeIf { it != deal.channelUrl }?.let { url ->
+                deal.sourceUrl?.takeIf { ended || it != deal.channelUrl }?.let { url ->
                     TextButton(onClick = { onOpen(url) }) { Text("查看来源") }
                 }
                 if (deal.evidence == DealEvidence.PERSONAL) {

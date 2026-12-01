@@ -29,7 +29,7 @@ try {
     Run node @('tools/refresh-chain-menu.mjs', '--check')
     Run node @('tools/check-outing-assets.mjs')
     Run node @('tools/refresh-dining-deals.mjs', '--validate')
-    Run node @('--test', 'tools/refresh-dining-deals.test.mjs')
+    Run node @('--test', 'tools/refresh-chain-menu.test.mjs', 'tools/refresh-dining-deals.test.mjs', 'tools/refresh-benefits.test.mjs')
     Run node @('tools/refresh-benefits.mjs', '--check')
     $tasks = @(':app:testDebugUnitTest', ':app:assembleDebug')
     if ($Offline) { $tasks += '--offline' }

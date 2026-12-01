@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "items": [
     {
       "id": "dining_meituan_naixue_anniversary_fruit_3_choose_1",
@@ -16,7 +16,7 @@
       "primaryTag": "果茶",
       "theme": "奈雪的茶",
       "change": "想换个果味，可以先看券里三款果茶再选。",
-      "firstStep": "从来源页打开美团领券入口，先查看附近可核销门店。",
+      "firstStep": "先从三款果茶里挑一杯，再查看下方的使用条件。",
       "novelty": "DIFFERENT",
       "mapKeyword": "奈雪的茶",
       "sourceUrl": "https://www.shanyaohaicuo.cn/i/5zpejpy",
@@ -24,7 +24,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "杨枝甘露、小橙瓶、黑葡萄三款爆款饮品任选1杯。",
         "restrictions": "到店核销；适用门店、规格、库存和使用期限以美团购买页为准。"
       },
@@ -46,7 +46,7 @@
       "primaryTag": "芒果",
       "theme": "沪上阿姨",
       "change": "用一杯芒果椰子风味的饮品换换口味。",
-      "firstStep": "从来源页跳转美团，确认本地门店仍可买到此团购。",
+      "firstStep": "这份报价含一杯中杯芒芒椰椰，先确认门店仍有供应。",
       "novelty": "DIFFERENT",
       "mapKeyword": "沪上阿姨",
       "sourceUrl": "https://www.shanyaohaicuo.cn/i/vaftn57",
@@ -54,7 +54,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "芒芒椰椰中杯1杯。",
         "restrictions": "商品名提示即将下线，公开页未披露截止时间；购买前核对是否在售及使用期限。"
       },
@@ -78,7 +78,7 @@
       "primaryTag": "果茶",
       "theme": "沪上阿姨",
       "change": "想喝大份水果茶，可以看这个1升规格。",
-      "firstStep": "从来源页打开美团活动入口，查看适用门店和核销时间。",
+      "firstStep": "这份是整桶一升的价格，适合想分享一杯果茶时选。",
       "novelty": "DIFFERENT",
       "mapKeyword": "沪上阿姨",
       "sourceUrl": "https://www.shanyaohaicuo.cn/i/8m3s6cu",
@@ -86,7 +86,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "1升水果茶1桶。",
         "restrictions": "限支持门店到店核销，活动名称和实际有效期以会场所示为准。"
       },
@@ -110,7 +110,7 @@
       "primaryTag": "家常热饭",
       "theme": "老乡鸡",
       "change": "家常小炒配米饭，适合一个人的正餐。",
-      "firstStep": "在来源页进入美团领券入口，核对当地门店的套餐详情。",
+      "firstStep": "想吃小炒肉配饭，可以先按整份套餐比较预算。",
       "novelty": "SAFE",
       "mapKeyword": "老乡鸡",
       "sourceUrl": "https://www.shanyaohaicuo.cn/i/d6ada86",
@@ -118,7 +118,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "农家小炒肉配米饭的一份套餐。",
         "restrictions": "到店核销；下单前核对适用门店、套餐内容和可用时段。"
       },
@@ -143,7 +143,7 @@
       "primaryTag": "家常热饭",
       "theme": "老乡鸡",
       "change": "毛豆烧鸡配蒸蛋，想吃家常热菜时可以看看。",
-      "firstStep": "在来源页进入美团领券入口，确认当地门店可核销。",
+      "firstStep": "套餐里有毛豆烧鸡、蒸蛋和米饭，先看看是否合口味。",
       "novelty": "SAFE",
       "mapKeyword": "老乡鸡",
       "sourceUrl": "https://www.shanyaohaicuo.cn/i/qs47yg8",
@@ -151,7 +151,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "商品图展示毛豆烧鸡、蒸蛋和米饭。",
         "restrictions": "到店核销；规格、适用门店、库存和使用期限由美团页面说明。"
       },
@@ -175,7 +175,7 @@
       "primaryTag": "家常热饭",
       "theme": "老乡鸡",
       "change": "主配菜可以选，适合想换一道家常菜的工作日。",
-      "firstStep": "从来源页打开美团，先确认会员资格，再选择门店。",
+      "firstStep": "先核对自己的会员资格，再选主菜和配菜。",
       "novelty": "DIFFERENT",
       "mapKeyword": "老乡鸡",
       "sourceUrl": "https://www.shanyaohaicuo.cn/i/wx76f2g",
@@ -183,7 +183,7 @@
       "menuLabel": "美团到店 · 会员特惠",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店及会员，公开报价页未列城市",
+        "scope": "限参与门店的指定会员，公开报价未列城市或门店名单",
         "contents": "商品图显示主菜四选一、配菜二选一，并搭配米饭。",
         "restrictions": "限购买页指定会员。会员要求、配菜和库存以购买页为准，不向非会员保证同价。",
         "requiresMembership": true
@@ -206,7 +206,7 @@
       ],
       "primaryTag": "早餐",
       "change": "早餐汉堡搭配一杯饮品，适合去附近门店吃个早饭。",
-      "firstStep": "从来源页进入美团，查看附近门店的早餐营业时间及券面可选品项。",
+      "firstStep": "先确认到店时间在早餐时段，再选汉堡和饮品。",
       "novelty": "SAFE",
       "minPrice": 9,
       "maxPrice": 10,
@@ -217,7 +217,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "中国大陆部分餐厅，西藏、新疆、宁夏及部分特殊餐厅除外。所列城市须在美团核对参与门店。",
+        "scope": "中国大陆部分餐厅，西藏、新疆、宁夏及部分特殊餐厅除外。同城门店参与情况可能不同。",
         "contents": "早餐汉堡任选1款，搭配饮品1杯，可选品项以券面显示为准。",
         "validFrom": "2026-11-02",
         "validUntil": "2026-12-31",
@@ -252,7 +252,7 @@
       ],
       "primaryTag": "珍珠奶茶",
       "change": "一杯中杯珍珠奶茶，想喝经典口味时可以看看。",
-      "firstStep": "从来源页进入美团，确认附近门店是否参加团购。",
+      "firstStep": "先看中杯规格及冷热选择，再确认门店是否参与。",
       "novelty": "SAFE",
       "minPrice": 6,
       "maxPrice": 7,
@@ -263,7 +263,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "中杯珍珠奶茶1杯。商品图标示冷热规格。",
         "restrictions": "限支持门店到店核销。购买前核对适用门店、库存、冷热规格及使用期限。实际奶底和过敏原以门店说明为准。"
       },
@@ -285,7 +285,7 @@
       ],
       "primaryTag": "经典奶茶",
       "change": "想喝原味奶茶时，可以先看看中杯团购。",
-      "firstStep": "从来源页进入美团，打开券面核对适用门店和规格。",
+      "firstStep": "这份报价含一杯中杯原味奶茶，冷热可选情况以门店为准。",
       "novelty": "SAFE",
       "minPrice": 5,
       "maxPrice": 6,
@@ -296,7 +296,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "中杯CoCo奶茶1杯。商品图标示冷热规格。",
         "restrictions": "限支持门店到店核销。购买前核对适用门店、库存、冷热规格及使用期限。实际奶底和过敏原以门店说明为准。"
       },
@@ -318,7 +318,7 @@
       ],
       "primaryTag": "鲜奶茶双杯",
       "change": "一份券有两款大杯茶，适合两人一起喝。",
-      "firstStep": "从来源页进入美团，确认附近的双杯套餐和核销条件。",
+      "firstStep": "双杯分别是伯牙绝弦和青青糯山，报价为两杯合计。",
       "novelty": "DIFFERENT",
       "minPrice": 31,
       "maxPrice": 32,
@@ -329,7 +329,7 @@
       "menuLabel": "美团到店 · 公开跟踪价",
       "deal": {
         "platform": "MEITUAN",
-        "scope": "美团商品页显示的适用门店，公开报价页未列城市",
+        "scope": "限参与门店，公开报价未列城市或门店名单",
         "contents": "大杯伯牙绝弦、大杯青青糯山各1杯。",
         "restrictions": "限支持门店到店核销。购买前核对适用门店、库存、冷热规格及使用期限。"
       },
@@ -337,6 +337,104 @@
         "title": "伯牙绝弦+青青糯山",
         "imageUrl": "https://img.meituan.net/content/958d62a13adcf032bc4ef9a9250a7ae72041123.jpg"
       }
+    },
+    {
+      "id": "dining_meituan_tastien_member_double_burgers",
+      "brand": "塔斯汀",
+      "title": "塔粉专享 · 人气汉堡任选2个",
+      "minutes": 20,
+      "dietTags": [
+        "含肉",
+        "含麸质"
+      ],
+      "primaryTag": "双堡",
+      "change": "一份券含两个汉堡，适合想选两种口味或和朋友一起吃的时候。",
+      "firstStep": "先看这份券的会员条件，再按两只汉堡的总价比较。",
+      "category": "MEAL",
+      "theme": "塔斯汀",
+      "novelty": "DIFFERENT",
+      "mapKeyword": "塔斯汀",
+      "menuLabel": "美团到店 · 塔粉专享跟踪价",
+      "sourceUrl": "https://www.shanyaohaicuo.cn/i/s443cj7",
+      "verifiedOn": "2026-12-01",
+      "deal": {
+        "platform": "MEITUAN",
+        "scope": "限参与门店及具备购买资格的塔粉会员，公开页未公布门店名单或会员等级。",
+        "contents": "活动指定人气中国汉堡任选2个。商品图标示支持堂食或外带；品项以核销页为准。",
+        "restrictions": "商品名标明塔粉专享。购买前核对会员资格、适用门店、库存及有效期。",
+        "requiresMembership": true
+      },
+      "quoteSource": {
+        "title": "【塔粉专享】百万爆款任选双堡TG2560",
+        "imageUrl": "https://img.meituan.net/content/8673dcefb4ab33335dafe0b04c6d27af1636228.png"
+      },
+      "menuPriceFen": 1390,
+      "minPrice": 13,
+      "maxPrice": 14
+    },
+    {
+      "id": "dining_meituan_dominos_value_double_pizzas",
+      "brand": "达美乐",
+      "title": "物超所值系列双比萨",
+      "minutes": 35,
+      "dietTags": [
+        "含麸质"
+      ],
+      "primaryTag": "双比萨",
+      "change": "两张比萨可以和朋友分着吃，适合想同时尝两种口味。",
+      "firstStep": "按两张比萨总价比较，再查看适用门店和核销条件。",
+      "category": "MEAL",
+      "theme": "达美乐",
+      "novelty": "DIFFERENT",
+      "mapKeyword": "达美乐",
+      "menuLabel": "美团到店 · 公开跟踪价",
+      "sourceUrl": "https://www.shanyaohaicuo.cn/i/6mahm2w",
+      "verifiedOn": "2026-12-01",
+      "deal": {
+        "platform": "MEITUAN",
+        "scope": "限支持该券的参与门店，公开报价页未列城市及门店名单。",
+        "contents": "物超所值系列比萨2个。口味、尺寸和可选饼底以券面为准。",
+        "restrictions": "公开报价页标为到店核销。购买前核对门店、可选规格、商品库存和使用期限。"
+      },
+      "quoteSource": {
+        "title": "物超所值系列比萨2个",
+        "imageUrl": "https://img.meituan.net/content/7ed3b9c3e91316a57c0ee97d59c52609105407.jpg"
+      },
+      "menuPriceFen": 6990,
+      "minPrice": 69,
+      "maxPrice": 70
+    },
+    {
+      "id": "dining_meituan_dominos_pizza_pasta_five_piece",
+      "brand": "达美乐",
+      "title": "比萨面饭五件套双人餐",
+      "minutes": 40,
+      "dietTags": [
+        "含麸质"
+      ],
+      "primaryTag": "比萨双人餐",
+      "change": "两人想同时吃比萨和面饭，可以比较这份五件套的总价。",
+      "firstStep": "先看五件套包含哪些品类，再决定两人的搭配。",
+      "category": "MEAL",
+      "theme": "达美乐",
+      "novelty": "DIFFERENT",
+      "mapKeyword": "达美乐",
+      "menuLabel": "美团到店 · 公开跟踪价",
+      "sourceUrl": "https://www.shanyaohaicuo.cn/i/rhkwnrf",
+      "verifiedOn": "2026-12-01",
+      "deal": {
+        "platform": "MEITUAN",
+        "scope": "限支持该券的参与门店，公开报价页未列城市及门店名单。",
+        "contents": "五件套双人餐。商品图示为比萨、面饭主食、小食和两杯饮品，具体可选项以券面为准。",
+        "restrictions": "商品名提示支持指定小程序核销免配；购买前确认你的位置是否支持、核销渠道、门店、库存和有效期。"
+      },
+      "quoteSource": {
+        "title": "【小程序核销免配】超划算·比萨面饭任选5件套双人餐",
+        "imageUrl": "https://img.meituan.net/content/6d7408239bed0524565148e000afa532112207.jpg"
+      },
+      "menuPriceFen": 8800,
+      "minPrice": 88,
+      "maxPrice": 88
     }
   ]
 }

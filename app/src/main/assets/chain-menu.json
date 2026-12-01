@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 9,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -674,102 +674,6 @@
       "mapKeyword": "茉莉奶白", "sourceUrl": "https://www.nckfhsm.com/products/bei-cha-yu-dou-ru", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店"
     },
     {
-      "id": "chain_ikea_swedish_meatballs", "title": "瑞典式肉丸（10粒）", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想吃肉丸，又想用土豆泥换掉米饭时可以试试。",
-      "firstStep": "在宜家餐厅菜单里找「瑞典式肉丸（10粒）」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 19, "maxPrice": 20, "menuPriceFen": 1999, "dietTags": ["含肉", "含蛋奶"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_salmon_vegetables", "title": "香烤三文鱼配时蔬", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "一份烤鱼配时蔬，想换淡一点的正餐可以选它。",
-      "firstStep": "在宜家餐厅菜单里找「香烤三文鱼配时蔬」，核对门店供应和规格后再点单。",
-      "primaryTag": "清鲜", "theme": "宜家餐厅", "novelty": "SAFE", "minutes": 20,
-      "minPrice": 39, "maxPrice": 40, "menuPriceFen": 3999, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_steak_potatoes", "title": "香烤牛排配V薯", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "用烤牛排和薯块换一顿西式主餐。",
-      "firstStep": "在宜家餐厅菜单里找「香烤牛排配V薯」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 39, "maxPrice": 40, "menuPriceFen": 3999, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_lamb_vegetables", "title": "炙烤羊排配时蔬", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想从牛肉换成羊肉时，可以选羊排配蔬菜。",
-      "firstStep": "在宜家餐厅菜单里找「炙烤羊排配时蔬」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 49, "maxPrice": 50, "menuPriceFen": 4999, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_pork_knuckle", "title": "香烤猪肘配土豆泥和蔬菜", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想吃份带土豆泥的烤肉主餐时选这道。",
-      "firstStep": "在宜家餐厅菜单里找「香烤猪肘配土豆泥和蔬菜」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 49, "maxPrice": 50, "menuPriceFen": 4999, "dietTags": ["含肉", "含蛋奶"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_salmon_wellington", "title": "惠灵顿三文鱼", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "试试酥皮包裹鱼肉的口感。",
-      "firstStep": "在宜家餐厅菜单里找「惠灵顿三文鱼」，核对门店供应和规格后再点单。",
-      "primaryTag": "清鲜", "theme": "宜家餐厅", "novelty": "SAFE", "minutes": 20,
-      "minPrice": 34, "maxPrice": 35, "menuPriceFen": 3499, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_beef_rice", "title": "暖暖红烩牛肉饭", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "用带酱汁的红烩牛肉拌饭。",
-      "firstStep": "在宜家餐厅菜单里找「暖暖红烩牛肉饭」，核对门店供应和规格后再点单。",
-      "primaryTag": "酱香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 29, "maxPrice": 30, "menuPriceFen": 2999, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_pork_rice", "title": "经典卤肉饭", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想点米饭主餐，可以选卤肉口味。",
-      "firstStep": "在宜家餐厅菜单里找「经典卤肉饭」，核对门店供应和规格后再点单。",
-      "primaryTag": "酱香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 19, "maxPrice": 20, "menuPriceFen": 1999, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_cod_potatoes", "title": "鳕鱼V薯", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想换成鱼肉搭配薯块，可以点这道。",
-      "firstStep": "在宜家餐厅菜单里找「鳕鱼V薯」，核对门店供应和规格后再点单。",
-      "primaryTag": "清鲜", "theme": "宜家餐厅", "novelty": "SAFE", "minutes": 20,
-      "minPrice": 29, "maxPrice": 30, "menuPriceFen": 2999, "dietTags": ["含肉", "含麸质"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_cheese_meat_pasta", "title": "意式芝士肉酱面", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想吃奶酪和肉酱，可以选意面。",
-      "firstStep": "在宜家餐厅菜单里找「意式芝士肉酱面」，核对门店供应和规格后再点单。",
-      "primaryTag": "酱香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 27, "maxPrice": 28, "menuPriceFen": 2799, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_plant_meatballs", "title": "植物蛋白素肉丸", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想尝植物蛋白做的丸子，可以选这份。",
-      "firstStep": "在宜家餐厅菜单里找「植物蛋白素肉丸」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 16, "maxPrice": 17, "menuPriceFen": 1699, "dietTags": [],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_curry_plant_meatballs", "title": "咖喱植物蛋白素肉丸", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "用咖喱丸子配饭，换一份不一样的主食。",
-      "firstStep": "在宜家餐厅菜单里找「咖喱植物蛋白素肉丸」，核对门店供应和规格后再点单。",
-      "primaryTag": "酱香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 9, "maxPrice": 10, "menuPriceFen": 999, "dietTags": [],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
       "id": "chain_weijia_sesame_cold_noodles", "title": "麻酱凉皮", "brand": "魏家凉皮", "category": "MEAL",
       "change": "想吃凉口主食时，可以点一份麻酱凉皮。",
       "firstStep": "在魏家凉皮菜单里找「麻酱凉皮」，核对门店供应和规格后再点单。",
@@ -1126,70 +1030,6 @@
       "mapKeyword": "KOI", "sourceUrl": "https://www.nckfhsm.com/products/san-chong-cao-mei-guo-cha", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店"
     },
     {
-      "id": "chain_ikea_smoked_salmon", "title": "热熏三文鱼", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "换成烟熏风味的三文鱼，搭配喜欢的配菜。",
-      "firstStep": "在宜家餐厅菜单里找「热熏三文鱼」，核对门店供应和规格后再点单。",
-      "primaryTag": "清鲜", "theme": "宜家餐厅", "novelty": "SAFE", "minutes": 20,
-      "minPrice": 27, "maxPrice": 28, "menuPriceFen": 2799, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_salmon_wrap", "title": "烟熏三文鱼卷", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想吃轻便一点的主食，可以选烟熏鱼卷。",
-      "firstStep": "在宜家餐厅菜单里找「烟熏三文鱼卷」，核对门店供应和规格后再点单。",
-      "primaryTag": "清鲜", "theme": "宜家餐厅", "novelty": "SAFE", "minutes": 20,
-      "minPrice": 22, "maxPrice": 23, "menuPriceFen": 2299, "dietTags": ["含肉", "含麸质"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_beef_cheese_wrap", "title": "牛肉芝士卷", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "用薄饼把牛肉和芝士卷起来，换掉米饭主食。",
-      "firstStep": "在宜家餐厅菜单里找「牛肉芝士卷」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 17, "maxPrice": 18, "menuPriceFen": 1799, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_chicken_caesar", "title": "鸡肉凯撒色拉", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想换成菜叶和鸡肉搭配的轻食时可以选它。",
-      "firstStep": "在宜家餐厅菜单里找「鸡肉凯撒色拉」，核对门店供应和规格后再点单。",
-      "primaryTag": "清鲜", "theme": "宜家餐厅", "novelty": "SAFE", "minutes": 20,
-      "minPrice": 24, "maxPrice": 25, "menuPriceFen": 2499, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_plant_burger", "title": "植物基迷你汉堡", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想试试小份植物基汉堡的人可以点它。",
-      "firstStep": "在宜家餐厅菜单里找「植物基迷你汉堡」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 9, "maxPrice": 10, "menuPriceFen": 999, "dietTags": ["含麸质"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_falafel", "title": "鹰嘴豆泥丸", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想换一种豆类为主的搭配，可以试试鹰嘴豆泥丸。",
-      "firstStep": "在宜家餐厅菜单里找「鹰嘴豆泥丸」，核对门店供应和规格后再点单。",
-      "primaryTag": "豆香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 16, "maxPrice": 17, "menuPriceFen": 1699, "dietTags": [],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_chicken_leg", "title": "香烤鸡腿", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "喜欢烤制鸡肉的口感，可以点鸡腿再搭配主食。",
-      "firstStep": "在宜家餐厅菜单里找「香烤鸡腿」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 14, "maxPrice": 15, "menuPriceFen": 1499, "dietTags": ["含肉"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
-      "id": "chain_ikea_plant_chicken_pasta", "title": "植物素鸡块意面儿童餐", "brand": "宜家餐厅", "category": "MEAL",
-      "change": "想给孩子换一份意面，可以看看这份植物素鸡块搭配。",
-      "firstStep": "在宜家餐厅菜单里找「植物素鸡块意面儿童餐」，核对门店供应和规格后再点单。",
-      "primaryTag": "酱香", "theme": "宜家餐厅", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 24, "maxPrice": 25, "menuPriceFen": 2499, "dietTags": ["含麸质"],
-      "mapKeyword": "宜家餐厅", "sourceUrl": "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/", "verifiedOn": "2026-12-01", "menuLabel": "宜家中国官方菜单 · 各商场供应和价格可能不同"
-    },
-    {
       "id": "chain_weijia_signature_liangpi", "title": "秘制凉皮", "brand": "魏家凉皮", "category": "MEAL",
       "change": "试试另一款凉皮调味，点餐时可以问需不需要辣。",
       "firstStep": "在魏家凉皮菜单里找「秘制凉皮」，核对门店供应和规格后再点单。",
@@ -1232,24 +1072,6 @@
       "primaryTag": "豆香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 9, "maxPrice": 9, "menuPriceFen": 900, "dietTags": [],
       "mapKeyword": "老乡鸡", "sourceUrl": "https://static.cdsb.com/micropub/Articles/202605/f56b9700877084d6cd89fa9c0556496a.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-04-22 老乡鸡小程序外卖订单 · 受访门店示例",
-      "priceHistorical": true
-    },
-    {
-      "id": "chain_shakeshack_shackburger_single", "title": "招牌牛肉堡（单层）", "brand": "Shake Shack", "category": "MEAL",
-      "change": "想换成一份带芝士和蔬菜的牛肉汉堡，可以从单层开始。",
-      "firstStep": "在Shake Shack菜单里找「招牌牛肉堡（单层）」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "Shake Shack", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 49, "maxPrice": 49, "menuPriceFen": 4900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "Shake Shack", "sourceUrl": "https://seeat.ai/zh/menus/cn/shake-shack", "verifiedOn": "2026-12-01", "menuLabel": "秦皇岛阿那亚门店 · 2026-10 上传菜单照片",
-      "priceHistorical": true
-    },
-    {
-      "id": "chain_shakeshack_shackburger_double", "title": "招牌牛肉堡（双层）", "brand": "Shake Shack", "category": "MEAL",
-      "change": "想吃双层牛肉饼时，可以点这份招牌汉堡。",
-      "firstStep": "在Shake Shack菜单里找「招牌牛肉堡（双层）」，核对门店供应和规格后再点单。",
-      "primaryTag": "咸香", "theme": "Shake Shack", "novelty": "DIFFERENT", "minutes": 20,
-      "minPrice": 69, "maxPrice": 69, "menuPriceFen": 6900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "Shake Shack", "sourceUrl": "https://seeat.ai/zh/menus/cn/shake-shack", "verifiedOn": "2026-12-01", "menuLabel": "秦皇岛阿那亚门店 · 2026-10 上传菜单照片",
       "priceHistorical": true
     },
     {
@@ -1718,6 +1540,168 @@
       "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
       "mapKeyword": "德克士", "sourceUrl": "https://www.36kr.com/p/3717146241808009", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 品牌开工季历史活动 · 活动已结束 · 当时 ¥9.90",
       "priceHistorical": true, "menuArchived": true
+    },
+    {
+      "id": "chain_tastien_spicy_chicken_burger", "title": "香辣鸡腿中国汉堡", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想吃现烤堡胚夹炸鸡腿时，试试香辣口味。",
+      "firstStep": "在塔斯汀菜单里找「香辣鸡腿中国汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["辣", "含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_sichuan_pepper_chicken_burger", "title": "藤椒鸡腿中国汉堡", "brand": "塔斯汀", "category": "MEAL",
+      "change": "换成藤椒调味的鸡腿堡，尝试不同的麻香。",
+      "firstStep": "在塔斯汀菜单里找「藤椒鸡腿中国汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "藤椒", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["辣", "含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_beijing_duck_burger", "title": "北京烤鸭中国汉堡", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想尝中式馅料的汉堡，可以找北京烤鸭款。",
+      "firstStep": "在塔斯汀菜单里找「北京烤鸭中国汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_bacon_egg_burger", "title": "培根煎蛋中国汉堡", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想用煎蛋和培根搭配手擀堡胚，可以选这款。",
+      "firstStep": "在塔斯汀菜单里找「培根煎蛋中国汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 13, "maxPrice": 13, "menuPriceFen": 1300, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_beef_burger", "title": "多汁牛肉中国汉堡", "brand": "塔斯汀", "category": "MEAL",
+      "change": "试试手擀饼胚和牛肉的搭配。",
+      "firstStep": "在塔斯汀菜单里找「多汁牛肉中国汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_spicy_wings", "title": "香辣鸡翅", "brand": "塔斯汀", "category": "MEAL",
+      "change": "配汉堡时可以加一份香辣鸡翅，数量以门店规格为准。",
+      "firstStep": "在塔斯汀菜单里找「香辣鸡翅」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 9, "maxPrice": 9, "menuPriceFen": 900, "dietTags": ["辣", "含肉", "含麸质"],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_tastien_rough_fries", "title": "粗薯", "brand": "塔斯汀", "category": "MEAL",
+      "change": "想给主餐加点炸薯条时可以看看这一份。",
+      "firstStep": "在塔斯汀菜单里找「粗薯」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "塔斯汀", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 10, "maxPrice": 10, "menuPriceFen": 1000, "dietTags": [],
+      "mapKeyword": "塔斯汀", "sourceUrl": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52#page=23", "verifiedOn": "2026-12-01", "menuLabel": "2025-05 石河子大学论文表3-4 · 中国大陆单品样本，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_dominos_meat_sauce_plus_nine", "title": "意式肉酱肉肉PLUS比萨（9寸）", "brand": "达美乐", "category": "MEAL",
+      "change": "在番茄肉酱基础上加了腊肠和肉粒，适合想吃咸香肉馅的人。",
+      "firstStep": "在达美乐菜单里找「意式肉酱肉肉PLUS比萨（9寸）」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 49, "maxPrice": 49, "menuPriceFen": 4900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://news.sina.com.cn/sx/2026-03-16/detail-inhreeev8868863.shtml", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 至 04 中国大陆活动海报 · 9 寸单份历史价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_dominos_satay_chicken_pasta", "title": "南洋椰风沙嗲炸鸡意面", "brand": "达美乐", "category": "MEAL",
+      "change": "不点比萨时可以选椰香沙嗲意面配炸鸡。",
+      "firstStep": "在达美乐菜单里找「南洋椰风沙嗲炸鸡意面」，核对门店供应和规格后再点单。",
+      "primaryTag": "沙嗲", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 22, "maxPrice": 22, "menuPriceFen": 2200, "dietTags": ["含肉", "含麸质", "含坚果"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://news.sina.com.cn/sx/2026-03-16/detail-inhreeev8868863.shtml", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 至 04 中国大陆活动海报 · 每份历史价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_dominos_bacon_cheese_rice", "title": "醇香肉酱培根芝士焗饭", "brand": "达美乐", "category": "MEAL",
+      "change": "把比萨换成芝士和培根覆盖的焗饭。",
+      "firstStep": "在达美乐菜单里找「醇香肉酱培根芝士焗饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 22, "maxPrice": 22, "menuPriceFen": 2200, "dietTags": ["含肉", "含蛋奶"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://news.sina.com.cn/sx/2026-03-16/detail-inhreeev8868863.shtml", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 至 04 中国大陆活动海报 · 每份历史价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_dominos_snowball_margherita_nine", "title": "雪球芝士玛格丽特比萨（9寸）", "brand": "达美乐", "category": "MEAL",
+      "change": "想吃番茄酱和芝士的经典搭配时，可以查这款。",
+      "firstStep": "在达美乐菜单里找「雪球芝士玛格丽特比萨（9寸）」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 35, "maxPrice": 35, "menuPriceFen": 3500, "dietTags": ["含麸质", "含蛋奶"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://www.smzdm.com/p/172890220/", "verifiedOn": "2026-12-01", "menuLabel": "2026-04 中国大陆美团外卖样本 · 9 寸券前标价，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_dominos_four_cheese_nine", "title": "四重芝士大满贯比萨（9寸）", "brand": "达美乐", "category": "MEAL",
+      "change": "想对比几种芝士的味道时，可以选这一款。",
+      "firstStep": "在达美乐菜单里找「四重芝士大满贯比萨（9寸）」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "达美乐", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 35, "maxPrice": 35, "menuPriceFen": 3500, "dietTags": ["含麸质", "含蛋奶"],
+      "mapKeyword": "达美乐", "sourceUrl": "https://www.smzdm.com/p/171811892/", "verifiedOn": "2026-12-01", "menuLabel": "2026-04 中国大陆美团外卖样本 · 9 寸券前标价，门店未披露",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_beef_roll_100g", "title": "捞派肥牛卷（100克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想加一小份涮肉时先看这个规格。",
+      "firstStep": "在海底捞菜单里找「捞派肥牛卷（100克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜香", "theme": "海底捞", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 37, "maxPrice": 37, "menuPriceFen": 3700, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_beef_roll_200g", "title": "捞派肥牛卷（200克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想和同伴分涮时可以看较大规格。",
+      "firstStep": "在海底捞菜单里找「捞派肥牛卷（200克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜香", "theme": "海底捞", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 74, "maxPrice": 74, "menuPriceFen": 7400, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_tripe_100g", "title": "捞派脆脆毛肚（100克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想在牛肉之外换一种脆爽口感，可以点毛肚。",
+      "firstStep": "在海底捞菜单里找「捞派脆脆毛肚（100克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "脆爽", "theme": "海底捞", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 44, "maxPrice": 44, "menuPriceFen": 4400, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_shrimp_paste_70g", "title": "招牌大颗粒虾滑（70克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想加一份虾滑时可以看这一小份规格。",
+      "firstStep": "在海底捞菜单里找「招牌大颗粒虾滑（70克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "海底捞", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 37, "maxPrice": 37, "menuPriceFen": 3700, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_lamb_roll_100g", "title": "新西兰羔羊羊排卷（100克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想将牛肉换成羊肉时可以试这个规格。",
+      "firstStep": "在海底捞菜单里找「新西兰羔羊羊排卷（100克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜香", "theme": "海底捞", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 39, "maxPrice": 39, "menuPriceFen": 3900, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_haidilao_fresh_beef_100g", "title": "鲜切嫩肉（100克）", "brand": "海底捞", "category": "MEAL",
+      "change": "想比较鲜切肉与牛肉卷的口感，可以选这里的分量。",
+      "firstStep": "在海底捞菜单里找「鲜切嫩肉（100克）」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "海底捞", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 38, "maxPrice": 38, "menuPriceFen": 3800, "dietTags": ["含肉"],
+      "mapKeyword": "海底捞", "sourceUrl": "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf#page=20", "verifiedOn": "2026-12-01", "menuLabel": "2025-08 招银国际外送菜单样本 · 中国大陆历史单份价，未含锅底",
+      "priceHistorical": true
     }
   ]
 }

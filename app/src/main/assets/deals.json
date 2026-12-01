@@ -1,567 +1,513 @@
 [
   {
-    "id": "github-student-pack",
-    "brand": "GitHub Education",
-    "title": "学生开发者礼包",
-    "benefit": "学生资格有效期间可用 GitHub Pro，并可按各合作方规则领取软件、学习资源和云服务权益。",
-    "eligibility": "年满 13 岁，正在可授予学位或文凭的项目就读，持个人 GitHub 账号及在读证明。学校可能要求验证教育邮箱。",
+    "id": "citic-haidilao-food-voucher-2026",
+    "campaignKey": "citic-99365-2026-haidilao",
+    "brand": "海底捞",
+    "title": "中信信用卡精彩365 · 券池含海底捞",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "活动券池包含海底捞等品牌优惠券。达标档按月消费兑换；0元档没有达标消费门槛，可按页面所示价格购买券。可选品牌、面额、售价和库存以当日页面为准。",
+    "eligibility": "中信信用卡主卡持卡人，账户状态符合银行活动规则。达标档分别要求月消费满 1,999、3,999 或 9,999 元，活动 0 元档无需完成档位任务。",
     "steps": [
-      "登录 GitHub，打开教育权益申请页。",
-      "填写学校信息，按站点要求提交学校邮箱或带日期的在读材料。",
-      "通过后到学生礼包逐项查看期限，再到合作方领取。"
+      "打开动卡空间 App，找到「99365每天生活更优惠」或「精彩365」。",
+      "每天 10:00 起查看 0 元档的购券选项，或打开已经获得的对应档位权益。",
+      "若券池有海底捞券，先核对售价、使用期限和适用门店，再按券面领用。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "dailyStartsAt": "10:00"
+    },
+    "sourceUrl": "https://creditcard.ecitic.com/jieshao/jieshao09.html",
+    "sourceLabel": "中信银行信用卡 · 精彩365活动规则",
+    "claimChannel": "动卡空间 App → 精彩365",
+    "scope": "券面指定门店，以活动页当前品牌、名额为准"
+  },
+  {
+    "id": "dominos-delivery-pizza-voucher",
+    "brand": "达美乐",
+    "title": "承诺时效外送超时 · 比萨心意券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "对符合品牌「外送30分钟必达」规则且超时的订单，达美乐提供免费比萨心意券。选店及下单前核对是否有此承诺。",
+    "eligibility": "已有达美乐官方外送订单，参与门店和配送范围符合规则，且超时由官方订单记录核定。适用范围由所获券面决定。",
+    "steps": [
+      "在达美乐官方订餐渠道选店，确认订单提供「外送30分钟必达」。",
+      "若实际外送超时，在这笔订单记录核对权益或联系达美乐客服。",
+      "取得心意券后按券面指定的比萨、门店和有效期使用。"
     ],
     "schedule": {
       "rhythm": "UNSCHEDULED"
     },
-    "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://education.github.com/pack",
-    "channelUrl": "https://github.com/settings/education/benefits",
-    "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://api.github.com/repos/github/docs/contents/content/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student.md",
-      "markers": [
-        "at least 13 years old",
-        "degree- or diploma-granting program",
-        "student status"
-      ]
-    }
+    "sourceUrl": "https://m8.dominos.com.cn/activityList",
+    "sourceLabel": "达美乐中国 · 官方订餐页",
+    "channelUrl": "https://m8.dominos.com.cn/",
+    "claimChannel": "达美乐官方 App / 小程序 → 已有外送订单",
+    "scope": "中国大陆提供该外送承诺的参与门店"
   },
   {
-    "id": "jetbrains-student-license",
-    "brand": "JetBrains × GitHub Education",
-    "title": "学生免费专业 IDE",
-    "benefit": "符合资格可申请 JetBrains 学生订阅，学习期间按年续签。",
-    "eligibility": "已获得 GitHub 学生认证；仅用于学习等非商业用途，续签时仍须符合资格。",
+    "id": "tastien-jd-local-order-lead",
+    "brand": "塔斯汀",
+    "title": "京东秒送 · 塔斯汀订单券线索",
+    "kind": "COUPON",
+    "status": "LEAD",
+    "evidence": "REFERENCE",
+    "checkedOn": "2026-12-01",
+    "benefit": "第三方收录了京东秒送的塔斯汀订单优惠。可参与地区、实际优惠金额及库存需以平台账户显示为准。",
+    "eligibility": "京东秒送当前地址内有参加活动的塔斯汀门店，且订单符合结算页的领券和使用规则。",
     "steps": [
-      "登录已认证的 GitHub 账号并打开 Student Developer Pack。",
-      "找到 JetBrains 权益，前往 JetBrains 申请教育许可。",
-      "通过后用同一 JetBrains 账号登录要使用的 IDE。"
+      "在京东 App 打开「秒送」，定位到取餐或收货地址。",
+      "搜索「塔斯汀」，进参与门店点单页查看优惠或可领券。",
+      "以当前结算页为准，核对商品、满减门槛、配送费和实际应付金额。"
     ],
     "schedule": {
       "rhythm": "UNSCHEDULED"
     },
-    "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://education.github.com/pack",
-    "channelUrl": "https://www.jetbrains.com/community/education/#students",
-    "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://education.github.com/pack",
-      "markers": [
-        "About JetBrains",
-        "A free subscription for students, to be renewed annually."
-      ]
-    }
+    "sourceUrl": "https://www.iqnew.com/activity/216836.html",
+    "sourceLabel": "爱Q生活网 · 平台券线报",
+    "claimChannel": "京东 App → 秒送 → 搜「塔斯汀」",
+    "scope": "以当前京东秒送地址和门店参与情况为准"
   },
   {
-    "id": "github-pages-free",
-    "brand": "GitHub",
-    "title": "免费发布个人静态网站",
-    "benefit": "GitHub Free 账号可以用公开仓库托管静态网页，例如个人简历、项目说明或学习笔记。",
-    "eligibility": "个人 GitHub 账号和一个公开仓库。网站与公开仓库内容可被访问，发布前清理隐私资料和密钥。",
+    "id": "doubao-work-luckin-onboarding",
+    "campaignKey": "luckin-doubao-onboarding",
+    "brand": "瑞幸咖啡 × 豆包工作",
+    "title": "豆包工作入职礼 · 瑞幸咖啡券线索",
+    "kind": "COUPON",
+    "status": "LEAD",
+    "evidence": "REFERENCE",
+    "checkedOn": "2026-12-01",
+    "benefit": "当期规则显示，完成有效邀请任务且仍有名额时，邀请人与受邀人各有机会获得 1 张瑞幸咖啡券。报道中的券额为 21 元，实际面额和抵扣规则以领到的券为准。",
+    "eligibility": "受邀者须为豆包电脑版新用户，并从好友的专属邀请链接完成登录和活动任务。每位邀请人的活动奖励限 1 次，具体设备限制以活动页为准。",
     "steps": [
-      "创建公开仓库并上传 index.html。",
-      "在仓库的 Settings → Pages 选择发布分支和目录。",
-      "部署后打开 GitHub 提供的网址。"
+      "在手机豆包 App 发「瑞幸豆包工作入职礼」进入活动，先查看名额和自己的资格，再生成专属邀请链接。",
+      "好友从专属链接下载并登录豆包电脑版，在活动页体验一种用法，或在工作模式完成一次对话。",
+      "领到兑换码后，在瑞幸 App 或微信小程序的「我的 → 兑换优惠」输入券码；下单前核对金额、适用饮品和门店。"
+    ],
+    "details": "公开页面无法核对实时库存、总名额和券的统一有效期。活动页显示有库存时再参与，领券后请以券面为准。",
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-11-30",
+      "end": "2026-12-13"
+    },
+    "sourceUrl": "https://post.smzdm.com/p/aggoz0o3/",
+    "sourceLabel": "什么值得买 · 当期活动报道",
+    "channelUrl": "https://www.doubao.com/pc/luckin-campaign",
+    "claimChannel": "豆包 App「瑞幸豆包工作入职礼」或豆包官方活动页",
+    "scope": "按豆包活动资格和瑞幸券面适用门店"
+  },
+  {
+    "id": "meituan-member-dec-zero-drink",
+    "campaignKey": "meituan-2026-surprise-drink",
+    "brand": "美团会员",
+    "title": "会员惊喜多选1 · 0 元饮品",
+    "kind": "FREE_DRINK",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "每周可免费领 1 项当周权益。饮品可能包括咖啡、奶茶或果茶，品牌、档位和份额按账户及地区变化。",
+    "eligibility": "美团 L3 及以上会员可查饮品权益。标为「无门槛直接领」的卡片可直接领取，消费任务卡片需完成指定订单后解锁。",
+    "steps": [
+      "在美团 App 搜「会员666」，进会员惊喜的「惊喜多选1」。",
+      "看本周饮品卡片和惊喜值，确认是否有直领、适用门店和券的有效期。",
+      "领取后按实际券面到店核销；每周五 0 点更新，名额先到先得。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-03-06",
+      "end": "2026-12-31"
+    },
+    "sourceUrl": "https://source.meituan.com/meituan-member/surprise-pick-1",
+    "sourceLabel": "美团官方活动规则",
+    "claimChannel": "美团 App → 搜「会员666」",
+    "scope": "以账户所在地区显示的参与门店为准"
+  },
+  {
+    "id": "starbucks-member-birthday-drink",
+    "brand": "星巴克",
+    "title": "星享生日礼 · 指定中杯饮品或蛋糕",
+    "kind": "FREE_DRINK",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "达到条件的会员生日当天收到一份生日权益，可兑指定中杯常规手工调制饮品或指定蛋糕，有效期 14 天（含生日当天）。",
+    "eligibility": "当前为玉星、金星或钻星，从升到玉星后的下一个账户年度起，上个账户年度通过购买累计满 4 点成长值，并在本账户年度生日前预先填写生日。",
+    "steps": [
+      "在星巴克 App 或「星巴克」微信小程序核对生日信息、会员等级和成长值。",
+      "生日当天查看会员好礼，确认权益已到账。",
+      "在参与门店出示会员码，或经官方「啡快」到店取服务选择生日权益兑换。"
     ],
     "schedule": {
       "rhythm": "UNSCHEDULED"
     },
+    "sourceUrl": "https://www.starbucks.com.cn/help/msr/",
+    "sourceLabel": "星巴克中国 · 星享俱乐部常见问题",
+    "claimChannel": "星巴克 App / 微信小程序 → 星享俱乐部",
+    "scope": "中国大陆参与星享俱乐部的门店与官方啡快"
+  },
+  {
+    "id": "cmbc-starbucks-bogo",
+    "campaignKey": "cmbc-starfour-2026",
+    "brand": "星巴克",
+    "title": "民生信用卡周四买一赠一 · 已有资格可用",
+    "kind": "BUY_ONE_GET_ONE",
+    "status": "CLAIMABLE",
     "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
-    "channelUrl": "https://github.com/new",
     "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://api.github.com/repos/github/docs/contents/content/pages/getting-started-with-github-pages/what-is-github-pages.md",
-      "markers": [
-        "prodname_pages",
-        "static site hosting service"
-      ]
-    }
-  },
-  {
-    "id": "github-codespaces-free",
-    "brand": "GitHub",
-    "title": "Codespaces 免费云开发额度",
-    "benefit": "GitHub Free 个人账号每月含 120 核小时和 15 GB·月存储额度。使用双核机器大约可运行 60 小时。",
-    "eligibility": "个人 GitHub Free 账号；并非所有仓库都支持启动。已配置付费方式的账号需留意超额计费和预算上限。",
+    "benefit": "符合资格者到店买 1 杯指定手工调制饮品，可获 1 杯等价或低价的指定饮品。每人每活动日限 1 次；官方公布活动总量 56 万次，实时余额看活动页。",
+    "eligibility": "须在 2026-11-30 前达成交易条件，且持有仍有效的优惠资格。支持已绑定全民生活 App 的指定民生银联信用卡主卡。资格通常自获得起 30 天有效。",
     "steps": [
-      "在仓库点 Code → Codespaces，创建双核工作区。",
-      "不用时停止工作区，确认不再需要后删除。",
-      "在 Billing and licensing 查看核小时、存储用量和预算。"
+      "在「全民生活」App 打开周四星巴克活动的「资质查询」，确认还有有效资格。",
+      "周四到参与星巴克门店，结账前说明参加民生买一赠一，选择指定手工调制饮品。",
+      "用全民生活 App 付款二维码并选择符合条件的民生信用卡。确认买赠后再支付。"
     ],
     "schedule": {
-      "rhythm": "UNSCHEDULED"
-    },
-    "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
-    "channelUrl": "https://github.com/codespaces",
-    "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://api.github.com/repos/github/docs/contents/content/get-started/learning-about-github/githubs-plans.md",
-      "markers": [
-        "120 {% data variables.product.prodname_github_codespaces %} core hours per month",
-        "15 GB {% data variables.product.prodname_github_codespaces %} storage per month"
-      ]
-    }
-  },
-  {
-    "id": "localsend-free",
-    "brand": "LocalSend",
-    "title": "免费在手机和电脑间传文件",
-    "benefit": "在同一局域网里直接发照片、文档和文件夹，软件免费开源，平时传输无需注册账号。",
-    "eligibility": "两台兼容设备安装 LocalSend，并连接可互访的同一个局域网。",
-    "steps": [
-      "到官方安装页为手机和电脑下载对应版本。",
-      "让两台设备连同一 Wi-Fi，打开 LocalSend。",
-      "选择文件和接收设备，在接收端确认。"
-    ],
-    "schedule": {
-      "rhythm": "UNSCHEDULED"
-    },
-    "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://github.com/localsend/localsend",
-    "channelUrl": "https://localsend.org/download",
-    "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://api.github.com/repos/localsend/localsend/releases/latest",
-      "release": true
-    },
-    "latestVersion": "v1.19.0"
-  },
-  {
-    "id": "powertoys-free",
-    "brand": "Microsoft PowerToys",
-    "title": "免费装 Windows 效率工具箱",
-    "benefit": "一次安装即可使用窗口分区、文件批量重命名和快捷键等工具。",
-    "eligibility": "支持版本的 Windows 11 或 Windows 10，下载与设备架构对应的安装包。",
-    "steps": [
-      "从微软安装说明打开 Microsoft Store 或官方 GitHub Releases。",
-      "安装并打开 PowerToys 设置。",
-      "按需要启用 FancyZones 或 PowerRename。"
-    ],
-    "schedule": {
-      "rhythm": "UNSCHEDULED"
-    },
-    "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://github.com/microsoft/PowerToys",
-    "channelUrl": "https://learn.microsoft.com/en-us/windows/powertoys/install",
-    "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://api.github.com/repos/microsoft/PowerToys/releases/latest",
-      "release": true
-    },
-    "latestVersion": "v0.102.3290"
-  },
-  {
-    "id": "free-programming-books-zh",
-    "brand": "EbookFoundation",
-    "title": "免费中文编程书清单",
-    "benefit": "按语言和技术主题查到可免费阅读的编程教程，适合拿来搭建自己的学习书单。",
-    "eligibility": "清单可以公开浏览；各本书的访问、下载及转载规则以原站为准。",
-    "steps": [
-      "打开中文编程书清单。",
-      "用页内搜索查 Python、Java、数据库等主题。",
-      "从书目打开原始阅读站。"
-    ],
-    "schedule": {
-      "rhythm": "UNSCHEDULED"
-    },
-    "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://github.com/EbookFoundation/free-programming-books",
-    "channelUrl": "https://github.com/EbookFoundation/free-programming-books/blob/main/books/free-programming-books-zh.md",
-    "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://api.github.com/repos/EbookFoundation/free-programming-books/contents/books/free-programming-books-zh.md",
-      "markers": [
-        "Python",
-        "Java",
-        "###"
-      ]
-    }
-  },
-  {
-    "id": "datawhale-pandas-course",
-    "brand": "Datawhale",
-    "title": "免费的 pandas 中文教程",
-    "benefit": "公开的中文教材、示例数据和练习，覆盖数据读写、索引、分组和合并。",
-    "eligibility": "可公开阅读。动手运行示例需要本地 Python 和 pandas 环境。",
-    "steps": [
-      "打开项目仓库，按首页指引进入在线教材。",
-      "从 pandas 基础章节开始，按教程下载示例数据。",
-      "把例子运行一遍，再做章末练习。"
-    ],
-    "schedule": {
-      "rhythm": "UNSCHEDULED"
-    },
-    "evidence": "OFFICIAL",
-    "digital": true,
-    "sourceUrl": "https://github.com/datawhalechina/joyful-pandas",
-    "channelUrl": "https://datawhalechina.github.io/joyful-pandas/",
-    "checkedOn": "2026-12-01",
-    "probe": {
-      "url": "https://api.github.com/repos/datawhalechina/joyful-pandas/contents/README.md",
-      "markers": [
-        "pandas",
-        "教程"
-      ]
-    }
-  },
-  {
-    "id": "mcd-monday",
-    "brand": "麦当劳",
-    "title": "周一麦麦省",
-    "benefit": "查看周一专属会员优惠。每期可用品项与减免金额以当日券面为准。",
-    "eligibility": "麦当劳 App 已登录会员，按券面所列适用餐厅、取餐渠道和时段使用。",
-    "steps": [
-      "周一打开麦当劳 App，选择常去的餐厅。",
-      "在会员优惠区点开周一券，核对品项和是否先领券。",
-      "领取后从我的卡券进入点餐，在结算前看是否抵扣。"
-    ],
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        1
-      ]
-    },
-    "evidence": "OFFICIAL",
-    "channelUrl": "https://www.mcdonalds.com.cn/page/latest-benefits?is_preload=1",
-    "checkedOn": "2026-11-30"
-  },
-  {
-    "id": "kfc-thursday",
-    "brand": "肯德基",
-    "title": "疯狂星期四",
-    "benefit": "周四点当期活动商品可享活动标价，品项和价格按周更换。",
-    "eligibility": "仅支持点单页显示的商品、门店和取餐方式，供应量随门店变化。",
-    "steps": [
-      "周四在肯德基 App 或官方小程序选门店。",
-      "进入疯狂星期四专区，先比对单品数量和订单合计。",
-      "按活动页提示选择堂食、外带或外送。"
-    ],
-    "schedule": {
-      "rhythm": "WEEKLY",
+      "rhythm": "DATE_RANGE",
+      "start": "2025-10-23",
+      "end": "2026-12-24",
       "weekDays": [
         4
       ]
     },
-    "evidence": "OFFICIAL",
-    "sourceUrl": "https://apps.apple.com/cn/app/id587238847",
-    "channelUrl": "https://www.kfc.com.cn/",
-    "checkedOn": "2026-11-30"
+    "sourceUrl": "https://creditcard.cmbc.com.cn/tyglweb/statics/tyglweb/home/cn/active/wap/wonderful/active/msxbkcofWAP/index.html",
+    "sourceLabel": "民生银行信用卡 · 周四星巴克活动细则",
+    "claimChannel": "全民生活 App → 活动页 → 资质查询",
+    "scope": "中国大陆指定星巴克门店，部分机场和特色门店不参加"
   },
   {
-    "id": "kfc-weekend",
-    "brand": "肯德基",
-    "title": "周末疯狂拼",
-    "benefit": "周末可在参加门店按当期组合价购买活动商品。",
-    "eligibility": "使用肯德基当期活动页指定的餐厅、商品组合和点餐渠道。",
+    "id": "psbc-luckin-stamp-drink-2026q4",
+    "brand": "瑞幸咖啡",
+    "title": "邮储信用卡消费 6 天 · 6.6 元购饮品券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "满足该月消费日数后，每天 09:30 起可尝试 6.6 元购买瑞幸饮品兑换券，每月最多 2 次。官方总量 39,000，券到账后 7 天有效。",
+    "eligibility": "符合邮储规则的非瑞幸联名卡持卡人，当月至少 6 天各有一笔实付不少于 9.9 元的有效消费，购买资格仅当月可用。",
     "steps": [
-      "周六或周日打开肯德基 App，选到店取餐。",
-      "找到周末疯狂拼，从当期选项组合想吃的餐品。",
-      "在提交前核对组合价及数量。"
+      "打开邮储银行 App 的信用卡频道「周周享」，或邮储信用卡微信小程序「消费6天礼」。",
+      "选「消费6天领好券」里的瑞幸兑换券，根据活动页余额用 6.6 元购券。",
+      "在同手机号的瑞幸 App/小程序「我的 → 咖啡卡券」查看并按券面兑换。"
     ],
     "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        6,
-        7
-      ]
+      "rhythm": "DATE_RANGE",
+      "start": "2026-10-15",
+      "end": "2026-12-31",
+      "dailyStartsAt": "09:30"
     },
-    "evidence": "OFFICIAL",
-    "sourceUrl": "https://ir.yumchina.com/static-files/600679c3-fa92-4319-8caf-8dcfe345e98b",
-    "channelUrl": "https://www.kfc.com.cn/",
-    "checkedOn": "2026-11-30"
+    "sourceUrl": "https://www.psbc.com/cn/grfw/yhhd/202611/t20261118_485942.html",
+    "sourceLabel": "中国邮政储蓄银行 · 瑞幸信用卡活动规则",
+    "claimChannel": "邮储银行 App / 邮储信用卡微信小程序",
+    "scope": "以所获瑞幸饮品券适用门店为准"
   },
   {
-    "id": "kfc-monthly-20",
-    "brand": "肯德基",
-    "title": "每月 20 日 App 红包",
-    "benefit": "在 App 查看当月红包，领到后按券面门槛结算。",
-    "eligibility": "已登录肯德基 App；满减门槛、有效期、活动当月是否举行以 App 为准。",
+    "id": "shanghai-jingan-dining-dec2",
+    "brand": "静享美味 × 美团/大众点评",
+    "title": "上海静安餐饮消费券 · 满 100 元减 10 元起",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "第九轮设满 100 减 10、满 200 减 20、满 300 减 36 和满 500 减 60 四档，每人本轮可选并用 1 张，用完即止。",
+    "eligibility": "在上海市静安区参与活动的店铺下单指定「领券购」团购，消费满足对应门槛。以平台活动页当期名单和余额为准。",
     "steps": [
-      "每月 20 日打开肯德基 App 的会员优惠区。",
-      "使用前点开卡券，看是否有最低订单金额、适用渠道和门店。"
+      "打开美团或大众点评 App，定位上海，搜索「静享美味」。",
+      "找到静安区参加商户及标有「领券购」的团购，核对使用范围。",
+      "下单支付时确认符合门槛并已自动抵扣，再按团购券规则到店核销。"
     ],
     "schedule": {
-      "rhythm": "MONTHLY",
-      "monthDay": 20
+      "rhythm": "DATE_RANGE",
+      "start": "2026-11-26",
+      "end": "2026-12-02",
+      "lastDayEndsAt": "23:59"
     },
-    "evidence": "OFFICIAL",
-    "sourceUrl": "https://apps.apple.com/cn/app/id587238847",
-    "channelUrl": "https://www.kfc.com.cn/",
-    "checkedOn": "2026-11-30"
+    "sourceUrl": "https://www.shanghai.gov.cn/nw17239/20261126/a72bd2948d9b4372ae8633c2f447af40.html",
+    "sourceLabel": "上海市政府 · 静安区餐饮消费券通知",
+    "claimChannel": "美团 / 大众点评 App → 搜「静享美味」",
+    "scope": "上海市静安区参与活动的餐饮商户"
   },
   {
-    "id": "pizza-wed",
-    "brand": "必胜客",
-    "title": "尖叫星期三",
-    "benefit": "品牌曾推出周三主题餐品优惠，可到点单页核对本周活动商品及组合价。",
-    "eligibility": "具体参加门店、堂食或外带渠道、商品限量以当期活动页为准。",
+    "id": "spdb-2026-12-luckin-sat",
+    "campaignKey": "spdb-2026-12-瑞幸咖啡-sat",
+    "brand": "瑞幸咖啡",
+    "title": "浦发周六 10:00 · 1 元购饮品兑换券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 10:00 起以 1 元购买饮品兑换券，每个活动日 2,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人。10 点和 10:30 场每位持卡人每月合计限买 1 次。",
     "steps": [
-      "在必胜客 App 或小程序选择门店和点单方式。",
-      "周三查看首页活动或卡券，再核对适用商品和结算价。"
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 10:00 场找到瑞幸咖啡券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
     ],
     "schedule": {
-      "rhythm": "WEEKLY",
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
       "weekDays": [
-        3
-      ]
+        6
+      ],
+      "dailyStartsAt": "10:00",
+      "lastDayEndsAt": "17:00"
     },
-    "evidence": "OFFICIAL",
-    "sourceUrl": "https://ir.yumchina.com/static-files/98cb00de-898c-45b5-a7ce-7f70ff40d3cd",
-    "channelUrl": "https://www.pizzahut.com.cn/",
-    "checkedOn": "2026-11-30"
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
   },
   {
-    "id": "mcd-points",
-    "brand": "麦当劳",
-    "title": "麦麦积分换优惠券",
-    "benefit": "已有麦麦积分可到兑换区换指定券，领取后可在有效期内使用。",
-    "eligibility": "麦当劳会员有足够积分，兑换档位与适用餐厅按当期积分区规则。",
-    "steps": [
-      "进 App 的会员页查看积分余额。",
-      "打开积分兑换区，比较所需积分和券的使用期限。",
-      "兑换后从我的卡券进入点餐。"
-    ],
-    "schedule": {
-      "rhythm": "UNSCHEDULED"
-    },
-    "evidence": "OFFICIAL",
-    "channelUrl": "https://www.mcdonalds.com.cn/page/latest-benefits?is_preload=1",
-    "checkedOn": "2026-11-30"
-  },
-  {
-    "id": "heytea-delivery-mon",
-    "brand": "喜茶",
-    "title": "周一配送费券线索",
-    "details": "参考图记了周一免配送费。选定门店和外送地址后，到喜茶官方小程序核对配送规则。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        1
-      ]
-    },
-    "evidence": "REFERENCE",
-    "channelUrl": "https://www.heytea.com/"
-  },
-  {
-    "id": "lawson-mon",
-    "brand": "罗森",
-    "title": "周一满减券线索",
-    "details": "参考图记录的旧券是满 15 元减 5 元。先在罗森会员渠道选择所在城市和门店，查看当期券包。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        1
-      ]
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "tastien-tue",
-    "brand": "塔斯汀",
-    "title": "周二会员日线索",
-    "details": "参考图记了会员日。打开官方点餐小程序，查看你所选门店当期的会员券。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        2
-      ]
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "heytea-toppings-tue",
-    "brand": "喜茶",
-    "title": "周二小料券线索",
-    "details": "在喜茶小程序的券包和点单页核对适用小料、规格和门店。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        2
-      ]
-    },
-    "evidence": "REFERENCE",
-    "channelUrl": "https://www.heytea.com/"
-  },
-  {
-    "id": "coco-tue",
-    "brand": "CoCo 都可",
-    "title": "周二加小料线索",
-    "details": "参考图记了免费小料。查看所在地区的官方点单小程序是否有参加活动的门店。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        2
-      ]
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "dominos-midweek",
-    "brand": "达美乐",
-    "title": "周二、周三折扣线索",
-    "details": "参考图记录过折扣。选定门店和取餐方式后，看品牌官方 App 的当前菜单和活动。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        2,
-        3
-      ]
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "mixue-wed",
+    "id": "spdb-2026-12-mixue-sat",
+    "campaignKey": "spdb-2026-12-蜜雪冰城-sat",
     "brand": "蜜雪冰城",
-    "title": "周三满减券线索",
-    "details": "参考图记录的旧券是满 12 元减 2 元。以选店后看到的官方会员券包为准。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        3
-      ]
-    },
-    "evidence": "REFERENCE",
-    "channelUrl": "https://www.mxbc.com/"
-  },
-  {
-    "id": "chabaidao-wed",
-    "brand": "茶百道",
-    "title": "周三会员升杯线索",
-    "details": "参考图记了会员升杯。先在官方小程序查会员资格、参与杯型和门店。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        3
-      ]
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "guming-wed",
-    "brand": "古茗",
-    "title": "周三限量领券线索",
-    "details": "参考图记录过中午抢券和买赠活动。关注古茗官方公众号或小程序，当天再核对领取时间和名额。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        3
-      ]
-    },
-    "evidence": "REFERENCE",
-    "channelUrl": "https://www.gumingnc.com/"
-  },
-  {
-    "id": "burgerking-wed",
-    "brand": "汉堡王",
-    "title": "周三国王日线索",
-    "details": "参考图记录过指定汉堡的单品券。到官方会员渠道选店，看当日券面菜品和适用条件。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        3
-      ]
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "haidilao-wed",
-    "brand": "海底捞",
-    "title": "周三会员菜品线索",
-    "details": "参考图记了会员日菜品优惠，适用门店和是否需提前领券请问餐厅。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        3
-      ]
-    },
-    "evidence": "REFERENCE",
-    "channelUrl": "https://www.haidilao.com/"
-  },
-  {
-    "id": "wallace-fri",
-    "brand": "华莱士",
-    "title": "周五会员买赠线索",
-    "details": "先看官方点单小程序的当期会员券，核对参与门店、指定商品和领取方式。",
-    "schedule": {
-      "rhythm": "WEEKLY",
-      "weekDays": [
-        5
-      ]
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "guming-monthly-20",
-    "brand": "古茗",
-    "title": "20 日会员日线索",
-    "details": "参考图记了每月 20 日会员日。当天在古茗官方小程序查你所在地区的活动。",
-    "schedule": {
-      "rhythm": "MONTHLY",
-      "monthDay": 20
-    },
-    "evidence": "REFERENCE",
-    "channelUrl": "https://www.gumingnc.com/"
-  },
-  {
-    "id": "yht-monthly-18",
-    "brand": "益禾堂",
-    "title": "18 日会员券线索",
-    "details": "参考图记了折扣和买赠，选定门店后在益禾堂官方小程序看当前的会员权益。",
-    "schedule": {
-      "rhythm": "MONTHLY",
-      "monthDay": 18
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "haoxianglai-monthly-8",
-    "brand": "好想来",
-    "title": "8 日会员折扣线索",
-    "details": "参考图记了会员折扣。到店前打开品牌会员页面查看当期门店和商品限制。",
-    "schedule": {
-      "rhythm": "MONTHLY",
-      "monthDay": 8
-    },
-    "evidence": "REFERENCE"
-  },
-  {
-    "id": "dicos-monthly-18",
-    "brand": "德克士",
-    "title": "逢 8 指定第二件加 1 元",
-    "benefit": "品牌 2026-10-18 公布的规则是每月 8、18、28 日指定第二件加 1 元，需查看当期是否开放。",
-    "eligibility": "从活动页选参加门店和指定商品；可搭配的品项、参加次数与渠道看当期页面。",
+    "title": "浦发周六 10:00 · 1 元购10 元代金券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 10:00 起以 1 元购买10 元代金券，每个活动日 8,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人。10 点和 10:30 场每位持卡人每月合计限买 1 次。",
     "steps": [
-      "逢 8 打开德克士 App 或小程序并选门店。",
-      "进活动专区，选两件规则允许的商品。",
-      "付款前确认第二件显示为 1 元。"
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 10:00 场找到蜜雪冰城券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
     ],
     "schedule": {
-      "rhythm": "MONTHLY",
-      "monthDays": [8, 18, 28]
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "10:00",
+      "lastDayEndsAt": "17:00"
     },
-    "evidence": "OFFICIAL",
-    "sourceUrl": "https://www.sina.cn/news/detail/5355321561189964.html",
-    "channelUrl": "https://www.dicos.com.cn/",
-    "checkedOn": "2026-12-01"
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
   },
   {
-    "id": "haidilao-student",
-    "brand": "海底捞",
-    "title": "大学生用餐优惠线索",
-    "details": "适用资格和工作日午后、夜间、周末等时段可能不同。认证后查券的说明，再向所选门店确认排队、开台或结账时间如何计算。",
+    "id": "spdb-2026-12-chabaidao-sat",
+    "campaignKey": "spdb-2026-12-茶百道-sat",
+    "brand": "茶百道",
+    "title": "浦发周六 10:00 · 1 元购16 元代金券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 10:00 起以 1 元购买16 元代金券，每个活动日 2,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人。10 点和 10:30 场每位持卡人每月合计限买 1 次。",
+    "steps": [
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 10:00 场找到茶百道券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
+    ],
     "schedule": {
-      "rhythm": "UNSCHEDULED"
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "10:00",
+      "lastDayEndsAt": "17:00"
     },
-    "evidence": "REFERENCE",
-    "channelUrl": "https://www.haidilao.com/"
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
+  },
+  {
+    "id": "spdb-2026-12-heytea-sat",
+    "campaignKey": "spdb-2026-12-喜茶-sat",
+    "brand": "喜茶",
+    "title": "浦发周六 10:00 · 1 元购19 元代金券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 10:00 起以 1 元购买19 元代金券，每个活动日 2,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人。10 点和 10:30 场每位持卡人每月合计限买 1 次。",
+    "steps": [
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 10:00 场找到喜茶券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "10:00",
+      "lastDayEndsAt": "17:00"
+    },
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
+  },
+  {
+    "id": "spdb-2026-12-chagee-sat",
+    "campaignKey": "spdb-2026-12-霸王茶姬-sat",
+    "brand": "霸王茶姬",
+    "title": "浦发周六 10:30 · 1 元购16 元代金券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 10:30 起以 1 元购买16 元代金券，每个活动日 2,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人。10 点和 10:30 场每位持卡人每月合计限买 1 次。",
+    "steps": [
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 10:30 场找到霸王茶姬券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "10:30",
+      "lastDayEndsAt": "17:00"
+    },
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
+  },
+  {
+    "id": "spdb-2026-12-guming-sat",
+    "campaignKey": "spdb-2026-12-古茗-sat",
+    "brand": "古茗",
+    "title": "浦发周六 10:30 · 1 元购16 元代金券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 10:30 起以 1 元购买16 元代金券，每个活动日 2,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人。10 点和 10:30 场每位持卡人每月合计限买 1 次。",
+    "steps": [
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 10:30 场找到古茗券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "10:30",
+      "lastDayEndsAt": "17:00"
+    },
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
+  },
+  {
+    "id": "spdb-2026-12-naixue-sat",
+    "campaignKey": "spdb-2026-12-奈雪的茶-sat",
+    "brand": "奈雪的茶",
+    "title": "浦发周六 10:30 · 1 元购19 元代金券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 10:30 起以 1 元购买19 元代金券，每个活动日 2,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人。10 点和 10:30 场每位持卡人每月合计限买 1 次。",
+    "steps": [
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 10:30 场找到奈雪的茶券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "10:30",
+      "lastDayEndsAt": "17:00"
+    },
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
+  },
+  {
+    "id": "spdb-2026-12-starbucks-sat",
+    "campaignKey": "spdb-2026-12-星巴克-sat",
+    "brand": "星巴克",
+    "title": "浦发周六 11:00 · 1 元购中杯饮品券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 11:00 起以 1 元购买中杯饮品券，每个活动日 1,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人，且超6会员 S3 或卓信V+ V3 以上。11 点场每月累计限购 1 次。",
+    "steps": [
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 11:00 场找到星巴克券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "11:00",
+      "lastDayEndsAt": "17:00"
+    },
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
+  },
+  {
+    "id": "spdb-2026-12-peets-sat",
+    "campaignKey": "spdb-2026-12-皮爷咖啡-sat",
+    "brand": "皮爷咖啡",
+    "title": "浦发周六 11:00 · 1 元购标杯咖啡通兑券",
+    "kind": "COUPON",
+    "status": "CLAIMABLE",
+    "evidence": "OFFICIAL",
+    "checkedOn": "2026-12-01",
+    "benefit": "12 月每周六 11:00 起以 1 元购买标杯咖啡通兑券，每个活动日 1,600 份，先到先得。",
+    "eligibility": "浦发银行个人信用卡主卡持卡人，且超6会员 S3 或卓信V+ V3 以上。11 点场每月累计限购 1 次。",
+    "steps": [
+      "在浦大喜奔 App 的「66生活」搜索「茶咖」或「周六1元购」。",
+      "周六 11:00 场找到皮爷咖啡券，确认仍可购买并用符合条件的浦发信用卡付 1 元。",
+      "在所获券详情查看到账方式、有效期和适用门店，再去对应品牌渠道核销。"
+    ],
+    "schedule": {
+      "rhythm": "DATE_RANGE",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "weekDays": [
+        6
+      ],
+      "dailyStartsAt": "11:00",
+      "lastDayEndsAt": "17:00"
+    },
+    "sourceUrl": "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html",
+    "sourceLabel": "浦发银行信用卡 · 2026年12月活动细则",
+    "claimChannel": "浦大喜奔 App → 66生活 → 茶咖",
+    "scope": "以购得的品牌券面及参与门店为准"
   }
 ]
