@@ -24,37 +24,45 @@ internal class GitHubUpdater(private val context: Context) {
     @Suppress("DEPRECATION")
     val installedName: String = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
-    suspend fun check(): AppUpdate? = withContext(Dispatchers.IO) {
+    suspend fun check(credential: String? = null): AppUpdate? = withContext(Dispatchers.IO) {
         val scope = currentCoroutineContext()
         val checkCancelled = { scope.ensureActive() }
-        val metadata = releaseMetadataWithFallback(
-            primary = { readApiRelease(checkCancelled) },
-            fallback = {
-                val connection = openReleaseAsset(URI(FALLBACK_RELEASE_MANIFEST), "备用发布信息", checkCancelled)
-                try {
-                    connection.inputStream.use { readRelease(it, checkCancelled) }
-                } finally {
-                    connection.disconnect()
-                }
-            },
-        )
-        selectUpdate(metadata, installedName)
+        val metadata = if (credential != null) {
+            readApiRelease(credential, checkCancelled)
+        } else {
+            releaseMetadataWithFallback(
+                primary = { readApiRelease(null, checkCancelled) },
+                fallback = {
+                    val connection = openReleaseAsset(
+                        URI(FALLBACK_RELEASE_MANIFEST), "备用发布信息", checkCancelled = checkCancelled,
+                    )
+                    try {
+                        connection.inputStream.use { readRelease(it, checkCancelled) }
+                    } finally {
+                        connection.disconnect()
+                    }
+                },
+            )
+        }
+        selectUpdate(metadata, installedName, authenticated = credential != null)
     }
 
-    private fun readApiRelease(checkCancelled: () -> Unit): ReleaseMetadata {
+    private fun readApiRelease(credential: String?, checkCancelled: () -> Unit): ReleaseMetadata {
         checkCancelled()
-        val connection = openConnection(URI(RELEASES_API))
+        val connection = openConnection(URI(RELEASES_API), credential, initialRequest = true)
         try {
             connection.setRequestProperty("Accept", "application/vnd.github+json")
             val status = connection.responseCode
-            if (status != HttpURLConnection.HTTP_OK) throw releaseApiFailure(status)
+            if (status != HttpURLConnection.HTTP_OK) {
+                throw if (credential == null) releaseApiFailure(status) else privateReleaseFailure(status)
+            }
             return connection.inputStream.use { readRelease(it, checkCancelled) }
         } finally {
             connection.disconnect()
         }
     }
 
-    suspend fun download(update: AppUpdate): File = withContext(Dispatchers.IO) {
+    suspend fun download(update: AppUpdate, credential: String? = null): File = withContext(Dispatchers.IO) {
         val cache = File(context.cacheDir, "app-updates")
         if (!cache.mkdirs() && !cache.isDirectory) throw UpdateFailure("无法建立更新缓存。")
         val target = File(cache, "${update.digest}.apk")
@@ -67,9 +75,11 @@ internal class GitHubUpdater(private val context: Context) {
                 target.delete()
             }
         }
+        val uri = updateDownloadUri(update, hasCredential = credential != null)
         val partial = File.createTempFile("partial-", ".apk", cache)
         try {
-            val connection = openReleaseAsset(update.downloadUrl, "APK") { scope.ensureActive() }
+            val authorization = credential.takeIf { update.privateAssetId != null }
+            val connection = openReleaseAsset(uri, "APK", authorization) { scope.ensureActive() }
             try {
                 connection.inputStream.use { input ->
                     partial.outputStream().use { output ->
@@ -120,21 +130,30 @@ internal class GitHubUpdater(private val context: Context) {
     }
 }
 
-private fun openReleaseAsset(start: URI, label: String, checkCancelled: () -> Unit): HttpURLConnection {
+private fun openReleaseAsset(
+    start: URI,
+    label: String,
+    credential: String? = null,
+    checkCancelled: () -> Unit,
+): HttpURLConnection {
     var target = start
-    repeat(6) {
+    repeat(6) { hop ->
         checkCancelled()
-        if (!isReleaseDownload(target)) throw UpdateFailure("${label}重定向到未经允许的地址。")
-        val connection = openConnection(target)
+        val authenticated = hop == 0 && credential != null && isPrivateAssetUri(target)
+        if (!authenticated && !isReleaseDownload(target)) throw UpdateFailure("${label}重定向到未经允许的地址。")
+        val connection = if (authenticated) openConnection(target, credential, initialRequest = true) else openConnection(target)
         var reading = false
         try {
+            if (authenticated) connection.setRequestProperty("Accept", "application/octet-stream")
             val status = connection.responseCode
             checkCancelled()
             if (status == HttpURLConnection.HTTP_OK) {
                 reading = true
                 return connection
             }
-            if (status !in redirectCodes) throw UpdateFailure("${label}下载失败（HTTP $status）。")
+            if (status !in redirectCodes) {
+                throw if (authenticated) privateReleaseFailure(status) else UpdateFailure("${label}下载失败（HTTP $status）。")
+            }
             val location = connection.getHeaderField("Location") ?: throw UpdateFailure("${label}下载地址已失效。")
             target = target.resolve(parseUri(location))
         } finally {
@@ -144,12 +163,17 @@ private fun openReleaseAsset(start: URI, label: String, checkCancelled: () -> Un
     throw UpdateFailure("${label}下载重定向次数过多。")
 }
 
-private fun openConnection(uri: URI): HttpURLConnection = (uri.toURL().openConnection() as HttpURLConnection).apply {
+private fun openConnection(
+    uri: URI,
+    credential: String? = null,
+    initialRequest: Boolean = false,
+): HttpURLConnection = (uri.toURL().openConnection() as HttpURLConnection).apply {
     connectTimeout = 12_000
     readTimeout = 18_000
     instanceFollowRedirects = false
     useCaches = false
     setRequestProperty("User-Agent", USER_AGENT)
+    updateAuthorization(uri, credential, initialRequest)?.let { setRequestProperty("Authorization", it) }
 }
 
 private fun readRelease(input: InputStream, checkCancelled: () -> Unit): ReleaseMetadata {
@@ -173,6 +197,7 @@ private fun readRelease(input: InputStream, checkCancelled: () -> Unit): Release
                 digest = asset.optString("digest"),
                 size = asset.optLong("size"),
                 state = asset.optString("state"),
+                id = asset.optLong("id").takeIf { it > 0 },
             )
         }
         ReleaseMetadata(

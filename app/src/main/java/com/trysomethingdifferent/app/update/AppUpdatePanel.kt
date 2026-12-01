@@ -12,10 +12,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.trysomethingdifferent.app.ui.Ink
@@ -46,12 +52,15 @@ internal class UpdateFileProvider : FileProvider()
 
 private val savedUpdate = listSaver<AppUpdate?, Any>(
     save = { update ->
-        update?.let { listOf(it.tag, it.notes, it.downloadUrl.toString(), it.digest, it.size) }.orEmpty()
+        update?.let { listOf(it.tag, it.notes, it.downloadUrl.toString(), it.digest, it.size, it.privateAssetId ?: 0L) }.orEmpty()
     },
     restore = { values ->
         val tag = values[0] as String
         Version.parse(tag)?.let {
-            AppUpdate(tag, it, values[1] as String, URI(values[2] as String), values[3] as String, values[4] as Long)
+            AppUpdate(
+                tag, it, values[1] as String, URI(values[2] as String), values[3] as String, values[4] as Long,
+                (values.getOrNull(5) as? Long)?.takeIf { id -> id > 0 },
+            )
         }
     },
 )
@@ -66,6 +75,8 @@ internal fun AppUpdatePanel() {
     var downloadedPath by rememberSaveable { mutableStateOf<String?>(null) }
     var running by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
+    var hasCredential by remember { mutableStateOf(updateCredentialSession.credential != null) }
+    var editingCredential by remember { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         message = if (app.packageManager.canRequestPackageInstalls()) {
             "已允许安装，点「安装更新」继续。"
@@ -111,7 +122,7 @@ internal fun AppUpdatePanel() {
                     val mib = 1024L * 1024L
                     Primary("下载更新 · ${(update.size + mib - 1) / mib} MB", {
                         perform("正在下载并校验…") {
-                            downloadedPath = updater.download(update).absolutePath
+                            downloadedPath = updater.download(update, updateCredentialSession.credential).absolutePath
                             message = "安装包已通过校验。"
                         }
                     }, enabled = running == null)
@@ -147,12 +158,35 @@ internal fun AppUpdatePanel() {
             }
             OutlinedButton(onClick = {
                 perform("正在检查正式版…") {
-                    val release = updater.check()
+                    val release = updater.check(updateCredentialSession.credential)
                     if (available?.digest != release?.digest) downloadedPath = null
                     available = release
                     if (release == null) message = "当前已是最新正式版。"
                 }
             }, enabled = running == null) { Text("检查更新") }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { editingCredential = true }, enabled = running == null) {
+                    Text(if (hasCredential) "更换仓库凭证" else "配置私有仓库访问")
+                }
+                if (hasCredential) {
+                    TextButton(onClick = {
+                        updateCredentialSession.clear()
+                        hasCredential = false
+                        available = null
+                        downloadedPath = null
+                        message = "本次访问凭证已清除。"
+                    }, enabled = running == null) { Text("清除凭证") }
+                }
+            }
+            TextButton(onClick = {
+                try {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_RELEASE_PAGE)))
+                } catch (_: ActivityNotFoundException) {
+                    message = "系统暂时无法打开 GitHub 发布页。"
+                } catch (_: SecurityException) {
+                    message = "系统暂时无法打开 GitHub 发布页。"
+                }
+            }) { Text("在 GitHub 查看发布") }
             running?.let { step ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
@@ -162,4 +196,48 @@ internal fun AppUpdatePanel() {
             message?.let { MutedText(it) }
         }
     }
+    if (editingCredential) PrivateReleaseCredentialDialog(
+        onDismiss = { editingCredential = false },
+        onApply = { value ->
+            if (!updateCredentialSession.set(value)) {
+                false
+            } else {
+                hasCredential = true
+                editingCredential = false
+                available = null
+                downloadedPath = null
+                message = "私有访问已启用，请检查更新。"
+                true
+            }
+        },
+    )
+}
+
+@Composable
+private fun PrivateReleaseCredentialDialog(onDismiss: () -> Unit, onApply: (String) -> Boolean) {
+    var input by remember { mutableStateOf("") }
+    var invalid by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("私有仓库访问") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                MutedText("使用只授权 xiaoyuan1021/try-something-different 仓库、Contents 只读的 GitHub 访问令牌。令牌仅在应用本次运行中保留。")
+                OutlinedTextField(
+                    value = input,
+                    onValueChange = { input = it.take(256); invalid = false },
+                    label = { Text("GitHub 访问令牌") },
+                    singleLine = true,
+                    isError = invalid,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                )
+                if (invalid) MutedText("令牌格式有误，请检查后重试。")
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { invalid = !onApply(input) }, enabled = input.isNotBlank()) { Text("本次运行使用") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+    )
 }

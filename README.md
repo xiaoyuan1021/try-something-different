@@ -9,7 +9,7 @@
 - **地图攻略**在景点详情集成已核实的公开抖音原帖、随包路线提示和可点地图途经点。也可跳转小红书或抖音搜索。可选的 Brave 全网搜索使用个人 API 密钥，密钥只在当前应用进程中保留。
 - **玩一局**提供「慢慢合 · 2048」和「戳泡泡」。2048 支持四向滑动或方向键、撤销一步和自动续局。泡泡以随机大小、颜色和速度漂浮，手指碰到即破，可以多指操作。破裂时有触感和可关闭的音效，音调随泡泡大小变化。
 - **羊毛搜集**支持查看今日、每周和每月或限时线索，可搜索、收藏及新增个人记录。收录领取条件、步骤和来源。数码与学习权益可从 GitHub 公开来源自动核对，支持手动刷新和离线回看。来自参考图的历史线索标有「待核实」。
-- **应用更新**位于设置页，读取本仓库最新正式 Release。选择下载后校验文件大小、SHA-256、应用包名、版本和签名，确认后交给 Android 安装。
+- **应用更新**位于设置页，读取本仓库最新正式 Release。当前仓库为私有，应用内可输入仅授权此仓库 Contents 只读的 GitHub 细粒度令牌，用完即可清除。已在浏览器登录的用户也可直接打开发布页。选择下载后校验文件大小、SHA-256、应用包名、版本和签名，确认后交给 Android 安装。
 
 ## 更新菜单数据
 
@@ -45,7 +45,7 @@ node tools/check-outing-assets.mjs
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.6 测试包位于 `dist/TrySomethingDifferent-v0.6.0-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
+调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.6 测试包位于 `dist/TrySomethingDifferent-v0.6.1-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
 
 在已配置的这台 Windows 电脑上，可复用项目下的 JDK 17 和 Gradle 缓存。
 
@@ -62,7 +62,7 @@ $env:ANDROID_USER_HOME = (Resolve-Path '.android-local/adb-home').Path
 使用已登录的 GitHub CLI，从已推送到 main 的干净工作目录运行以下脚本。将版本号和说明文件换成本次发布值，并使用与上个测试包相同的签名证书。脚本先校验目录、运行测试和构建，再上传 APK 并复核 GitHub Release 的标签、文件大小和 SHA-256。
 
 ```powershell
-.\tools\publish-android.ps1 -Tag v0.6.0 -NotesFile .\dist\Release-v0.6.0.md -Offline
+.\tools\publish-android.ps1 -Tag v0.6.1 -NotesFile .\dist\Release-v0.6.1.md -Offline
 ```
 
 ## 首轮试用

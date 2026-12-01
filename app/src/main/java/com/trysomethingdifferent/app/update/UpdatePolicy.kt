@@ -6,14 +6,17 @@ import java.io.OutputStream
 import java.net.URI
 import java.security.MessageDigest
 
-internal const val RELEASES_API =
-    "https://api.github.com/repos/xiaoyuan1021/try-something-different/releases/latest"
-internal const val FALLBACK_RELEASE_MANIFEST =
-    "https://github.com/xiaoyuan1021/try-something-different/releases/latest/download/update.json"
+private const val API_HOST = "api.github.com"
+private const val API_RELEASE_PATH = "/repos/xiaoyuan1021/try-something-different/releases"
+internal const val RELEASES_API = "https://$API_HOST$API_RELEASE_PATH/latest"
+internal const val GITHUB_RELEASE_PAGE = "https://github.com/xiaoyuan1021/try-something-different/releases/latest"
+internal const val FALLBACK_RELEASE_MANIFEST = "$GITHUB_RELEASE_PAGE/download/update.json"
 internal const val MAX_APK_BYTES = 256L * 1024 * 1024
 private const val DOWNLOAD_PATH = "/xiaoyuan1021/try-something-different/releases/download"
 private val releaseTag = Regex("v?(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})")
 private val sha256 = Regex("sha256:([0-9a-fA-F]{64})")
+private val assetPath = Regex("$API_RELEASE_PATH/assets/[1-9][0-9]{0,18}")
+private val credentialFormat = Regex("[A-Za-z0-9._~-]{1,256}")
 private val releaseHosts = setOf(
     "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com",
     "github-releases.githubusercontent.com",
@@ -36,6 +39,7 @@ internal data class ReleaseAsset(
     val digest: String,
     val size: Long,
     val state: String,
+    val id: Long? = null,
 )
 
 internal data class ReleaseMetadata(
@@ -53,17 +57,47 @@ internal data class AppUpdate(
     val downloadUrl: URI,
     val digest: String,
     val size: Long,
+    val privateAssetId: Long? = null,
 )
 
 internal class UpdateFailure(message: String) : IOException(message)
 
+internal class UpdateCredentialSession {
+    @Volatile
+    var credential: String? = null
+        private set
+
+    fun set(value: String): Boolean {
+        val normalized = value.trim()
+        if (!credentialFormat.matches(normalized)) return false
+        credential = normalized
+        return true
+    }
+
+    fun clear() {
+        credential = null
+    }
+}
+
+internal val updateCredentialSession = UpdateCredentialSession()
+
 internal fun releaseApiFailure(status: Int): IOException {
-    val message = "检查发布版本失败（HTTP $status）。"
+    val message = if (status == 404) {
+        "未找到公开正式版。私有仓库可配置访问凭证。"
+    } else {
+        "检查发布版本失败（HTTP $status）。"
+    }
     return if (status == 403 || status == 429 || status in 500..599) {
         IOException(message)
     } else {
         UpdateFailure(message)
     }
+}
+
+internal fun privateReleaseFailure(status: Int): UpdateFailure = when (status) {
+    401, 403, 404 -> UpdateFailure("无法访问私有发布。请确认 GitHub 访问凭证有效、已授权此仓库，且 Contents 权限为只读。")
+    429 -> UpdateFailure("GitHub 请求过于频繁，请稍后重试。")
+    else -> UpdateFailure("GitHub 私有更新请求失败（HTTP $status）。")
 }
 
 internal fun releaseMetadataWithFallback(
@@ -76,7 +110,7 @@ internal fun releaseMetadataWithFallback(
     fallback()
 }
 
-internal fun selectUpdate(metadata: ReleaseMetadata, installedName: String): AppUpdate? {
+internal fun selectUpdate(metadata: ReleaseMetadata, installedName: String, authenticated: Boolean = false): AppUpdate? {
     if (metadata.draft || metadata.prerelease) return null
     val version = Version.parse(metadata.tag) ?: throw UpdateFailure("发布版本格式无法识别。")
     val installed = Version.parse(installedName) ?: throw UpdateFailure("当前版本格式无法识别。")
@@ -93,10 +127,36 @@ internal fun selectUpdate(metadata: ReleaseMetadata, installedName: String): App
     if (!isHttpsHost(uri, setOf("github.com")) || uri.rawQuery != null ||
         uri.rawPath != "$DOWNLOAD_PATH/${metadata.tag}/${asset.name}"
     ) throw UpdateFailure("新版 APK 下载地址不属于项目发布页。")
-    return AppUpdate(metadata.tag, version, metadata.notes.trim().take(1800), uri, digest, asset.size)
+    val privateAssetId = if (authenticated) {
+        asset.id?.takeIf { it > 0 } ?: throw UpdateFailure("私有发布缺少安装包的资源编号。")
+    } else {
+        null
+    }
+    return AppUpdate(metadata.tag, version, metadata.notes.trim().take(1800), uri, digest, asset.size, privateAssetId)
 }
 
 internal fun isReleaseDownload(uri: URI): Boolean = isHttpsHost(uri, releaseHosts)
+
+internal fun privateAssetUri(id: Long): URI {
+    require(id > 0)
+    return URI("https://$API_HOST$API_RELEASE_PATH/assets/$id")
+}
+
+internal fun updateDownloadUri(update: AppUpdate, hasCredential: Boolean): URI {
+    val id = update.privateAssetId ?: return update.downloadUrl
+    if (!hasCredential) throw UpdateFailure("本次访问凭证已清除，请配置后重新检查更新。")
+    return privateAssetUri(id)
+}
+
+internal fun isPrivateAssetUri(uri: URI): Boolean = isGitHubApi(uri) && assetPath.matches(uri.rawPath)
+
+internal fun updateAuthorization(uri: URI, credential: String?, initialRequest: Boolean): String? {
+    if (!initialRequest || credential == null || !isGitHubApi(uri)) return null
+    if (uri.rawPath != "$API_RELEASE_PATH/latest" && !isPrivateAssetUri(uri)) return null
+    return "Bearer $credential"
+}
+
+private fun isGitHubApi(uri: URI): Boolean = isHttpsHost(uri, setOf(API_HOST)) && uri.rawQuery == null
 
 private fun isHttpsHost(uri: URI, hosts: Set<String>): Boolean =
     uri.scheme.equals("https", ignoreCase = true) && uri.host?.lowercase() in hosts &&

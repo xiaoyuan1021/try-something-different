@@ -63,6 +63,75 @@ class UpdatePolicyTest {
     }
 
     @Test
+    fun sendsCredentialOnlyToInitialExactRepositoryApiRequests() {
+        val credential = "github_pat_fixture"
+        val latest = URI(RELEASES_API)
+        val asset = privateAssetUri(42)
+        assertEquals("https://api.github.com/repos/xiaoyuan1021/try-something-different/releases/assets/42", asset.toString())
+        assertEquals("Bearer $credential", updateAuthorization(latest, credential, initialRequest = true))
+        assertEquals("Bearer $credential", updateAuthorization(asset, credential, initialRequest = true))
+        assertNull(updateAuthorization(asset, credential, initialRequest = false))
+        assertNull(updateAuthorization(asset, null, initialRequest = true))
+        for (uri in listOf(
+            URI(FALLBACK_RELEASE_MANIFEST),
+            URI("https://release-assets.githubusercontent.com/file"),
+            URI("https://objects.githubusercontent.com/asset"),
+            URI(RELEASES_API.replace("xiaoyuan1021", "another-owner")),
+            URI(RELEASES_API.replace("api.github.com", "api.github.com.example.org")),
+            URI(RELEASES_API.replace("api.github.com", "name@api.github.com")),
+            URI(RELEASES_API.replace("api.github.com", "api.github.com:444")),
+            URI(RELEASES_API.replace("https://", "http://")),
+            URI("$RELEASES_API?x=value"),
+            URI("${asset}/extra"),
+        )) {
+            assertNull(updateAuthorization(uri, credential, initialRequest = true))
+        }
+    }
+
+    @Test
+    fun restoresPrivateAssetIdentityWithoutPersistingCredentials() {
+        val metadata = release("v0.7.0")
+        val row = metadata.assets.single()
+        assertThrows(UpdateFailure::class.java) {
+            selectUpdate(metadata, "0.6.0", authenticated = true)
+        }
+        val withAssetId = metadata.copy(assets = listOf(row.copy(id = 42)))
+        val restored = selectUpdate(withAssetId, "0.6.0", authenticated = true)!!
+        assertEquals(42L, restored.privateAssetId)
+        assertThrows(UpdateFailure::class.java) { updateDownloadUri(restored, hasCredential = false) }
+        assertEquals(privateAssetUri(42), updateDownloadUri(restored, hasCredential = true))
+
+        val public = selectUpdate(withAssetId, "0.6.0")!!
+        assertNull(public.privateAssetId)
+        assertEquals(URI(row.url), updateDownloadUri(public, hasCredential = false))
+    }
+
+    @Test
+    fun sessionCredentialCanBeReplacedOrClearedAndRejectsHeaderInjection() {
+        val session = UpdateCredentialSession()
+        assertTrue(session.set(" github_pat_fixture "))
+        assertEquals("github_pat_fixture", session.credential)
+        assertFalse(session.set("token\r\nHeader"))
+        assertEquals("github_pat_fixture", session.credential)
+        assertNull(UpdateCredentialSession().credential)
+        assertTrue(session.set("new_fixture"))
+        assertEquals("new_fixture", session.credential)
+        session.clear()
+        assertNull(session.credential)
+    }
+
+    @Test
+    fun privateAuthorizationFailureExplainsRequiredAccess() {
+        for (status in listOf(401, 403, 404)) {
+            val failure = privateReleaseFailure(status)
+            assertTrue(failure.message.orEmpty().contains("Contents"))
+            assertThrows(UpdateFailure::class.java) {
+                releaseMetadataWithFallback({ throw failure }) { error("Unexpected fallback") }
+            }
+        }
+    }
+
+    @Test
     fun usesTheFixedReleaseManifestDuringRateLimitsAndNetworkFailures() {
         val endpoint = URI(FALLBACK_RELEASE_MANIFEST)
         assertEquals("github.com", endpoint.host)
