@@ -2,7 +2,7 @@
 
 「换一点」是一个安卓应用，提供连锁餐饮建议、周末活动、小游戏和餐饮优惠券。随包推荐、小游戏、体验历史和羊毛收藏可离线使用。
 
-Android 安装包可通过[免注册加速下载](https://gh-proxy.org/https://github.com/xiaoyuan1021/try-something-different/releases/download/v0.8.0/TrySomethingDifferent-v0.8.0-debug.apk)或 [GitHub 正式发布页](https://github.com/xiaoyuan1021/try-something-different/releases/tag/v0.8.0)获取。安装后可在「设置 → 应用更新」获取新版。
+Android 安装包可通过[免注册加速下载](https://gh-proxy.org/https://github.com/xiaoyuan1021/try-something-different/releases/download/v0.8.1/TrySomethingDifferent-v0.8.1-debug.apk)或 [GitHub 正式发布页](https://github.com/xiaoyuan1021/try-something-different/releases/tag/v0.8.1)获取。安装后可在「设置 → 应用更新」获取新版。
 
 ## V0.8 功能
 
@@ -48,7 +48,7 @@ node tools/check-outing-assets.mjs
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.8 测试包位于 `dist/TrySomethingDifferent-v0.8.0-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
+调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.8 测试包位于 `dist/TrySomethingDifferent-v0.8.1-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
 
 在已配置的这台 Windows 电脑上，可复用项目下的 JDK 17 和 Gradle 缓存。
 
@@ -65,7 +65,7 @@ $env:ANDROID_USER_HOME = (Resolve-Path '.android-local/adb-home').Path
 使用已登录的 GitHub CLI，从已推送到 main 的干净工作目录运行以下脚本。将版本号和说明文件换成本次发布值，并使用与上个测试包相同的签名证书。脚本先校验目录、运行测试和构建，再将 APK、兼容旧版的清单和已签名清单上传到草稿，并在验证后公开发布。
 
 ```powershell
-.\tools\publish-android.ps1 -Tag v0.8.0 -NotesFile .\dist\Release-v0.8.0.md -Offline
+.\tools\publish-android.ps1 -Tag v0.8.1 -NotesFile .\dist\Release-v0.8.1.md -Offline
 ```
 
 ## 首轮试用

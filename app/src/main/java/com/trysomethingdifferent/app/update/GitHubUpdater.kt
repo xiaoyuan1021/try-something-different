@@ -190,11 +190,11 @@ private fun <T> readAsset(
 
 private fun openReleaseAsset(start: URI, label: String, source: DownloadSource, checkCancelled: () -> Unit): HttpURLConnection {
     var target = start
-    repeat(6) {
+    repeat(if (source == DownloadSource.MIRROR) 2 else 6) { hop ->
         checkCancelled()
         val allowed = when (source) {
             DownloadSource.GITHUB -> isProjectReleaseRedirect(target)
-            DownloadSource.MIRROR -> isMirrorReleaseEndpoint(target)
+            DownloadSource.MIRROR -> if (hop == 0) isMirrorReleaseEndpoint(target) else isMirrorReleaseRedirect(start, target)
             DownloadSource.CACHE -> false
         }
         if (!allowed) throw UpdateFailure("${label}地址未经允许。")
@@ -208,9 +208,9 @@ private fun openReleaseAsset(start: URI, label: String, source: DownloadSource, 
                 return connection
             }
             if (status !in redirectCodes) throw releaseDownloadFailure(label, status)
-            if (source == DownloadSource.MIRROR) throw UpdateFailure("加速线路返回了未经允许的重定向。")
             val location = connection.getHeaderField("Location") ?: throw UpdateFailure("${label}下载地址已失效。")
-            target = target.resolve(parseUri(location))
+            val redirect = parseUri(location)
+            target = if (source == DownloadSource.MIRROR) redirect else target.resolve(redirect)
         } finally {
             if (!reading) connection.disconnect()
         }

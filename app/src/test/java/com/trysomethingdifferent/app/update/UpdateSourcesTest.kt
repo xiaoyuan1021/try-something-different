@@ -32,6 +32,8 @@ class UpdateSourcesTest {
             "https://another.example/$SIGNED_RELEASE_MANIFEST",
             "$PUBLIC_RELEASE_MIRROR/$SIGNED_RELEASE_MANIFEST?wrong=true",
             "$PUBLIC_RELEASE_MIRROR/$SIGNED_RELEASE_MANIFEST#fragment",
+            "$PUBLIC_RELEASE_MIRROR/${SIGNED_RELEASE_MANIFEST.replace("update.signed.json", "update.json")}",
+            "$PUBLIC_RELEASE_MIRROR/${exampleUpdate().downloadUrl.toString().replace(".apk", "-rename.apk")}",
             "$PUBLIC_RELEASE_MIRROR/${SIGNED_RELEASE_MANIFEST.replace("/latest/", "/../latest/")}",
             "$PUBLIC_RELEASE_MIRROR/${SIGNED_RELEASE_MANIFEST.replace("/latest/", "/%2e%2e/latest/")}",
             "$PUBLIC_RELEASE_MIRROR/${SIGNED_RELEASE_MANIFEST.replace("xiaoyuan1021", "another-project")}",
@@ -39,6 +41,57 @@ class UpdateSourcesTest {
         assertThrows(UpdateFailure::class.java) {
             mirrorAssetUrl(update.copy(downloadUrl = URI("https://github.com/another/project/anything.apk")))
         }
+    }
+
+    @Test
+    fun mirrorCanFollowTheProjectsSignedReleaseAssetHop() {
+        val query = "sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-01T12%3A12%3A00Z" +
+            "&rscd=attachment%3B+filename%3Dupdate.signed.json&rsct=application%2Foctet-stream" +
+            "&skoid=ecd484ba-8fa2-41f2-a0f0-c74c7a86b19d&sktid=29a10932-3798-4599-9e92-467887081d62" +
+            "&skt=2026-12-01T11%3A12%3A00Z&ske=2026-12-01T12%3A12%3A00Z&sks=b&skv=2018-11-09" +
+            "&sig=abc%2Bdef%2Fghi%3D&jwt=abc.def.ghi&response-content-disposition=attachment%3B%20filename%3Dupdate.signed.json" +
+            "&response-content-type=application%2Foctet-stream"
+        val manifest = mirrorManifestUrl()
+        val target = URI("$mirrorReleaseAsset?$query")
+        assertTrue(isMirrorReleaseRedirect(manifest, target))
+        assertTrue(isMirrorReleaseRedirect(manifest, URI("$mirrorReleaseAsset?rotating-key=new&sig=Another%3D")))
+        assertTrue(isMirrorReleaseRedirect(mirrorAssetUrl(exampleUpdate()), URI("$mirrorReleaseAsset?sig=Another%3D")))
+        assertFalse(isMirrorReleaseEndpoint(target))
+        assertFalse(isMirrorReleaseRedirect(target, target))
+        assertFalse(isMirrorReleaseRedirect(URI(SIGNED_RELEASE_MANIFEST), target))
+    }
+
+    @Test
+    fun mirrorRejectsForeignOrNoncanonicalAssetRedirects() {
+        val valid = "$mirrorReleaseAsset?sig=abc%2Bdef%3D"
+        val manifest = mirrorManifestUrl()
+        for (bad in listOf(
+            valid.replace("1478008868", "1478008869"),
+            valid.replace("1478008868", "%31478008868"),
+            valid.replace("120df771-2c74-4101-9181-0249cd479a27", "not-a-uuid"),
+            valid.replace("/120df771", "/./120df771"),
+            valid.replace("/120df771", "/%2e/120df771"),
+            valid.replace("/120df771", "/other/../120df771"),
+            valid.replace("?sig", "/?sig"),
+            valid.replace("gh-proxy.org", "gh-proxy.org.attacker.example"),
+            valid.replace("gh-proxy.org", "attacker@gh-proxy.org"),
+            valid.replace("gh-proxy.org", "gh-proxy.org:444"),
+            valid.replace("release-assets.githubusercontent.com", "release-assets.githubusercontent.com.attacker.example"),
+            valid.replace("release-assets.githubusercontent.com", "objects.githubusercontent.com"),
+            valid.replace("/https://release-assets", "/http://release-assets"),
+            valid.replaceFirst("https:", "http:"),
+            valid.removePrefix("https:"),
+            valid.removePrefix("$PUBLIC_RELEASE_MIRROR/"),
+            "$valid#fragment",
+        )) assertFalse(bad, isMirrorReleaseRedirect(manifest, URI(bad)))
+    }
+
+    @Test
+    fun mirrorRejectsMissingMalformedOrSmuggledReleaseQueries() {
+        for (suffix in listOf("", "?", "?sig", "?sig=", "?sig=%20", "?=abc", "?sig=x&", "?sig=x&sig=y",
+            "?%73ig=abc", "?sig=abc%0d%0a", "?sig=a%26forward%3Dy", "?sig=x%3Fabc", "?sig=%250a",
+            "?sig=x&url=https%3A%2F%2Fattacker.example", "?sig=${"a".repeat(8193)}",
+        )) assertFalse(isMirrorReleaseRedirect(mirrorManifestUrl(), URI(mirrorReleaseAsset + suffix)))
     }
 
     @Test
@@ -188,6 +241,9 @@ class UpdateSourcesTest {
             verifyBytes(payload.inputStream(), fullDisk, payload.size.toLong(), digest, onBytes = { error("No data written") })
         }
     }
+
+    private val mirrorReleaseAsset = "$PUBLIC_RELEASE_MIRROR/https://release-assets.githubusercontent.com/" +
+        "github-production-release-asset/1478008868/120df771-2c74-4101-9181-0249cd479a27"
 
     private fun exampleUpdate() = AppUpdate(
         tag = "v0.8.0",

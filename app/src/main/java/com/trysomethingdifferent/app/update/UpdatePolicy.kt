@@ -4,6 +4,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.net.URI
+import java.net.URLDecoder
 import java.security.GeneralSecurityException
 import java.security.MessageDigest
 import java.security.PublicKey
@@ -20,7 +21,14 @@ internal const val SIGNED_RELEASE_MANIFEST =
 internal const val RELEASE_METADATA_LIMIT = 1024 * 1024
 internal const val MAX_APK_BYTES = 256L * 1024 * 1024
 private const val DOWNLOAD_PATH = "/xiaoyuan1021/try-something-different/releases/download"
+private const val RELEASE_REPOSITORY_ID = 1478008868
+private const val MIRROR_GITHUB_PATH = "/https://github.com"
 private val mirrorHost = URI(PUBLIC_RELEASE_MIRROR).host
+private val mirrorReleaseAssetPath = Regex(
+    "/https://release-assets\\.githubusercontent\\.com/github-production-release-asset/$RELEASE_REPOSITORY_ID/" +
+        "[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}",
+)
+private val releaseQueryName = Regex("[a-zA-Z][a-zA-Z0-9-]{0,63}")
 private val releaseTag = Regex("v?(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})")
 private val sha256 = Regex("sha256:([0-9a-fA-F]{64})")
 private val releaseHosts = setOf(
@@ -142,19 +150,39 @@ internal fun isProjectReleaseRedirect(uri: URI): Boolean = isReleaseDownload(uri
         (uri.rawPath.startsWith("/xiaoyuan1021/try-something-different/releases/") && uri.normalize() == uri &&
             uri.rawPath == uri.path && uri.rawQuery == null))
 
-internal fun isMirrorReleaseEndpoint(uri: URI): Boolean = isHttpsHost(uri, setOf(mirrorHost)) &&
-    uri.rawQuery == null && uri.rawPath.startsWith("/https://github.com/xiaoyuan1021/try-something-different/releases/") &&
-    uri.rawPath == uri.path && uri.rawPath.split('/').none { it == "." || it == ".." }
+internal fun isMirrorReleaseEndpoint(uri: URI): Boolean {
+    if (!isHttpsHost(uri, setOf(mirrorHost)) || uri.rawQuery != null || !uri.rawPath.startsWith(MIRROR_GITHUB_PATH)) return false
+    if (uri == mirrorManifestUrl()) return true
+    val path = uri.rawPath.removePrefix(MIRROR_GITHUB_PATH)
+    val tag = path.substringBeforeLast('/').substringAfterLast('/')
+    return isProjectApkPath(path, tag)
+}
+
+internal fun isMirrorReleaseRedirect(start: URI, target: URI): Boolean =
+    isMirrorReleaseEndpoint(start) && isHttpsHost(target, setOf(mirrorHost)) &&
+        mirrorReleaseAssetPath.matches(target.rawPath) && hasSafeReleaseQuery(target.rawQuery)
+
+private fun hasSafeReleaseQuery(query: String?): Boolean {
+    if (query == null || query.length !in 1..8192) return false
+    val names = mutableSetOf<String>()
+    return query.split('&').all { pair ->
+        val name = pair.substringBefore('=')
+        val value = URLDecoder.decode(pair.substringAfter('=', ""), Charsets.UTF_8.name())
+        releaseQueryName.matches(name) && names.add(name) && value.isNotBlank() &&
+            value.all { it in ' '..'~' && it !in "&#?%\\" } && "://" !in value
+    }
+}
 
 internal fun mirrorAssetUrl(update: AppUpdate): URI {
     val uri = update.downloadUrl
-    val name = uri.rawPath.orEmpty().substringAfterLast('/')
-    if (!isHttpsHost(uri, setOf("github.com")) || uri.rawQuery != null || Version.parse(update.tag) == null ||
-        (name != "TrySomethingDifferent-${update.tag}.apk" && name != "TrySomethingDifferent-${update.tag}-debug.apk") ||
-        uri.rawPath != "$DOWNLOAD_PATH/${update.tag}/$name"
+    if (!isHttpsHost(uri, setOf("github.com")) || uri.rawQuery != null || !isProjectApkPath(uri.rawPath, update.tag)
     ) throw UpdateFailure("加速线路只接受本项目的正式安装包地址。")
     return mirrorUrl(uri)
 }
+
+private fun isProjectApkPath(path: String, tag: String): Boolean = Version.parse(tag) != null &&
+    (path == "$DOWNLOAD_PATH/$tag/TrySomethingDifferent-$tag.apk" ||
+        path == "$DOWNLOAD_PATH/$tag/TrySomethingDifferent-$tag-debug.apk")
 
 internal fun mirrorManifestUrl(): URI = mirrorUrl(URI(SIGNED_RELEASE_MANIFEST))
 
