@@ -1,5 +1,54 @@
 $publishRepo = 'xiaoyuan1021/try-something-different'
 
+function Confirm-AndroidReleaseId([object[]]$Ids, [string]$Tag) {
+    [long]$id = 0
+    if ($Ids.Count -ne 1 -or [string]$Ids[0] -notmatch '^[1-9][0-9]*$' -or
+        ![long]::TryParse([string]$Ids[0], [ref]$id)) {
+        throw [IO.InvalidDataException]::new("Unexpected release IDs for $Tag.")
+    }
+    $id
+}
+
+function Find-AndroidReleaseId([string]$Cli, [string]$Tag) {
+    $tagFilter = '.[] | select(.tag_name == ' + (ConvertTo-Json -InputObject $Tag -Compress) + ') | .id'
+    $ids = @(Run $Cli @('api', '--hostname', 'github.com', '--paginate', "repos/$publishRepo/releases?per_page=100", '--jq', $tagFilter))
+    if ($ids.Count -gt 0) { Confirm-AndroidReleaseId $ids $Tag }
+}
+
+function Get-OrCreateAndroidReleaseId([string]$Cli, [string]$Tag, [string]$Commit, [string]$Body) {
+    $existing = Find-AndroidReleaseId $Cli $Tag
+    if ($existing) { return $existing }
+
+    $payload = [ordered]@{
+        tag_name = $Tag
+        target_commitish = $Commit
+        name = "换一点 $Tag"
+        body = $Body
+        draft = $true
+        prerelease = $false
+    } | ConvertTo-Json -Compress
+    try {
+        $ids = @(Run $Cli @('api', '--hostname', 'github.com', '--method', 'POST',
+            "repos/$publishRepo/releases", '--input', '-', '--jq', '.id') $payload)
+        return (Confirm-AndroidReleaseId $ids $Tag)
+    } catch {
+        $createError = $_
+        # A lost response can still leave a draft. Resolve its tag without issuing another POST.
+        foreach ($delay in @(0, 2, 4, 8, 16, 16)) {
+            if ($delay) { Start-Sleep -Seconds $delay }
+            try {
+                $existing = Find-AndroidReleaseId $Cli $Tag
+                if ($existing) { return $existing }
+            } catch [IO.InvalidDataException] {
+                throw
+            } catch {
+                continue
+            }
+        }
+        throw $createError
+    }
+}
+
 function Get-AndroidRelease([string]$Cli, [long]$ReleaseId, [string]$Tag, [string]$Commit) {
     $release = (Run $Cli @('api', '--hostname', 'github.com', "repos/$publishRepo/releases/$ReleaseId")) | ConvertFrom-Json
     if ($release.id -ne $ReleaseId -or $release.tag_name -cne $Tag -or $release.draft -isnot [bool] -or

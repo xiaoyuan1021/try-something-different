@@ -12,19 +12,15 @@ $ErrorActionPreference = 'Stop'
 $repo = $publishRepo
 $root = Split-Path $PSScriptRoot -Parent
 $notes = (Resolve-Path -LiteralPath $NotesFile).Path
-function Run([string]$Command, [string[]]$Arguments) {
-    $output = & $Command @Arguments
+function Run([string]$Command, [string[]]$Arguments, [string]$InputText) {
+    if ($PSBoundParameters.ContainsKey('InputText')) {
+        $OutputEncoding = [Text.UTF8Encoding]::new($false)
+        $output = $InputText | & $Command @Arguments
+    } else {
+        $output = & $Command @Arguments
+    }
     if ($LASTEXITCODE -ne 0) { throw "$Command $($Arguments[0]) failed ($LASTEXITCODE)" }
     $output
-}
-
-function Find-ReleaseId {
-    $tagFilter = '.[] | select(.tag_name == "' + $Tag + '") | .id'
-    $ids = @(Run $GitHubCli @('api', '--hostname', 'github.com', '--paginate', "repos/$repo/releases?per_page=100", '--jq', $tagFilter))
-    if ($ids.Count -gt 1 -or ($ids.Count -eq 1 -and [string]$ids[0] -notmatch '^[1-9][0-9]*$')) {
-        throw "Unexpected release IDs for $Tag."
-    }
-    if ($ids.Count -eq 1) { [long]$ids[0] }
 }
 
 $mutex = [Threading.Mutex]::new($false, 'Local\TrySomethingDifferentPublishAndroid')
@@ -95,18 +91,7 @@ try {
         $ref, $sha = $line.Split([char]9)
         if ($ref -ceq "refs/tags/$Tag" -and $sha -ne $commit) { throw "$Tag already targets another object." }
     }
-    $releaseId = Find-ReleaseId
-    if (!$releaseId) {
-        try {
-            Run $GitHubCli @('release', 'create', $Tag, '--repo', "github.com/$repo", '--target', $commit,
-                '--title', "换一点 $Tag", '--notes-file', $notes, '--draft')
-        } catch {
-            $releaseId = Find-ReleaseId
-            if (!$releaseId) { throw }
-        }
-        if (!$releaseId) { $releaseId = Find-ReleaseId }
-        if (!$releaseId) { throw "Draft ID unavailable for $Tag." }
-    }
+    $releaseId = Get-OrCreateAndroidReleaseId $GitHubCli $Tag $commit $meta.body
     $releasePath = "repos/$repo/releases/$releaseId"
     $release = Get-AndroidRelease $GitHubCli $releaseId $Tag $commit
 
