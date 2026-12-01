@@ -1,45 +1,83 @@
 package com.trysomethingdifferent.app.ui
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.SoundPool
+import android.os.Build
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.neverEqualPolicy
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import com.trysomethingdifferent.app.R
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.random.Random
 
-private const val BUBBLE_GRID_SIZE = 4
-private const val BUBBLE_COUNT = BUBBLE_GRID_SIZE * BUBBLE_GRID_SIZE
-private val bubbleColors = listOf(Lilac, Butter, Salmon, Mint)
+private val bubbleColors = listOf(
+    Color(0xFF8BEAC9), Color(0xFF9FB9FF), Color(0xFFFFA5C6),
+    Color(0xFFFFDB89), Color(0xFFBDA4FF), Color(0xFF83DCFA),
+)
+private val bubbleBrushes = bubbleColors.map { tint ->
+    Brush.radialGradient(
+        0f to WhitePaper.copy(alpha = 0.90f),
+        0.34f to tint.copy(alpha = 0.68f),
+        0.72f to tint.copy(alpha = 0.24f),
+        1f to tint.copy(alpha = 0.82f),
+        center = Offset(-0.45f, -0.44f),
+        radius = 1.56f,
+    )
+}
+private val fieldBrush = Brush.verticalGradient(listOf(Color(0xFF192638), Color(0xFF285051)))
 
 @Composable
 internal fun GameHub(onDeduction: () -> Unit, onRelax: () -> Unit) {
@@ -74,143 +112,177 @@ internal fun GameHub(onDeduction: () -> Unit, onRelax: () -> Unit) {
             ) {
                 Eyebrow("解压", Spruce)
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    BubbleArt(Lilac, 0f, Modifier.size(25.dp))
-                    BubbleArt(Butter, 0f, Modifier.size(25.dp))
-                    BubbleArt(Salmon, 0f, Modifier.size(25.dp))
+                    BubbleArt(1, Modifier.size(24.dp))
+                    BubbleArt(3, Modifier.size(19.dp))
+                    BubbleArt(2, Modifier.size(27.dp))
                 }
             }
             SectionTitle("戳泡泡")
-            Text("一板 16 个泡泡，轻轻点一下就破。按自己的节奏玩。", color = Ink, style = MaterialTheme.typography.bodyLarge)
+            Text("戳破漂浮的彩色泡泡，新的泡泡会继续升起。", color = Ink, style = MaterialTheme.typography.bodyLarge)
             Primary("去戳泡泡", onRelax, glyph = Glyph.Arrow, color = Spruce)
         }
     }
 }
 
 @Composable
-internal fun RelaxScreen(onExit: () -> Unit) {
-    var poppedMask by rememberSaveable { mutableIntStateOf(0) }
-    val poppedCount = Integer.bitCount(poppedMask)
-    val complete = poppedCount == BUBBLE_COUNT
+internal fun RelaxScreen() {
+    var poppedCount by rememberSaveable { mutableIntStateOf(0) }
+    var soundEnabled by rememberSaveable { mutableStateOf(true) }
+    val density = LocalDensity.current.density
+    val context = LocalContext.current.applicationContext
     val haptics = LocalHapticFeedback.current
-
-    Panel(color = Mint) {
-        Column(
-            Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Eyebrow("戳泡泡", Spruce)
-            SectionTitle(if (complete) "这一板戳完了" else "点一下，戳破一个")
-            Text(
-                "已戳 $poppedCount / $BUBBLE_COUNT",
-                color = Ink,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            LinearProgressIndicator(
-                progress = { poppedCount.toFloat() / BUBBLE_COUNT },
-                modifier = Modifier.fillMaxWidth(),
-                color = Spruce,
-                trackColor = WhitePaper,
-            )
-        }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val field = remember { BubbleField() }
+    // Mutating the simulation invalidates just the canvas, outside of composition and layout.
+    val fieldFrame = remember(field) { mutableStateOf(field, neverEqualPolicy()) }
+    var sound by remember { mutableStateOf<BubbleAudio?>(null) }
+    DisposableEffect(context) {
+        val audio = BubbleAudio(context)
+        sound = audio
+        onDispose { audio.release() }
     }
 
-    Panel {
-        Column(
-            Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            repeat(BUBBLE_GRID_SIZE) { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    repeat(BUBBLE_GRID_SIZE) { column ->
-                        val index = row * BUBBLE_GRID_SIZE + column
-                        val bit = 1 shl index
-                        val popped = poppedMask and bit != 0
-                        BubbleCell(
-                            index = index,
-                            popped = popped,
-                            tint = bubbleColors[(row + column) % bubbleColors.size],
-                            modifier = Modifier.weight(1f),
-                            onPop = {
-                                if (poppedMask and bit == 0) {
-                                    poppedMask = poppedMask or bit
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                }
-                            },
-                        )
-                    }
-                }
+    val confirmPop by rememberUpdatedState {
+        poppedCount++
+        fieldFrame.value = field
+        haptics.performHapticFeedback(
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackType.Confirm
+            else HapticFeedbackType.VirtualKey,
+        )
+        if (soundEnabled) sound?.play()
+    }
+    val popVisible = {
+        field.popVisible().also { if (it) confirmPop() }
+    }
+
+    LaunchedEffect(field, lifecycleState) {
+        if (lifecycleState != Lifecycle.State.RESUMED) return@LaunchedEffect
+        var previous = withFrameNanos { it }
+        while (true) {
+            withFrameNanos { now ->
+                field.advance(((now - previous) / 1_000_000_000f).coerceAtMost(0.05f))
+                previous = now
+                fieldFrame.value = field
             }
         }
     }
 
-    if (complete) {
-        Primary("再来一板", { poppedMask = 0 }, Modifier.fillMaxWidth(), glyph = Glyph.Refresh)
-    } else if (poppedCount > 0) {
-        Secondary("重来", { poppedMask = 0 }, Modifier.fillMaxWidth(), glyph = Glyph.Refresh)
-    }
-    Secondary("返回游戏", onExit, Modifier.fillMaxWidth(), glyph = Glyph.Back)
-}
-
-@Composable
-private fun BubbleCell(
-    index: Int,
-    popped: Boolean,
-    tint: Color,
-    modifier: Modifier,
-    onPop: () -> Unit,
-) {
-    val transition by animateFloatAsState(
-        targetValue = if (popped) 1f else 0f,
-        animationSpec = tween(durationMillis = 150),
-        label = "bubble pop",
-    )
-    Box(
-        modifier
-            .aspectRatio(1f)
-            .clip(CircleShape)
-            .background(Paper)
-            .clickable(enabled = !popped, role = Role.Button, onClickLabel = "戳破", onClick = onPop)
-            .semantics {
-                contentDescription = "第 ${index + 1} 个泡泡"
-                stateDescription = if (popped) "已戳破" else "未戳破"
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        BubbleArt(tint, transition, Modifier.fillMaxWidth().aspectRatio(1f))
-    }
-}
-
-@Composable
-private fun BubbleArt(tint: Color, transition: Float, modifier: Modifier) {
-    Canvas(modifier) {
-        val baseRadius = size.minDimension * 0.42f
-        val remaining = 1f - transition
-        val radius = baseRadius * (1f - 0.5f * transition)
-        drawCircle(
-            color = Line.copy(alpha = transition),
-            radius = baseRadius * 0.62f,
-            style = Stroke(width = baseRadius * 0.05f),
-        )
-        if (remaining > 0f) {
-            drawCircle(
-                color = tint.copy(alpha = 0.48f * remaining),
-                radius = radius,
-                center = center + Offset(0f, size.minDimension * 0.035f),
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(WhitePaper, tint, tint.copy(alpha = 0.9f), Plum.copy(alpha = 0.35f)),
-                    center = center - Offset(radius * 0.24f, radius * 0.3f),
-                    radius = radius * 1.35f,
-                ),
-                radius = radius,
-                alpha = remaining,
-            )
-            drawCircle(
-                color = WhitePaper.copy(alpha = 0.85f * remaining),
-                radius = radius * 0.13f,
-                center = center - Offset(radius * 0.34f, radius * 0.34f),
-            )
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("已戳破 $poppedCount", Modifier.weight(1f), color = Ink, style = MaterialTheme.typography.titleMedium)
+            TextButton(onClick = { soundEnabled = !soundEnabled }) {
+                Text(if (soundEnabled) "音效开" else "音效关")
+            }
+            TextButton(onClick = {
+                field.reset()
+                fieldFrame.value = field
+                poppedCount = 0
+            }) {
+                Text("重来")
+            }
         }
+
+        Canvas(
+            Modifier.fillMaxWidth().weight(1f)
+                .clip(Corner)
+                .background(fieldBrush)
+                .onSizeChanged { size ->
+                    field.resize(size.width / density, size.height / density)
+                    fieldFrame.value = field
+                }
+                .pointerInput(field, density) {
+                    detectTapGestures(onTap = { tap ->
+                        if (field.popAt(tap.x / density, tap.y / density)) confirmPop()
+                    })
+                }
+                .onKeyEvent {
+                    if (it.type == KeyEventType.KeyUp && (it.key == Key.Enter || it.key == Key.Spacebar)) {
+                        popVisible()
+                    } else false
+                }
+                .focusable()
+                .semantics {
+                    contentDescription = "漂浮泡泡游戏区域"
+                    onClick("戳破一个泡泡", popVisible)
+                },
+        ) {
+            val drawing = fieldFrame.value
+            for (bubble in drawing.bubbles) {
+                drawBubble(bubble.colorIndex, Offset(bubble.x * density, bubble.y * density), bubble.radius * density)
+            }
+            for (burst in drawing.bursts) {
+                drawBurst(burst.colorIndex, Offset(burst.x * density, burst.y * density), burst.radius * density, burst.progress)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BubbleArt(colorIndex: Int, modifier: Modifier) {
+    Canvas(modifier) { drawBubble(colorIndex, center, size.minDimension * 0.46f) }
+}
+
+private fun DrawScope.drawBubble(colorIndex: Int, center: Offset, radius: Float) {
+    val tint = bubbleColors[colorIndex]
+    withTransform({
+        translate(center.x, center.y)
+        scale(radius, radius, pivot = Offset.Zero)
+    }) {
+        drawCircle(bubbleBrushes[colorIndex], radius = 1f, center = Offset.Zero)
+        drawCircle(tint.copy(alpha = 0.86f), radius = 0.975f, center = Offset.Zero, style = Stroke(0.05f))
+        drawArc(
+            WhitePaper.copy(alpha = 0.56f), startAngle = 201f, sweepAngle = 74f, useCenter = false,
+            topLeft = Offset(-0.81f, -0.81f), size = Size(1.62f, 1.62f), style = Stroke(0.065f),
+        )
+        drawCircle(WhitePaper.copy(alpha = 0.83f), radius = 0.115f, center = Offset(-0.35f, -0.4f))
+        drawCircle(WhitePaper.copy(alpha = 0.36f), radius = 0.061f, center = Offset(0.47f, 0.39f))
+    }
+}
+
+private fun DrawScope.drawBurst(colorIndex: Int, center: Offset, radius: Float, progress: Float) {
+    val tint = bubbleColors[colorIndex]
+    val remaining = 1f - progress
+    val spread = 1f - remaining * remaining
+    drawCircle(
+        color = tint.copy(alpha = 0.9f * remaining),
+        radius = radius * (0.88f + 0.8f * spread),
+        center = center,
+        style = Stroke(radius * (0.035f + 0.06f * remaining)),
+    )
+    drawCircle(WhitePaper.copy(alpha = remaining * remaining * 0.55f), radius * 0.58f, center)
+    repeat(8) { index ->
+        val angle = (index + colorIndex * 0.19f) * (Math.PI.toFloat() / 4f)
+        val distance = radius * (0.75f + spread * if (index % 2 == 0) 1.4f else 0.97f)
+        val position = center + Offset(cos(angle) * distance, sin(angle) * distance)
+        drawCircle(tint.copy(alpha = remaining), radius * 0.125f * remaining, position)
+    }
+}
+
+private class BubbleAudio(context: Context) {
+    private val pool = SoundPool.Builder().setMaxStreams(4)
+        .setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build(),
+        ).build()
+    private var ready = false
+    private val sample: Int
+
+    init {
+        pool.setOnLoadCompleteListener { _, _, status -> ready = status == 0 }
+        sample = pool.load(context, R.raw.bubble_pop, 1)
+    }
+
+    fun play() {
+        if (ready) pool.play(sample, 0.5f, 0.5f, 1, 0, 0.92f + Random.nextFloat() * 0.19f)
+    }
+
+    fun release() {
+        pool.setOnLoadCompleteListener(null)
+        pool.release()
     }
 }

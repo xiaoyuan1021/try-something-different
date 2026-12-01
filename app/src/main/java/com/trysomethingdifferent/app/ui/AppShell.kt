@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -48,6 +47,7 @@ import com.trysomethingdifferent.app.AppScreen
 import com.trysomethingdifferent.app.AppState
 import com.trysomethingdifferent.app.AppViewModel
 import com.trysomethingdifferent.app.data.AttemptStatus
+import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.Scene
 import com.trysomethingdifferent.app.deals.DealsScreen
 
@@ -77,7 +77,7 @@ internal fun DifferentApp(viewModel: AppViewModel) {
         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
                 if (state.screen == AppScreen.HOME) BrandBar()
-                else ScreenBar(state.screen.header(), viewModel::back)
+                else ScreenBar(state.header(), viewModel::back)
 
                 when {
                     state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -92,8 +92,13 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                         Primary("重试", viewModel::retry, glyph = Glyph.Refresh)
                     }
                     else -> key(state.screen, cardKey, puzzleKey) {
+                        val scrolling = if (state.screen == AppScreen.RELAX) {
+                            Modifier
+                        } else {
+                            Modifier.verticalScroll(rememberScrollState())
+                        }
                         Column(
-                            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())
+                            Modifier.fillMaxWidth().weight(1f).then(scrolling)
                                 .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 28.dp),
                             verticalArrangement = Arrangement.spacedBy(20.dp),
                         ) {
@@ -103,7 +108,7 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                                 AppScreen.DETAIL -> DetailScreen(state, viewModel)
                                 AppScreen.GAMES -> GameHub(viewModel::startDeduction, viewModel::startRelax)
                                 AppScreen.GAME -> GameScreen(state, viewModel)
-                                AppScreen.RELAX -> RelaxScreen(viewModel::returnToGames)
+                                AppScreen.RELAX -> RelaxScreen()
                                 AppScreen.DEALS -> DealsScreen()
                                 AppScreen.HISTORY -> HistoryScreen(state, viewModel)
                                 AppScreen.SETTINGS -> SettingsScreen(state, viewModel)
@@ -193,34 +198,18 @@ private fun HomeScreen(state: AppState, viewModel: AppViewModel) {
             Modifier.fillMaxWidth().padding(23.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("今天又在\n重播吗？", Modifier.semantics { heading() }, color = WhitePaper, style = MaterialTheme.typography.headlineLarge)
-            Text("挑一件今天可以试的小事。", color = Color(0xFFF5DED8), style = MaterialTheme.typography.bodyMedium)
-            Primary("换一点", viewModel::main, glyph = Glyph.Arrow, color = Citrus, foreground = Ink)
+            Text("今天换点\n什么？", Modifier.semantics { heading() }, color = WhitePaper, style = MaterialTheme.typography.headlineLarge)
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
-        SectionTitle("想做点什么")
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            GlyphTile("今天吃什么", Glyph.Food, Butter) { viewModel.chooseScene(Scene.FOOD) }
-            GlyphTile("周末去哪", Glyph.Weekend, Mint) { viewModel.chooseScene(Scene.WEEKEND) }
-            GlyphTile("玩一局", Glyph.Game, Lilac, viewModel::startGame)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            GlyphTile("今天吃什么", "连锁正餐", Glyph.Food, Butter, viewModel::openMeals)
+            GlyphTile("今天喝什么", "果茶、奶茶、纯茶", Glyph.Drink, Salmon, viewModel::openDrinks)
         }
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
-        SectionTitle("有多少空闲时间？")
-        BoxWithConstraints {
-            val choicesPerRow = if (maxWidth < 315.dp || LocalDensity.current.fontScale > 1.25f) 2 else 4
-            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                listOf(10, 20, 60, 120).chunked(choicesPerRow).forEach { times ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        times.forEach { minutes ->
-                            Choice(formatMinutes(minutes), state.settings.minutes == minutes, { viewModel.chooseTime(minutes) }, Modifier.weight(1f))
-                        }
-                    }
-                }
-            }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            GlyphTile("周末去哪", "景点、路线、当地美食", Glyph.Weekend, Mint, viewModel::openOutings)
+            GlyphTile("玩一局", "推理、戳泡泡", Glyph.Game, Lilac, viewModel::startGame)
         }
     }
 
@@ -247,7 +236,7 @@ internal fun formatMinutes(minutes: Int): String = when {
 
 private fun AppScreen.header(): String = when (this) {
     AppScreen.HOME -> "首页"
-    AppScreen.BROWSE -> "给你的建议"
+    AppScreen.BROWSE -> "换一点"
     AppScreen.DETAIL -> "建议详情"
     AppScreen.GAMES -> "玩一局"
     AppScreen.GAME -> "玩一局"
@@ -255,4 +244,18 @@ private fun AppScreen.header(): String = when (this) {
     AppScreen.DEALS -> "羊毛搜集"
     AppScreen.HISTORY -> "历史"
     AppScreen.SETTINGS -> "偏好设置"
+}
+
+private fun AppState.header(): String = when (screen) {
+    AppScreen.BROWSE -> when (session?.scene) {
+        Scene.FOOD -> if (session.foodCategory == FoodCategory.MEAL) "今天吃什么" else "今天喝什么"
+        Scene.WEEKEND -> "周末去哪"
+        else -> screen.header()
+    }
+    AppScreen.DETAIL -> when (card?.scene) {
+        Scene.FOOD -> if (card.foodCategory == null || card.foodCategory == FoodCategory.MEAL) "餐饮详情" else "饮品详情"
+        Scene.WEEKEND -> "景点详情"
+        else -> screen.header()
+    }
+    else -> screen.header()
 }

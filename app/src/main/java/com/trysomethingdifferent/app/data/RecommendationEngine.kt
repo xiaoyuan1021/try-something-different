@@ -133,12 +133,7 @@ object RecommendationEngine {
     }
 
     private fun sameCity(first: String?, second: String?): Boolean =
-        first != null && second != null && cityKey(first) == cityKey(second)
-
-    private fun cityKey(value: String): String {
-        val name = value.trim().removeSuffix("市")
-        return if (name.equals("Shanghai", ignoreCase = true)) "上海" else name
-    }
+        outingCityKey(first)?.let { it == outingCityKey(second) } == true
 
     private fun sameDistrict(first: String?, second: String?): Boolean =
         first != null && second != null && first.trim().removeSuffix("区") == second.trim().removeSuffix("区")

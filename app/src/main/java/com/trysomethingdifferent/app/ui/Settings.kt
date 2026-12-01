@@ -31,6 +31,7 @@ import com.trysomethingdifferent.app.data.FamiliarPlace
 import com.trysomethingdifferent.app.data.Novelty
 import com.trysomethingdifferent.app.data.PlaceType
 import com.trysomethingdifferent.app.data.Scene
+import com.trysomethingdifferent.app.data.outingCityKey
 import java.util.UUID
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -53,8 +54,9 @@ internal fun ConditionDialog(
     var district by rememberSaveable { mutableStateOf(initialDistrict.orEmpty()) }
     var noveltyName by rememberSaveable { mutableStateOf(initialNovelty.name) }
     var placeTypeName by rememberSaveable { mutableStateOf(initialPlaceType?.name) }
+    val selectedCity = outingCityKey(city)
     val districts = state.availableItems.asSequence()
-        .filter { it.scene == Scene.WEEKEND && it.city == (city.trim().removeSuffix("市")) }
+        .filter { it.scene == Scene.WEEKEND && it.city != null && outingCityKey(it.city) == selectedCity }
         .mapNotNull { it.district }.distinct().sorted().toList()
     val validMinutes = minutes.isEmpty() || (minutes.toIntOrNull() ?: 0) > 0
     val validBudget = budget.isEmpty() || budget.toIntOrNull() != null
@@ -73,14 +75,14 @@ internal fun ConditionDialog(
                         onValueChange = { if (it != city) { city = it.take(25); district = "" } },
                         modifier = Modifier.fillMaxWidth(),
                         label = { Text("城市") },
-                        placeholder = { Text(state.trialCity ?: "输入城市名") },
+                        placeholder = { Text("输入城市名") },
                         singleLine = true,
                     )
-                    state.trialCity?.let { trialCity ->
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                            Choice(trialCity, city.trim().removeSuffix("市") == trialCity, { city = trialCity; district = "" })
-                            Choice("不设城市", city.isBlank(), { city = ""; district = "" })
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        state.outingCities.forEach { option ->
+                            Choice(option, selectedCity == option, { if (selectedCity != option) { city = option; district = "" } })
                         }
+                        Choice("不设城市", selectedCity == null, { city = ""; district = "" })
                     }
                     if (city.isNotBlank()) {
                         OutlinedTextField(
@@ -141,8 +143,8 @@ internal fun ConditionDialog(
                 enabled = validMinutes && validBudget,
                 onClick = {
                     onSave(
-                        minutes.toIntOrNull(), budget.toIntOrNull(), city.trim().removeSuffix("市").ifBlank { null },
-                        district.trim().takeIf { it.isNotBlank() && city.isNotBlank() },
+                        minutes.toIntOrNull(), budget.toIntOrNull(), selectedCity,
+                        district.trim().takeIf { it.isNotBlank() && selectedCity != null },
                         Novelty.valueOf(noveltyName), placeTypeName?.let { PlaceType.valueOf(it) },
                     )
                 },
@@ -156,6 +158,7 @@ internal fun ConditionDialog(
 @Composable
 internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
     val settings = state.settings
+    val outingCity = settings.city ?: state.outingCities.firstOrNull().takeUnless { settings.genericWeekend }
     var editConditions by rememberSaveable { mutableStateOf(false) }
     var addingPlace by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
@@ -163,16 +166,16 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
 
     Panel(color = Lilac) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            SectionTitle("常用条件")
+            SectionTitle("出游条件")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                Tag(listOfNotNull(settings.city, settings.district).joinToString(" · ").ifBlank { "未设置城市" }, Glyph.Location)
+                val area = listOfNotNull(outingCity, settings.district).joinToString(" · ")
+                Tag(area.takeUnless { settings.genericWeekend || it.isBlank() } ?: "通用活动", Glyph.Location)
                 Tag(settings.minutes?.let(::formatMinutes) ?: "不限时间", Glyph.Time)
-                Tag(settings.foodBudget?.let { "餐饮 ¥$it 以内" } ?: "餐饮不限预算", Glyph.Money)
                 Tag(settings.budget?.let { "周末 ¥$it 以内" } ?: "周末不限预算", Glyph.Money)
                 Tag(settings.novelty.label(), Glyph.Spark)
                 settings.placeType?.let { Tag(it.label()) }
             }
-            Secondary("修改常用条件", { editConditions = true }, glyph = Glyph.Filter)
+            Secondary("修改出游条件", { editConditions = true }, glyph = Glyph.Filter)
         }
     }
 
@@ -213,10 +216,13 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
     }
 
     if (editConditions) ConditionDialog(
-        state, true, settings.minutes, settings.budget, settings.city, settings.district, settings.novelty, settings.placeType,
+        state, true, settings.minutes, settings.budget, outingCity, settings.district, settings.novelty, settings.placeType,
         onDismiss = { editConditions = false },
         onSave = { minutes, budget, city, district, novelty, placeType ->
-            viewModel.updateSettings(settings.copy(minutes = minutes, budget = budget, city = city, district = district, novelty = novelty, placeType = placeType))
+            viewModel.updateSettings(settings.copy(
+                minutes = minutes, budget = budget, city = city, district = district,
+                novelty = novelty, placeType = placeType, genericWeekend = city == null,
+            ))
             editConditions = false
         },
     )

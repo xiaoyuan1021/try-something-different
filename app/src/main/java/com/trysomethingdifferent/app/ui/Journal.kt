@@ -42,7 +42,7 @@ internal fun HistoryScreen(state: AppState, viewModel: AppViewModel) {
                 Mark(Glyph.History, Modifier.size(30.dp), Plum)
                 SectionTitle("从一次尝试开始")
                 MutedText("选中的建议、尝试过的事和完成的游戏都会留在这里。")
-                Primary("找个建议", viewModel::main, glyph = Glyph.Arrow)
+                Primary("返回首页", viewModel::goHome, glyph = Glyph.Home)
             }
         }
     }

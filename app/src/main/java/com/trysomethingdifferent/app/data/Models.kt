@@ -41,6 +41,7 @@ data class RecommendationItem(
     val foodCategory: FoodCategory? = null,
     val menuLabel: String? = null,
     val outingPurposes: Set<OutingPurpose> = emptySet(),
+    val menuPriceFen: Int? = null,
 ) {
     val hasVerifiedLocation: Boolean
         get() = listOf(placeName, city, district, mapKeyword, sourceUrl, verifiedOn)
@@ -122,8 +123,12 @@ data class Settings(
     val learningResetAt: Long = 0,
     val genericWeekend: Boolean = false,
     val foodBudget: Int? = null,
-    val foodCategory: FoodCategory = FoodCategory.MEAL,
     val foodBrand: String? = null,
+    val foodMinutes: Int? = null,
+    val drinkCategory: FoodCategory = FoodCategory.MILK_TEA,
+    val drinkBrand: String? = null,
+    val drinkBudget: Int? = null,
+    val drinkMinutes: Int? = null,
     val outingPurpose: OutingPurpose? = null,
 )
 
@@ -134,7 +139,22 @@ data class ContentCatalog(
     val trialCity: String? = null,
     val items: List<RecommendationItem> = emptyList(),
     val puzzles: List<Puzzle> = emptyList(),
-)
+) {
+    val outingCities: List<String> = items.asSequence()
+        .filter { it.scene == Scene.WEEKEND && it.hasVerifiedLocation }
+        .mapNotNull { it.city }.distinct().toList()
+}
+
+internal fun outingCityKey(value: String?): String? {
+    val name = value?.trim()?.removeSuffix("市")?.takeIf(String::isNotBlank) ?: return null
+    return when (name.lowercase()) {
+        "shanghai" -> "上海"
+        "suzhou" -> "苏州"
+        "hangzhou" -> "杭州"
+        "nanjing" -> "南京"
+        else -> name
+    }
+}
 
 data class ActiveCard(
     val context: SessionContext,

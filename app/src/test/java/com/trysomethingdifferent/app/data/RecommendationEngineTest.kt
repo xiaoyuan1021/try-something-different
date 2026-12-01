@@ -95,6 +95,20 @@ class RecommendationEngineTest {
     }
 
     @Test
+    fun curatedCitiesMatchTheirAliasesWithoutMixingPlaces() {
+        val locations = listOf("上海", "苏州", "杭州", "南京").map { city -> place(city, 1).copy(city = city) }
+        val generic = item("generic").copy(scene = Scene.WEEKEND)
+        val catalog = ContentCatalog(items = locations + generic)
+        assertEquals(listOf("上海", "苏州", "杭州", "南京"), catalog.outingCities)
+
+        val aliases = listOf("Shanghai", "苏州市", "Hangzhou", " Nanjing ")
+        for ((place, alias) in locations.zip(aliases)) {
+            assertEquals(listOf(place), rank(catalog.items, weekend.copy(city = alias)).map { it.item })
+        }
+        assertEquals(listOf(generic), rank(catalog.items, weekend.copy(city = "无锡")).map { it.item })
+    }
+
+    @Test
     fun puzzlePickerFocusesOnUnplayedPuzzlesAndRotatesAfterAllHaveBeenPlayed() {
         val first = puzzle("first")
         val second = puzzle("second")
@@ -133,6 +147,13 @@ class RecommendationEngineTest {
         assertEquals(first, rank(items, context))
         val heads = (1..24).map { rank(items, context.copy(id = "session-$it")).first().item.id }.toSet()
         assertTrue(heads.size > 1)
+    }
+
+    @Test
+    fun decimalMenuPriceRespectsTheWholeYuanBudget() {
+        val noodles = item("noodles").copy(minPrice = 19, maxPrice = 20, menuPriceFen = 1999)
+        assertTrue(rank(listOf(noodles), food.copy(budget = 19)).isEmpty())
+        assertEquals(listOf(noodles), rank(listOf(noodles), food.copy(budget = 20)).map { it.item })
     }
 
     @Test

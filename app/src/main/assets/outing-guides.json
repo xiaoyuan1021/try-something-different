@@ -1,5 +1,99 @@
 {
+  "weekend_shanghai_bund": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "从十六铺沿外滩走到外白渡桥",
+        "url": "https://www.douyin.com/video/7711339221592987059",
+        "tip": "从十六铺出发沿黄浦江向北，经过外滩建筑群后继续到外白渡桥。时间充裕时可再走到北外滩。",
+        "stops": [
+          "十六铺码头",
+          "外滩滨江步道",
+          "外白渡桥",
+          "白玉兰广场"
+        ]
+      }
+    ],
+    "topic": "浦江滨水和历史建筑",
+    "intro": "黄浦江西岸的上海地标。沿步道一侧是和平饭店等历史建筑，另一侧能看到陆家嘴天际线。",
+    "tip": "从南京东路口上步道往北走。想拍两岸景色，可分别在江边和中山东一路一侧取景。",
+    "transport": "可从地铁南京东路站沿南京东路向东步行到江边。附近有多个滨江入口，出发前可用地图选最近一处。",
+    "photo": {"asset":"bund.jpg","caption":"黄浦江畔的外滩历史建筑群","originalTitle":"Shanghai The Bund (22219109059).jpg","author":"Gary Todd","source":"https://commons.wikimedia.org/wiki/File:Shanghai_The_Bund_(22219109059).jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
+    "links": [
+      {"title":"外滩风景区介绍","publisher":"上海市政府","url":"https://www.shanghai.gov.cn/citywalk/20260625/9dfb6f86b9664e018607b5cc9ec9a53c.html"}
+    ]
+  },
+  "weekend_shanghai_yu_garden": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "豫园看玉玲珑、龙墙和九曲桥",
+        "url": "https://www.douyin.com/video/7690204477353151794",
+        "tip": "先在园林里找太湖石和龙墙，想继续逛可出园到商城九曲桥一带。园林、商城是两个游览区域。",
+        "stops": [
+          "上海豫园北门",
+          "豫园玉玲珑",
+          "豫园商城九曲桥"
+        ]
+      }
+    ],
+    "topic": "明代江南园林",
+    "intro": "藏在上海老城厢里的明代江南园林，亭台、叠石和回廊相连，适合看园林细节和借景。",
+    "tip": "这里推荐的是收费园林。票价随季节变化，购票和开放时间请查园方。附近还有可单独逛的豫园商城。",
+    "transport": "可乘地铁至豫园站，再步行到福佑路168号北门。选其他入口时请以园方游览指南为准。",
+    "photo": {"asset":"yu_garden.jpg","caption":"豫园中的江南园林建筑","originalTitle":"Shanghai Yu Garden 01.jpg","author":"KQuhen","source":"https://commons.wikimedia.org/wiki/File:Shanghai_Yu_Garden_01.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+    "links": [
+      {"title":"豫园游览与购票指南","publisher":"上海豫园管理处","url":"https://www.yugarden.com.cn/Page/WxyGarden/notice.html"}
+    ]
+  },
+  "weekend_shanghai_wukang_mansion": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "武康大楼到安福路的步行顺序",
+        "url": "https://www.douyin.com/video/7389647445556317490",
+        "tip": "从武康大楼观察路口的船首形立面，沿武康路到武康庭附近，再顺路走进安福路。拍照可在人行道上取景。",
+        "stops": [
+          "武康大楼",
+          "武康庭",
+          "安福路"
+        ]
+      }
+    ],
+    "topic": "历史建筑街拍",
+    "intro": "武康路与淮海中路交会处的经典街拍点。邬达克设计的历史公寓在路口收成船首形状，沿武康路还可继续看老洋房。",
+    "tip": "沿人行道找机位，避免在路口车流中停留。大楼仍有居民，活动从街面观察外观即可。",
+    "transport": "可在地图搜索淮海中路1850号，从交通方便的一侧步行前往。",
+    "photo": {"asset":"wukang_mansion.jpg","caption":"武康路口的武康大楼","originalTitle":"Shanghai Wukang Mansion.jpg","author":"KQuhen","source":"https://commons.wikimedia.org/wiki/File:Shanghai_Wukang_Mansion.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+    "links": [
+      {"title":"武康路历史建筑漫步线路","publisher":"上海市文化和旅游局","url":"https://whlyj.sh.gov.cn/wljzt/kdxysh/content/04e070ad-e002-4de0-b86e-1fbd5dfe9f24.html"}
+    ]
+  },
+  "weekend_shanghai_zhujiajiao": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "从放生桥走进朱家角北大街",
+        "url": "https://www.douyin.com/video/6922997803513842959",
+        "tip": "把放生桥设为起点，过桥后沿北大街向西走。时间不多时，可在美周弄附近折返，边走边看临河民居。",
+        "stops": [
+          "朱家角放生桥",
+          "朱家角北大街",
+          "朱家角美周弄"
+        ]
+      }
+    ],
+    "topic": "江南水乡与古桥",
+    "intro": "青浦的水乡古镇。放生桥的石拱跨过河道，北大街和沿河小巷可以串成一段轻松的水边散步。",
+    "tip": "公共街巷适合散步拍照，分开核对课植园等景点的票价与开放时段。",
+    "transport": "地铁17号线到朱家角站，按地图查看前往放生桥的步行、公交或景区接驳选项。",
+    "photo": {"asset":"zhujiajiao_flickr.jpg","caption":"横跨河道的朱家角放生桥","originalTitle":"The Fangsheng Bridge","author":"Bernt Rostad","source":"https://www.flickr.com/photos/brostad/3952573511","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+    "links": [
+      {"title":"朱家角古镇游览线路","publisher":"朱家角古镇旅游区","url":"https://zhujiajiao.com/cn/tour/"}
+    ]
+  },
   "weekend_shanghai_boku_used_books": {
+    "intro": "宜山路书城的一楼设有旧书区，可以翻看旧版本和不同年代的书，也可顺路逛附近的阅读空间。",
     "topic": "淘旧书",
     "tip": "先在一楼旧书区挑一个主题，再顺手翻翻文创和科普展架。若为活动专程前往，先确认当天安排。",
     "transport": "导航到徐汇区宜山路515号，入口在沿街书城。在地图里比较地铁加步行和公交直达所需时间。",
@@ -9,6 +103,20 @@
     ]
   },
   "weekend_shanghai_museum_east": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "上博东馆按楼层选展厅",
+        "url": "https://www.douyin.com/video/7660104249150438568",
+        "tip": "时间短时先挑一个主题。想看青铜器从一层开始，喜欢陶瓷也可按当天楼层导览直奔陶瓷馆。",
+        "stops": [
+          "上海科技馆站",
+          "上海博物馆东馆"
+        ]
+      }
+    ],
+    "intro": "浦东的上海博物馆东馆，以中国古代艺术常设展为看点。时间有限时可以选一个展厅，慢慢看器物和展签。",
+    "photo": {"asset":"museum_east.jpg","caption":"上海博物馆东馆外观","originalTitle":"Shanghai Museum East.jpg","author":"Alexey Yakovlev","source":"https://commons.wikimedia.org/wiki/File:Shanghai_Museum_East.jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
     "topic": "展馆攻略",
     "tip": "先看馆方页面确认入馆与预约要求。时间短时选一个展厅，想拍照就先看馆内的拍摄提示。",
     "transport": "地铁2号线到上海科技馆站，从8号口出站。地铁4号线到向城路站，从2号口出站也是可选路线。",
@@ -18,6 +126,20 @@
     ]
   },
   "weekend_shanghai_natural_history": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "上海自然博物馆亲子展区走法",
+        "url": "https://www.douyin.com/video/7433607644285308172",
+        "tip": "想优先看史前生物，可把生命长河作为第一站，再选感兴趣的生态展区。互动体验的预约以馆方当天安排为准。",
+        "stops": [
+          "自然博物馆站",
+          "上海自然博物馆"
+        ]
+      }
+    ],
+    "intro": "静安雕塑公园旁的自然科学展馆。从动物标本、化石到生态场景，适合对恐龙和自然史感兴趣的访客。",
+    "photo": {"asset":"natural_museum.jpg","caption":"从静安雕塑公园望向上海自然博物馆","originalTitle":"Shanghai Natural History Museum by Joy of Museum.jpg","author":"Joyofmuseums","source":"https://commons.wikimedia.org/wiki/File:Shanghai_Natural_History_Museum_by_Joy_of_Museum.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
     "topic": "亲子展馆",
     "tip": "照着楼层导览挑两个展区，先看最感兴趣的主题。有剧场或互动项目计划时提前查看可预约时间。",
     "transport": "地铁13号线可到自然博物馆站，也可从1号线新闸路站或2号线南京西路站步行。",
@@ -27,6 +149,19 @@
     ]
   },
   "weekend_shanghai_power_station": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "在当代艺术博物馆看老电厂外观",
+        "url": "https://www.douyin.com/video/7709123895106364745",
+        "tip": "抵达苗江路场馆时可先从室外找旧电厂的烟囱与轮廓，进入主馆后按当天展览挑一层慢慢看。",
+        "stops": [
+          "上海当代艺术博物馆 苗江路678号"
+        ]
+      }
+    ],
+    "intro": "黄浦滨江的当代艺术馆，由旧电厂建筑改造。烟囱和开阔的工业空间是辨识度很高的建筑看点。",
+    "photo": {"asset":"power_station.jpg","caption":"上海当代艺术博物馆的旧电厂外墙","originalTitle":"Shanghai - Power Station of Art (12250570163).jpg","author":"macchi","source":"https://commons.wikimedia.org/wiki/File:Shanghai_-_Power_Station_of_Art_(12250570163).jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
     "topic": "看展拍照",
     "tip": "优先看当期展览与票务信息，再到现场挑一个展厅。想拍工业建筑，可以在出馆后找打开视野的位置。",
     "transport": "目的地选黄浦区苗江路678号的主馆，避免选到同品牌的其他活动空间。展会期间可用地图核对最后一段步行路线。",
@@ -36,6 +171,20 @@
     ]
   },
   "weekend_shanghai_botanical_garden": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "上海植物园沿园路观鸟",
+        "url": "https://jingxuan.douyin.com/m/video/7553964155678641448",
+        "tip": "从已开放的园门进入，选一段临水或林缘的园路慢走。想观察鸟类可在步道边多停一会儿，留出距离。",
+        "stops": [
+          "上海植物园1号门",
+          "上海植物园"
+        ]
+      }
+    ],
+    "intro": "徐汇区龙吴路的植物园，公共园路连接不同园区，适合散步、观察当季花木，或择一处专类园细看。",
+    "photo": {"asset":"botanical_garden.jpg","caption":"上海植物园园景","originalTitle":"Botanical Garden Shanghai (21199375759).jpg","author":"Esin Üstün","source":"https://commons.wikimedia.org/wiki/File:Botanical_Garden_Shanghai_(21199375759).jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
     "topic": "公园散步和赏花",
     "tip": "先按当天开放入口选一段园路，赏花路线可随季节调整。若计划参观专类园，另外核对费用和开放安排。",
     "transport": "这张卡从徐汇区龙吴路1111号的1号门开始。选公共交通时，把具体园门设为终点，方便核对最后一段步行。",
@@ -45,6 +194,21 @@
     ]
   },
   "weekend_shanghai_north_bund_zhiyang": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "北外滩滨江与小巨蛋拍照点",
+        "url": "https://www.douyin.com/video/7590411375127368441",
+        "tip": "可从滨江公共步道走向小巨蛋，在江边找拍陆家嘴的位置。想加看高处视角，可再到白玉兰广场核对观景台开放信息。",
+        "stops": [
+          "北外滩滨江绿地",
+          "北外滩小巨蛋",
+          "白玉兰广场"
+        ]
+      }
+    ],
+    "intro": "虹口北外滩的公共滨江步道，隔着黄浦江可以看到陆家嘴。适合沿江慢走，找开阔处拍城市天际线。",
+    "photo": {"asset":"north_bund_two.jpg","caption":"从北外滩步道望向浦东陆家嘴天际线","originalTitle":"Lujiazui from the North Bund 2.jpg","author":"钉钉","source":"https://commons.wikimedia.org/wiki/File:Lujiazui_from_the_North_Bund_2.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
     "topic": "滨江散步和日落拍照",
     "tip": "从置阳段看向江对岸，沿公共滨江步道慢走。拍夜景可以先选一个方便折返的路口。",
     "transport": "地铁12号线到提篮桥站，向高阳路的滨江入口步行。也可从12号线国际客运中心站沿滨江方向走过来。",
@@ -54,6 +218,21 @@
     ]
   },
   "weekend_shanghai_yuyuan_road": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "愚园路沿街灯光和老房子",
+        "url": "https://jingxuan.douyin.com/m/video/7595814279312411919",
+        "tip": "这条长路线可以只取愚园路一段。从江苏路站出来沿公共街面散步，留意小店的门头灯光，想折返可走到愚园公共市集。",
+        "stops": [
+          "江苏路站",
+          "愚园路",
+          "愚园公共市集"
+        ]
+      }
+    ],
+    "intro": "长宁段把林荫街面、历史弄堂和小店串在一起。可以沿公共街道散步，留意洋房立面、窗框和门头。",
+    "photo": {"asset":"yuyuan_road.jpg","caption":"愚园路沿街建筑和树荫","originalTitle":"Yuyuan Rd. Shanghai.JPG","author":"Livelikerw","source":"https://commons.wikimedia.org/wiki/File:Yuyuan_Rd._Shanghai.JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
     "topic": "街拍和城市漫步",
     "tip": "先选一段街面观察门头、窗框和树影。拍照时留出人行道，经过居民弄堂以公共街面为主。",
     "transport": "可从地铁2号线或11号线江苏路站进入愚园路，再沿街向定西路走。只想逛西段可比较中山公园站的步行路线。",
@@ -64,6 +243,20 @@
     ]
   },
   "weekend_shanghai_yangpu_textile": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "上海国际时尚中心的老纱厂锯齿屋顶",
+        "url": "https://www.douyin.com/video/7477432162246085898",
+        "tip": "先到杨树浦路2866号找旧厂房的锯齿形轮廓，再从园区允许通行的位置接到杨浦滨江步道。",
+        "stops": [
+          "上海国际时尚中心 杨树浦路2866号",
+          "杨浦滨江步道"
+        ]
+      }
+    ],
+    "intro": "杨树浦路上的旧纺织厂改造园区。红砖和锯齿形厂房屋顶保留着工业记忆，走到江边还可接上滨江步道。",
+    "photo": {"asset":"yangpu_textile.jpg","caption":"上海国际时尚中心园区的建筑和户外雕塑","originalTitle":"Yangpu, Shanghai, China - panoramio (3).jpg","author":"徐建勇","source":"https://commons.wikimedia.org/wiki/File:Yangpu%2C_Shanghai%2C_China_-_panoramio_(3).jpg","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/"},
     "topic": "工业遗产拍照和滨江漫步",
     "tip": "先看旧纺织厂的立面和砖墙，再挑一段江边走。秀场和商户开放情况随活动变化，出发前核对当天安排。",
     "transport": "导航到杨树浦路2866号。附近可比较地铁12号线爱国路站及隆昌路站的接驳方案，再决定步行或公交。",
@@ -101,5 +294,1080 @@
     "topic": "附近公园散步拍照",
     "tip": "晴天找树荫步道，雨后在铺装较好的路段慢走，观察不同形状的叶子。",
     "transport": "地图上找最近的公共入口；出发前看步行距离和过街路线。"
+  },
+  "weekend_suzhou_humble_garden": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "拙政园园林取景与古城串游",
+        "url": "https://jingxuan.douyin.com/m/video/7703509167788526884",
+        "tip": "可先看秫香馆，再到梧竹幽居找圆洞门的取景角度。想继续参观，可把隔壁的苏博本馆另排一个时段。",
+        "stops": [
+          "拙政园",
+          "秫香馆",
+          "梧竹幽居",
+          "苏州博物馆本馆"
+        ]
+      }
+    ],
+    "topic": "古典园林与借景",
+    "intro": "始建于明代的江南古典园林。水面把廊桥、池岛和亭子串在一起，中部的远香堂和小飞虹适合作为赏景起点。",
+    "tip": "进园前先看园方票务和入园要求。时间有限可把大部分时间留给中部的池水、回廊和小桥。",
+    "transport": "乘地铁6号线至拙政园苏博站，从2号口步行到东北街的景区入口。",
+    "links": [
+      {
+        "title": "拙政园介绍",
+        "publisher": "苏州市园林和绿化管理局",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml"
+      },
+      {
+        "title": "园林门票信息",
+        "publisher": "苏州市园林和绿化管理局",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      },
+      {
+        "title": "公共交通",
+        "publisher": "苏州市姑苏区人民政府",
+        "url": "https://www.gusu.gov.cn/gsq/fhgs/202407/9ab940dfc98541baad1dfb06fd074ef2.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "枫镇大肉面",
+        "description": "夏季常见的苏式白汤面，汤底带一点酒酿风味，配软糯焖肉。逛园前后可在古城面馆问是否有当季供应。",
+        "sourceUrl": "https://english.suzhou.gov.cn/szsenglish/szcuisine/202411/7485ed47cfad49848955e2e9f1a1f88d.shtml",
+        "sourceLabel": "苏州市政府 · 苏式面食"
+      },
+      {
+        "name": "苏式酒酿饼",
+        "description": "用发酵面皮包甜馅后烙制，春季较常见。想买一份点心时，可在东北街至观前一带的老字号糕点店看看。",
+        "sourceUrl": "https://dfzb.suzhou.gov.cn/dfzb/szdq/201812/26ff529e4a0245a1a495fa1e019b3bc8.shtml",
+        "sourceLabel": "苏州市地方志 · 苏州老字号"
+      }
+    ],
+    "photo": {
+      "asset": "suzhou_humble_wide.jpg",
+      "caption": "拙政园的荷塘与临水厅堂",
+      "originalTitle": "The Humble Administrator's Garden, Suzhou, China (37825378061).jpg",
+      "author": "Ray in Manila",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Humble_Administrator's_Garden%2C_Suzhou%2C_China_(37825378061).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  "weekend_suzhou_tiger_hill": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "虎丘慢走看山石与古塔",
+        "url": "https://jingxuan.douyin.com/m/video/7579574633393868058",
+        "tip": "视频介绍虎丘的摩崖石刻。可顺着景区导览从剑池附近慢慢走到虎丘塔，给石刻和山路留出停留时间。",
+        "stops": [
+          "虎丘山风景名胜区",
+          "虎丘剑池",
+          "云岩寺塔"
+        ]
+      }
+    ],
+    "topic": "古塔与山间步道",
+    "intro": "云岩寺塔矗立在虎丘山上，塔身略倾，常被称为虎丘塔。可沿山路把剑池、岩壁和古塔串成一次步行。",
+    "tip": "景区有台阶和坡路。查地图时区分虎丘山景区与虎丘湿地公园，选定入园口再导航。",
+    "transport": "地铁6号线可到虎丘景区附近。先在地图输入“虎丘山风景名胜区南门”，再核对下车站和步行线路。",
+    "links": [
+      {
+        "title": "虎丘山景区介绍",
+        "publisher": "苏州市园林和绿化管理局",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/fjmsq/201912/3ee3f5ee803240e0b2ae2feafa95173e.shtml"
+      },
+      {
+        "title": "古城地铁线路",
+        "publisher": "苏州市人民政府",
+        "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202505/0ad6ad26c7b54888b651a6259c4dfc2f.shtml"
+      },
+      {
+        "title": "园林门票信息",
+        "publisher": "苏州市园林和绿化管理局",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "虎丘云岩茶",
+        "description": "虎丘相关的地方绿茶，其制作技艺列入苏州市级非遗。景区偶有采茶品茶活动，具体场次可看景区资讯。",
+        "sourceUrl": "https://www.suzhou.gov.cn/szsrmzf/gbzfgfxwj/202408/e5af8d42299245b9aee3e5ef6b4c8f40.shtml",
+        "sourceLabel": "苏州市政府 · 市级非遗名录"
+      },
+      {
+        "name": "焖肉面",
+        "description": "苏式汤面搭配焖到软糯的肉块，适合下山后当一顿热乎的正餐。可在虎丘路或山塘沿线找苏式面馆。",
+        "sourceUrl": "https://english.suzhou.gov.cn/szsenglish/szcuisine/202411/7485ed47cfad49848955e2e9f1a1f88d.shtml",
+        "sourceLabel": "苏州市政府 · 苏式面食"
+      }
+    ],
+    "photo": {
+      "asset": "suzhou_tiger_hill.jpg",
+      "caption": "从山下步道望见虎丘塔",
+      "originalTitle": "Tiger hill.jpg",
+      "author": "Alton",
+      "source": "https://commons.wikimedia.org/wiki/File:Tiger_hill.jpg",
+      "license": "公有领域",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tiger_hill.jpg#Licensing"
+    }
+  },
+  "weekend_suzhou_museum": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "苏州博物馆本馆参观速览",
+        "url": "https://www.douyin.com/video/7700359754078596963",
+        "tip": "把导航终点设为东北街的本馆。先看庭院和建筑，再挑一项吴地文物或书画主题，预约安排以馆方公告为准。",
+        "stops": [
+          "拙政园苏博站",
+          "苏州博物馆本馆"
+        ]
+      }
+    ],
+    "topic": "博物馆与庭院建筑",
+    "intro": "位于古城东北街的苏博本馆由贝聿铭设计。展厅之外，白墙、深色屋面与水庭是游览时值得细看的地方。",
+    "tip": "在官方入口核对本馆预约、当日开放时间和拍摄规定。去东北街请选本馆。",
+    "transport": "坐地铁6号线到拙政园苏博站，从2号口步行至东北街204号。",
+    "links": [
+      {
+        "title": "本馆建筑介绍",
+        "publisher": "苏州博物馆",
+        "url": "https://dx.szmuseum.com/views/NewsDetails.aspx?guid=349a54de-f3f5-41bc-b86d-7c3488d3c0d6"
+      },
+      {
+        "title": "苏博公告与参观预约",
+        "publisher": "苏州博物馆",
+        "url": "https://www.szmuseum.com/"
+      },
+      {
+        "title": "公共交通",
+        "publisher": "苏州市姑苏区人民政府",
+        "url": "https://www.gusu.gov.cn/gsq/fhgs/202407/9ab940dfc98541baad1dfb06fd074ef2.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "松鼠桂鱼",
+        "description": "桂鱼改花刀炸出酥脆外层，再浇酸甜汁。出馆后往观前或平江街区走，可在苏帮菜馆找这道适合拼桌分享的菜。",
+        "sourceUrl": "https://english.suzhou.gov.cn/szsenglish/szdfms/201611/1823acdf41bf440d8f617f61c629cf82.shtml",
+        "sourceLabel": "苏州市政府 · 地方美食"
+      },
+      {
+        "name": "苏式糕团",
+        "description": "以米粉做出细软或黏糯的口感，传统品种常用豆沙、芝麻等原料。往观前街可找黄天源等老字号选一两块。",
+        "sourceUrl": "https://www.suzhou.gov.cn/szsrmzf/szyw/202504/411bce1bc0974b7ca36b5b04a6a8c32e.shtml",
+        "sourceLabel": "苏州市政府 · 观前老字号报道"
+      }
+    ],
+    "photo": {
+      "asset": "suzhou_museum.jpg",
+      "caption": "苏州博物馆本馆入口外墙",
+      "originalTitle": "Suzhou Museum.jpg",
+      "author": "Zhou Guanhuai",
+      "source": "https://commons.wikimedia.org/wiki/File:Suzhou_Museum.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "weekend_suzhou_pingjiang": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "平江路支巷与评弹散步",
+        "url": "https://jingxuan.douyin.com/m/video/7569876857080909082",
+        "tip": "沿河看到大儒巷一带，可以拐进支巷，再去评弹博物馆附近看看。想听演出可另外查当天场次。",
+        "stops": [
+          "平江路历史文化街区",
+          "大儒巷",
+          "苏州评弹博物馆"
+        ]
+      }
+    ],
+    "topic": "古城水巷与街拍",
+    "intro": "平江河和沿河步道保留着路水相邻的古城格局。主街方便看水巷，往西转进平江九巷还能看到不同的门头、院墙和小店。",
+    "tip": "人多时在开阔处停留，拍居民临街门窗时留出通行空间。想听评弹可在街区内看当天演出安排。",
+    "transport": "可乘地铁6号线至悬桥巷站，沿公共街巷走到平江路。把大儒巷与平江路路口设作会合点也方便。",
+    "links": [
+      {
+        "title": "平江历史文化街区",
+        "publisher": "苏州市姑苏区人民政府",
+        "url": "https://www.gusu.gov.cn/gsq/zwyw/202402/4ac988d34a0f4a7dae8bf02289ec4f7b.shtml"
+      },
+      {
+        "title": "平江九巷导览",
+        "publisher": "苏州市姑苏区人民政府",
+        "url": "https://www.gusu.gov.cn/gsq/fhgs/202307/27b0524803f04feea32ba42b32354e5d.shtml"
+      },
+      {
+        "title": "古城地铁线路",
+        "publisher": "苏州市人民政府",
+        "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202505/0ad6ad26c7b54888b651a6259c4dfc2f.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "潘玉麟糖粥",
+        "description": "平江一带能找的传统小吃。想吃甜口时，可看糖粥摊当天供应，再选一碗边逛边歇脚。",
+        "sourceUrl": "https://szyouth.suzhou.gov.cn/wap/news/detail/id-106391.html",
+        "sourceLabel": "苏州共青团 · 平江非遗市集"
+      },
+      {
+        "name": "松鼠鲈鱼",
+        "description": "平江路餐馆曾把松鼠做法用在鲈鱼上，搭配酸甜酱汁。想尝本地做法时可先核对店家当日菜单。",
+        "sourceUrl": "https://www.suzhou.gov.cn/szsrmzf/dstx/202508/efdd40a2cb0c4bb9949971bd93af8fb8.shtml",
+        "sourceLabel": "苏州市政府 · 平江美食路线"
+      }
+    ],
+    "photo": {
+      "asset": "suzhou_pingjiang_scenery.jpg",
+      "caption": "平江路沿河老街的黄昏",
+      "originalTitle": "Ping Jiang street, Suzhou, China",
+      "author": "cattan2011",
+      "source": "https://www.flickr.com/photos/68166820@N08/40768814543",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  "weekend_suzhou_shantang": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "七里山塘傍晚沿河走",
+        "url": "https://jingxuan.douyin.com/m/video/7679830105506772154",
+        "tip": "从山塘街站进古街，沿山塘河走一小段。天色转暗后可在允许停留的桥边看灯笼和河面倒影。",
+        "stops": [
+          "山塘街站",
+          "七里山塘",
+          "通贵桥"
+        ]
+      }
+    ],
+    "topic": "沿河古街与桥影",
+    "intro": "山塘街沿河展开，一端接近阊门，另一端通向虎丘。想看密集的临水旧屋和石拱桥，可先逛广济路一带的公共街巷。",
+    "tip": "古街部分路段人多，可从公共桥上取景后再沿河分段走。游船或收费场馆以当天运营信息为准。",
+    "transport": "地铁2号线到山塘街站，按出口指引步行到广济路一侧的古街入口。",
+    "links": [
+      {
+        "title": "山塘街与古城风貌",
+        "publisher": "苏州市姑苏区人民政府",
+        "url": "https://www.gusu.gov.cn/gsq/zwyw/202203/905f87357dc24f72ad2a13114f639daf.shtml"
+      },
+      {
+        "title": "山塘街公共交通",
+        "publisher": "苏州市姑苏区人民政府",
+        "url": "https://www.gusu.gov.cn/gsq/fhgs/202407/9ab940dfc98541baad1dfb06fd074ef2.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "三德利皱纱汤包",
+        "description": "薄皮里带热汤汁，可先咬小口。逛完山塘东段，可往阊门外西中市一带顺路找这家汤包店。",
+        "sourceUrl": "https://wglj.suzhou.gov.cn/szwhgdhlyj/szhcgzt/szhcgzt.shtml",
+        "sourceLabel": "苏州文旅 · 阊门与西中市路线"
+      },
+      {
+        "name": "陈记一品斋粽子",
+        "description": "逛古街时可往西中市顺路带份苏州粽子。先看店里有哪几种馅，再按口味挑。",
+        "sourceUrl": "https://wglj.suzhou.gov.cn/szwhgdhlyj/szhcgzt/szhcgzt.shtml",
+        "sourceLabel": "苏州文旅 · 阊门与西中市路线"
+      }
+    ],
+    "photo": {
+      "asset": "suzhou_shantang_alt.jpg",
+      "caption": "七里山塘的临水旧屋与瓦顶",
+      "originalTitle": "Shantang Street, Gusu, Suzhou, Jiangsu, China - panoramio (12).jpg",
+      "author": "song songroov",
+      "source": "https://commons.wikimedia.org/wiki/File:Shantang_Street%2C_Gusu%2C_Suzhou%2C_Jiangsu%2C_China_-_panoramio_(12).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  "weekend_suzhou_lingering_garden": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "留园、西园寺与虎丘一线",
+        "url": "https://jingxuan.douyin.com/m/video/7500793085803728166",
+        "tip": "可先在留园看花窗、太湖石，出园后把西园寺当作下一站。还想去虎丘时，再看当天交通和体力。",
+        "stops": [
+          "留园",
+          "西园寺",
+          "虎丘山风景名胜区"
+        ]
+      }
+    ],
+    "topic": "回廊、花窗与太湖石",
+    "intro": "留园的院子由厅堂、长廊和花窗串起。代表性的冠云峰是太湖石，可以从不同的窗口、门洞和庭院角度观察。",
+    "tip": "园内回廊较窄，到冠云峰、花窗和石景前可选不挡路的角度停留。门票和预约以园方为准。",
+    "transport": "导航至留园路338号。用地图核对到“留园”公交站或附近地铁站后的步行方案。",
+    "links": [
+      {
+        "title": "留园园林介绍",
+        "publisher": "苏州市园林和绿化管理局",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/b7c0f2058c75498c9ecbacf234e25b08.shtml"
+      },
+      {
+        "title": "入园须知",
+        "publisher": "苏州市园林和绿化管理局",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/ryxz/201807/a35c0ca7303a4ec08778cabde12bb75c.shtml"
+      },
+      {
+        "title": "园林门票信息",
+        "publisher": "苏州市园林和绿化管理局",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "爆鳝面",
+        "description": "在苏式汤面里加爆鳝浇头，适合想尝河鲜口味的人。逛留园后可在留园路到石路一带找苏式面馆。",
+        "sourceUrl": "https://www.suzhou.gov.cn/szsrmzf/bmdt/202601/9f33acda31ef4e2e8643b0545079f999.shtml",
+        "sourceLabel": "苏州市政府 · 苏式面主题赛"
+      },
+      {
+        "name": "苏式酱汁肉",
+        "description": "苏州老字号的时令熟食，适合与同伴分尝。想带回去时可以先问店家当日供应和保存方式。",
+        "sourceUrl": "https://www.suzhou.gov.cn/szsrmzf/szyw/202504/411bce1bc0974b7ca36b5b04a6a8c32e.shtml",
+        "sourceLabel": "苏州市政府 · 观前老字号报道"
+      }
+    ],
+    "photo": {
+      "asset": "suzhou_lingering_terence.jpg",
+      "caption": "留园冠云峰一带的太湖石和庭院",
+      "originalTitle": "A beautiful chinese garden with traditional architecture",
+      "author": "Terence Zheng",
+      "source": "https://unsplash.com/photos/a-beautiful-chinese-garden-with-traditional-architecture-Of8w7PJk1yc",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  "weekend_suzhou_jinji_lake": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "金鸡湖湖西拍照和湖岸漫步",
+        "url": "https://jingxuan.douyin.com/m/video/7554243694765952310",
+        "tip": "从苏州中心向湖边走，先找能拍到东方之门的位置，再沿湖到望湖阁一带。想跨到湖东，可另查水上巴士是否运营。",
+        "stops": [
+          "苏州中心",
+          "东方之门",
+          "望湖阁码头"
+        ]
+      }
+    ],
+    "topic": "湖西天际线与滨水散步",
+    "intro": "金鸡湖沿岸有连续的滨水步道，湖西一段可以看到东方之门和园区天际线。适合把城市广场、岸线和湖景串成短程散步。",
+    "tip": "步道较长，选湖西的一小段即可。音乐喷泉、游船等项目可出发前另外查当日安排。",
+    "transport": "可乘地铁1号线到东方之门站，步行到城市广场或望湖阁码头附近。",
+    "links": [
+      {
+        "title": "环金鸡湖步道介绍",
+        "publisher": "苏州市文化广电和旅游局",
+        "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yexing/202609/e4b86511680243d395c4a291230f26e9.shtml"
+      },
+      {
+        "title": "湖西与金鸡湖交通",
+        "publisher": "苏州市水务局",
+        "url": "https://water.suzhou.gov.cn/slj/mtjj/202511/f1035a7bc22a4399a621fd24dae4257c.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "碧螺虾仁",
+        "description": "苏帮菜用碧螺春的茶香衬出虾仁鲜味，口味相对清淡。湖西餐饮区点苏帮菜时可以先问当日菜单。",
+        "sourceUrl": "https://wsb.suzhou.gov.cn/wb/xswsdt/202402/fcbc0f272b924e5eac120f97fff879ba.shtml",
+        "sourceLabel": "苏州市外办 · 姑苏十道菜"
+      },
+      {
+        "name": "苏式小吃早餐",
+        "description": "从湖边往师惠坊一带走，师惠邻里中心可体验本地早餐和街坊市场，点心种类以当天摊位为准。",
+        "sourceUrl": "https://wglj.suzhou.gov.cn/szwhgdhlyj/szhcgzt/szhcgzt.shtml",
+        "sourceLabel": "苏州文旅 · 金鸡湖晨间路线"
+      }
+    ],
+    "photo": {
+      "asset": "suzhou_jinji_lake.jpg",
+      "caption": "夜色中的金鸡湖大桥与东方之门",
+      "originalTitle": "Jinji Lake Bridge, Gate to the East, and Suzhou Center.jpg",
+      "author": "E8xE8",
+      "source": "https://commons.wikimedia.org/wiki/File:Jinji_Lake_Bridge%2C_Gate_to_the_East%2C_and_Suzhou_Center.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "weekend_hangzhou_west_lake": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "苏堤一段怎么走",
+        "url": "https://www.douyin.com/video/7507538685592718651",
+        "tip": "从环湖视频里挑出花港观鱼到曲院风荷这一段，中间沿苏堤慢走。",
+        "stops": [
+          "花港观鱼",
+          "苏堤",
+          "曲院风荷"
+        ]
+      }
+    ],
+    "topic": "西湖十景与湖上长堤",
+    "intro": "苏堤从南往北纵贯西湖西部，沿线石桥和两岸树影把水面分成不同的取景框。「苏堤春晓」是西湖十景之一。",
+    "tip": "短程可以在南端接花港观鱼，想走长一点再继续往岳庙和曲院风荷。桥面是通行路，拍照时给行人留出空间。",
+    "transport": "从南山路的苏堤公交站步行去南入口，也可从岳庙公交站往苏堤北端走。节假日的景区交通可用地图核对。",
+    "photo": {
+      "asset": "hangzhou_west_lake.jpg",
+      "caption": "从苏堤望出去的西湖水面（等比例缩放）",
+      "originalTitle": "Tranquil Scenary on West Lake, Hangzhou.jpg",
+      "author": "Sixian Yu",
+      "source": "https://commons.wikimedia.org/wiki/File:Tranquil_Scenary_on_West_Lake,_Hangzhou.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "links": [
+      {
+        "title": "西湖十景与苏堤交通",
+        "publisher": "西湖风景名胜区管委会",
+        "url": "https://ywhz.hangzhou.com.cn/hssj/content/content_6220007.htm"
+      },
+      {
+        "title": "西湖文化景观",
+        "publisher": "联合国教科文组织",
+        "url": "https://whc.unesco.org/en/list/1334/"
+      }
+    ],
+    "food": [
+      {
+        "name": "西湖醋鱼",
+        "description": "西湖边能找到的经典杭帮菜，鱼肉上淋酸甜醋汁。对鱼刺介意的话，可以先问门店用什么鱼。",
+        "sourceUrl": "https://hznews.hangzhou.com.cn/chengshi/content/2024-12/06/content_8822510.htm",
+        "sourceLabel": "杭州网·杭帮菜制作标准报道"
+      },
+      {
+        "name": "宋嫂鱼羹",
+        "description": "想喝热汤可以试一小碗鱼羹。鲜鱼肉煮成浓稠的羹，适合配饭或和同行者分着吃。",
+        "sourceUrl": "https://hznews.hangzhou.com.cn/wghz/content/2023-03/22/content_8497391_0.htm",
+        "sourceLabel": "杭州网·杭帮菜风味"
+      }
+    ]
+  },
+  "weekend_hangzhou_lingyin": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "飞来峰石刻看点",
+        "url": "https://www.douyin.com/video/7712351063873915264",
+        "tip": "进寺前给飞来峰造像留些时间，近看不同时期的石刻细节。",
+        "stops": [
+          "飞来峰石窟造像",
+          "灵隐寺"
+        ]
+      }
+    ],
+    "topic": "山林、飞来峰石窟与古寺",
+    "intro": "灵隐寺在西湖西侧山林里，和飞来峰石窟造像、冷泉溪相邻。一趟能看见依山开凿的石刻和寺院殿宇。",
+    "tip": "景区按实名预约时段入园。给检票和步行留出余量，进殿后留意寺院的拍摄提示。",
+    "transport": "地铁3号线或10号线到黄龙体育中心站，再换公交前往灵隐。景区周边有接驳和限行安排，出发前看当天交通。",
+    "photo": {
+      "asset": "hangzhou_lingyin.jpg",
+      "caption": "杭州灵隐寺的殿堂与院落（缩放并转为 JPEG）",
+      "originalTitle": "Hangzhou Lingyin-Temple 20161003.jpg",
+      "author": "Tyg728",
+      "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_Lingyin-Temple_20161003.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "links": [
+      {
+        "title": "灵隐飞来峰官方预约入口",
+        "publisher": "杭州市政府",
+        "url": "https://eng.hangzhou.gov.cn/col/col811217/art/2025/art_48b59aa35725408784c05a4e02588f98.html"
+      },
+      {
+        "title": "灵隐地铁和公交换乘攻略",
+        "publisher": "杭州网",
+        "url": "https://hznews.hangzhou.com.cn/shehui/content/2025-12/07/content_9138824.htm"
+      }
+    ],
+    "food": [
+      {
+        "name": "灵隐素面",
+        "description": "灵隐、天竺一带的清淡选择，可以留意当天供应的素汤面。想吃一顿简单午饭，一碗面就够。",
+        "sourceUrl": "https://lingyinsi.org/detail_1066_17381.html",
+        "sourceLabel": "灵隐寺·云林素食"
+      },
+      {
+        "name": "素烧鹅",
+        "description": "用豆腐皮做成的素斋小菜，有层层叠叠的口感。可以在灵隐周边素食馆看当天有没有。",
+        "sourceUrl": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3039/site/attach/0/0ad3e0c7e08547ed8018fbdfc336fe65.pdf#page=13",
+        "sourceLabel": "杭州旅行指南·灵隐素食"
+      }
+    ]
+  },
+  "weekend_hangzhou_xixi": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "西溪湿地步行看水岸",
+        "url": "https://www.douyin.com/video/7579629654308461170",
+        "tip": "从东岳站往湿地博物馆、高庄方向走。有余力再接福堤。",
+        "stops": [
+          "东岳地铁站",
+          "中国湿地博物馆",
+          "西溪湿地高庄",
+          "西溪湿地福堤"
+        ]
+      }
+    ],
+    "topic": "城中湿地、水网与塘岸",
+    "intro": "杭州城西的国家湿地公园。河港把池塘、绿地和村落连在一起，走到桥上时可以往不同方向看水道和倒影。",
+    "tip": "一趟选一个入口和几段想走的路即可。乘船前对照入口、码头和线路，售票、停靠点及末班以当天公告为准。",
+    "transport": "乘地铁3号线到西溪湿地南站，再步行到天目山路的周家村主入口。去北门或东门时另选对应路线。",
+    "photo": {
+      "asset": "hangzhou_xixi.jpg",
+      "caption": "杭州西溪湿地公园的水岸亭阁（缩放并转为 JPEG）",
+      "originalTitle": "Xixi Wetland Park, Hangzhou, China.jpg",
+      "author": "Yoshi Canopus",
+      "source": "https://commons.wikimedia.org/wiki/File:Xixi_Wetland_Park,_Hangzhou,_China.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "links": [
+      {
+        "title": "西溪湿地景观与各入口",
+        "publisher": "西溪湿地管委会",
+        "url": "https://ywhz.hangzhou.com.cn/hssj/content/content_6223082.htm"
+      },
+      {
+        "title": "西溪湿地周家村等水上游线",
+        "publisher": "杭州市人民政府",
+        "url": "https://zfgb.hangzhou.gov.cn/10/105220253/t117220253054/518933.shtml"
+      }
+    ],
+    "food": [
+      {
+        "name": "西溪大鱼头",
+        "description": "湿地周边餐厅能查到的鱼头菜，适合多人合点。可以先问做法、份量和当天的鱼种。",
+        "sourceUrl": "https://gs.ctrip.com/html5/you/foods/poiAround/14/25481-81715-sight.html",
+        "sourceLabel": "携程·西溪湿地周边菜单"
+      },
+      {
+        "name": "鸡汤豆腐花",
+        "description": "蒋村一带可找的咸口小吃。想在游玩途中垫一口，又不想吃整桌河鲜时，可以找一碗。",
+        "sourceUrl": "https://gs.ctrip.com/html5/you/foods/poiAround/14/25481-81715-sight.html",
+        "sourceLabel": "携程·蒋村小吃"
+      }
+    ]
+  },
+  "weekend_hangzhou_grand_canal": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "拱宸桥到小河直街",
+        "url": "https://www.douyin.com/video/7396339368992066852",
+        "tip": "过拱宸桥进桥西，沿运河往南接小河公园和小河直街。",
+        "stops": [
+          "拱宸桥",
+          "桥西历史文化街区",
+          "小河公园",
+          "小河直街"
+        ]
+      }
+    ],
+    "topic": "大运河石拱桥、居民街巷和工业遗存",
+    "intro": "拱宸桥跨过京杭大运河杭州段。桥西的居民街、码头和旧厂房挨在一起，保留了运河商贸和工人生活的痕迹。",
+    "tip": "先从桥边看水，再从桥弄街转进桥西。想参观扇、伞或刀剪剑主题展馆，提前查各馆开放日。",
+    "transport": "去西岸可乘地铁5号线至大运河站，按地图步行进桥西。从拱宸桥东站来则先抵东岸，再过桥。",
+    "photo": {
+      "asset": "hangzhou_grand_canal.jpg",
+      "caption": "大运河上的拱宸桥和倒映的灯光（缩放并转为 JPEG）",
+      "originalTitle": "20231122 Gongchen Bridge 03.jpg",
+      "author": "Windmemories",
+      "source": "https://commons.wikimedia.org/wiki/File:20231122_Gongchen_Bridge_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "links": [
+      {
+        "title": "拱宸桥与桥西街区历史",
+        "publisher": "浙江省委党校",
+        "url": "https://www.zjdx.gov.cn/art/2021/2/19/art_1229663282_52292.html"
+      },
+      {
+        "title": "大运河公交与水巴游览",
+        "publisher": "杭州市拱墅区政府",
+        "url": "https://www.gongshu.gov.cn/col/col1228919/art/2026/art_173b90428e3c4f33b37ca8c83fcdbb7d.html"
+      }
+    ],
+    "food": [
+      {
+        "name": "片儿川",
+        "description": "杭州老底子的汤面，用雪菜、笋片和肉片提鲜。逛完桥西可在运河片区找一家杭式面馆。",
+        "sourceUrl": "https://www.hzarchives.org.cn/info/6937",
+        "sourceLabel": "杭州市档案馆·杭州特产风俗"
+      },
+      {
+        "name": "葱包桧",
+        "description": "薄饼包住油条和葱，到了铁板上压得酥脆。从拱宸桥继续逛小河直街时，可以留意这种现做小吃。",
+        "sourceUrl": "https://www.hzairport.com/mobile/cultural/detail/id/10028.html",
+        "sourceLabel": "杭州萧山国际机场·杭州风味小吃"
+      }
+    ]
+  },
+  "weekend_hangzhou_hefang": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "清河坊半日街巷实拍",
+        "url": "https://www.douyin.com/video/7712489124997459938",
+        "tip": "先看视频里的河坊街街景，到现场可以把南宋御街也串在半日行程里。",
+        "stops": [
+          "河坊街",
+          "南宋御街"
+        ]
+      }
+    ],
+    "topic": "吴山脚下的老字号与步行街",
+    "intro": "清河坊在吴山北麓，河坊街、老药铺、糕点店和传统民居集中。往东接上南宋御街，可以顺着两条老街看沿街店面。",
+    "tip": "主街热闹，想避开人流可以试试大井巷或高银街。老药铺、纪念馆等室内点位各有开放时间。",
+    "transport": "乘杭州地铁7号线至吴山广场站，从广场一侧走进河坊街。到御街东侧时也可以用地图规划返回。",
+    "photo": {
+      "asset": "hangzhou_hefang.jpg",
+      "caption": "清河坊河坊街沿街的传统药铺建筑（缩放并转为 JPEG）",
+      "originalTitle": "Hefang Street (25857144167).jpg",
+      "author": "David Stanley",
+      "source": "https://commons.wikimedia.org/wiki/File:Hefang_Street_(25857144167).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "links": [
+      {
+        "title": "清河坊历史街区保护范围",
+        "publisher": "杭州市政府公报",
+        "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/11/26/20251126_8d053ab5c8036d3c3ec1d4e3ffd2eb61.pdf#page=23"
+      },
+      {
+        "title": "杭州逛街与清河坊交通",
+        "publisher": "杭州本地宝",
+        "url": "https://hz.bendibao.com/tour/202284/ly126132.shtm"
+      }
+    ],
+    "food": [
+      {
+        "name": "定胜糕",
+        "description": "河坊街的杭州传统米糕，口感松软带甜。第一次可以先尝一个，刚蒸出来的版本口感更热软。",
+        "sourceUrl": "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf#page=23",
+        "sourceLabel": "杭州市文旅局·人间天堂最忆杭州"
+      },
+      {
+        "name": "吴山酥油饼",
+        "description": "吴山一带的层酥点心，外形蓬松，掰开能看到薄薄的酥层。适合边走边尝一点。",
+        "sourceUrl": "https://www.hzairport.com/mobile/cultural/detail/id/10028.html",
+        "sourceLabel": "杭州萧山国际机场·杭州风味小吃"
+      }
+    ]
+  },
+  "weekend_hangzhou_meijiawu": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "梅家坞的龙井茶文化",
+        "url": "https://www.douyin.com/video/7364663495163465001",
+        "tip": "在村里看茶园之外，可以留一段时间了解西湖龙井的制作技艺。",
+        "stops": [
+          "梅家坞茶文化村"
+        ]
+      },
+      {
+        "platform": "抖音",
+        "title": "梅家坞周边茶山徒步",
+        "url": "https://www.douyin.com/video/7220350035668651299",
+        "tip": "视频可预览十里琅珰和云栖竹径的山路。从梅家坞接入时，认准茶村一侧的登山入口。",
+        "stops": [
+          "梅家坞茶文化村",
+          "十里琅珰"
+        ]
+      }
+    ],
+    "topic": "龙井茶乡与坡地茶园",
+    "intro": "梅家坞在西湖南部山地，是西湖龙井的主产地之一。茶树在坡上排成线，近处可看茶田纹理，远处能看到村舍和山谷。",
+    "tip": "沿村道和开放步道取景，绕开生产茶地。想走十里琅珰山路，可另留体力和时间，再看当天步道状况。",
+    "transport": "可乘103路或121路公交到梅家坞站，沿梅灵南路进入村庄。出发前用地图核对班次和回程。",
+    "photo": {
+      "asset": "hangzhou_meijiawu.jpg",
+      "caption": "梅家坞坡地上成排的西湖龙井茶树（缩放并转为 JPEG）",
+      "originalTitle": "Longjing Tea field, Dragon Well area, Meijiawu China.jpg",
+      "author": "Peter K Burian",
+      "source": "https://commons.wikimedia.org/wiki/File:Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "links": [
+      {
+        "title": "梅家坞茶村与公交交通",
+        "publisher": "韵味杭州",
+        "url": "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm"
+      },
+      {
+        "title": "梅家坞茶园与茶乡体验",
+        "publisher": "中国茶叶博物馆",
+        "url": "https://z.hangzhou.com.cn/2020/rwwhql/content/content_7750634.htm"
+      }
+    ],
+    "food": [
+      {
+        "name": "龙井虾仁",
+        "description": "用龙井茶给虾仁带一点茶香。逛完茶田可以在茶村餐馆或回市区的杭帮菜馆找这道菜。",
+        "sourceUrl": "https://hznews.hangzhou.com.cn/chengshi/content/2024-12/06/content_8822510.htm",
+        "sourceLabel": "杭州网·杭帮菜制作标准报道"
+      },
+      {
+        "name": "西湖龙井茶",
+        "description": "茶园边可以点一杯慢慢喝。想买茶可先问产区、等级和单价，也可以只点一杯。",
+        "sourceUrl": "https://z.hangzhou.com.cn/2020/rwwhql/content/content_7750634.htm",
+        "sourceLabel": "中国茶叶博物馆·趣游梅家坞"
+      }
+    ]
+  },
+  "weekend_hangzhou_liangzhu": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "良渚稻田与莫角山",
+        "url": "https://www.douyin.com/video/7689015403977322098",
+        "tip": "想走一条简单的游览线，可把稻田边散步和莫角山的遗址展示放在同一天。",
+        "stops": [
+          "良渚古城遗址公园",
+          "莫角山遗址"
+        ]
+      }
+    ],
+    "topic": "世界文化遗产和史前城市遗址",
+    "intro": "良渚古城遗址保留了新石器时代的城址格局。今天能在公园看城墙与城门线索、莫角山宫殿区和反山遗址的展示。",
+    "tip": "室外参观以看遗迹轮廓和展板为主。范围较大，可以挑两三个点，先核对预约和观光车安排。",
+    "transport": "乘地铁2号线至良渚站，再按当天路线换乘公交或接驳至遗址公园南门。良渚博物院是另一处目的地。",
+    "photo": {
+      "asset": "hangzhou_liangzhu.jpg",
+      "caption": "良渚古城遗址公园中的木柱展示（JPEG 压缩）",
+      "originalTitle": "Archaeological Ruins of Liangzhu City",
+      "author": "xiquinhosilva",
+      "source": "https://www.flickr.com/photos/xiquinho/53697464039/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "links": [
+      {
+        "title": "良渚古城遗址世界遗产介绍",
+        "publisher": "联合国教科文组织",
+        "url": "https://whc.unesco.org/en/list/1592/"
+      },
+      {
+        "title": "良渚古城预约渠道和交通",
+        "publisher": "良渚博物院",
+        "url": "https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4705"
+      }
+    ],
+    "food": [
+      {
+        "name": "瓶窑麻酥糖",
+        "description": "去遗址公园附近的瓶窑老街时，可以找传统糕点店做的麻酥糖。层薄而酥，适合少买一点先尝。",
+        "sourceUrl": "https://ori.hangzhou.com.cn/ornews/content/2024-12/29/content_8833129.htm",
+        "sourceLabel": "杭州网·瓶窑传统糕点"
+      },
+      {
+        "name": "小桃酥",
+        "description": "到瓶窑老街的老式糕点铺可以找小块桃酥，方便在散步之后配茶。",
+        "sourceUrl": "https://www.dutenews.com/n/article/1524297",
+        "sourceLabel": "读特·瓶窑老街糕点探访"
+      }
+    ]
+  },
+  "weekend_nanjing_museum": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "南博三馆路线和展品看点",
+        "url": "https://jingxuan.douyin.com/m/video/7401343444796394793",
+        "tip": "先选想看的展品，再从民国馆走到特展馆和历史馆。以馆方当天的展览和预约安排为准。",
+        "stops": [
+          "南京博物院民国馆",
+          "南京博物院特展馆",
+          "南京博物院历史馆"
+        ]
+      }
+    ],
+    "topic": "文物与民国街景",
+    "intro": "南京博物院的历史馆按时代展示文物，特展馆和数字馆等空间各有主题。想拍有年代感的场景，可关注复原街景的民国馆。",
+    "tip": "馆区较大，第一次去选历史馆和另一个感兴趣的展馆即可。预约、闭馆及特展安排以馆方为准。",
+    "transport": "地铁2号线到明故宫站，沿中山东路向东步行，目的地选南京博物院中山东路入口。",
+    "links": [
+      {
+        "title": "参观预约与交通",
+        "publisher": "南京博物院",
+        "url": "https://www.njmuseum.com/zh/visitIndex"
+      }
+    ],
+    "photo": {
+      "asset": "nanjing_museum.jpg",
+      "caption": "南京博物院主馆外观",
+      "originalTitle": "Nanjing Museum - main building.jpg",
+      "author": "維基小霸王",
+      "source": "https://commons.wikimedia.org/wiki/File:Nanjing_Museum_-_main_building.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "food": [
+      {
+        "name": "南京盐水鸭",
+        "description": "南京代表性卤味，鸭肉切片上桌。看展后可沿中山东路或往后宰门方向，按菜名找附近的卤味店。",
+        "sourceUrl": "https://dfz.nanjing.gov.cn/gzdt/202605/t20260507_5835258.html",
+        "sourceLabel": "南京市地方志工作办公室"
+      }
+    ]
+  },
+  "weekend_nanjing_xuanwu_lake": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "玄武门到解放门的湖边路线",
+        "url": "https://jingxuan.douyin.com/m/video/7647859913938488628",
+        "tip": "从玄武门经过樱洲走向解放门，想再逛古建就顺路去鸡鸣寺。",
+        "stops": [
+          "玄武门",
+          "玄武湖樱洲",
+          "解放门",
+          "鸡鸣寺"
+        ]
+      }
+    ],
+    "topic": "城市湖景和岛洲步道",
+    "intro": "玄武湖的岛洲由堤桥相接，由玄武门入园后可往环洲和梁洲一带散步。沿岸既能看水景，也能望见城市建筑。",
+    "tip": "短程就在环洲附近折返。想避开人流，可以把拍摄重点放在开阔湖边，游船和园内项目另看现场安排。",
+    "transport": "地铁1号线到玄武门站，从玄武门路方向进园。返程可选同一出口，或在地图上重新选更近的出口。",
+    "links": [
+      {
+        "title": "玄武湖导览及景区动态",
+        "publisher": "玄武湖公园管理处",
+        "url": "https://www.xuanwuhu.net/"
+      }
+    ],
+    "photo": {
+      "asset": "nanjing_xuanwu_lake.jpg",
+      "caption": "入夜后南京城墙与楼宇倒映在玄武湖水面",
+      "originalTitle": "玄武湖和南京城01.jpg",
+      "author": "Newbamboo",
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%8E%84%E6%AD%A6%E6%B9%96%E5%92%8C%E5%8D%97%E4%BA%AC%E5%9F%8E01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "food": [
+      {
+        "name": "南京小馄饨",
+        "description": "薄皮小馄饨配热汤，适合散步之后吃一碗。出玄武门后可在湖南路或附近街区按菜名找店。",
+        "sourceUrl": "https://www.nanjing.gov.cn/zgnjsjb/csgk/202609/t20260929_5919748.html",
+        "sourceLabel": "南京市人民政府"
+      }
+    ]
+  },
+  "weekend_nanjing_qinhuai": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "乌衣巷到夫子庙沿河走",
+        "url": "https://www.douyin.com/video/7411773727316151562",
+        "tip": "先看李香君故居附近的老街，再沿乌衣巷往夫子庙核心区走。",
+        "stops": [
+          "李香君故居",
+          "乌衣巷",
+          "夫子庙"
+        ]
+      }
+    ],
+    "topic": "秦淮河夜景与历史街巷",
+    "intro": "夫子庙街区围绕孔庙、泮池和秦淮河展开。文德桥一带能同时看到河道、沿岸楼阁和水面灯影。",
+    "tip": "游览建议以公共街巷和河岸步行为主。大成殿、科举博物馆和游船可按意愿另选，并查询各自票务。",
+    "transport": "可乘地铁3号线到夫子庙站，步行至文德桥或夫子庙广场。夜间人多时留意景区入口与步行指引。",
+    "links": [
+      {
+        "title": "夫子庙秦淮风光带",
+        "publisher": "南京市秦淮区人民政府",
+        "url": "https://www.njqh.gov.cn/dmqh/yzqh/fzmzlg/"
+      },
+      {
+        "title": "南京等级景区名录",
+        "publisher": "南京市文化和旅游局",
+        "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+      }
+    ],
+    "photo": {
+      "asset": "nanjing_qinhuai.jpg",
+      "caption": "夫子庙前的秦淮河与沿河建筑",
+      "originalTitle": "Nanjing Qinhuai River in Fuzi Miao.jpg",
+      "author": "钉钉",
+      "source": "https://commons.wikimedia.org/wiki/File:Nanjing_Qinhuai_River_in_Fuzi_Miao.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "food": [
+      {
+        "name": "鸭血粉丝汤",
+        "description": "用鸭汤配粉丝、鸭血和鸭杂的南京小吃，逛河岸后可在夫子庙步行街按菜名找店。",
+        "sourceUrl": "https://dfz.nanjing.gov.cn/gzdt/202506/t20250611_5583425.html",
+        "sourceLabel": "南京市地方志工作办公室"
+      },
+      {
+        "name": "桂花夹心小元宵",
+        "description": "传统秦淮糕团中的甜点，适合在贡院街一带的糕团店或甜品铺找来分着尝。",
+        "sourceUrl": "https://dfz.nanjing.gov.cn/gzdt/202404/t20240429_4655828.html",
+        "sourceLabel": "南京市地方志工作办公室"
+      }
+    ]
+  },
+  "weekend_nanjing_laomendong": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "从夫子庙走到老门东",
+        "url": "https://jingxuan.douyin.com/m/video/7604040959344569835",
+        "tip": "沿夫子庙、白鹭洲公园走到老门东，最后留时间逛巷子和找糕点。",
+        "stops": [
+          "夫子庙",
+          "白鹭洲公园",
+          "老门东"
+        ]
+      }
+    ],
+    "topic": "街巷打卡与南京小吃",
+    "intro": "中华门以东的历史街区，砖瓦民居、窄巷和老字号小吃集中在三条营周边。从主街拐进支巷，更容易看到传统院落与城墙附近的街景。",
+    "tip": "工作日白天适合拍建筑和巷口，入夜后更适合找小吃。巷口较窄，停下来拍照时给其他行人留出通道。",
+    "transport": "可乘地铁3号线到武定门站，按地图步行到老门东牌坊。可与夫子庙或中华门一同规划，避免在街区周边折返。",
+    "links": [
+      {
+        "title": "门东历史文化街区介绍",
+        "publisher": "南京市秦淮区人民政府",
+        "url": "https://www.njqh.gov.cn/dmqh/yzqh/lmdlswhjq/"
+      }
+    ],
+    "photo": {
+      "asset": "nanjing_laomendong.jpg",
+      "caption": "南京老门东历史文化街区",
+      "originalTitle": "Laomendong (Nanjing).jpg",
+      "author": "Zhou Guanhuai",
+      "source": "https://commons.wikimedia.org/wiki/File:Laomendong_(Nanjing).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "food": [
+      {
+        "name": "蒋有记牛肉锅贴",
+        "description": "老门东的传统小吃，锅贴煎出脆底，趁热吃会有牛肉馅的汤汁。",
+        "sourceUrl": "https://doss.xhby.net/zpaper/njcb/pc/att/202504/03/b557b049-c3a3-4aba-8b33-89f226e482ce.pdf#page=1",
+        "sourceLabel": "南京晨报老门东采访"
+      },
+      {
+        "name": "桂花汤圆",
+        "description": "想在咸口小吃后吃点甜的，可以在老门东找安家桂花汤圆。",
+        "sourceUrl": "https://doss.xhby.net/zpaper/njcb/pc/att/202504/03/b557b049-c3a3-4aba-8b33-89f226e482ce.pdf#page=1",
+        "sourceLabel": "南京晨报老门东采访"
+      }
+    ]
+  },
+  "weekend_nanjing_ming_xiaoling": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "明孝陵燕雀湖和石象路",
+        "url": "https://www.douyin.com/video/7700688308611789530",
+        "tip": "从3号门看燕雀湖水岸，回程经石象路走到5号门。",
+        "stops": [
+          "明孝陵3号门",
+          "燕雀湖",
+          "石象路",
+          "明孝陵5号门"
+        ]
+      }
+    ],
+    "topic": "世界遗产与石象路",
+    "intro": "明孝陵是明太祖朱元璋的陵寝，也是明清皇家陵寝世界遗产的重要组成部分。石象路的神道两侧排列石兽，林荫和石雕适合慢走细看。",
+    "tip": "景区范围较大，只看石象路可从大金门方向进。若想走到明楼和宝顶附近，记得给来回步行留出时间。",
+    "transport": "可乘地铁2号线至苜蓿园站，按地图选前往四方城和神道的入口。若用景区接驳车，出发前核对当天线路。",
+    "links": [
+      {
+        "title": "钟山景区游览与交通",
+        "publisher": "南京市中山陵园管理局",
+        "url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      },
+      {
+        "title": "明清皇家陵寝世界遗产",
+        "publisher": "联合国教科文组织",
+        "url": "https://whc.unesco.org/en/list/1004/"
+      }
+    ],
+    "photo": {
+      "asset": "nanjing_ming_xiaoling.jpg",
+      "caption": "明孝陵石象路神道与石兽",
+      "originalTitle": "Ming Xiaoling Mausoleum Spirit Way.jpg",
+      "author": "Kimon Berlin",
+      "source": "https://commons.wikimedia.org/wiki/File:Ming_Xiaoling_Mausoleum_Spirit_Way.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "food": [
+      {
+        "name": "南京盐水鸭",
+        "description": "清鲜咸香的南京卤味。游完可在苜蓿园站周边按菜名找卤味店，适合切一小份带走。",
+        "sourceUrl": "https://dfz.nanjing.gov.cn/gzdt/202605/t20260507_5835258.html",
+        "sourceLabel": "南京市地方志工作办公室"
+      }
+    ]
+  },
+  "weekend_nanjing_zhongshan": {
+    "social": [
+      {
+        "platform": "抖音",
+        "title": "中山陵附近的半日游",
+        "url": "https://www.douyin.com/video/7536217186071776548",
+        "tip": "先把中山陵作为主站，再从音乐台、美龄宫里挑一个搭配。预约和景区交通以当天为准。",
+        "stops": [
+          "中山陵",
+          "中山陵音乐台",
+          "美龄宫"
+        ]
+      }
+    ],
+    "topic": "钟山历史建筑和台阶景观",
+    "intro": "孙中山先生的陵寝坐落在钟山南麓，博爱坊、陵门和祭堂沿山坡中轴线排列。沿石阶向上，可从不同平台观察建筑和周围山林。",
+    "tip": "主线台阶较多，可以在中途平台折返。若同时想去音乐台，要另查音乐台票务及开放安排。",
+    "transport": "地铁2号线可到下马坊站，按中山陵园管理局公布的当天信息选择步行或景区接驳。目的地设为中山陵博爱坊。",
+    "links": [
+      {
+        "title": "中山陵预约和景区门票",
+        "publisher": "南京市中山陵园管理局",
+        "url": "https://zschina.nanjing.gov.cn/fjms/fwzn/mpxx/"
+      },
+      {
+        "title": "钟山景区线路与接驳",
+        "publisher": "南京市中山陵园管理局",
+        "url": "https://zschina.nanjing.gov.cn/fjms/fwzn/ggclx/"
+      }
+    ],
+    "photo": {
+      "asset": "nanjing_zhongshan.jpg",
+      "caption": "中山陵祭堂外观",
+      "originalTitle": "Sun Yat-sen Mausoleum - 54400199641.jpg",
+      "author": "xiquinhosilva",
+      "source": "https://commons.wikimedia.org/wiki/File:Sun_Yat-sen_Mausoleum_-_54400199641.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "food": [
+      {
+        "name": "鸭血粉丝汤",
+        "description": "从陵园出来后适合找一碗热汤。地图可搜钟山片区的鸭血粉丝汤，具体门店以当天营业信息为准。",
+        "sourceUrl": "https://dfz.nanjing.gov.cn/gzdt/202506/t20250611_5583425.html",
+        "sourceLabel": "南京市地方志工作办公室"
+      }
+    ]
   }
 }

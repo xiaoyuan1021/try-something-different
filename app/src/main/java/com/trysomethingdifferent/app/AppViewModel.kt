@@ -1,6 +1,7 @@
 package com.trysomethingdifferent.app
 
 import android.app.Application
+import android.os.Bundle
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -26,6 +27,8 @@ import com.trysomethingdifferent.app.data.Scene
 import com.trysomethingdifferent.app.data.SessionContext
 import com.trysomethingdifferent.app.data.Settings
 import com.trysomethingdifferent.app.data.SkipReason
+import com.trysomethingdifferent.app.data.StoredJson
+import com.trysomethingdifferent.app.data.outingCityKey
 import java.time.LocalTime
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -56,7 +59,7 @@ data class AppState(
     val submittedOptionId: String? = null,
     val notice: String? = null,
     val availableItems: List<RecommendationItem> = emptyList(),
-    val trialCity: String? = null,
+    val outingCities: List<String> = emptyList(),
     val needsCity: Boolean = false,
     val completedPuzzles: List<CompletedPuzzle> = emptyList(),
 )
@@ -105,7 +108,7 @@ class AppViewModel(
                 loading = false,
                 settings = settings,
                 availableItems = catalog.items,
-                trialCity = catalog.trialCity,
+                outingCities = catalog.outingCities,
                 history = history,
                 completedPuzzles = puzzles,
             )
@@ -114,10 +117,9 @@ class AppViewModel(
         val historical = history.find { it.id == storedHistoryId }
         val storedGame = game
         val persistedCard = active
-        if (persistedCard != null) {
-            browseSession = persistedCard.context
-            allowGeneric = persistedCard.allowGenericWeekend
-        }
+        val emptyBrowse = savedState.get<Bundle>("emptyBrowse")
+        browseSession = persistedCard?.context ?: emptyBrowse?.getString("session")?.let(StoredJson::session)
+        allowGeneric = persistedCard?.allowGenericWeekend ?: (emptyBrowse?.getBoolean("allowGenericWeekend") == true)
         if (restoredScreen == AppScreen.DETAIL && historical != null) {
             showHistorical(historical)
         } else if (restoredScreen == AppScreen.GAME && storedGame != null && showGame(storedGame)) {
@@ -126,29 +128,18 @@ class AppViewModel(
                 AppScreen.HISTORY, AppScreen.SETTINGS, AppScreen.GAMES, AppScreen.RELAX, AppScreen.DEALS,
             )) {
             setScreen(restoredScreen)
-        } else {
-            val card = active
-            if (card != null) {
-                val toDetail = restoredScreen == AppScreen.DETAIL ||
-                    (restoredScreen == null && card.attemptId != null && !card.exhausted)
-                if (!toDetail && card.isOldFood() && restoredScreen != AppScreen.HOME) {
-                    begin(Scene.FOOD)
-                } else {
-                    applyCard(card, if (toDetail) AppScreen.DETAIL else AppScreen.BROWSE)
-                    if (restoredScreen == AppScreen.HOME) setScreen(AppScreen.HOME)
-                }
-            } else {
-                setScreen(AppScreen.HOME)
+        } else if (persistedCard != null) {
+            val toDetail = restoredScreen == AppScreen.DETAIL ||
+                (restoredScreen == null && persistedCard.attemptId != null && !persistedCard.exhausted)
+            when {
+                toDetail -> applyCard(persistedCard, AppScreen.DETAIL)
+                restoredScreen == AppScreen.HOME -> applyCard(persistedCard, AppScreen.HOME)
+                else -> resumeBrowse()
             }
-        }
-    }
-
-    fun main() = action {
-        val card = active
-        if (card == null || card.isOldFood()) {
-            begin(Scene.FOOD)
+        } else if (restoredScreen == AppScreen.BROWSE && browseSession != null) {
+            resumeBrowse()
         } else {
-            applyCard(card, AppScreen.BROWSE)
+            setScreen(AppScreen.HOME)
         }
     }
 
@@ -169,28 +160,32 @@ class AppViewModel(
         setScreen(AppScreen.SETTINGS)
     }
 
-    fun chooseScene(scene: Scene) = action {
-        if (scene == Scene.GAME) {
-            openGameHub()
-        } else {
-            begin(scene)
-        }
+    fun openMeals() = action { begin(Scene.FOOD, category = FoodCategory.MEAL) }
+
+    fun openDrinks() = action { begin(Scene.FOOD, category = current.settings.drinkCategory) }
+
+    fun openOutings() = action { begin(Scene.WEEKEND) }
+
+    fun chooseDrinkCategory(category: FoodCategory) = updateDining(category) { settings, _ ->
+        settings.copy(drinkCategory = category, drinkBrand = null)
     }
 
-    fun chooseTime(minutes: Int) = action {
-        val settings = current.settings.copy(minutes = minutes)
-        saveSettings(settings)
-        val lastScene = browseSession?.scene
-        begin(if (lastScene == Scene.WEEKEND) Scene.WEEKEND else Scene.FOOD)
+    fun chooseFoodBrand(brand: String?) = updateDining { settings, drinks ->
+        if (drinks) settings.copy(drinkBrand = brand) else settings.copy(foodBrand = brand)
     }
 
-    fun chooseFoodCategory(category: FoodCategory) = updateFood {
-        it.copy(foodCategory = category, foodBrand = null)
+    fun chooseFoodBudget(budget: Int?) = updateDining { settings, drinks ->
+        if (drinks) settings.copy(drinkBudget = budget) else settings.copy(foodBudget = budget)
     }
 
-    fun chooseFoodBrand(brand: String?) = updateFood { it.copy(foodBrand = brand) }
-
-    fun chooseFoodBudget(budget: Int?) = updateFood { it.copy(foodBudget = budget) }
+    fun chooseOutingCity(city: String) = action {
+        val selected = outingCityKey(city) ?: return@action
+        if (outingCityKey(browseSession?.city) == selected && !allowGeneric) return@action
+        val settings = current.settings
+        val district = settings.district.takeIf { outingCityKey(settings.city) == selected }
+        saveSettings(settings.copy(city = selected, district = district, genericWeekend = false))
+        begin(Scene.WEEKEND)
+    }
 
     fun chooseOutingPurpose(purpose: OutingPurpose?) = action {
         if (purpose != current.settings.outingPurpose) {
@@ -204,11 +199,15 @@ class AppViewModel(
         }
     }
 
-    private fun updateFood(transform: (Settings) -> Settings) = action {
-        val settings = transform(current.settings)
+    private fun updateDining(
+        category: FoodCategory? = null,
+        transform: (Settings, Boolean) -> Settings,
+    ) = action {
+        val previousCategory = browseSession?.foodCategory ?: FoodCategory.MEAL
+        val settings = transform(current.settings, previousCategory != FoodCategory.MEAL)
         if (settings != current.settings || browseSession?.scene != Scene.FOOD) {
             saveSettings(settings)
-            begin(Scene.FOOD)
+            begin(Scene.FOOD, category = category ?: previousCategory)
         }
     }
 
@@ -232,12 +231,16 @@ class AppViewModel(
         placeType: PlaceType?,
     ) = action {
         val scene = browseSession?.scene ?: active?.context?.scene ?: Scene.FOOD
+        val drinks = browseSession?.foodCategory?.let { it != FoodCategory.MEAL } == true
         val settings = current.settings
-        val selectedCity = city.clean()
+        val selectedCity = outingCityKey(city)
         saveSettings(settings.copy(
-            minutes = minutes,
+            minutes = if (scene == Scene.WEEKEND) minutes else settings.minutes,
+            foodMinutes = if (scene == Scene.FOOD && !drinks) minutes else settings.foodMinutes,
+            drinkMinutes = if (scene == Scene.FOOD && drinks) minutes else settings.drinkMinutes,
             budget = if (scene == Scene.WEEKEND) budget else settings.budget,
-            foodBudget = if (scene == Scene.FOOD) budget else settings.foodBudget,
+            foodBudget = if (scene == Scene.FOOD && !drinks) budget else settings.foodBudget,
+            drinkBudget = if (scene == Scene.FOOD && drinks) budget else settings.drinkBudget,
             city = if (scene == Scene.WEEKEND) selectedCity else settings.city,
             district = if (scene == Scene.WEEKEND) district.clean() else settings.district,
             novelty = novelty,
@@ -255,7 +258,7 @@ class AppViewModel(
     }
 
     fun useGenericWeekend() = action {
-        if (current.settings.city == null) saveSettings(current.settings.copy(genericWeekend = true))
+        saveSettings(current.settings.copy(genericWeekend = true))
         val session = sessionFor(Scene.WEEKEND).copy(district = null)
         browse(session, generic = true)
     }
@@ -314,8 +317,6 @@ class AppViewModel(
 
     fun startRelax() = action { setScreen(AppScreen.RELAX) }
 
-    fun returnToGames() = action { setScreen(AppScreen.GAMES) }
-
     fun submit(optionId: String) = action {
         val progress = game ?: return@action
         val puzzle = current.puzzle ?: return@action
@@ -341,15 +342,14 @@ class AppViewModel(
         when (current.screen) {
             AppScreen.HOME -> Unit
             AppScreen.BROWSE, AppScreen.DEALS, AppScreen.HISTORY -> setScreen(AppScreen.HOME)
-            AppScreen.GAMES -> if (gamesReturn == AppScreen.BROWSE && current.session != null) {
-                setScreen(AppScreen.BROWSE)
+            AppScreen.GAMES -> if (gamesReturn == AppScreen.BROWSE && browseSession != null) {
+                resumeBrowse()
             } else {
                 setScreen(AppScreen.HOME)
             }
             AppScreen.GAME, AppScreen.RELAX -> setScreen(AppScreen.GAMES)
-            AppScreen.SETTINGS -> if (settingsReturn == AppScreen.BROWSE && current.session == null) {
-                val scene = browseSession?.scene ?: active?.context?.scene ?: Scene.FOOD
-                begin(scene)
+            AppScreen.SETTINGS -> if (settingsReturn == AppScreen.BROWSE) {
+                resumeBrowse()
             } else {
                 setScreen(settingsReturn)
             }
@@ -358,12 +358,7 @@ class AppViewModel(
                     clearHistoricalDetail()
                     setScreen(historyReturn)
                 } else {
-                    val card = active
-                    when {
-                        card == null -> setScreen(AppScreen.HOME)
-                        card.isOldFood() -> begin(Scene.FOOD)
-                        else -> applyCard(card, AppScreen.BROWSE)
-                    }
+                    if (active == null) setScreen(AppScreen.HOME) else resumeBrowse()
                 }
             }
         }
@@ -405,28 +400,28 @@ class AppViewModel(
         mutableState.update { it.copy(settings = value) }
     }
 
-    private suspend fun begin(scene: Scene, screen: AppScreen = AppScreen.BROWSE) {
-        val session = sessionFor(scene)
+    private suspend fun begin(
+        scene: Scene,
+        screen: AppScreen = AppScreen.BROWSE,
+        category: FoodCategory = browseSession?.foodCategory ?: FoodCategory.MEAL,
+    ) {
+        val session = sessionFor(scene, category)
         val generic = scene == Scene.WEEKEND &&
-            (session.city?.let { !isTrialCity(it) } ?: current.settings.genericWeekend)
+            (current.settings.genericWeekend || session.city?.let { !isCuratedCity(it) } == true)
         browse(session, generic, screen)
     }
 
-    private suspend fun browse(session: SessionContext, generic: Boolean, screen: AppScreen = AppScreen.BROWSE) {
-        clearHistoricalDetail()
-        browseSession = session
-        allowGeneric = generic
-        val needsCity = session.scene == Scene.WEEKEND && session.city == null && !generic
-        val ranked = if (needsCity) emptyList() else rank(session, generic)
+    private suspend fun browse(context: SessionContext, generic: Boolean, screen: AppScreen = AppScreen.BROWSE) {
+        val session = if (generic && context.scene == Scene.WEEKEND) context.copy(district = null) else context
+        val ranked = if (session.needsWeekendCity(generic)) emptyList() else rank(session, generic)
         val first = ranked.firstOrNull()
         if (first == null) {
             repository.setActiveCard(null)
-            active = null
-            mutableState.update {
-                it.copy(session = session, card = null, reason = null, attempt = null,
-                    browseStatus = BrowseStatus.EMPTY, needsCity = needsCity)
+            savedState["emptyBrowse"] = Bundle().apply {
+                putString("session", StoredJson.session(session))
+                putBoolean("allowGenericWeekend", generic)
             }
-            setScreen(screen)
+            applyEmptyBrowse(session, generic, screen)
         } else {
             val card = ActiveCard(
                 context = session,
@@ -439,6 +434,43 @@ class AppViewModel(
             repository.setActiveCard(card)
             applyCard(card, screen)
         }
+    }
+
+    private suspend fun resumeBrowse() {
+        val card = active
+        val session = browseSession
+        when {
+            card?.isOldFood() == true -> begin(Scene.FOOD)
+            session?.scene == Scene.WEEKEND && allowGeneric && !current.settings.genericWeekend && isCuratedCity(session.city) ->
+                browse(session.copy(id = newId(), city = outingCityKey(session.city)), generic = false)
+            session?.scene == Scene.WEEKEND && allowGeneric && session.district != null ->
+                browse(session.copy(id = newId()), generic = true)
+            card != null && card.attemptId == null && catalog.items.any { it.id == card.item.id && it != card.item } ->
+                browse(card.context.copy(id = newId()), card.allowGenericWeekend)
+            card != null -> applyCard(card, AppScreen.BROWSE)
+            session != null -> applyEmptyBrowse(session, allowGeneric, AppScreen.BROWSE)
+            else -> begin(Scene.FOOD)
+        }
+    }
+
+    private fun isCuratedCity(city: String?): Boolean = outingCityKey(city) in catalog.outingCities
+
+    private fun applyEmptyBrowse(session: SessionContext, generic: Boolean, screen: AppScreen) {
+        clearHistoricalDetail()
+        active = null
+        browseSession = session
+        allowGeneric = generic
+        mutableState.update {
+            it.copy(
+                session = session,
+                card = null,
+                reason = null,
+                attempt = null,
+                browseStatus = BrowseStatus.EMPTY,
+                needsCity = session.needsWeekendCity(generic),
+            )
+        }
+        setScreen(screen)
     }
 
     private suspend fun advance(event: EventAction, rejection: SkipReason? = null) {
@@ -482,6 +514,7 @@ class AppViewModel(
 
     private fun applyCard(value: ActiveCard, screen: AppScreen) {
         clearHistoricalDetail()
+        savedState.remove<Bundle>("emptyBrowse")
         active = value
         browseSession = value.context
         allowGeneric = value.allowGenericWeekend
@@ -581,28 +614,30 @@ class AppViewModel(
         mutableState.update { it.copy(screen = screen) }
     }
 
-    private fun sessionFor(scene: Scene): SessionContext = with(current.settings) {
+    private fun sessionFor(scene: Scene, category: FoodCategory = FoodCategory.MEAL): SessionContext = with(current.settings) {
+        val weekendCity = outingCityKey(city) ?: catalog.trialCity.takeUnless { genericWeekend }
+        val drinks = category != FoodCategory.MEAL
         SessionContext(
             id = newId(), scene = scene, period = period(),
-            minutes = minutes.takeUnless { scene == Scene.GAME },
+            minutes = when (scene) {
+                Scene.FOOD -> if (drinks) drinkMinutes else foodMinutes
+                Scene.WEEKEND -> minutes
+                Scene.GAME -> null
+            },
             budget = when (scene) {
-                Scene.FOOD -> foodBudget
+                Scene.FOOD -> if (drinks) drinkBudget else foodBudget
                 Scene.WEEKEND -> budget
                 Scene.GAME -> null
             },
-            city = city.takeIf { scene == Scene.WEEKEND },
+            city = weekendCity.takeIf { scene == Scene.WEEKEND },
             district = district.takeIf { scene == Scene.WEEKEND && city != null },
             novelty = novelty,
             placeType = placeType.takeIf { scene == Scene.WEEKEND },
-            foodCategory = foodCategory.takeIf { scene == Scene.FOOD },
-            foodBrand = foodBrand.takeIf { scene == Scene.FOOD },
+            foodCategory = category.takeIf { scene == Scene.FOOD },
+            foodBrand = (if (drinks) drinkBrand else foodBrand).takeIf { scene == Scene.FOOD },
             outingPurpose = outingPurpose.takeIf { scene == Scene.WEEKEND },
         )
     }
-
-    private fun isTrialCity(city: String): Boolean =
-        city.removeSuffix("市").equals(catalog.trialCity?.removeSuffix("市"), ignoreCase = true) ||
-            (city.equals("Shanghai", ignoreCase = true) && catalog.trialCity == "上海")
 
     private fun period(): Period = when (LocalTime.now().hour) {
         in 5..10 -> Period.MORNING
@@ -612,6 +647,7 @@ class AppViewModel(
     }
 
     private fun String?.clean() = this?.trim()?.takeIf(String::isNotEmpty)
+    private fun SessionContext.needsWeekendCity(generic: Boolean) = scene == Scene.WEEKEND && city == null && !generic
     private fun ActiveCard.isOldFood() = item.scene == Scene.FOOD && item.foodCategory == null
     private fun newId(): String = UUID.randomUUID().toString()
     private fun now(): Long = System.currentTimeMillis()

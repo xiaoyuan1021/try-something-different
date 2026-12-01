@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,23 +35,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.trysomethingdifferent.app.data.RecommendationItem
+import com.trysomethingdifferent.app.ui.Butter
 import com.trysomethingdifferent.app.ui.Glyph
+import com.trysomethingdifferent.app.ui.Ink
+import com.trysomethingdifferent.app.ui.Lilac
 import com.trysomethingdifferent.app.ui.MutedText
 import com.trysomethingdifferent.app.ui.Panel
 import com.trysomethingdifferent.app.ui.Secondary
 import com.trysomethingdifferent.app.ui.SectionTitle
-import java.io.IOException
+import com.trysomethingdifferent.app.ui.Tag
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
-import org.json.JSONException
-import org.json.JSONObject
-
-private data class LocalGuide(
-    val topic: String,
-    val tip: String,
-    val transport: String,
-    val links: List<GuideLink>,
-)
 
 private enum class TravelMode(val title: String, val parameter: String) {
     TRANSIT("公交 / 地铁", "transit"), WALK("步行", "walking"), DRIVE("驾车", "driving"),
@@ -62,17 +57,17 @@ private var searchKey by mutableStateOf("")
 @Composable
 internal fun OutingGuidePanel(
     item: RecommendationItem,
+    local: OutingGuide?,
     visitCity: String?,
     visitDistrict: String? = null,
     purposeHint: String? = null,
 ) {
     val context = LocalContext.current
-    val local = remember(context, item.id) { loadLocalGuide(context, item.id) }
     val city = item.city ?: visitCity
     val district = item.district ?: visitDistrict
     val place = item.placeName ?: local?.topic ?: item.mapKeyword ?: item.title
     val area = if (item.placeName == null) district else null
-    val terms = listOfNotNull(city, area, place, purposeHint, "攻略").distinct().joinToString(" ").take(120)
+    val terms = listOfNotNull(city, area, place, purposeHint, "路线攻略").distinct().joinToString(" ").take(120)
     val query = GuideQuery(terms, city ?: item.placeName ?: "中国")
     val scope = rememberCoroutineScope()
     var results by remember(query) { mutableStateOf<List<GuideResult>?>(null) }
@@ -81,6 +76,11 @@ internal fun OutingGuidePanel(
     var failedLink by rememberSaveable { mutableStateOf<String?>(null) }
     fun open(link: Uri) {
         if (!openExternal(context, link)) failedLink = link.toString()
+    }
+    fun openTravel(destination: String, region: String, mode: TravelMode) {
+        if (!openExternal(context, route(destination, region, mode, inApp = true))) {
+            open(route(destination, region, mode, inApp = false))
+        }
     }
     fun search(key: String) {
         if (busy) return
@@ -99,18 +99,61 @@ internal fun OutingGuidePanel(
 
     Panel {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            SectionTitle("怎么去")
+            SectionTitle("地图攻略")
             MutedText(local?.transport ?: "先在地图上选定地点，再核对公交、步行或驾车路线。")
+            local?.tip?.let { MutedText(it) }
             if (item.placeName != null && city != null) {
                 val destination = item.mapKeyword ?: item.placeName
                 MutedText("可以在地图里使用定位，或手动填写出发点。")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     TravelMode.entries.forEach { mode ->
-                        Secondary(mode.title, {
-                            if (!openExternal(context, route(destination, city, mode, inApp = true))) {
-                                open(route(destination, city, mode, inApp = false))
+                        Secondary(mode.title, { openTravel(destination, city, mode) }, glyph = Glyph.Map)
+                    }
+                }
+            }
+        }
+    }
+
+    val socialRoutes = local?.socialRoutes.orEmpty()
+    if (socialRoutes.isNotEmpty()) Panel(color = Lilac) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
+            SectionTitle("公开路线")
+            socialRoutes.forEach { guide ->
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Tag(guide.platform.title)
+                    Text(guide.title, style = MaterialTheme.typography.titleMedium, color = Ink)
+                    MutedText(guide.tip)
+                    if (city != null && guide.stops.isNotEmpty()) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            guide.stops.forEach { stop ->
+                                Secondary(stop, { openTravel(stop, city, TravelMode.WALK) }, glyph = Glyph.Location)
                             }
-                        }, glyph = Glyph.Map)
+                        }
+                    }
+                    TextButton(onClick = { open(Uri.parse(guide.url)) }) {
+                        Text("打开${guide.platform.title}原帖")
+                    }
+                }
+            }
+        }
+    }
+
+    val food = local?.food.orEmpty()
+    if (food.isNotEmpty()) Panel(color = Butter) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            SectionTitle("顺路吃什么")
+            food.forEach { dish ->
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(dish.name, style = MaterialTheme.typography.titleMedium, color = Ink)
+                    MutedText(dish.description)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        TextButton(onClick = {
+                            val term = listOfNotNull(city, item.placeName, dish.name).joinToString(" ")
+                            open(Uri.parse("geo:0,0?q=${Uri.encode(term)}"))
+                        }) { Text("地图找店") }
+                        TextButton(onClick = { open(Uri.parse(dish.sourceUrl)) }) {
+                            Text(dish.sourceLabel.ifBlank { "查看出处" })
+                        }
                     }
                 }
             }
@@ -119,9 +162,9 @@ internal fun OutingGuidePanel(
 
     Panel {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            SectionTitle("游玩攻略")
-            local?.tip?.let { MutedText(it) }
-            local?.links.orEmpty().forEach { link -> GuideLinkButton(link, ::open) }
+            SectionTitle("更多攻略")
+            local?.links.orEmpty().filterNot { link -> socialRoutes.any { it.url == link.url } }
+                .forEach { link -> GuideLinkButton(link, ::open) }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 GuideSource.entries.forEach { source ->
                     Secondary("${source.title}搜索", {
@@ -213,25 +256,6 @@ private fun SearchKeyDialog(previous: String, dismiss: (String?) -> Unit) {
         confirmButton = { TextButton(onClick = { dismiss(token) }, enabled = valid) { Text("开始检索") } },
         dismissButton = { TextButton(onClick = { dismiss(null) }) { Text("取消") } },
     )
-}
-
-private fun loadLocalGuide(context: Context, id: String): LocalGuide? = try {
-    val data = context.assets.open("outing-guides.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-    JSONObject(data).optJSONObject(id)?.let { entry ->
-        LocalGuide(
-            topic = entry.getString("topic"),
-            tip = entry.getString("tip"),
-            transport = entry.getString("transport"),
-            links = entry.optJSONArray("links")?.objects().orEmpty().mapNotNull { link ->
-                val url = link.getString("url")
-                if (httpsHost(url) == null) null else GuideLink(link.getString("title"), url, link.getString("publisher"))
-            },
-        )
-    }
-} catch (_: IOException) {
-    null
-} catch (_: JSONException) {
-    null
 }
 
 private fun route(destination: String, city: String, mode: TravelMode, inApp: Boolean): Uri {

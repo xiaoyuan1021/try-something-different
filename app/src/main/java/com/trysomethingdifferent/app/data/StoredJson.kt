@@ -7,20 +7,26 @@ internal object StoredJson {
     fun readCatalog(raw: String, chainMenu: String): ContentCatalog {
         val root = JSONObject(raw)
         val menu = JSONObject(chainMenu)
+        val contentVersion = root.getInt("version")
+        val menuVersion = menu.getInt("version")
         val chainItems = menu.objects("items").map { item(it, Scene.FOOD) }
-        check(menu.getInt("version") > 0 && chainItems.isNotEmpty())
+        check(contentVersion > 0 && menuVersion > 0 && chainItems.isNotEmpty())
         check(chainItems.all { !it.brand.isNullOrBlank() && it.foodCategory != null && !it.mapKeyword.isNullOrBlank() })
         val items = root.objects("items").map { item(it) }.filterNot { it.scene == Scene.FOOD } + chainItems
         val puzzles = root.objects("puzzles").map(::puzzle)
-        val version = root.getInt("version")
+        // Menu revision 1 was bundled with the original content-only catalog revision.
+        val version = Math.addExact(contentVersion, menuVersion - 1)
         val trialCity = root.stringOrNull("trialCity")
-        check(version > 0)
         check((items.map { it.id } + puzzles.map { it.id }).distinct().size == items.size + puzzles.size)
         for (item in items) {
             check(listOf(item.id, item.title, item.change, item.firstStep, item.primaryTag, item.theme).none { it.isBlank() })
             check(item.minutes == null || item.minutes > 0)
             check(item.minPrice == null || item.minPrice >= 0)
             check(item.maxPrice == null || item.maxPrice >= (item.minPrice ?: 0))
+            item.menuPriceFen?.let { fen ->
+                val budgetYuan = (fen.toLong() + 99) / 100
+                check(item.scene == Scene.FOOD && fen > 0 && item.minPrice == fen / 100 && item.maxPrice?.toLong() == budgetYuan)
+            }
             check(item.distanceBand == null || item.distanceBand in 1..3)
             if (item.scene == Scene.WEEKEND && (item.city != null || item.placeName != null)) {
                 check(item.hasVerifiedLocation)
@@ -64,6 +70,7 @@ internal object StoredJson {
         put("brand", value.brand)
         put("category", value.foodCategory?.name)
         put("menuLabel", value.menuLabel)
+        put("menuPriceFen", value.menuPriceFen)
         put("purposes", JSONArray(value.outingPurposes.map { it.name }))
     }
 
@@ -93,6 +100,7 @@ internal object StoredJson {
         foodCategory = json.stringOrNull("category")?.let(FoodCategory::valueOf),
         menuLabel = json.stringOrNull("menuLabel"),
         outingPurposes = json.strings("purposes").map(OutingPurpose::valueOf).toSet(),
+        menuPriceFen = json.intOrNull("menuPriceFen"),
     )
 
     fun puzzle(raw: String): Puzzle = puzzle(JSONObject(raw))
@@ -167,17 +175,31 @@ internal object StoredJson {
         put("learningResetAt", value.learningResetAt)
         put("genericWeekend", value.genericWeekend)
         put("foodBudget", value.foodBudget ?: JSONObject.NULL)
-        put("foodCategory", value.foodCategory.name)
         put("foodBrand", value.foodBrand)
+        put("foodMinutes", value.foodMinutes)
+        put("drinkCategory", value.drinkCategory.name)
+        put("drinkBrand", value.drinkBrand)
+        put("drinkBudget", value.drinkBudget)
+        put("drinkMinutes", value.drinkMinutes)
         put("outingPurpose", value.outingPurpose?.name)
     }.toString()
 
     fun settings(raw: String): Settings {
         val json = JSONObject(raw)
+        val legacyCategory = json.stringOrNull("foodCategory")?.let(FoodCategory::valueOf) ?: FoodCategory.MEAL
+        val separateDining = json.has("drinkCategory")
+        val legacyDrink = !separateDining && legacyCategory != FoodCategory.MEAL
+        val oldBudget = when {
+            json.has("foodBudget") -> json.intOrNull("foodBudget")
+            !separateDining && !json.has("foodCategory") -> json.intOrNull("budget")
+            else -> null
+        }
+        val oldBrand = json.stringOrNull("foodBrand")
+        val oldMinutes = json.intOrNull("minutes")
         return Settings(
             city = json.stringOrNull("city"),
             district = json.stringOrNull("district"),
-            minutes = json.intOrNull("minutes"),
+            minutes = oldMinutes,
             budget = json.intOrNull("budget"),
             novelty = json.stringOrNull("novelty")?.let(Novelty::valueOf) ?: Novelty.DIFFERENT,
             placeType = json.stringOrNull("placeType")?.let(PlaceType::valueOf),
@@ -189,9 +211,14 @@ internal object StoredJson {
             },
             learningResetAt = json.optLong("learningResetAt"),
             genericWeekend = json.optBoolean("genericWeekend"),
-            foodBudget = json.intOrNull(if (json.has("foodBudget")) "foodBudget" else "budget"),
-            foodCategory = json.stringOrNull("foodCategory")?.let(FoodCategory::valueOf) ?: FoodCategory.MEAL,
-            foodBrand = json.stringOrNull("foodBrand"),
+            foodBudget = oldBudget.takeUnless { legacyDrink },
+            foodBrand = oldBrand.takeUnless { legacyDrink },
+            foodMinutes = if (separateDining) json.intOrNull("foodMinutes") else oldMinutes.takeUnless { legacyDrink },
+            drinkCategory = json.stringOrNull("drinkCategory")?.let(FoodCategory::valueOf)
+                ?: legacyCategory.takeIf { legacyDrink } ?: FoodCategory.MILK_TEA,
+            drinkBrand = if (legacyDrink) oldBrand else json.stringOrNull("drinkBrand"),
+            drinkBudget = if (legacyDrink) oldBudget else json.intOrNull("drinkBudget"),
+            drinkMinutes = if (legacyDrink) oldMinutes else json.intOrNull("drinkMinutes"),
             outingPurpose = json.stringOrNull("outingPurpose")?.let(OutingPurpose::valueOf),
         )
     }

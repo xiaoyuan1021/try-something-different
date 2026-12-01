@@ -95,7 +95,7 @@ internal fun DifferentTheme(content: @Composable () -> Unit) {
 }
 
 internal enum class Glyph {
-    Arrow, Back, Home, History, Settings, Food, Weekend, Game, Spark, Time, Money, Map, Check, Refresh, Share, Filter, Copy, Location, Close,
+    Arrow, Back, Home, History, Settings, Food, Drink, Weekend, Game, Spark, Time, Money, Map, Check, Refresh, Share, Filter, Copy, Location, Close,
 }
 
 @Composable
@@ -132,6 +132,12 @@ internal fun Mark(kind: Glyph, modifier: Modifier = Modifier, color: Color = Ink
             Glyph.Food -> {
                 line(3f, 11f, 21f, 11f); route(4f, 11f, 5.5f, 16f, 8.5f, 18f, 15.5f, 18f, 18.5f, 16f, 20f, 11f)
                 line(8f, 21f, 16f, 21f); line(8f, 7f, 15f, 3f); line(12f, 8.5f, 20f, 4f)
+            }
+            Glyph.Drink -> {
+                line(5f, 8f, 19f, 8f)
+                route(6f, 8f, 8f, 21f, 16f, 21f, 18f, 8f)
+                route(12f, 15f, 14f, 4f, 18f, 3f)
+                line(7f, 13f, 17f, 13f)
             }
             Glyph.Weekend -> {
                 route(3f, 17f, 9.5f, 8.5f, 13f, 13.5f, 15.5f, 10.5f, 21f, 17f, closed = true)
@@ -267,18 +273,22 @@ internal fun Choice(text: String, isSelected: Boolean, onClick: () -> Unit, modi
 @Composable
 internal fun RowScope.GlyphTile(
     title: String,
+    description: String,
     glyph: Glyph,
     color: Color,
     onClick: () -> Unit,
 ) {
     Column(
         Modifier.weight(1f).clip(RoundedCornerShape(17.dp)).background(color)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 9.dp, vertical = 13.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 15.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        Mark(glyph, Modifier.size(25.dp), Plum)
-        Text(title, color = PlumDark, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Mark(glyph, Modifier.size(25.dp), Plum)
+            Mark(Glyph.Arrow, Modifier.size(18.dp), Plum)
+        }
+        Text(title, color = PlumDark, style = MaterialTheme.typography.titleMedium)
+        Text(description, color = PlumDark, style = MaterialTheme.typography.bodySmall)
     }
 }
 
