@@ -1102,23 +1102,35 @@
         "itemId": "chain_mixue_taro_grape",
         "label": "芋圆葡萄",
         "rect": [
+          0.551389,
+          0.006169,
+          0.186806,
+          0.301049
+        ],
+        "cover": true,
+        "coverRect": [
           0.583333,
           0.012338,
           0.144444,
           0.277606
-        ],
-        "cover": true
+        ]
       },
       {
         "itemId": "chain_mixue_fresh_orange",
         "label": "棒打鲜橙",
         "rect": [
+          0.699306,
+          0.016656,
+          0.235417,
+          0.291178
+        ],
+        "cover": true,
+        "coverRect": [
           0.734722,
           0.014806,
           0.175,
           0.287477
-        ],
-        "cover": true
+        ]
       }
     ],
     "sha256": "ad3e85d4005682aa9bfdf526689ac1ea958a431cde29a22ef11372efb9af8f1a"
