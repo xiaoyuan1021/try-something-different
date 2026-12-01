@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -48,6 +49,8 @@ import com.trysomethingdifferent.app.AppViewModel
 import com.trysomethingdifferent.app.BrowseStatus
 import com.trysomethingdifferent.app.data.AttemptStatus
 import com.trysomethingdifferent.app.data.Feedback
+import com.trysomethingdifferent.app.data.spendingLimitFen
+import com.trysomethingdifferent.app.data.yuanText
 import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.Novelty
 import com.trysomethingdifferent.app.data.OutingPurpose
@@ -62,6 +65,7 @@ import com.trysomethingdifferent.app.outings.OutingGuidePanel
 import com.trysomethingdifferent.app.outings.OutingPhoto
 import com.trysomethingdifferent.app.outings.OutingPhotoCover
 import com.trysomethingdifferent.app.outings.OutingPhotoGallery
+import com.trysomethingdifferent.app.outings.OutingPhotoSwitcher
 import com.trysomethingdifferent.app.outings.rememberOutingGuide
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -180,7 +184,7 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
         state = state,
         weekend = session.scene == Scene.WEEKEND,
         initialMinutes = session.minutes,
-        initialBudget = session.budget,
+        initialBudgetFen = session.spendingLimitFen,
         initialCity = session.city,
         initialDistrict = session.district,
         initialNovelty = session.novelty,
@@ -211,6 +215,7 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
 @Composable
 private fun FoodFilters(state: AppState, session: SessionContext, viewModel: AppViewModel, onAdjust: () -> Unit) {
     val category = session.foodCategory ?: FoodCategory.MEAL
+    var checkingDeals by rememberSaveable { mutableStateOf(false) }
     var choosingBrand by rememberSaveable { mutableStateOf(false) }
     var browsingMenu by rememberSaveable { mutableStateOf(false) }
     val brands = remember(state.availableItems, category) {
@@ -228,18 +233,28 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
         Secondary("调整条件", onAdjust, Modifier.weight(1f))
         Secondary("查菜单", { browsingMenu = true }, Modifier.weight(1f), glyph = Glyph.Food)
     }
-    val presets = if (category == FoodCategory.MEAL) listOf(15, 25, 40) else listOf(10, 15, 25)
-    val customBudget = session.budget?.takeUnless(presets::contains)
+    val presets = if (category == FoodCategory.MEAL) listOf(1500, 2500, 4000) else listOf(1000, 1500, 2500)
+    val customBudget = session.spendingLimitFen?.takeUnless(presets::contains)
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Choice("不限预算", session.budget == null, { viewModel.chooseFoodBudget(null) })
+        Choice("不限预算", session.spendingLimitFen == null, { viewModel.chooseFoodBudget(null) })
         for (budget in listOfNotNull(customBudget) + presets) {
-            Choice("¥$budget 以内", session.budget == budget, { viewModel.chooseFoodBudget(budget) })
+            Choice("¥${budget.yuanText()} 以内", session.spendingLimitFen == budget, { viewModel.chooseFoodBudget(budget) })
         }
     }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = { checkingDeals = true }) { Text("查附近团购" + (session.city?.let { " · $it" } ?: "")) }
+        if (state.availableItems.any { it.foodCategory == category && it.deal?.requiresMembership == true }) {
+            Choice("含会员价", state.settings.includeMemberOffers, { viewModel.includeMemberOffers(!state.settings.includeMemberOffers) })
+        }
+    }
+    if (checkingDeals) DiningSearchDialog(session.foodBrand, session.city, category, onDismiss = { checkingDeals = false })
     if (browsingMenu) ChainMenuBrowser(
         items = state.availableItems,
         category = category,
         initialBrand = session.foodBrand,
+        includeMemberOffers = state.settings.includeMemberOffers,
+        city = session.city,
+        budgetFen = session.spendingLimitFen,
         dietExclusions = state.settings.dietExclusions,
         onDismiss = { browsingMenu = false },
     )
@@ -307,7 +322,7 @@ private fun RecommendationCard(
     Panel(modifier, color = item.scene.tint()) {
         Column(Modifier.padding(21.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Eyebrow(listOfNotNull(item.brand, item.foodCategory?.label).joinToString(" · ").ifBlank { item.scene.label() }, Plum)
+                Eyebrow(listOfNotNull(item.deal?.platform?.label?.plus("团购"), item.brand, item.foodCategory?.label).joinToString(" · ").ifBlank { item.scene.label() }, Plum)
                 Box(
                     Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(WhitePaper.copy(alpha = .65f)),
                     contentAlignment = Alignment.Center,
@@ -326,7 +341,9 @@ private fun RecommendationCard(
                     Text(item.firstStep, style = MaterialTheme.typography.bodyMedium, color = Ink)
                 }
             }
-            if (!reason.isNullOrBlank()) {
+            if (item.deal != null) DiningOfferDetails(item)
+            else if (item.brand != null && item.menuPriceFen != null) item.menuLabel?.let { MutedText(it) }
+            if (!reason.isNullOrBlank() && item.deal == null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
                     Mark(Glyph.Spark, Modifier.size(17.dp), Plum)
                     Text(reason, style = MaterialTheme.typography.bodySmall, color = PlumDark)
@@ -345,12 +362,18 @@ private fun OutingRecommendationCard(
     detailed: Boolean,
     modifier: Modifier,
 ) {
-    val photo = guide?.photo
+    val photos = guide?.photos.orEmpty()
     val food = guide?.food.orEmpty()
     val area = listOfNotNull(item.city, item.district).joinToString(" · ")
     Panel(modifier) {
         Column {
-            if (photo != null) OutingPhotoCover(photo, detailed)
+            if (detailed && photos.isNotEmpty()) {
+                OutingPhotoSwitcher(photos, credit = { photo ->
+                    key(photo.asset) { OutingPhotoCredit(photo) }
+                })
+            } else {
+                photos.firstOrNull()?.let { OutingPhotoCover(it, detailed = false) }
+            }
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (area.isNotBlank()) Eyebrow(area, Plum)
                 Text(item.placeName ?: item.title, style = MaterialTheme.typography.headlineSmall, color = Ink)
@@ -370,7 +393,6 @@ private fun OutingRecommendationCard(
                     if (item.placeName != null) Text(item.title, style = MaterialTheme.typography.titleMedium, color = Ink)
                     MutedText(item.firstStep)
                     reason?.takeIf(String::isNotBlank)?.let { MutedText(it) }
-                    if (photo != null) OutingPhotoCredit(photo)
                 }
             }
         }
@@ -545,13 +567,16 @@ private fun copyText(context: Context, value: String) {
 }
 
 internal fun RecommendationItem.foodPriceCaption(): String = when {
+    menuArchived -> "往期商品"
+    priceHistorical && menuPriceFen != null -> "历史 ¥${menuPriceFen.yuanText()}"
+    deal != null -> "整份报价 ${priceLabel()}"
     menuPriceFen != null -> "参考 ${priceLabel()}"
     minPrice != null || maxPrice != null -> "估算 ${priceLabel()}"
     else -> "价格待核对"
 }
 
 private fun RecommendationItem.priceLabel(): String = when {
-    menuPriceFen != null -> "¥${java.math.BigDecimal.valueOf(menuPriceFen.toLong(), 2).stripTrailingZeros().toPlainString()}"
+    menuPriceFen != null -> "¥${menuPriceFen.yuanText()}"
     minPrice == 0 && maxPrice == 0 -> "免费"
     minPrice != null && maxPrice != null && minPrice == maxPrice -> "约 ¥$minPrice"
     minPrice != null && maxPrice != null -> "¥$minPrice–$maxPrice"

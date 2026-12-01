@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 7,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -775,7 +775,8 @@
       "firstStep": "在魏家凉皮菜单里找「麻酱凉皮」，核对门店供应和规格后再点单。",
       "primaryTag": "酱香", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含麸质", "含坚果"],
-      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整"
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整",
+      "priceHistorical": true
     },
     {
       "id": "chain_weijia_rice_noodles", "title": "三鲜米线", "brand": "魏家凉皮", "category": "MEAL",
@@ -783,7 +784,8 @@
       "firstStep": "在魏家凉皮菜单里找「三鲜米线」，核对门店供应和规格后再点单。",
       "primaryTag": "清鲜", "theme": "魏家凉皮", "novelty": "SAFE", "minutes": 20,
       "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含肉"],
-      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整"
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整",
+      "priceHistorical": true
     },
     {
       "id": "chain_weijia_spicy_rice_noodles", "title": "麻辣米线", "brand": "魏家凉皮", "category": "MEAL",
@@ -791,7 +793,8 @@
       "firstStep": "在魏家凉皮菜单里找「麻辣米线」，核对门店供应和规格后再点单。",
       "primaryTag": "香辣", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["辣", "含肉"],
-      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整"
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整",
+      "priceHistorical": true
     },
     {
       "id": "chain_weijia_angus_cheeseburger", "title": "安格斯牛肉芝士堡", "brand": "魏家凉皮", "category": "MEAL",
@@ -799,7 +802,8 @@
       "firstStep": "在魏家凉皮菜单里找「安格斯牛肉芝士堡」，核对门店供应和规格后再点单。",
       "primaryTag": "咸香", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整"
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-07-31 公开门店调价报道 · 上海门店有价格调整",
+      "priceHistorical": true
     },
     {
       "id": "chain_coco_pearl_milk_tea", "title": "珍珠奶茶", "brand": "CoCo都可", "category": "MILK_TEA",
@@ -1191,7 +1195,8 @@
       "firstStep": "在魏家凉皮菜单里找「秘制凉皮」，核对门店供应和规格后再点单。",
       "primaryTag": "酱香", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 12, "maxPrice": 12, "menuPriceFen": 1200, "dietTags": ["含麸质"],
-      "mapKeyword": "魏家凉皮", "sourceUrl": "https://news.ifeng.com/c/8vIMRZ8YP1t", "verifiedOn": "2026-12-01", "menuLabel": "2026-08 上海、西安等门店标价 · 公开报道"
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://news.ifeng.com/c/8vIMRZ8YP1t", "verifiedOn": "2026-12-01", "menuLabel": "2026-08 上海、西安等门店标价 · 公开报道",
+      "priceHistorical": true
     },
     {
       "id": "chain_weijia_ribs_rice", "title": "排骨米饭套餐", "brand": "魏家凉皮", "category": "MEAL",
@@ -1199,7 +1204,8 @@
       "firstStep": "在魏家凉皮菜单里找「排骨米饭套餐」，核对门店供应和规格后再点单。",
       "primaryTag": "咸香", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 31, "maxPrice": 31, "menuPriceFen": 3100, "dietTags": ["含肉"],
-      "mapKeyword": "魏家凉皮", "sourceUrl": "https://news.ifeng.com/c/8vIMRZ8YP1t", "verifiedOn": "2026-12-01", "menuLabel": "2026-08 上海、西安等门店标价 · 公开报道"
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://news.ifeng.com/c/8vIMRZ8YP1t", "verifiedOn": "2026-12-01", "menuLabel": "2026-08 上海、西安等门店标价 · 公开报道",
+      "priceHistorical": true
     },
     {
       "id": "chain_weijia_braised_pork_rice", "title": "卤肉饭套餐", "brand": "魏家凉皮", "category": "MEAL",
@@ -1207,7 +1213,8 @@
       "firstStep": "在魏家凉皮菜单里找「卤肉饭套餐」，核对门店供应和规格后再点单。",
       "primaryTag": "酱香", "theme": "魏家凉皮", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 31, "maxPrice": 31, "menuPriceFen": 3100, "dietTags": ["含肉"],
-      "mapKeyword": "魏家凉皮", "sourceUrl": "https://news.ifeng.com/c/8vIMRZ8YP1t", "verifiedOn": "2026-12-01", "menuLabel": "2026-08 上海、西安等门店标价 · 公开报道"
+      "mapKeyword": "魏家凉皮", "sourceUrl": "https://news.ifeng.com/c/8vIMRZ8YP1t", "verifiedOn": "2026-12-01", "menuLabel": "2026-08 上海、西安等门店标价 · 公开报道",
+      "priceHistorical": true
     },
     {
       "id": "chain_laoxiangji_chicken_soup_small", "title": "金牌老母鸡汤小份", "brand": "老乡鸡", "category": "MEAL",
@@ -1215,7 +1222,8 @@
       "firstStep": "在老乡鸡菜单里找「金牌老母鸡汤小份」，核对门店供应和规格后再点单。",
       "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 20,
       "minPrice": 16, "maxPrice": 16, "menuPriceFen": 1600, "dietTags": ["含肉"],
-      "mapKeyword": "老乡鸡", "sourceUrl": "https://static.cdsb.com/micropub/Articles/202605/f56b9700877084d6cd89fa9c0556496a.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-04-22 老乡鸡小程序外卖订单 · 受访门店示例"
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://static.cdsb.com/micropub/Articles/202605/f56b9700877084d6cd89fa9c0556496a.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-04-22 老乡鸡小程序外卖订单 · 受访门店示例",
+      "priceHistorical": true
     },
     {
       "id": "chain_laoxiangji_cabbage_tofu", "title": "白菜炖豆腐", "brand": "老乡鸡", "category": "MEAL",
@@ -1223,7 +1231,8 @@
       "firstStep": "在老乡鸡菜单里找「白菜炖豆腐」，核对门店供应和规格后再点单。",
       "primaryTag": "豆香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 9, "maxPrice": 9, "menuPriceFen": 900, "dietTags": [],
-      "mapKeyword": "老乡鸡", "sourceUrl": "https://static.cdsb.com/micropub/Articles/202605/f56b9700877084d6cd89fa9c0556496a.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-04-22 老乡鸡小程序外卖订单 · 受访门店示例"
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://static.cdsb.com/micropub/Articles/202605/f56b9700877084d6cd89fa9c0556496a.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-04-22 老乡鸡小程序外卖订单 · 受访门店示例",
+      "priceHistorical": true
     },
     {
       "id": "chain_shakeshack_shackburger_single", "title": "招牌牛肉堡（单层）", "brand": "Shake Shack", "category": "MEAL",
@@ -1231,7 +1240,8 @@
       "firstStep": "在Shake Shack菜单里找「招牌牛肉堡（单层）」，核对门店供应和规格后再点单。",
       "primaryTag": "咸香", "theme": "Shake Shack", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 49, "maxPrice": 49, "menuPriceFen": 4900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "Shake Shack", "sourceUrl": "https://seeat.ai/zh/menus/cn/shake-shack", "verifiedOn": "2026-12-01", "menuLabel": "秦皇岛阿那亚门店 · 2026-10 上传菜单照片"
+      "mapKeyword": "Shake Shack", "sourceUrl": "https://seeat.ai/zh/menus/cn/shake-shack", "verifiedOn": "2026-12-01", "menuLabel": "秦皇岛阿那亚门店 · 2026-10 上传菜单照片",
+      "priceHistorical": true
     },
     {
       "id": "chain_shakeshack_shackburger_double", "title": "招牌牛肉堡（双层）", "brand": "Shake Shack", "category": "MEAL",
@@ -1239,7 +1249,475 @@
       "firstStep": "在Shake Shack菜单里找「招牌牛肉堡（双层）」，核对门店供应和规格后再点单。",
       "primaryTag": "咸香", "theme": "Shake Shack", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": 69, "maxPrice": 69, "menuPriceFen": 6900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
-      "mapKeyword": "Shake Shack", "sourceUrl": "https://seeat.ai/zh/menus/cn/shake-shack", "verifiedOn": "2026-12-01", "menuLabel": "秦皇岛阿那亚门店 · 2026-10 上传菜单照片"
+      "mapKeyword": "Shake Shack", "sourceUrl": "https://seeat.ai/zh/menus/cn/shake-shack", "verifiedOn": "2026-12-01", "menuLabel": "秦皇岛阿那亚门店 · 2026-10 上传菜单照片",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_guming_ruby_pomegranate_grape", "title": "红玉石榴葡萄", "brand": "古茗", "category": "FRUIT_TEA",
+      "change": "想选果味更足的饮品，可以试试石榴和葡萄的搭配。",
+      "firstStep": "在古茗菜单里找「红玉石榴葡萄」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": [],
+      "mapKeyword": "古茗", "sourceUrl": "https://www.nckfhsm.com/products/hong-yu-shi-liu-pu-tao", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店"
+    },
+    {
+      "id": "chain_guming_apple_dahongpao", "title": "苹果大红袍", "brand": "古茗", "category": "FRUIT_TEA",
+      "change": "想同时喝到苹果的酸甜和大红袍的茶香，可以选这杯。",
+      "firstStep": "在古茗菜单里找「苹果大红袍」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 14, "maxPrice": 14, "menuPriceFen": 1400, "dietTags": [],
+      "mapKeyword": "古茗", "sourceUrl": "https://www.nckfhsm.com/products/ping-guo-da-hong-pao-gu-ming", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店"
+    },
+    {
+      "id": "chain_guming_strawberry_milk_mochi", "title": "莓莓奶麻薯", "brand": "古茗", "category": "MILK_TEA",
+      "change": "用草莓的酸甜搭配茉莉茶和软糯麻薯，喝前可以搅一搅。",
+      "firstStep": "在古茗菜单里找「莓莓奶麻薯」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www.nckfhsm.com/products/mei-mei-nai-ma-shu-gu-ming", "verifiedOn": "2026-12-01", "menuLabel": "2026-11-29 草莓季上新 · 中杯 · 大陆饮品资料库参考价"
+    },
+    {
+      "id": "chain_guming_salted_cream_dahongpao", "title": "咸奶油大红袍", "brand": "古茗", "category": "MILK_TEA",
+      "change": "喜欢焙火茶香，可以试试咸奶油配大红袍。",
+      "firstStep": "在古茗菜单里找「咸奶油大红袍」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "古茗", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": 15, "maxPrice": 15, "menuPriceFen": 1500, "dietTags": ["含蛋奶"],
+      "mapKeyword": "古茗", "sourceUrl": "https://www.nckfhsm.com/products/xian-nai-you-da-hong-pao", "verifiedOn": "2026-12-01", "menuLabel": "中国大陆饮品资料库 · 默认规格 · 未指定门店"
+    },
+    {
+      "id": "chain_pizzahut_supreme_small", "title": "超级至尊比萨（小装）", "brand": "必胜客", "category": "MEAL",
+      "change": "一个人想吃比萨时，可以从小装开始。",
+      "firstStep": "在必胜客菜单里找「超级至尊比萨（小装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 40, "maxPrice": 40, "menuPriceFen": 4000, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_supreme_regular", "title": "超级至尊比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想和朋友分享香肠、牛肉和蔬菜口味，可以点普装。",
+      "firstStep": "在必胜客菜单里找「超级至尊比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 79, "maxPrice": 79, "menuPriceFen": 7900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_supreme_large", "title": "超级至尊比萨（大装）", "brand": "必胜客", "category": "MEAL",
+      "change": "多人一起吃时，可以看一下招牌大装规格。",
+      "firstStep": "在必胜客菜单里找「超级至尊比萨（大装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 109, "maxPrice": 109, "menuPriceFen": 10900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_curry_chicken_pizza", "title": "主厨葡式咖喱鸡肉比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想换个饼底搭配，可以试葡式咖喱鸡肉。",
+      "firstStep": "在必胜客菜单里找「主厨葡式咖喱鸡肉比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 49, "maxPrice": 49, "menuPriceFen": 4900, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_curry_beef_pizza", "title": "主厨葡式咖喱菲力牛肉比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想选酱味明显的牛肉比萨时，可以试咖喱菲力。",
+      "firstStep": "在必胜客菜单里找「主厨葡式咖喱菲力牛肉比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 59, "maxPrice": 59, "menuPriceFen": 5900, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_spinach_cheese_pizza", "title": "奶油芝士小方菠菜比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想换成菠菜和奶油芝士口味，可以选这款。",
+      "firstStep": "在必胜客菜单里找「奶油芝士小方菠菜比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 59, "maxPrice": 59, "menuPriceFen": 5900, "dietTags": ["含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_cheese_feast_pizza", "title": "乳酪大会比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想专注尝尝芝士奶香，可以试乳酪大会。",
+      "firstStep": "在必胜客菜单里找「乳酪大会比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 49, "maxPrice": 49, "menuPriceFen": 4900, "dietTags": ["含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_durian_pineapple_pizza", "title": "榴莲菠菠块块果肉比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想换成水果风味的比萨，可以试榴莲与菠萝。",
+      "firstStep": "在必胜客菜单里找「榴莲菠菠块块果肉比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 59, "maxPrice": 59, "menuPriceFen": 5900, "dietTags": ["含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_orleans_small", "title": "新奥尔良风情烤肉比萨（小装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想试烤肉风味，可以点适合一人尝鲜的小装。",
+      "firstStep": "在必胜客菜单里找「新奥尔良风情烤肉比萨（小装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 39, "maxPrice": 39, "menuPriceFen": 3900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_roast_duck_pizza", "title": "果木香风味烤鸭比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想换掉平时的牛肉和鸡肉比萨，可以试烤鸭口味。",
+      "firstStep": "在必胜客菜单里找「果木香风味烤鸭比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 69, "maxPrice": 69, "menuPriceFen": 6900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_seafood_small", "title": "海鲜至尊比萨鳕鱼版（小装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想吃带鱼肉的比萨时，可以选这款小装。",
+      "firstStep": "在必胜客菜单里找「海鲜至尊比萨鳕鱼版（小装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "必胜客", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 44, "maxPrice": 44, "menuPriceFen": 4400, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_spicy_beef_pizza", "title": "鲜香麻辣牛上脑比萨（普装）", "brand": "必胜客", "category": "MEAL",
+      "change": "想给牛肉比萨换一个偏麻辣的口味时可以点它。",
+      "firstStep": "在必胜客菜单里找「鲜香麻辣牛上脑比萨（普装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 59, "maxPrice": 59, "menuPriceFen": 5900, "dietTags": ["含肉", "含麸质", "辣"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/Pizza.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_pepper_chicken_pasta", "title": "奶油黑椒鸡肉意面", "brand": "必胜客", "category": "MEAL",
+      "change": "想用奶油和黑胡椒的口味换掉番茄酱，可以选它。",
+      "firstStep": "在必胜客菜单里找「奶油黑椒鸡肉意面」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 39, "maxPrice": 39, "menuPriceFen": 3900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_bolognese", "title": "经典意式肉酱面", "brand": "必胜客", "category": "MEAL",
+      "change": "喜欢肉酱拌意面，可以选这款经典口味。",
+      "firstStep": "在必胜客菜单里找「经典意式肉酱面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 39, "maxPrice": 39, "menuPriceFen": 3900, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_curry_chicken_rice", "title": "葡式咖喱鸡肉饭", "brand": "必胜客", "category": "MEAL",
+      "change": "想点米饭主食时，可以试试咖喱鸡肉。",
+      "firstStep": "在必胜客菜单里找「葡式咖喱鸡肉饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 29, "maxPrice": 29, "menuPriceFen": 2900, "dietTags": ["含肉"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_spicy_crayfish_pasta", "title": "麻辣小龙虾意面", "brand": "必胜客", "category": "MEAL",
+      "change": "想吃有辣味的意面，可以尝试小龙虾口味。",
+      "firstStep": "在必胜客菜单里找「麻辣小龙虾意面」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 49, "maxPrice": 49, "menuPriceFen": 4900, "dietTags": ["含肉", "含麸质", "辣"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_bolognese_lasagna", "title": "层层叠叠番茄肉酱千层面", "brand": "必胜客", "category": "MEAL",
+      "change": "想换一种面条口感，可以试层叠面皮和番茄肉酱。",
+      "firstStep": "在必胜客菜单里找「层层叠叠番茄肉酱千层面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 39, "maxPrice": 39, "menuPriceFen": 3900, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_mushroom_curry_rice", "title": "葡式咖喱菌菇饭", "brand": "必胜客", "category": "MEAL",
+      "change": "想从咖喱鸡肉饭换成菌菇口味时可以选这道。",
+      "firstStep": "在必胜客菜单里找「葡式咖喱菌菇饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 29, "maxPrice": 29, "menuPriceFen": 2900, "dietTags": [],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_teriyaki_rice", "title": "照烧鸡肉炒饭", "brand": "必胜客", "category": "MEAL",
+      "change": "想吃偏咸甜口的炒饭，可以点照烧鸡肉。",
+      "firstStep": "在必胜客菜单里找「照烧鸡肉炒饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 33, "maxPrice": 33, "menuPriceFen": 3300, "dietTags": ["含肉"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_hungarian_beef_rice", "title": "匈牙利风情牛肉焗饭", "brand": "必胜客", "category": "MEAL",
+      "change": "想把炒饭换成牛肉焗饭，可以试试这款。",
+      "firstStep": "在必胜客菜单里找「匈牙利风情牛肉焗饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 39, "maxPrice": 39, "menuPriceFen": 3900, "dietTags": ["含肉"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_sizzling_beef_rice", "title": "香滋滋牛肉饭", "brand": "必胜客", "category": "MEAL",
+      "change": "想试新菜单里的牛肉主食，可以选这一份饭。",
+      "firstStep": "在必胜客菜单里找「香滋滋牛肉饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 39, "maxPrice": 39, "menuPriceFen": 3900, "dietTags": ["含肉"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_sirloin_pasta", "title": "西冷牛排意面", "brand": "必胜客", "category": "MEAL",
+      "change": "想在意面之外搭一份牛排，可以试这道。",
+      "firstStep": "在必胜客菜单里找「西冷牛排意面」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 59, "maxPrice": 59, "menuPriceFen": 5900, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://res.4008123123.com/phhs_ios/fan.htm", "verifiedOn": "2026-12-01", "menuLabel": "必胜客宅急送官方参考菜单 · 实际外送价随门店和地址变化"
+    },
+    {
+      "id": "chain_pizzahut_provence_mushroom_pizza", "title": "普罗旺斯风情嫩鸡奶香蘑菇披萨", "brand": "必胜客", "category": "MEAL",
+      "change": "试试奶油、鸡肉和蘑菇搭配的秋季新口味。",
+      "firstStep": "在必胜客菜单里找「普罗旺斯风情嫩鸡奶香蘑菇披萨」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://www.foodinc.com.cn/2026/09/30/20260930005/", "verifiedOn": "2026-12-01", "menuLabel": "2026-09 金秋菜单上市报道 · 堂食供应以门店为准"
+    },
+    {
+      "id": "chain_pizzahut_california_bbq_pizza", "title": "加州风情蜜汁烤肉披萨", "brand": "必胜客", "category": "MEAL",
+      "change": "想吃烤肉风味又喜欢酱汁带点甜，可以试这一款。",
+      "firstStep": "在必胜客菜单里找「加州风情蜜汁烤肉披萨」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://www.foodinc.com.cn/2026/09/30/20260930005/", "verifiedOn": "2026-12-01", "menuLabel": "2026-09 金秋菜单上市报道 · 堂食供应以门店为准"
+    },
+    {
+      "id": "chain_pizzahut_cheesy_tteokbokki", "title": "明洞小馆风甜辣鸡肉年糕芝士锅", "brand": "必胜客", "category": "MEAL",
+      "change": "喜欢甜辣年糕，可以试鸡肉加芝士的搭配。",
+      "firstStep": "在必胜客菜单里找「明洞小馆风甜辣鸡肉年糕芝士锅」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含蛋奶", "辣"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://www.foodinc.com.cn/2026/09/30/20260930005/", "verifiedOn": "2026-12-01", "menuLabel": "2026-09 金秋菜单上市报道 · 堂食供应以门店为准"
+    },
+    {
+      "id": "chain_pizzahut_lava_cheeseburger", "title": "必胜熔岩肉酱芝士秘汁牛堡", "brand": "必胜客", "category": "MEAL",
+      "change": "想从披萨换成牛肉汉堡，可以试肉酱芝士款。",
+      "firstStep": "在必胜客菜单里找「必胜熔岩肉酱芝士秘汁牛堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质", "含蛋奶"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://www.foodinc.com.cn/2026/09/30/20260930005/", "verifiedOn": "2026-12-01", "menuLabel": "2026-09 金秋菜单上市报道 · 堂食供应以门店为准"
+    },
+    {
+      "id": "chain_pizzahut_madrid_pasta", "title": "马德里风味浓情红烩意面", "brand": "必胜客", "category": "MEAL",
+      "change": "想换一份红烩酱意面，可以看看秋季菜单这款。",
+      "firstStep": "在必胜客菜单里找「马德里风味浓情红烩意面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "必胜客", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "必胜客", "sourceUrl": "https://www.foodinc.com.cn/2026/09/30/20260930005/", "verifiedOn": "2026-12-01", "menuLabel": "2026-09 金秋菜单上市报道 · 堂食供应以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_chicken_broth_maocai", "title": "鸡汤清爽冒菜", "brand": "老乡鸡", "category": "MEAL",
+      "change": "用老母鸡汤搭配几样肉和菜，想换掉红油汤底时可以选这道。",
+      "firstStep": "在老乡鸡菜单里找「鸡汤清爽冒菜」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://feng.ifeng.com/c/8xA2hr7H9GR", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-12 晚餐新品报道 · 供应时段和售价以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_red_oil_maocai", "title": "红油过瘾冒菜", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想让冒菜更有辣味时，可以换成红油汤底。",
+      "firstStep": "在老乡鸡菜单里找「红油过瘾冒菜」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://feng.ifeng.com/c/8xA2hr7H9GR", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-12 晚餐新品报道 · 供应时段和售价以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_chicken_dry_noodles", "title": "小炒鸡丁拌面", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想用面条换掉米饭，可以试小炒鸡丁浇头。",
+      "firstStep": "在老乡鸡菜单里找「小炒鸡丁拌面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://feng.ifeng.com/c/8xA2hr7H9GR", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-12 晚餐新品报道 · 供应时段和售价以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_pickled_beef_noodles", "title": "酸菜爆炒牛肉拌面", "brand": "老乡鸡", "category": "MEAL",
+      "change": "试试酸菜和牛肉做的拌面浇头。",
+      "firstStep": "在老乡鸡菜单里找「酸菜爆炒牛肉拌面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://feng.ifeng.com/c/8xA2hr7H9GR", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-12 晚餐新品报道 · 供应时段和售价以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_mushroom_chicken_broth_noodles", "title": "香菇鸡汤面", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃带汤的面时，可以从香菇鸡汤口味开始。",
+      "firstStep": "在老乡鸡菜单里找「香菇鸡汤面」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://feng.ifeng.com/c/8xA2hr7H9GR", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-12 晚餐新品报道 · 供应时段和售价以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_fried_chicken_cutlet", "title": "炸鸡排", "brand": "老乡鸡", "category": "MEAL",
+      "change": "喜欢咬开外壳的酥脆感，可以单点鸡排搭餐。",
+      "firstStep": "在老乡鸡菜单里找「炸鸡排」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://feng.ifeng.com/c/8xA2hr7H9GR", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-12 晚餐新品报道 · 供应时段和售价以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_fried_chicken_leg", "title": "炸鸡腿", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃整只炸鸡腿，可以看看门店晚餐小食。",
+      "firstStep": "在老乡鸡菜单里找「炸鸡腿」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://feng.ifeng.com/c/8xA2hr7H9GR", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-12 晚餐新品报道 · 供应时段和售价以门店为准"
+    },
+    {
+      "id": "chain_laoxiangji_pickled_beef", "title": "酸菜爆炒牛肉", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃酸菜牛肉当下饭菜，可以单点这道小碗菜。",
+      "firstStep": "在老乡鸡菜单里找「酸菜爆炒牛肉」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 22, "maxPrice": 22, "menuPriceFen": 2200, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://linux.do/t/topic/3075653", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-26 公开堂食订单照片 · 门店未公开",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_braised_eggplant", "title": "红烧茄子", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想加一道软嫩的配菜，可以点红烧茄子。",
+      "firstStep": "在老乡鸡菜单里找「红烧茄子」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 9, "maxPrice": 9, "menuPriceFen": 900, "dietTags": [],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://linux.do/t/topic/3075653", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-26 公开堂食订单照片 · 门店未公开",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_steamed_egg", "title": "农家蒸蛋", "brand": "老乡鸡", "category": "MEAL",
+      "change": "喜欢嫩蛋，可以单点一小碗蒸蛋配饭。",
+      "firstStep": "在老乡鸡菜单里找「农家蒸蛋」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 6, "maxPrice": 6, "menuPriceFen": 600, "dietTags": ["含蛋奶"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://linux.do/t/topic/3075653", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-26 公开堂食订单照片 · 门店未公开",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_black_bean_fish", "title": "豉汁鱼块", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想用豆豉咸香换掉清蒸鱼，可单点鱼块。",
+      "firstStep": "在老乡鸡菜单里找「豉汁鱼块」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 14, "maxPrice": 14, "menuPriceFen": 1400, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://caifuhao.eastmoney.com/news/20260122082059660219230", "verifiedOn": "2026-12-01", "menuLabel": "2026-01 上海张江会员食集店探店 · 历史堂食价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_tofu_skin_pork", "title": "百叶包肉", "brand": "老乡鸡", "category": "MEAL",
+      "change": "试试百叶包裹肉馅的小份菜。",
+      "firstStep": "在老乡鸡菜单里找「百叶包肉」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://caifuhao.eastmoney.com/news/20260122082059660219230", "verifiedOn": "2026-12-01", "menuLabel": "2026-01 上海张江会员食集店探店 · 历史堂食价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_tomato_eggs", "title": "西红柿炒鸡蛋", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想点熟悉的家常配菜，可以用番茄炒蛋拌饭。",
+      "firstStep": "在老乡鸡菜单里找「西红柿炒鸡蛋」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 9, "maxPrice": 9, "menuPriceFen": 900, "dietTags": ["含蛋奶"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://caifuhao.eastmoney.com/news/20260122082059660219230", "verifiedOn": "2026-12-01", "menuLabel": "2026-01 上海张江会员食集店探店 · 历史堂食价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_scallion_chicken", "title": "葱油鸡", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想点葱油香明显的鸡肉，可以试这份单点菜。",
+      "firstStep": "在老乡鸡菜单里找「葱油鸡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 19, "maxPrice": 19, "menuPriceFen": 1900, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://caifuhao.eastmoney.com/news/20260122082059660219230", "verifiedOn": "2026-12-01", "menuLabel": "2026-01 上海张江会员食集店探店 · 历史堂食价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_sour_golden_fish", "title": "金汤酸鱼", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想加一份酸香的鱼菜，可以点金汤口味。",
+      "firstStep": "在老乡鸡菜单里找「金汤酸鱼」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 18, "maxPrice": 18, "menuPriceFen": 1800, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://caifuhao.eastmoney.com/news/20260122082059660219230", "verifiedOn": "2026-12-01", "menuLabel": "2026-01 上海张江会员食集店探店 · 历史堂食价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_tomato_mushroom_meatballs", "title": "番茄菌菇肉丸", "brand": "老乡鸡", "category": "MEAL",
+      "change": "试试番茄和菌菇搭配的小份肉丸。",
+      "firstStep": "在老乡鸡菜单里找「番茄菌菇肉丸」，核对门店供应和规格后再点单。",
+      "primaryTag": "清鲜", "theme": "老乡鸡", "novelty": "SAFE", "minutes": 20,
+      "minPrice": 11, "maxPrice": 11, "menuPriceFen": 1100, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://caifuhao.eastmoney.com/news/20260122082059660219230", "verifiedOn": "2026-12-01", "menuLabel": "2026-01 上海张江会员食集店探店 · 历史堂食价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_laoxiangji_edamame_chicken", "title": "经典毛豆烧鸡", "brand": "老乡鸡", "category": "MEAL",
+      "change": "想吃一份带豆香的烧鸡配饭，可以选这道。",
+      "firstStep": "在老乡鸡菜单里找「经典毛豆烧鸡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "老乡鸡", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": 17, "maxPrice": 17, "menuPriceFen": 1700, "dietTags": ["含肉"],
+      "mapKeyword": "老乡鸡", "sourceUrl": "https://caifuhao.eastmoney.com/news/20260122082059660219230", "verifiedOn": "2026-12-01", "menuLabel": "2026-01 上海张江会员食集店探店 · 历史堂食价",
+      "priceHistorical": true
+    },
+    {
+      "id": "chain_dicos_crispy_drumstick", "title": "咔滋脆皮手枪腿", "brand": "德克士", "category": "MEAL",
+      "change": "想吃大块带骨炸鸡腿，可以选手枪腿。",
+      "firstStep": "在德克士菜单里找「咔滋脆皮手枪腿」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5335393499092501.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-08-24 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_crispy_square_thigh", "title": "嫩汁汁四方腿", "brand": "德克士", "category": "MEAL",
+      "change": "想换成整块方形炸腿肉，可以看这款。",
+      "firstStep": "在德克士菜单里找「嫩汁汁四方腿」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5335393499092501.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-08-24 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_crispy_leg", "title": "咔滋脆皮鸡腿", "brand": "德克士", "category": "MEAL",
+      "change": "想点一份鸡腿当小食，可以试这款脆皮鸡腿。",
+      "firstStep": "在德克士菜单里找「咔滋脆皮鸡腿」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5335393499092501.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-08-24 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_pineapple_chicken_burger", "title": "火山菠萝现煎鸡腿堡", "brand": "德克士", "category": "MEAL",
+      "change": "想试菠萝酸甜搭配鸡腿肉，可以选这款汉堡。",
+      "firstStep": "在德克士菜单里找「火山菠萝现煎鸡腿堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5336827957084606.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-08-28 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_coconut_curry_rice", "title": "椰香咖喱鸡腿排饭", "brand": "德克士", "category": "MEAL",
+      "change": "想吃米饭时，可以试椰香咖喱搭配鸡腿排。",
+      "firstStep": "在德克士菜单里找「椰香咖喱鸡腿排饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5336827957084606.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-08-28 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_thick_beef_rice_burger", "title": "安格斯厚牛黄金米汉堡", "brand": "德克士", "category": "MEAL",
+      "change": "想保留汉堡吃法，可以把面包换成米饼。",
+      "firstStep": "在德克士菜单里找「安格斯厚牛黄金米汉堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5355321561189964.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-10-18 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_thai_curry_rice", "title": "泰酷辣咖喱鸡腿排饭", "brand": "德克士", "category": "MEAL",
+      "change": "想给咖喱鸡腿饭换成辣一点的口味，可以选这款。",
+      "firstStep": "在德克士菜单里找「泰酷辣咖喱鸡腿排饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "香辣", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "辣"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/media/2245171881", "verifiedOn": "2026-12-01", "menuLabel": "2026-09-14 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_super_chicken_burger", "title": "超级鸡腿堡", "brand": "德克士", "category": "MEAL",
+      "change": "想从熟悉的鸡腿汉堡开始，可以看看这款。",
+      "firstStep": "在德克士菜单里找「超级鸡腿堡」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/news/detail/5340602825970350.html", "verifiedOn": "2026-12-01", "menuLabel": "2026-09-07 品牌官方发布 · 售价及门店供应待查"
+    },
+    {
+      "id": "chain_dicos_crackling_square_thigh", "title": "噼里啪啦四方腿", "brand": "德克士", "category": "MEAL",
+      "change": "想尝四方腿系列的另一种做法，可以先核对门店供应。",
+      "firstStep": "在德克士菜单里找「噼里啪啦四方腿」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸香", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "德克士", "sourceUrl": "https://www.36kr.com/p/3717146241808009", "verifiedOn": "2026-12-01", "menuLabel": "2026-03 品牌开工季历史活动 · 活动已结束 · 当时 ¥9.90",
+      "priceHistorical": true, "menuArchived": true
     }
   ]
 }

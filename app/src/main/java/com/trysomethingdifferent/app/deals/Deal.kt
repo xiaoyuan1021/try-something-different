@@ -17,10 +17,11 @@ internal data class DealSchedule(
     val monthDay: Int? = null,
     val start: LocalDate? = null,
     val end: LocalDate? = null,
+    val monthDays: Set<Int> = emptySet(),
 ) {
     fun includes(date: LocalDate): Boolean = when (rhythm) {
         DealRhythm.WEEKLY -> date.dayOfWeek.value in weekDays
-        DealRhythm.MONTHLY -> date.dayOfMonth == monthDay
+        DealRhythm.MONTHLY -> date.dayOfMonth == monthDay || date.dayOfMonth in monthDays
         DealRhythm.DATE_RANGE -> start != null && end != null && date in start..end
         DealRhythm.UNSCHEDULED -> false
     }
@@ -29,7 +30,7 @@ internal data class DealSchedule(
 
     fun label(): String = when (rhythm) {
         DealRhythm.WEEKLY -> weekDays.sorted().joinToString("、", transform = ::weekDayLabel)
-        DealRhythm.MONTHLY -> "每月 ${monthDay ?: ""} 日"
+        DealRhythm.MONTHLY -> "每月 ${(monthDays + listOfNotNull(monthDay)).sorted().joinToString("、")} 日"
         DealRhythm.DATE_RANGE -> if (start == end) start.toString() else "$start 至 $end"
         DealRhythm.UNSCHEDULED -> rhythm.label
     }
@@ -45,8 +46,15 @@ internal data class Deal(
     val sourceUrl: String? = null,
     val channelUrl: String? = null,
     val checkedOn: LocalDate? = null,
+    val benefit: String = "",
+    val eligibility: String = "",
+    val steps: List<String> = emptyList(),
+    val digital: Boolean = false,
+    val probe: BenefitProbe? = null,
+    val latestVersion: String? = null,
 ) {
-    fun matches(query: String): Boolean = listOf(brand, title, details).any { it.contains(query, ignoreCase = true) }
+    fun matches(query: String): Boolean = (listOf(brand, title, details, benefit, eligibility) + steps)
+        .any { it.contains(query, ignoreCase = true) }
 }
 
 private val weekDayLabels = listOf("周一", "周二", "周三", "周四", "周五", "周六", "周日")

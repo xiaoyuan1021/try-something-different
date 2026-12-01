@@ -12,6 +12,49 @@ class RecommendationEngineTest {
     private val weekend = SessionContext("weekend-session", Scene.WEEKEND, Period.AFTERNOON, city = "上海市")
 
     @Test
+    fun exactBudgetAndEligibleBundlesPrecedeOrdinaryRecommendations() {
+        val date = chinaDate(now)
+        val offer = DiningDeal(DiningPlatform.MEITUAN, "上海", "双杯", "仅到店", cities = setOf("上海"))
+        val bundle = item("bundle").copy(menuPriceFen = 1990, maxPrice = 20, deal = offer, verifiedOn = date.toString())
+        val cheaper = item("ordinary").copy(menuPriceFen = 1200)
+        val expired = bundle.copy(id = "old", verifiedOn = date.minusDays(31).toString())
+        val future = bundle.copy(id = "future", deal = offer.copy(validFrom = date.plusDays(1)))
+        val items = listOf(cheaper, expired, future, bundle, bundle.copy(id = "above", menuPriceFen = 1991))
+        assertEquals(listOf("bundle", "ordinary"), rank(items, food.copy(budgetFen = 1990, city = "上海市")).map { it.item.id })
+        assertEquals(listOf("ordinary"), rank(items, food.copy(budgetFen = 1989)).map { it.item.id })
+        assertEquals(listOf("ordinary"), rank(items, food.copy(budgetFen = 1990, city = "杭州")).map { it.item.id })
+        assertTrue(rank(items, food.copy(budgetFen = 995)).isEmpty())
+        assertEquals(1990, yuanToFen("19.90"))
+        assertEquals(null, yuanToFen("19.901"))
+        assertEquals(null, yuanToFen("-1"))
+    }
+
+    @Test
+    fun membershipBreakfastAndHistoricalPricesNeverLeakIntoOrdinaryBudgetMatches() {
+        val date = java.time.LocalDate.of(2026, 12, 1)
+        val cutoff = java.time.LocalTime.of(10, 30)
+        val offer = DiningDeal(DiningPlatform.MEITUAN, "参与餐厅", "早餐两件套", "上午核销",
+            validUntil = date.plusDays(28), redeemBefore = cutoff, periods = setOf(Period.MORNING))
+        val breakfast = item("breakfast").copy(menuPriceFen = 990, deal = offer, verifiedOn = date.toString())
+        val member = breakfast.copy(id = "member", deal = offer.copy(requiresMembership = true))
+        val current = item("ordinary").copy(menuPriceFen = 999)
+        val history = current.copy(id = "archived-price", priceHistorical = true)
+        val ended = current.copy(id = "ended", menuArchived = true)
+        val all = listOf(breakfast, member, current, history, ended)
+        fun choices(time: String, includeMember: Boolean = false) = RecommendationEngine.rank(
+            all, food.copy(period = Period.MORNING, budgetFen = 999), Settings(includeMemberOffers = includeMember),
+            emptyList(), emptyList(), java.time.OffsetDateTime.parse("2026-12-01T${time}+08:00").toInstant().toEpochMilli()
+        ).map { it.item.id }
+        assertEquals(listOf("breakfast", "ordinary"), choices("10:29:59"))
+        assertEquals(setOf("breakfast", "member", "ordinary"), choices("10:29:59", true).toSet())
+        assertEquals(listOf("ordinary"), choices("10:30:00", true))
+        assertFalse(breakfast.hasCurrentOffer(date.plusDays(8)))
+        val milk = breakfast.copy(dietTags = setOf("含蛋奶"), deal = offer.copy(periods = emptySet(), redeemBefore = null))
+        assertTrue(RecommendationEngine.rank(listOf(milk), food, Settings(dietExclusions = setOf("含蛋奶")),
+            emptyList(), emptyList(), date.atStartOfDay(java.time.ZoneId.of("Asia/Shanghai")).toInstant().toEpochMilli()).isEmpty())
+    }
+
+    @Test
     fun latestExperienceAffectsItsOwnSceneWithoutLearningFromBrowseEvents() {
         val mild = item("mild", tag = "清鲜")
         val sour = item("sour", tag = "酸香")
@@ -106,19 +149,6 @@ class RecommendationEngineTest {
             assertEquals(listOf(place), rank(catalog.items, weekend.copy(city = alias)).map { it.item })
         }
         assertEquals(listOf(generic), rank(catalog.items, weekend.copy(city = "无锡")).map { it.item })
-    }
-
-    @Test
-    fun puzzlePickerFocusesOnUnplayedPuzzlesAndRotatesAfterAllHaveBeenPlayed() {
-        val first = puzzle("first")
-        val second = puzzle("second")
-        val games = listOf(first, second)
-        val game = SessionContext("game-session", Scene.GAME, Period.AFTERNOON)
-        val firstPlay = event("started-first", first.asRecommendationItem(), game, EventAction.GAME_STARTED).copy(at = now - day)
-        val secondPlay = event("completed-second", second.asRecommendationItem(), game, EventAction.GAME_COMPLETED)
-        assertEquals(first, RecommendationEngine.pickPuzzle(games, emptyList(), now))
-        assertEquals(second, RecommendationEngine.pickPuzzle(games, listOf(firstPlay), now))
-        assertEquals(first, RecommendationEngine.pickPuzzle(games, listOf(firstPlay, secondPlay), now))
     }
 
     @Test
@@ -222,12 +252,4 @@ class RecommendationEngineTest {
         reason: SkipReason? = null,
     ) = InteractionEvent(id, context, item, action, now, reason)
 
-    private fun puzzle(id: String) = Puzzle(
-        id,
-        id,
-        listOf("one", "two", "three"),
-        listOf(PuzzleOption("a", "A"), PuzzleOption("b", "B"), PuzzleOption("c", "C")),
-        "a",
-        "answer",
-    )
 }

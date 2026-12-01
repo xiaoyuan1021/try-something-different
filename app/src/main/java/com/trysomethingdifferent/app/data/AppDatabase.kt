@@ -42,13 +42,11 @@ internal data class PuzzleRow(
 internal data class CatalogWithContent(
     @Embedded val catalog: CatalogRow,
     @Relation(parentColumn = "id", entityColumn = "catalogId") val items: List<ItemRow>,
-    @Relation(parentColumn = "id", entityColumn = "catalogId") val puzzles: List<PuzzleRow>,
 ) {
     fun toDomain() = ContentCatalog(
         version = catalog.version,
         trialCity = catalog.trialCity,
         items = items.sortedBy { it.ordinal }.map { StoredJson.item(it.snapshot) },
-        puzzles = puzzles.sortedBy { it.ordinal }.map { StoredJson.puzzle(it.snapshot) },
     )
 }
 
@@ -142,9 +140,6 @@ internal interface AppDao {
 
     @Insert
     suspend fun insertItems(items: List<ItemRow>)
-
-    @Insert
-    suspend fun insertPuzzles(puzzles: List<PuzzleRow>)
 
     @Query("DELETE FROM recommendation_items")
     suspend fun clearItems()

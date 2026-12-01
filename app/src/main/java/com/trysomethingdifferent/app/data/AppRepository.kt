@@ -39,12 +39,10 @@ class AppRepository(context: Context) {
         .flowOn(Dispatchers.Default)
     val activeCard: Flow<ActiveCard?> = dao.observeState(ACTIVE_CARD)
         .map { it?.snapshot?.let(StoredJson::activeCard) }
-    val gameProgress: Flow<GameProgress?> = dao.observeState(GAME)
-        .map { it?.snapshot?.let(StoredJson::game) }
 
     suspend fun initialize() {
         val bundled = withContext(Dispatchers.IO) {
-            StoredJson.readCatalog(readAsset("content.json"), readAsset("chain-menu.json"))
+            StoredJson.readCatalog(readAsset("content.json"), readAsset("chain-menu.json"), readAsset("dining-deals.json"))
         }
         database.withTransaction {
             val storedVersion = dao.catalogVersion() ?: 0
@@ -55,9 +53,6 @@ class AppRepository(context: Context) {
             dao.upsertCatalog(CatalogRow(version = bundled.version, trialCity = bundled.trialCity))
             dao.insertItems(bundled.items.mapIndexed { index, item ->
                 ItemRow(id = item.id, ordinal = index, snapshot = StoredJson.item(item))
-            })
-            dao.insertPuzzles(bundled.puzzles.mapIndexed { index, puzzle ->
-                PuzzleRow(id = puzzle.id, ordinal = index, snapshot = StoredJson.puzzle(puzzle))
             })
         }
     }
@@ -133,51 +128,7 @@ class AppRepository(context: Context) {
         }
     }
 
-    suspend fun saveGame(value: GameProgress?, puzzle: Puzzle? = null) {
-        database.withTransaction {
-            if (value == null) {
-                dao.removeState(GAME)
-                return@withTransaction
-            }
-            val current = currentGame()
-            if (current != null && current.runId == value.runId && current.completedAt != null) return@withTransaction
-            dao.upsertState(StateRow(GAME, StoredJson.game(value)))
-            if (puzzle != null && puzzle.id == value.puzzleId) {
-                logEvent(InteractionEvent(
-                    id = "game-start:" + value.runId,
-                    context = value.context,
-                    item = puzzle.asRecommendationItem(),
-                    action = EventAction.GAME_STARTED,
-                    at = value.startedAt,
-                ))
-            }
-        }
-    }
-
-    suspend fun submitGame(progress: GameProgress, optionId: String, puzzle: Puzzle, now: Long): Boolean =
-        database.withTransaction {
-            val current = currentGame() ?: return@withTransaction false
-            if (current.runId != progress.runId || current.completedAt != null || current.puzzleId != puzzle.id) {
-                return@withTransaction false
-            }
-            if (puzzle.options.none { it.id == optionId }) return@withTransaction false
-            val completed = current.copy(selectedOptionId = optionId, completedAt = now)
-            dao.upsertState(StateRow(GAME, StoredJson.game(completed)))
-            logEvent(InteractionEvent(
-                id = "game-done:" + completed.runId,
-                context = completed.context,
-                item = puzzle.asRecommendationItem(),
-                action = EventAction.GAME_COMPLETED,
-                at = now,
-            ))
-            true
-        }
-
-    private suspend fun currentCard(): ActiveCard? =
-        dao.getState(ACTIVE_CARD)?.snapshot?.let(StoredJson::activeCard)
-
-    private suspend fun currentGame(): GameProgress? =
-        dao.getState(GAME)?.snapshot?.let(StoredJson::game)
+    private suspend fun currentCard(): ActiveCard? = dao.getState(ACTIVE_CARD)?.snapshot?.let(StoredJson::activeCard)
 
     private fun ActiveCard.belongsToSameCardAs(other: ActiveCard): Boolean =
         context.id == other.context.id && item.id == other.item.id
@@ -202,7 +153,6 @@ class AppRepository(context: Context) {
 
     private companion object {
         private const val ACTIVE_CARD = "active_card"
-        private const val GAME = "game"
 
         @Volatile private var instance: AppDatabase? = null
 

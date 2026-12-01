@@ -1,4 +1,5 @@
 import { readFile, rename, writeFile, unlink } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { ikeaMenu, ikeaMenuLabel, sources, teaMenuLabel } from "./chain-menu-sources.mjs";
@@ -63,7 +64,37 @@ function ikeaCards(html) {
 function readReport(html, source) {
   const matches = [...textOf(html).matchAll(new RegExp(source.pricePattern, "g"))];
   if (matches.length !== 1) throw new Error("报道中没有找到唯一的价格证据");
-  return { title: source.title, priceFen: toFen(matches[0][1]) };
+  const priceFen = toFen(matches[0][1]);
+  if (source.historicalPromotion) {
+    return { title: source.title, priceFen: null, menuLabel: `${source.menuLabel} · 当时 ¥${(priceFen / 100).toFixed(2)}` };
+  }
+  return { title: source.title, priceFen };
+}
+
+function readListedDish(html, source) {
+  if (!textOf(html).includes(source.title)) throw new Error("公开资料缺少对应菜品");
+  return { title: source.title, priceFen: null };
+}
+
+function readPizzaHut(html, source) {
+  const cards = [...html.matchAll(/<div class="product"\s+((?:[^"'>]|"[^"]*"|'[^']*')+)>([\s\S]*?)(?=<div class="product"\s|$)/g)]
+    .filter(([, header]) => header.includes(`productid="${source.productId}"`) &&
+      header.includes(`imenucn="${source.title}"`) && /\bcondid="0"/.test(header));
+  if (cards.length !== 1) throw new Error("宅急送菜单缺少对应的唯一规格");
+  const [, , card] = cards[0];
+  const priceBlock = card.match(/<div class="price[^"\n]*">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const prices = [...priceBlock.matchAll(/<span class="font16"><\/span>\s*<span class="font16 font-weight">([\d.]+)<\/span>元(?:\s*<span[^>]*>\/([^<]+)<\/span>)?/g)];
+  const [, price, serving] = prices[0] ?? [];
+  if (prices.length !== 1 || !priceBlock.includes('class="j-no-member-tag" value="1"') || serving !== source.serving) {
+    throw new Error("宅急送菜单缺少对应规格的普通人民币标价");
+  }
+  return { title: serving ? `${source.title}（${serving}）` : source.title, priceFen: toFen(price) };
+}
+
+function readPhotoReceipt(data, source) {
+  const digest = createHash("sha256").update(Buffer.from(data)).digest("hex");
+  if (digest !== source.receiptSha256) throw new Error("订单照片已变更，需重新核对标价");
+  return { title: source.title, priceFen: toFen(source.receiptPrice) };
 }
 
 function readMenuSnapshot(html, source) {
@@ -81,14 +112,16 @@ function readMenuSnapshot(html, source) {
   return { title: source.title, priceFen: toFen(offers[0].price) };
 }
 
-async function publicHtml(url) {
+async function publicResponse(url, accept = "text/html") {
   const response = await fetch(url, {
-    headers: { accept: "text/html", "user-agent": "TrySomethingDifferent-menu-refresh/1.0" },
+    headers: { accept, "user-agent": "TrySomethingDifferent-menu-refresh/1.0" },
     signal: AbortSignal.timeout(18_000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.text();
+  return response;
 }
+
+const publicHtml = async (url) => (await publicResponse(url)).text();
 
 function isText(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -112,13 +145,15 @@ function validateCatalog(catalog) {
     const titleKey = item.brand + " / " + item.title;
     if (titles.has(titleKey)) throw new Error(`重复商品（${titleKey}）`);
     titles.add(titleKey);
+    const unknownPrice = item.minPrice == null && item.maxPrice == null;
+    const validBudget = Number.isInteger(item.minPrice) && Number.isInteger(item.maxPrice) &&
+      item.minPrice >= 0 && item.maxPrice >= item.minPrice;
     if (!categories.has(item.category) ||
         ![item.title, item.brand, item.mapKeyword, item.change, item.firstStep, item.primaryTag, item.theme, item.menuLabel].every(isText) ||
         !isHttps(item.sourceUrl) || !/^\d{4}-\d{2}-\d{2}$/.test(item.verifiedOn) ||
         !["SAFE", "DIFFERENT", "BOLD"].includes(item.novelty) || !Number.isInteger(item.minutes) || item.minutes <= 0 ||
-        !Array.isArray(item.dietTags) || !item.dietTags.every(isText) ||
-        !Number.isInteger(item.minPrice) || !Number.isInteger(item.maxPrice) ||
-        item.minPrice < 0 || item.maxPrice < item.minPrice) {
+        [item.priceHistorical, item.menuArchived].some((flag) => flag != null && typeof flag !== "boolean") ||
+        !Array.isArray(item.dietTags) || !item.dietTags.every(isText) || (!unknownPrice && !validBudget)) {
       throw new Error(`无效菜单条目（${item.id}）`);
     }
     if (item.menuPriceFen != null &&
@@ -159,6 +194,8 @@ function makeItem(source, listing, previous) {
   const isMeal = source.category === "MEAL";
   const mapKeyword = previous?.mapKeyword ?? source.brand;
   const firstStep = `在${source.brand}菜单里找「${title}」，核对门店供应和规格后再点单。`;
+  const priceHistorical = source.priceHistorical ?? previous?.priceHistorical;
+  const menuArchived = source.menuArchived ?? previous?.menuArchived;
   const item = {
     id: source.id,
     title,
@@ -170,14 +207,16 @@ function makeItem(source, listing, previous) {
     theme: source.brand,
     novelty: previous?.novelty ?? (source.primaryTag === "清鲜" ? "SAFE" : "DIFFERENT"),
     minutes: previous?.minutes ?? (isMeal ? 20 : 10),
-    minPrice: Math.floor(priceFen / 100),
-    maxPrice: Math.ceil(priceFen / 100),
+    minPrice: priceFen == null ? null : Math.floor(priceFen / 100),
+    maxPrice: priceFen == null ? null : Math.ceil(priceFen / 100),
     menuPriceFen: priceFen,
     dietTags: source.dietTags,
     mapKeyword,
     sourceUrl: source.sourceUrl,
     verifiedOn: previous?.verifiedOn ?? checkedOn,
-    menuLabel: source.menuLabel,
+    menuLabel: listing.menuLabel ?? source.menuLabel,
+    ...(priceHistorical != null ? { priceHistorical } : {}),
+    ...(menuArchived != null ? { menuArchived } : {}),
   };
   const changed = Object.entries(item).some(([key, value]) => JSON.stringify(previous?.[key]) !== JSON.stringify(value));
   return changed ? { ...item, verifiedOn: checkedOn } : previous;
@@ -233,16 +272,27 @@ async function refresh(catalog, original, dryRun, selectedSources) {
   let preserved = 0;
   for (const source of selectedSources) {
     try {
-      if (!articles.has(source.sourceUrl)) {
+      const address = source.receiptUrl ?? source.sourceUrl;
+      if (!articles.has(address)) {
         // Pace distinct requests and reuse a shared source page across its dishes.
         await pause(requestIntervalMs);
-        articles.set(source.sourceUrl, publicHtml(source.sourceUrl));
+        articles.set(address, source.receiptUrl
+          ? publicResponse(address, "image/jpeg").then((response) => response.arrayBuffer())
+          : publicHtml(address));
       }
-      const html = await articles.get(source.sourceUrl);
+      const html = await articles.get(address);
       if (source.parser === "ikea" && !ikea) ikea = ikeaCards(html);
-      const listing = source.parser === "tea" ? readTea(html, source.sourceUrl, source.brand)
-        : source.parser === "ikea" ? ikea.get(source.title)
-        : source.parser === "menuSnapshot" ? readMenuSnapshot(html, source) : readReport(html, source);
+      let listing;
+      switch (source.parser) {
+        case "tea": listing = readTea(html, source.sourceUrl, source.brand); break;
+        case "ikea": listing = ikea.get(source.title); break;
+        case "menuSnapshot": listing = readMenuSnapshot(html, source); break;
+        case "pizzaHut": listing = readPizzaHut(html, source); break;
+        case "listed": listing = readListedDish(html, source); break;
+        case "report": listing = readReport(html, source); break;
+        case "photoReceipt": listing = readPhotoReceipt(html, source); break;
+        default: throw new Error("未配置菜单来源解析器");
+      }
       if (!listing) throw new Error("官方菜单缺少对应商品的唯一人民币价目");
       const previous = byId.get(source.id);
       const item = makeItem(source, listing, previous);

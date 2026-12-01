@@ -32,6 +32,9 @@ import com.trysomethingdifferent.app.data.Novelty
 import com.trysomethingdifferent.app.data.PlaceType
 import com.trysomethingdifferent.app.data.Scene
 import com.trysomethingdifferent.app.data.outingCityKey
+import com.trysomethingdifferent.app.data.yuanText
+import com.trysomethingdifferent.app.data.yuanToFen
+import com.trysomethingdifferent.app.update.AppUpdatePanel
 import java.util.UUID
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -40,7 +43,7 @@ internal fun ConditionDialog(
     state: AppState,
     weekend: Boolean,
     initialMinutes: Int?,
-    initialBudget: Int?,
+    initialBudgetFen: Int?,
     initialCity: String?,
     initialDistrict: String?,
     initialNovelty: Novelty,
@@ -49,7 +52,7 @@ internal fun ConditionDialog(
     onSave: (Int?, Int?, String?, String?, Novelty, PlaceType?) -> Unit,
 ) {
     var minutes by rememberSaveable { mutableStateOf(initialMinutes?.toString().orEmpty()) }
-    var budget by rememberSaveable { mutableStateOf(initialBudget?.toString().orEmpty()) }
+    var budget by rememberSaveable { mutableStateOf(initialBudgetFen?.yuanText().orEmpty()) }
     var city by rememberSaveable { mutableStateOf(initialCity.orEmpty()) }
     var district by rememberSaveable { mutableStateOf(initialDistrict.orEmpty()) }
     var noveltyName by rememberSaveable { mutableStateOf(initialNovelty.name) }
@@ -59,7 +62,7 @@ internal fun ConditionDialog(
         .filter { it.scene == Scene.WEEKEND && it.city != null && outingCityKey(it.city) == selectedCity }
         .mapNotNull { it.district }.distinct().sorted().toList()
     val validMinutes = minutes.isEmpty() || (minutes.toIntOrNull() ?: 0) > 0
-    val validBudget = budget.isEmpty() || budget.toIntOrNull() != null
+    val validBudget = budget.isEmpty() || yuanToFen(budget) != null
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -69,6 +72,21 @@ internal fun ConditionDialog(
                 Modifier.fillMaxWidth().heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (!weekend) {
+                    OutlinedTextField(
+                        value = city,
+                        onValueChange = { city = it.take(25) },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("团购城市") },
+                        placeholder = { Text("不限地区") },
+                        singleLine = true,
+                    )
+                    val offerCities = state.availableItems.flatMap { it.deal?.cities.orEmpty() }.distinct().sorted()
+                    if (offerCities.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Choice("不限地区", selectedCity == null, { city = "" })
+                        offerCities.forEach { name -> Choice(name, selectedCity == name, { city = name }) }
+                    }
+                }
                 if (weekend) {
                     OutlinedTextField(
                         value = city,
@@ -121,12 +139,14 @@ internal fun ConditionDialog(
                 )
                 OutlinedTextField(
                     value = budget,
-                    onValueChange = { budget = it.filter { char -> char in '0'..'9' }.take(6) },
+                    onValueChange = { budget = it.take(10) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("预算上限（元）") },
+                    label = { Text(if (weekend) "预算上限（元）" else "实付预算上限（元）") },
+                    isError = !validBudget || (weekend && budget.contains('.')),
+                    supportingText = { if (!weekend) Text("按整份套餐比较，可精确到分") },
                     placeholder = { Text("不限") },
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    keyboardOptions = KeyboardOptions(keyboardType = if (weekend) KeyboardType.Number else KeyboardType.Decimal),
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Eyebrow("新鲜程度")
@@ -140,10 +160,10 @@ internal fun ConditionDialog(
         },
         confirmButton = {
             TextButton(
-                enabled = validMinutes && validBudget,
+                enabled = validMinutes && validBudget && (!weekend || !budget.contains('.')),
                 onClick = {
                     onSave(
-                        minutes.toIntOrNull(), budget.toIntOrNull(), selectedCity,
+                        minutes.toIntOrNull(), yuanToFen(budget), selectedCity,
                         district.trim().takeIf { it.isNotBlank() && selectedCity != null },
                         Novelty.valueOf(noveltyName), placeTypeName?.let { PlaceType.valueOf(it) },
                     )
@@ -163,6 +183,8 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
     var addingPlace by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var placeName by rememberSaveable { mutableStateOf("") }
+
+    AppUpdatePanel()
 
     Panel(color = Lilac) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -216,11 +238,11 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
     }
 
     if (editConditions) ConditionDialog(
-        state, true, settings.minutes, settings.budget, outingCity, settings.district, settings.novelty, settings.placeType,
+        state, true, settings.minutes, settings.budget?.times(100), outingCity, settings.district, settings.novelty, settings.placeType,
         onDismiss = { editConditions = false },
         onSave = { minutes, budget, city, district, novelty, placeType ->
             viewModel.updateSettings(settings.copy(
-                minutes = minutes, budget = budget, city = city, district = district,
+                minutes = minutes, budget = budget?.div(100), city = city, district = district,
                 novelty = novelty, placeType = placeType, genericWeekend = city == null,
             ))
             editConditions = false

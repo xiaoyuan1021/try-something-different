@@ -79,23 +79,12 @@ private val bubbleBrushes = bubbleColors.map { tint ->
 private val fieldBrush = Brush.verticalGradient(listOf(Color(0xFF192638), Color(0xFF285051)))
 
 @Composable
-internal fun GameHub(onDeduction: () -> Unit, onRelax: () -> Unit) {
-    Panel(color = Lilac) {
-        Column(
-            Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Eyebrow("推理")
-                Mark(Glyph.Game, Modifier.size(32.dp), Plum)
-            }
-            SectionTitle("三句话找矛盾")
-            Text("读完三条证词，找出对不上的那一句。", color = Ink, style = MaterialTheme.typography.bodyLarge)
-            Primary("开始推理", onDeduction, glyph = Glyph.Arrow)
+internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit) {
+    Panel(color = Butter) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            SectionTitle("慢慢合 · 2048")
+            MutedText("滑动相同数字，把它们合在一起。不限时，可以撤销，离开后也能续玩。")
+            Primary("玩 2048", onMerge, glyph = Glyph.Game)
         }
     }
 

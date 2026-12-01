@@ -1,5 +1,25 @@
 {
   "weekend_shanghai_bund": {
+    "photos": [
+      {
+        "asset": "shanghai_bund_night.jpg",
+        "caption": "从黄浦江对岸远望外滩历史建筑群",
+        "originalTitle": "Gazing the Bund, Shanghai, 2026-09-05.jpg",
+        "author": "Perimeter Chou",
+        "source": "https://commons.wikimedia.org/wiki/File:Gazing_the_Bund%2C_Shanghai%2C_2026-09-05.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "asset": "shanghai_bund_pudong.jpg",
+        "caption": "从外滩隔着黄浦江望向浦东夜景",
+        "originalTitle": "Pudong night skyline viewed from the Bund in Shanghai (41199899084).jpg",
+        "author": "David Zhang",
+        "source": "https://commons.wikimedia.org/wiki/File:Pudong_night_skyline_viewed_from_the_Bund_in_Shanghai_(41199899084).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -24,6 +44,17 @@
     ]
   },
   "weekend_shanghai_yu_garden": {
+    "photos": [
+      {
+        "asset": "shanghai_yu_garden_pond.jpg",
+        "caption": "豫园的大假山和池水",
+        "originalTitle": "Lovely landscaping- the Huge Rockery in Yu Garden (35607245544).jpg",
+        "author": "shankar s.",
+        "source": "https://commons.wikimedia.org/wiki/File:Lovely_landscaping-_the_Huge_Rockery_in_Yu_Garden_(35607245544).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -47,6 +78,17 @@
     ]
   },
   "weekend_shanghai_wukang_mansion": {
+    "photos": [
+      {
+        "asset": "shanghai_wukang_side.jpg",
+        "caption": "武康大楼的街边视角",
+        "originalTitle": "Wukang Mansion 02, Shanghai, May 2016.JPG",
+        "author": "SSYoung",
+        "source": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_02%2C_Shanghai%2C_May_2016.JPG",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -70,6 +112,17 @@
     ]
   },
   "weekend_shanghai_zhujiajiao": {
+    "photos": [
+      {
+        "asset": "shanghai_zhujiajiao_canal.jpg",
+        "caption": "朱家角漕河街与临水民居",
+        "originalTitle": "Shanghai Qingpu - Zhujiajiao IMG 8145 Caohe Street and canal.jpg",
+        "author": "Bjoertvedt",
+        "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Qingpu_-_Zhujiajiao_IMG_8145_Caohe_Street_and_canal.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -103,6 +156,17 @@
     ]
   },
   "weekend_shanghai_museum_east": {
+    "photos": [
+      {
+        "asset": "shanghai_museum_hall.jpg",
+        "caption": "上海博物馆东馆的公共大厅",
+        "originalTitle": "Shanghai Meseum East hall.jpg",
+        "author": "Alexey Yakovlev",
+        "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Meseum_East_hall.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -126,6 +190,17 @@
     ]
   },
   "weekend_shanghai_natural_history": {
+    "photos": [
+      {
+        "asset": "shanghai_natural_new.jpg",
+        "caption": "静安雕塑公园旁上海自然博物馆新馆的入口",
+        "originalTitle": "Shanghai Natural History Museum (New) 02.JPG",
+        "author": "SSYoung",
+        "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Natural_History_Museum_(New)_02.JPG",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -149,6 +224,17 @@
     ]
   },
   "weekend_shanghai_power_station": {
+    "photos": [
+      {
+        "asset": "shanghai_power_interior.jpg",
+        "caption": "由旧电厂改造的上海当代艺术博物馆室内",
+        "originalTitle": "Interior of Power Station of Art.jpg",
+        "author": "Iswzo",
+        "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Power_Station_of_Art.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -171,6 +257,17 @@
     ]
   },
   "weekend_shanghai_botanical_garden": {
+    "photos": [
+      {
+        "asset": "shanghai_botanical_penjing.jpg",
+        "caption": "上海植物园盆景园的园景",
+        "originalTitle": "Botanic Garden Penjing Section Shanghai (21221625698).jpg",
+        "author": "Esin Üstün",
+        "source": "https://commons.wikimedia.org/wiki/File:Botanic_Garden_Penjing_Section_Shanghai_(21221625698).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -194,6 +291,17 @@
     ]
   },
   "weekend_shanghai_north_bund_zhiyang": {
+    "photos": [
+      {
+        "asset": "shanghai_north_bund_park.jpg",
+        "caption": "北外滩滨江绿地",
+        "originalTitle": "北外滩滨江绿地.jpg",
+        "author": "Antigng",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%A4%96%E6%BB%A9%E6%BB%A8%E6%B1%9F%E7%BB%BF%E5%9C%B0.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -218,6 +326,17 @@
     ]
   },
   "weekend_shanghai_yuyuan_road": {
+    "photos": [
+      {
+        "asset": "shanghai_yuyuan_lane.jpg",
+        "caption": "看愚园路1112弄的里弄街景",
+        "originalTitle": "Lane 1112 Yuyuan Rd. Shanghai.JPG",
+        "author": "Livelikerw",
+        "source": "https://commons.wikimedia.org/wiki/File:Lane_1112_Yuyuan_Rd._Shanghai.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -243,6 +362,17 @@
     ]
   },
   "weekend_shanghai_yangpu_textile": {
+    "photos": [
+      {
+        "asset": "shanghai_yangpu_workshop.jpg",
+        "caption": "上海国际时尚中心保留下来的国棉十七厂厂房",
+        "originalTitle": "国棉十七厂的旧厂房.jpg",
+        "author": "向史公哲曰",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%9B%BD%E6%A3%89%E5%8D%81%E4%B8%83%E5%8E%82%E7%9A%84%E6%97%A7%E5%8E%82%E6%88%BF.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -296,6 +426,17 @@
     "transport": "地图上找最近的公共入口；出发前看步行距离和过街路线。"
   },
   "weekend_suzhou_humble_garden": {
+    "photos": [
+      {
+        "asset": "suzhou_humble_other.jpg",
+        "caption": "拙政园的江南园林景观",
+        "originalTitle": "Humble Administrator's Garden.JPG",
+        "author": "韩笃一",
+        "source": "https://commons.wikimedia.org/wiki/File:Humble_Administrator's_Garden.JPG",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Humble_Administrator's_Garden.JPG"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -356,6 +497,17 @@
     }
   },
   "weekend_suzhou_tiger_hill": {
+    "photos": [
+      {
+        "asset": "suzhou_tiger_sword.jpg",
+        "caption": "虎丘剑池与石壁",
+        "originalTitle": "Swords Pond at Tiger Hill, Suzhou-20250402 (1).jpg",
+        "author": "Shwangtianyuan",
+        "source": "https://commons.wikimedia.org/wiki/File:Swords_Pond_at_Tiger_Hill%2C_Suzhou-20250402_(1).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -415,6 +567,17 @@
     }
   },
   "weekend_suzhou_museum": {
+    "photos": [
+      {
+        "asset": "suzhou_museum_courtyard.jpg",
+        "caption": "从苏州博物馆馆内望向庭院",
+        "originalTitle": "Suzhou Museum garden view from inside.jpg",
+        "author": "shadowx1978",
+        "source": "https://commons.wikimedia.org/wiki/File:Suzhou_Museum_garden_view_from_inside.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -473,6 +636,17 @@
     }
   },
   "weekend_suzhou_pingjiang": {
+    "photos": [
+      {
+        "asset": "suzhou_pingjiang_day.jpg",
+        "caption": "平江路沿河的水巷和小船",
+        "originalTitle": "Boat in a river of Pingjiang Road (6650479139).jpg",
+        "author": "Kevin A. McGill / kevinmcgill",
+        "source": "https://commons.wikimedia.org/wiki/File:Boat_in_a_river_of_Pingjiang_Road_(6650479139).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -532,6 +706,17 @@
     }
   },
   "weekend_suzhou_shantang": {
+    "photos": [
+      {
+        "asset": "suzhou_shantang_canal.jpg",
+        "caption": "山塘街河道和临水旧屋",
+        "originalTitle": "Shantang Street Canal.jpg",
+        "author": "Sirseanroy",
+        "source": "https://commons.wikimedia.org/wiki/File:Shantang_Street_Canal.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -586,6 +771,17 @@
     }
   },
   "weekend_suzhou_lingering_garden": {
+    "photos": [
+      {
+        "asset": "suzhou_lingering_pavilion.jpg",
+        "caption": "留园的园林建筑",
+        "originalTitle": "Lingering Garden, Suzhou.jpg",
+        "author": "kevinmcgill",
+        "source": "https://commons.wikimedia.org/wiki/File:Lingering_Garden%2C_Suzhou.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -645,6 +841,17 @@
     }
   },
   "weekend_suzhou_jinji_lake": {
+    "photos": [
+      {
+        "asset": "suzhou_jinji_gate.jpg",
+        "caption": "从金鸡湖看东方之门",
+        "originalTitle": "Jinji Lake, with view of Gate of the Orient.jpg",
+        "author": "EricStoneChina",
+        "source": "https://commons.wikimedia.org/wiki/File:Jinji_Lake%2C_with_view_of_Gate_of_the_Orient.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -699,6 +906,17 @@
     }
   },
   "weekend_hangzhou_west_lake": {
+    "photos": [
+      {
+        "asset": "hangzhou_su_causeway.jpg",
+        "caption": "面朝北侧的西湖苏堤",
+        "originalTitle": "Su Causeway near West Lake, looking towards north 20120529 1.jpg",
+        "author": "Daniel Vorndran / DXR",
+        "source": "https://commons.wikimedia.org/wiki/File:Su_Causeway_near_West_Lake%2C_looking_towards_north_20120529_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -753,6 +971,17 @@
     ]
   },
   "weekend_hangzhou_lingyin": {
+    "photos": [
+      {
+        "asset": "hangzhou_lingyin_carving.jpg",
+        "caption": "灵隐飞来峰一带的石窟雕刻",
+        "originalTitle": "浙江省杭州市灵隐寺石窟雕刻.jpg",
+        "author": "Wshzhcn",
+        "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%99%E6%B1%9F%E7%9C%81%E6%9D%AD%E5%B7%9E%E5%B8%82%E7%81%B5%E9%9A%90%E5%AF%BA%E7%9F%B3%E7%AA%9F%E9%9B%95%E5%88%BB.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -806,6 +1035,17 @@
     ]
   },
   "weekend_hangzhou_xixi": {
+    "photos": [
+      {
+        "asset": "hangzhou_xixi_bridge.jpg",
+        "caption": "西溪湿地小桥与水中倒影",
+        "originalTitle": "Reflections- a bridge in side Xixi Wetlands Park (36566253256).jpg",
+        "author": "shankar s.",
+        "source": "https://commons.wikimedia.org/wiki/File:Reflections-_a_bridge_in_side_Xixi_Wetlands_Park_(36566253256).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -861,6 +1101,17 @@
     ]
   },
   "weekend_hangzhou_grand_canal": {
+    "photos": [
+      {
+        "asset": "hangzhou_canal_aerial.jpg",
+        "caption": "从东南方向俯看拱宸桥与运河",
+        "originalTitle": "拱宸橋·浙江杭州·（航拍自東南往西北）.jpg",
+        "author": "Legolas1024",
+        "source": "https://commons.wikimedia.org/wiki/File:%E6%8B%B1%E5%AE%B8%E6%A9%8B%C2%B7%E6%B5%99%E6%B1%9F%E6%9D%AD%E5%B7%9E%C2%B7%EF%BC%88%E8%88%AA%E6%8B%8D%E8%87%AA%E6%9D%B1%E5%8D%97%E5%BE%80%E8%A5%BF%E5%8C%97%EF%BC%89.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -916,6 +1167,17 @@
     ]
   },
   "weekend_hangzhou_hefang": {
+    "photos": [
+      {
+        "asset": "hangzhou_hefang_street.jpg",
+        "caption": "杭州清河坊的河坊街街景",
+        "originalTitle": "Hefang Street, Hangzhou.jpg",
+        "author": "钉钉",
+        "source": "https://commons.wikimedia.org/wiki/File:Hefang_Street%2C_Hangzhou.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1031,6 +1293,17 @@
     ]
   },
   "weekend_hangzhou_liangzhu": {
+    "photos": [
+      {
+        "asset": "hangzhou_liangzhu_site.jpg",
+        "caption": "良渚古城莫角山遗址的考古现场",
+        "originalTitle": "Liangzhu Ancient City Site, 2016-06-18 07.jpg",
+        "author": "Siyuwj",
+        "source": "https://commons.wikimedia.org/wiki/File:Liangzhu_Ancient_City_Site%2C_2016-06-18_07.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1084,6 +1357,17 @@
     ]
   },
   "weekend_nanjing_museum": {
+    "photos": [
+      {
+        "asset": "nanjing_museum_exterior.jpg",
+        "caption": "南京博物院建筑群的正面视角",
+        "originalTitle": "Nanjing museum front view.jpg",
+        "author": "Gil-Ggalad",
+        "source": "https://commons.wikimedia.org/wiki/File:Nanjing_museum_front_view.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1127,6 +1411,17 @@
     ]
   },
   "weekend_nanjing_xuanwu_lake": {
+    "photos": [
+      {
+        "asset": "nanjing_xuanwu_wall.jpg",
+        "caption": "从明城墙上俯看玄武湖",
+        "originalTitle": "从明城墙上远眺玄武湖.jpg",
+        "author": "Celtics2020",
+        "source": "https://commons.wikimedia.org/wiki/File:%E4%BB%8E%E6%98%8E%E5%9F%8E%E5%A2%99%E4%B8%8A%E8%BF%9C%E7%9C%BA%E7%8E%84%E6%AD%A6%E6%B9%96.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1171,6 +1466,17 @@
     ]
   },
   "weekend_nanjing_qinhuai": {
+    "photos": [
+      {
+        "asset": "nanjing_qinhuai_boat.jpg",
+        "caption": "夫子庙段秦淮河夜景和游船",
+        "originalTitle": "Night View of Qinhuai River with Scenic Cruise in Fuzi Miao 20170519.jpg",
+        "author": "4084470 0.smil",
+        "source": "https://commons.wikimedia.org/wiki/File:Night_View_of_Qinhuai_River_with_Scenic_Cruise_in_Fuzi_Miao_20170519.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1225,6 +1531,17 @@
     ]
   },
   "weekend_nanjing_laomendong": {
+    "photos": [
+      {
+        "asset": "nanjing_laomendong_roofs.jpg",
+        "caption": "从城墙眺望老门东的瓦顶与街巷",
+        "originalTitle": "南京城墙俯瞰老门东01.jpg",
+        "author": "西安兵马俑",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E5%9F%8E%E5%A2%99%E4%BF%AF%E7%9E%B0%E8%80%81%E9%97%A8%E4%B8%9C01.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1274,6 +1591,17 @@
     ]
   },
   "weekend_nanjing_ming_xiaoling": {
+    "photos": [
+      {
+        "asset": "nanjing_ming_stone.jpg",
+        "caption": "明孝陵石象路的石兽与参道",
+        "originalTitle": "明孝陵石象路神道.jpg",
+        "author": "董辰兴",
+        "source": "https://commons.wikimedia.org/wiki/File:%E6%98%8E%E5%AD%9D%E9%99%B5%E7%9F%B3%E8%B1%A1%E8%B7%AF%E7%A5%9E%E9%81%93.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1323,6 +1651,17 @@
     ]
   },
   "weekend_nanjing_zhongshan": {
+    "photos": [
+      {
+        "asset": "nanjing_zhongshan_steps.jpg",
+        "caption": "走向中山陵祭堂的台阶",
+        "originalTitle": "Up the stairs, Sun Yat-sens Mausoleum.jpg",
+        "author": "Rich Summers",
+        "source": "https://commons.wikimedia.org/wiki/File:Up_the_stairs%2C_Sun_Yat-sens_Mausoleum.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
     "social": [
       {
         "platform": "抖音",
@@ -1367,6 +1706,402 @@
         "description": "从陵园出来后适合找一碗热汤。地图可搜钟山片区的鸭血粉丝汤，具体门店以当天营业信息为准。",
         "sourceUrl": "https://dfz.nanjing.gov.cn/gzdt/202506/t20250611_5583425.html",
         "sourceLabel": "南京市地方志工作办公室"
+      }
+    ]
+  },
+  "weekend_shanghai_jingan_temple": {
+    "topic": "城市古迹",
+    "intro": "静安寺位于南京西路，寺院建筑和周围的现代商业街区相邻，院落与金色屋顶构成醒目的街景。",
+    "tip": "如果只想拍城市街景，南京西路的公共步行区就能看见外部。进入寺院前先核对开放安排。",
+    "transport": "地铁 2、7、14 号线到静安寺站，出站认准南京西路一侧的寺院入口。",
+    "photo": {
+      "asset": "shanghai_jingan_temple.jpg",
+      "caption": "从静安寺院落望向寺院建筑",
+      "originalTitle": "Jing'an Temple courtyard, Shanghai.JPG",
+      "author": "Jpbowen",
+      "source": "https://commons.wikimedia.org/wiki/File:Jing'an_Temple_courtyard%2C_Shanghai.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "links": [
+      {
+        "title": "静安寺参观信息",
+        "publisher": "上海市政府·静安城市漫游",
+        "url": "https://english.shanghai.gov.cn/en-CityTour/20240905/017087a65ef54c5e92a474c42ed2dd84.html"
+      }
+    ]
+  },
+  "weekend_shanghai_tower": {
+    "topic": "摩天观景",
+    "intro": "上海中心大厦位于陆家嘴，盘旋上升的外形容易识别。上到观光厅以后，可以俯瞰黄浦江两岸和浦东的高楼。",
+    "tip": "想看清浦江弯道可以挑能见度好的时段，傍晚会经历从天光到灯光的变化。",
+    "transport": "地铁 2 或 14 号线到陆家嘴站，步行到上海中心大厦观光厅入口。",
+    "photo": {
+      "asset": "shanghai_tower.jpg",
+      "caption": "从街面仰望陆家嘴上海中心大厦",
+      "originalTitle": "Shanghai Tower-20150516-RM-152631.jpg",
+      "author": "Reinhold Möller / Ermell",
+      "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Tower-20150516-RM-152631.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photos": [
+      {
+        "asset": "shanghai_tower_view.jpg",
+        "caption": "从上海中心大厦高处望向浦江两岸",
+        "originalTitle": "View from Shanghai Tower.jpg",
+        "author": "Wishva de Silva",
+        "source": "https://commons.wikimedia.org/wiki/File:View_from_Shanghai_Tower.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ],
+    "links": [
+      {
+        "title": "上海中心大厦参观信息",
+        "publisher": "上海市政府·上海中心大厦",
+        "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20240507/f3ce9cade30f4ff2a0bad6293626a232.html"
+      }
+    ]
+  },
+  "weekend_shanghai_xintiandi": {
+    "topic": "城市街巷",
+    "intro": "新天地以保存与改造后的石库门里弄为特色。青砖外墙、石门框和沿街店铺聚在同一片街区，很适合走走停停。",
+    "tip": "请在公共街道取景。只逛里弄不必提前安排商场行程。",
+    "transport": "地铁 10 或 13 号线到一大会址·新天地站，步行进入街区。",
+    "photo": {
+      "asset": "shanghai_xintiandi.jpg",
+      "caption": "新天地石库门里弄的建筑街景",
+      "originalTitle": "Xintiandi Area (6042357841).jpg",
+      "author": "Can Pac Swire",
+      "source": "https://commons.wikimedia.org/wiki/File:Xintiandi_Area_(6042357841).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "links": [
+      {
+        "title": "上海新天地参观信息",
+        "publisher": "上海市政府·新天地街区介绍",
+        "url": "https://www.shanghai.gov.cn/nw31406/20250707/93b77d0a95794a39a75b7e8ef69ccfed.html"
+      }
+    ]
+  },
+  "weekend_shanghai_postal_museum": {
+    "topic": "历史建筑",
+    "intro": "上海邮政博物馆位于原上海邮政总局大楼，从四川路桥看过去能辨认出转角钟楼。馆内介绍上海邮政的发展和相关藏品。",
+    "tip": "先核对博物馆当日开放公告；只看建筑，也可以沿苏州河岸再走一段。",
+    "transport": "地图搜索「上海邮政博物馆 北苏州路」，可从天潼路站向苏州河方向步行。",
+    "photo": {
+      "asset": "shanghai_postal_museum.jpg",
+      "caption": "从四川路桥望向上海邮政总局大楼",
+      "originalTitle": "General Post Office Building, Shanghai.jpg",
+      "author": "Leaflucy",
+      "source": "https://commons.wikimedia.org/wiki/File:General_Post_Office_Building%2C_Shanghai.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "links": [
+      {
+        "title": "上海邮政博物馆参观信息",
+        "publisher": "上海市政府·上海邮政博物馆",
+        "url": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241203/6209dcae678c4c1382372f79209be2ac.html"
+      }
+    ]
+  },
+  "weekend_suzhou_master_nets": {
+    "topic": "园林建筑",
+    "intro": "网师园是苏州古典园林世界遗产的一部分。中央水池被亭廊和厅堂环绕，小尺度的院落也能形成丰富的视线。",
+    "tip": "檐廊、窗框和水面是三个不同的取景位置，可以按自己节奏绕池。",
+    "transport": "地图搜阔家头巷的网师园入口。从苏州古城前往可按实时地图选择公交或步行。",
+    "photo": {
+      "asset": "suzhou_master_nets.jpg",
+      "caption": "网师园中央水池与临水厅堂",
+      "originalTitle": "蘇州網師園水池.jpg",
+      "author": "Tcchang0825",
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%98%87%E5%B7%9E%E7%B6%B2%E5%B8%AB%E5%9C%92%E6%B0%B4%E6%B1%A0.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "links": [
+      {
+        "title": "网师园参观信息",
+        "publisher": "苏州市政府·网师园",
+        "url": "https://english.suzhou.gov.cn/szsenglish/sjwhyclm/201611/94b6801781dd4346a97a6e058c586a21.shtml"
+      }
+    ]
+  },
+  "weekend_suzhou_canglang": {
+    "topic": "园林建筑",
+    "intro": "沧浪亭是苏州较早建成的古典园林之一。园外水面、临水复廊和园内花木能够透过漏窗相互连接。",
+    "tip": "从廊外和廊内各看一次漏窗，能看到两种不同的借景方式。",
+    "transport": "地图搜索「沧浪亭 沧浪亭街」，到人民路一带后步行进入小街。",
+    "photo": {
+      "asset": "suzhou_canglang_pavilion.jpg",
+      "caption": "苏州沧浪亭的园林景色",
+      "originalTitle": "Great Wave Pavilion, Suzhou.jpg",
+      "author": "钉钉",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_Wave_Pavilion%2C_Suzhou.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photos": [
+      {
+        "asset": "suzhou_canglang.jpg",
+        "caption": "沧浪亭的另一侧园景",
+        "originalTitle": "Canglangting.jpg",
+        "author": "张骐",
+        "source": "https://commons.wikimedia.org/wiki/File:Canglangting.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Canglangting.jpg"
+      }
+    ],
+    "links": [
+      {
+        "title": "沧浪亭参观信息",
+        "publisher": "苏州市园林局·沧浪亭",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201904/92cba6ca05a2451bb363c82895cc862e.shtml"
+      }
+    ]
+  },
+  "weekend_suzhou_lion_grove": {
+    "topic": "园林建筑",
+    "intro": "狮子林以形态各异的太湖石假山闻名。洞道、平台、池水和亭廊组合成层层相接的园林景观。",
+    "tip": "石阶和石洞容易拥挤；雨后或带幼童时可以在假山外看全景。",
+    "transport": "导航「狮子林 园林路」，从苏州博物馆本馆一带也可步行过去。",
+    "photo": {
+      "asset": "suzhou_lion_grove.jpg",
+      "caption": "狮子林的太湖石假山群",
+      "originalTitle": "Lion Grove Garden Suzhou November 2017 008.jpg",
+      "author": "King of Hearts",
+      "source": "https://commons.wikimedia.org/wiki/File:Lion_Grove_Garden_Suzhou_November_2017_008.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "links": [
+      {
+        "title": "狮子林参观信息",
+        "publisher": "苏州市园林局·狮子林",
+        "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/767dcf47765b40549969f1a6989c689c.shtml"
+      }
+    ]
+  },
+  "weekend_suzhou_tongli": {
+    "topic": "运河古镇",
+    "intro": "同里保留了河道、石桥和临水旧屋组成的水乡格局。太平桥、吉利桥、长庆桥相邻，退思园也在镇中。",
+    "tip": "想拍桥和临水建筑，可以先从三桥一带走一圈，再深入比较安静的河巷。",
+    "transport": "地铁 4 号线到同里站后，按实时地图换乘前往同里古镇入口。",
+    "photo": {
+      "asset": "suzhou_tongli.jpg",
+      "caption": "同里水巷与临河的白墙瓦顶",
+      "originalTitle": "Tongli 01.jpg",
+      "author": "Chinatravelsavvy",
+      "source": "https://commons.wikimedia.org/wiki/File:Tongli_01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "links": [
+      {
+        "title": "同里古镇参观信息",
+        "publisher": "苏州市水务局·同里古镇",
+        "url": "https://water.suzhou.gov.cn/slj/wjq/202512/41a96ec06ce4489882f8703288b26ca9.shtml"
+      }
+    ]
+  },
+  "weekend_hangzhou_leifeng": {
+    "topic": "古迹与湖景",
+    "intro": "雷峰塔坐落于西湖南岸夕照山，现塔重建于旧塔遗址之上。「雷峰夕照」是西湖经典景观之一。",
+    "tip": "傍晚可以沿南山路看塔的轮廓。如果登塔，给排队和上下观景台留时间。",
+    "transport": "地图设置「雷峰塔 南山路」，可选西湖南线公交或从苏堤南端步行。",
+    "photo": {
+      "asset": "hangzhou_leifeng.jpg",
+      "caption": "杭州西湖南岸的雷峰塔",
+      "originalTitle": "Leifeng Pagoda (20240729).jpg",
+      "author": "HoweyYuan",
+      "source": "https://commons.wikimedia.org/wiki/File:Leifeng_Pagoda_(20240729).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "photos": [
+      {
+        "asset": "hangzhou_leifeng_lake.jpg",
+        "caption": "从西湖远望夕照山上的雷峰塔",
+        "originalTitle": "20100719 Leifeng Pagoda and West Lake.jpg",
+        "author": "Windmemories",
+        "source": "https://commons.wikimedia.org/wiki/File:20100719_Leifeng_Pagoda_and_West_Lake.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "links": [
+      {
+        "title": "雷峰塔参观信息",
+        "publisher": "杭州政协网·雷峰塔重建",
+        "url": "https://www.hzzx.gov.cn/content/2024-09/26/content_8792871_2.htm"
+      }
+    ]
+  },
+  "weekend_hangzhou_yue_fei_temple": {
+    "topic": "西湖人文",
+    "intro": "岳王庙位于西湖西北岸北山路，由纪念岳飞的殿堂和墓园等部分组成，旁边就是湖岸。",
+    "tip": "馆内参观后有时间可顺路看曲院风荷。墓园和祭祀空间应保持安静。",
+    "transport": "公交可查岳庙站；从苏堤北端或曲院风荷一带也可以步行抵达。",
+    "photo": {
+      "asset": "hangzhou_yue_fei_temple.jpg",
+      "caption": "杭州岳王庙的入口建筑",
+      "originalTitle": "Yu Fei Temple.jpg",
+      "author": "Takashishin",
+      "source": "https://commons.wikimedia.org/wiki/File:Yu_Fei_Temple.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "links": [
+      {
+        "title": "岳王庙参观信息",
+        "publisher": "杭州宣传网·岳王庙",
+        "url": "https://www.hzxcw.gov.cn/content_23314.html"
+      }
+    ]
+  },
+  "weekend_hangzhou_liu_he": {
+    "topic": "钱塘江",
+    "intro": "六和塔位于钱塘江畔月轮山一带，外檐层层抬高，在江岸很醒目。塔所处的山坡和江景与西湖古塔呈现不同风貌。",
+    "tip": "登塔以景区当天开放提示为准；只想拍全塔，可以沿开放步道拉开距离。",
+    "transport": "地图搜「六和塔景区 之江路」，出发前查六和塔公交站及下车后步行路线。",
+    "photo": {
+      "asset": "hangzhou_liu_he.jpg",
+      "caption": "钱塘江边月轮山上的六和塔",
+      "originalTitle": "六和塔外景2019.jpg",
+      "author": "ScareCriterion12",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%85%AD%E5%92%8C%E5%A1%94%E5%A4%96%E6%99%AF2019.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "links": [
+      {
+        "title": "六和塔参观信息",
+        "publisher": "杭州政协网·六和塔",
+        "url": "https://www.hzzx.gov.cn/content/2025-08/22/content_9066281.htm"
+      }
+    ]
+  },
+  "weekend_hangzhou_tea_museum": {
+    "topic": "专题博物馆",
+    "intro": "中国茶叶博物馆设有双峰和龙井馆区。双峰馆区坐落在茶园旁，展陈可以帮助分辨茶的历史、品类和制作工艺。",
+    "tip": "两处馆区各有入口，导航前确认去的是双峰馆区。开放和预约以官网为准。",
+    "transport": "双峰馆区在龙井路一带。出发前在官网参观指南和地图核对公交。",
+    "photo": {
+      "asset": "hangzhou_tea_museum.jpg",
+      "caption": "中国茶叶博物馆园区",
+      "originalTitle": "中国茶叶博物馆3.jpg",
+      "author": "三猎",
+      "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E8%8C%B6%E5%8F%B6%E5%8D%9A%E7%89%A9%E9%A6%863.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "links": [
+      {
+        "title": "中国茶叶博物馆（双峰馆区）参观信息",
+        "publisher": "中国茶叶博物馆·参观指南",
+        "url": "https://www.teamuseum.cn/mobile/basicIntroduction.htm"
+      }
+    ]
+  },
+  "weekend_nanjing_presidential": {
+    "topic": "历史建筑",
+    "intro": "南京总统府景区包括近代办公旧址、庭院和园林。中轴建筑与西侧园林是两类不同的参观空间。",
+    "tip": "时间紧可先看中轴，再决定是否转去西花园。具体可参观区域以现场为准。",
+    "transport": "地铁 2 或 3 号线到大行宫站，向长江路的总统府入口步行。",
+    "photo": {
+      "asset": "nanjing_presidential.jpg",
+      "caption": "南京总统府的长江路正门",
+      "originalTitle": "Main gate of the Presidential Palace, Nanjing.jpg",
+      "author": "钉钉",
+      "source": "https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Presidential_Palace%2C_Nanjing.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "photos": [
+      {
+        "asset": "nanjing_presidential_garden.jpg",
+        "caption": "南京总统府西花园煦园",
+        "originalTitle": "Xu Garden, Nanjing.jpg",
+        "author": "KongFu Wang",
+        "source": "https://commons.wikimedia.org/wiki/File:Xu_Garden%2C_Nanjing.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "links": [
+      {
+        "title": "南京总统府参观信息",
+        "publisher": "南京总统府景区官网",
+        "url": "https://www.njztf.cn/index.sh"
+      }
+    ]
+  },
+  "weekend_nanjing_jiming": {
+    "topic": "玄武湖周边",
+    "intro": "鸡鸣寺坐落在南京古城北侧，药师佛塔与近处的明城墙、玄武湖组成层次分明的景观。",
+    "tip": "春季鸡鸣寺路赏花人流较多，避开拥堵时段更容易慢慢看街景。",
+    "transport": "地铁 3 或 4 号线到鸡鸣寺站，从北京东路一带步行去鸡鸣寺路。",
+    "photo": {
+      "asset": "nanjing_jiming.jpg",
+      "caption": "南京鸡鸣寺的院落和塔",
+      "originalTitle": "Nanjing - Jiming Temple.jpg",
+      "author": "Radosław Botev",
+      "source": "https://commons.wikimedia.org/wiki/File:Nanjing_-_Jiming_Temple.jpg",
+      "license": "CC BY 3.0 pl",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"
+    },
+    "links": [
+      {
+        "title": "鸡鸣寺参观信息",
+        "publisher": "南京市民族宗教事务局·鸡鸣寺",
+        "url": "https://mzzjj.nanjing.gov.cn/mzzj/njzjgk/njfj/201809/t20180927_1198623.html"
+      }
+    ]
+  },
+  "weekend_nanjing_zhonghua_gate": {
+    "topic": "城南古迹",
+    "intro": "中华门是南京明城墙上的大型城门，层层城门和瓮城组成防御空间，也能从开放的城墙段眺望城南。",
+    "tip": "想将城墙与街巷连在一起，可在参观后另走一段去老门东。登城前留意台阶。",
+    "transport": "导航「中华门瓮城」；从中华门地铁站出发需要步行，按地图核对正确入口。",
+    "photo": {
+      "asset": "nanjing_zhonghua_gate.jpg",
+      "caption": "中华门瓮城的层层城门",
+      "originalTitle": "Zhonghua-gate-of-Nanjing.JPG",
+      "author": "Ryu, Cheol",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhonghua-gate-of-Nanjing.JPG",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "links": [
+      {
+        "title": "中华门瓮城参观信息",
+        "publisher": "南京市文化和旅游局·中华门瓮城",
+        "url": "https://wlj.nanjing.gov.cn/ztzl/mcq/gzqk/202302/t20230228_3838766.html"
+      }
+    ]
+  },
+  "weekend_nanjing_meiling": {
+    "topic": "钟山建筑",
+    "intro": "美龄宫位于钟山风景区小红山，馆舍将传统屋顶式样和近代住宅布局结合在一起，周边留有林木。",
+    "tip": "如果同一天去明孝陵，可以按景区步行路线串游。拍照要留意场馆提示。",
+    "transport": "可从苜蓿园站一带步行或换乘钟山景区接驳，出发前核对当日线路。",
+    "photo": {
+      "asset": "nanjing_meiling.jpg",
+      "caption": "南京美龄宫入口的屋檐和红柱",
+      "originalTitle": "Soong May-ling's Palace.JPG",
+      "author": "Chintunglee",
+      "source": "https://commons.wikimedia.org/wiki/File:Soong_May-ling's_Palace.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "links": [
+      {
+        "title": "美龄宫参观信息",
+        "publisher": "南京市中山陵园管理局·美龄宫",
+        "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/mlg/"
       }
     ]
   }

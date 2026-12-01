@@ -1,14 +1,15 @@
-# Try Something Different V0.5
+# Try Something Different V0.6
 
 「换一点」是一个安卓应用，提供连锁餐饮建议、周末活动、小游戏和羊毛日历。随包推荐、小游戏、体验历史和羊毛收藏可离线使用。
 
-## V0.5 功能
+## V0.6 功能
 
-- 首页提供四个独立入口。「今天吃什么」展示正餐，「今天喝什么」按果茶、奶茶和纯茶筛选。两页分别保存品牌、预算和可用时间。「查菜单」支持搜索品牌和商品、筛选公开价格及按公开价格排序，展开商品即可查看适用范围和来源。
-- **周末去哪**可直接在上海、苏州、杭州、南京之间切换，按看景点、拍照打卡和散步筛选。「景点图集」同时显示符合条件的景点实拍和简介。点进地点可查看照片署名、交通和顺路美食，美食可打开地图找店。
+- 首页提供四个独立入口。「今天吃什么」展示正餐，「今天喝什么」按果茶、奶茶和纯茶筛选。两页分别保存品牌、精确到分的预算和可用时间。随包菜单含 27 个品牌、212 项菜品或饮品规格，另有 10 项美团到店报价。推荐先按预算、时段、地区和会员条件筛团购，再显示普通菜单。双人餐、双杯饮品都按整份支付金额比较。未设置团购城市时会显示门店范围待核对的公开报价。「查菜单」支持搜索品牌和商品、筛选公开价格及按公开价格排序，展开商品即可查看适用范围和来源。
+- **周末去哪**可直接在上海、苏州、杭州、南京之间切换，按看景点、拍照打卡和散步筛选。「景点图集」按条件浏览四城 48 个地点，离线收录 82 张实拍；34 个地点可在详情中切换照片，查看逐张说明和授权。点进地点可查看照片署名、交通和顺路美食，美食可打开地图找店。
 - **地图攻略**在景点详情集成已核实的公开抖音原帖、随包路线提示和可点地图途经点。也可跳转小红书或抖音搜索。可选的 Brave 全网搜索使用个人 API 密钥，密钥只在当前应用进程中保留。
-- **玩一局**提供「三句话找矛盾」和「戳泡泡」。泡泡以随机大小、颜色和速度漂浮，手指碰到即破，可以多指操作。破裂时有触感和可关闭的音效，音调随泡泡大小变化。
-- **羊毛搜集**支持查看今日、每周和每月或限时线索，可搜索、收藏及新增个人记录。来自参考图的历史线索标有「待核实」。
+- **玩一局**提供「慢慢合 · 2048」和「戳泡泡」。2048 支持四向滑动或方向键、撤销一步和自动续局。泡泡以随机大小、颜色和速度漂浮，手指碰到即破，可以多指操作。破裂时有触感和可关闭的音效，音调随泡泡大小变化。
+- **羊毛搜集**支持查看今日、每周和每月或限时线索，可搜索、收藏及新增个人记录。收录领取条件、步骤和来源。数码与学习权益可从 GitHub 公开来源自动核对，支持手动刷新和离线回看。来自参考图的历史线索标有「待核实」。
+- **应用更新**位于设置页，读取本仓库最新正式 Release。选择下载后校验文件大小、SHA-256、应用包名、版本和签名，确认后交给 Android 安装。
 
 ## 更新菜单数据
 
@@ -23,6 +24,17 @@ node tools/refresh-chain-menu.mjs
 
 `--check` 离线校验当前菜单，`--dry-run` 联网预览变更，`--brand` 只核对指定品牌。可用 `--discover` 加采集器支持的公开茶饮菜单或宜家中国餐厅菜单地址列出候选条目。遇到暂时无法核对的条目，采集脚本会保留上次的价格和记录日期。
 
+团购更新与普通菜单使用不同的来源。下列命令按顺序校验随包报价、在线预览差异和写入已确认的同规格报价。每个团购保留报价日期和适用条件，报价超过七天或已过活动期限就退出推荐；会员限定价和早餐券另按资格、时段筛选。实时库存需到所选门店确认。
+
+```powershell
+node tools/refresh-dining-deals.mjs --validate
+node tools/refresh-dining-deals.mjs --dry-run
+node tools/refresh-dining-deals.mjs --apply
+node tools/refresh-benefits.mjs --check
+node tools/refresh-benefits.mjs --dry-run
+node tools/check-outing-assets.mjs
+```
+
 ## 构建与安装
 
 项目为 Kotlin、Jetpack Compose、Room 和 DataStore 的原生安卓单模块应用。最低支持 Android 8.0（API 26），编译使用 JDK 17、Android SDK 35 和 Gradle Wrapper 8.11.1。
@@ -33,7 +45,7 @@ node tools/refresh-chain-menu.mjs
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.5 测试包位于 `dist/TrySomethingDifferent-v0.5.0-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
+调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.6 测试包位于 `dist/TrySomethingDifferent-v0.6.0-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
 
 在已配置的这台 Windows 电脑上，可复用项目下的 JDK 17 和 Gradle 缓存。
 
@@ -43,6 +55,14 @@ $env:GRADLE_USER_HOME = (Resolve-Path '.android-local/gradle-cache').Path
 $env:ANDROID_HOME = (Resolve-Path '.android-local/sdk').Path
 $env:ANDROID_USER_HOME = (Resolve-Path '.android-local/adb-home').Path
 .\gradlew.bat --offline :app:testDebugUnitTest :app:assembleDebug
+```
+
+## 发布测试包
+
+使用已登录的 GitHub CLI，从已推送到 main 的干净工作目录运行以下脚本。将版本号和说明文件换成本次发布值，并使用与上个测试包相同的签名证书。脚本先校验目录、运行测试和构建，再上传 APK 并复核 GitHub Release 的标签、文件大小和 SHA-256。
+
+```powershell
+.\tools\publish-android.ps1 -Tag v0.6.0 -NotesFile .\dist\Release-v0.6.0.md -Offline
 ```
 
 ## 首轮试用

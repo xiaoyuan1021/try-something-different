@@ -29,6 +29,16 @@ class DealScheduleTest {
     }
 
     @Test
+    fun `one offer can recur on several days each month`() {
+        val everyEight = DealSchedule(DealRhythm.MONTHLY, monthDays = setOf(8, 18, 28))
+        assertTrue(everyEight.includes(day("2026-12-08")))
+        assertTrue(everyEight.includes(day("2026-12-18")))
+        assertTrue(everyEight.includes(day("2027-02-28")))
+        assertFalse(everyEight.includes(day("2026-12-19")))
+        assertEquals("每月 8、18、28 日", everyEight.label())
+    }
+
+    @Test
     fun `fixed date range includes both boundaries and expires the following day`() {
         val range = DealSchedule(DealRhythm.DATE_RANGE, start = day("2026-12-31"), end = day("2027-01-01"))
 

@@ -42,6 +42,9 @@ data class RecommendationItem(
     val menuLabel: String? = null,
     val outingPurposes: Set<OutingPurpose> = emptySet(),
     val menuPriceFen: Int? = null,
+    val deal: DiningDeal? = null,
+    val priceHistorical: Boolean = false,
+    val menuArchived: Boolean = false,
 ) {
     val hasVerifiedLocation: Boolean
         get() = listOf(placeName, city, district, mapKeyword, sourceUrl, verifiedOn)
@@ -60,6 +63,7 @@ data class SessionContext(
     val placeType: PlaceType? = null,
     val foodCategory: FoodCategory? = null,
     val foodBrand: String? = null,
+    val budgetFen: Int? = null,
     val outingPurpose: OutingPurpose? = null,
 )
 
@@ -84,31 +88,6 @@ data class InteractionEvent(
     val attemptId: String? = null,
 )
 
-data class Puzzle(
-    val id: String,
-    val title: String,
-    val statements: List<String>,
-    val options: List<PuzzleOption>,
-    val correctOptionId: String,
-    val explanation: String,
-)
-
-data class PuzzleOption(val id: String, val text: String)
-
-fun Puzzle.asRecommendationItem() = RecommendationItem(
-    id = id,
-    scene = Scene.GAME,
-    title = title,
-    change = "换个角度读三条证词。",
-    firstStep = "找出唯一与条件矛盾的选项。",
-    primaryTag = "推理",
-    theme = "推理",
-    novelty = Novelty.DIFFERENT,
-    minutes = 3,
-    minPrice = 0,
-    maxPrice = 0,
-)
-
 data class Settings(
     val city: String? = null,
     val district: String? = null,
@@ -122,12 +101,14 @@ data class Settings(
     val familiarPlaces: List<FamiliarPlace> = emptyList(),
     val learningResetAt: Long = 0,
     val genericWeekend: Boolean = false,
-    val foodBudget: Int? = null,
+    val foodBudgetFen: Int? = null,
+    val diningCity: String? = null,
+    val includeMemberOffers: Boolean = false,
     val foodBrand: String? = null,
     val foodMinutes: Int? = null,
     val drinkCategory: FoodCategory = FoodCategory.MILK_TEA,
     val drinkBrand: String? = null,
-    val drinkBudget: Int? = null,
+    val drinkBudgetFen: Int? = null,
     val drinkMinutes: Int? = null,
     val outingPurpose: OutingPurpose? = null,
 )
@@ -138,7 +119,6 @@ data class ContentCatalog(
     val version: Int = 0,
     val trialCity: String? = null,
     val items: List<RecommendationItem> = emptyList(),
-    val puzzles: List<Puzzle> = emptyList(),
 ) {
     val outingCities: List<String> = items.asSequence()
         .filter { it.scene == Scene.WEEKEND && it.hasVerifiedLocation }
@@ -165,13 +145,4 @@ data class ActiveCard(
     val allowGenericWeekend: Boolean = false,
     val exhausted: Boolean = false,
     val orderedIds: List<String> = emptyList(),
-)
-
-data class GameProgress(
-    val runId: String,
-    val puzzleId: String,
-    val context: SessionContext,
-    val startedAt: Long,
-    val selectedOptionId: String? = null,
-    val completedAt: Long? = null,
 )

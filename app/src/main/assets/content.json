@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "trialCity": "上海",
   "items": [
     {
@@ -309,13 +309,6 @@
       "firstStep": "搜免费开放的公共绿地，在步道边找三种形状不同的叶子。",
       "primaryTag": "自然", "theme": "植物", "novelty": "BOLD", "minutes": 20,
       "minPrice": 0, "maxPrice": 0, "placeType": "OUTDOOR", "mapKeyword": "公共绿地 公园"
-    },
-    {
-      "id": "game_three_statements", "scene": "GAME", "title": "三句话找矛盾",
-      "change": "用等车的三分钟做一道小推理。",
-      "firstStep": "读三条证词，选出一句内部前后矛盾的话。",
-      "primaryTag": "推理", "theme": "小游戏", "novelty": "DIFFERENT", "minutes": 3,
-      "minPrice": 0, "maxPrice": 0
     },
     {
       "id": "weekend_suzhou_humble_garden",
@@ -795,88 +788,369 @@
       "mapKeyword": "南京中山陵 博爱坊",
       "sourceUrl": "https://zschina.nanjing.gov.cn/fjms/fwzn/mpxx/",
       "verifiedOn": "2026-12-01"
-    }
-  ],
-  "puzzles": [
-    {
-      "id": "puzzle_midnight_signout", "title": "午夜的签到簿",
-      "statements": [
-        "甲说：我 23:55 开始布置，第二天 00:05 结束，一共用了 10 分钟。",
-        "乙说：我在 23:52 启动计时器，它每隔 4 分钟响一次，第一声是 23:56。",
-        "丙说：我 00:03 签到，同一天 00:08 签退，签到与签退间隔了 15 分钟。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "c", "explanation": "00:03 到同一天的 00:08 只过去了 5 分钟。"
     },
     {
-      "id": "puzzle_tasting_trays", "title": "试饮会的托盘",
-      "statements": [
-        "甲说：我的托盘有三只蓝杯和两只白杯，一共五只。",
-        "乙说：我的托盘上一共六只杯子，四只空着，另外三只盛着咖啡。",
-        "丙说：我先收走两只杯子，再收走一只，一共收走三只。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "b", "explanation": "空杯和有咖啡的杯子是两组，四只加三只是七只。"
+      "id": "weekend_shanghai_jingan_temple",
+      "scene": "WEEKEND",
+      "title": "静安寺 · 看繁华街口里的寺院",
+      "change": "静安寺位于南京西路，寺院建筑和周围的现代商业街区相邻，院落与金色屋顶构成醒目的街景。",
+      "firstStep": "从南京西路看山门与檐角，再决定是否入寺看看院落。",
+      "primaryTag": "古寺",
+      "theme": "城市古迹",
+      "novelty": "DIFFERENT",
+      "minutes": 50,
+      "placeType": "OUTDOOR",
+      "placeName": "静安寺",
+      "city": "上海",
+      "district": "静安区",
+      "mapKeyword": "上海 静安寺",
+      "sourceUrl": "https://english.shanghai.gov.cn/en-CityTour/20240905/017087a65ef54c5e92a474c42ed2dd84.html",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO"
+      ]
     },
     {
-      "id": "puzzle_postcard_handover", "title": "明信片传递赛",
-      "statements": [
-        "甲说：我们组先盖章再装袋，全程只盖过一次章，装袋时章已经盖好了。",
-        "乙说：我们组的卡从阿青交给小南，再由小南交给小北，两次交接后由小北保管。",
-        "丙说：我们组的卡先交给小宁，再由小宁交给小周。交接后没人再碰它，它仍在小宁手里。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "c", "explanation": "小宁已经把同一张卡交给小周，之后没有交接，卡应在小周手里。"
+      "id": "weekend_shanghai_tower",
+      "scene": "WEEKEND",
+      "title": "上海中心大厦 · 从高处看黄浦江转弯",
+      "change": "上海中心大厦位于陆家嘴，盘旋上升的外形容易识别。上到观光厅以后，可以俯瞰黄浦江两岸和浦东的高楼。",
+      "firstStep": "以「上海之巅观光厅」为目的地，先确认能见度和购票安排。",
+      "primaryTag": "天际线",
+      "theme": "摩天观景",
+      "novelty": "BOLD",
+      "minutes": 80,
+      "placeType": "INDOOR",
+      "placeName": "上海中心大厦",
+      "city": "上海",
+      "district": "浦东新区",
+      "mapKeyword": "上海 上海中心大厦",
+      "sourceUrl": "https://english.shanghai.gov.cn/en-ScenicSpots/20240507/f3ce9cade30f4ff2a0bad6293626a232.html",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO"
+      ]
     },
     {
-      "id": "puzzle_numbered_chairs", "title": "排练室的空椅子",
-      "statements": [
-        "甲说：椅子从左到右连续编号，小雨坐 4 号，我坐 2 号，我们中间隔着一把椅子。",
-        "乙说：这排椅子按号码从小到大摆着，4 号必在 3 号右边。",
-        "丙说：这排椅子从左到右连续编号，我坐 3 号，小舟坐 5 号，他左边紧挨着的那把椅子是我的。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "c", "explanation": "连续编号时，5 号左边紧挨的是 4 号，3 号还隔了一把。"
+      "id": "weekend_shanghai_xintiandi",
+      "scene": "WEEKEND",
+      "title": "上海新天地 · 顺着石库门里弄穿街",
+      "change": "新天地以保存与改造后的石库门里弄为特色。青砖外墙、石门框和沿街店铺聚在同一片街区，很适合走走停停。",
+      "firstStep": "先到新天地北里，从临街入口走进里弄，再往太平桥方向散步。",
+      "primaryTag": "石库门",
+      "theme": "城市街巷",
+      "novelty": "SAFE",
+      "minutes": 50,
+      "placeType": "OUTDOOR",
+      "placeName": "上海新天地",
+      "city": "上海",
+      "district": "黄浦区",
+      "mapKeyword": "上海 上海新天地",
+      "sourceUrl": "https://www.shanghai.gov.cn/nw31406/20250707/93b77d0a95794a39a75b7e8ef69ccfed.html",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
     },
     {
-      "id": "puzzle_locker_digits", "title": "储物柜的数字锁",
-      "statements": [
-        "甲说：我的密码有三位，每位都是偶数，三位数字加起来正好等于 11。",
-        "乙说：我的密码从左到右是 8、1、6，因此中间一位是 1。",
-        "丙说：我的密码从左到右是 4、2、4，倒过来读也一样。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "a", "explanation": "偶数相加仍是偶数，而 11 是奇数。"
+      "id": "weekend_shanghai_postal_museum",
+      "scene": "WEEKEND",
+      "title": "上海邮政博物馆 · 从苏州河边认出钟楼",
+      "change": "上海邮政博物馆位于原上海邮政总局大楼，从四川路桥看过去能辨认出转角钟楼。馆内介绍上海邮政的发展和相关藏品。",
+      "firstStep": "在四川路桥停一停看钟楼，然后到北苏州路查博物馆入口。",
+      "primaryTag": "邮政历史",
+      "theme": "历史建筑",
+      "novelty": "DIFFERENT",
+      "minutes": 60,
+      "placeType": "INDOOR",
+      "placeName": "上海邮政博物馆",
+      "city": "上海",
+      "district": "虹口区",
+      "mapKeyword": "上海 上海邮政博物馆",
+      "sourceUrl": "https://english.shanghai.gov.cn/en-MuseumsGalleries/20241203/6209dcae678c4c1382372f79209be2ac.html",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO"
+      ]
     },
     {
-      "id": "puzzle_bird_and_tree_prints", "title": "手作摊上的画片",
-      "statements": [
-        "甲说：我的一叠有 8 张，5 张盖过章，其中 2 张盖的是蓝章。",
-        "乙说：我这一叠恰好 8 张，每张至少印了鸟或树中的一样。5 张有鸟、5 张有树，其中 3 张两样都有。",
-        "丙说：我拿了 7 张，4 张印了鸟，4 张印了树，其中 2 张两样都有，剩下 1 张两样都没有。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "b", "explanation": "两样都有的 3 张应只数一次，有鸟或树的总数是 5＋5－3＝7 张。"
+      "id": "weekend_suzhou_master_nets",
+      "scene": "WEEKEND",
+      "title": "网师园 · 看小园怎样借水展开",
+      "change": "网师园是苏州古典园林世界遗产的一部分。中央水池被亭廊和厅堂环绕，小尺度的院落也能形成丰富的视线。",
+      "firstStep": "进园先找到中央水池，沿池走一圈，再留意每面的厅堂和开窗。",
+      "primaryTag": "江南园林",
+      "theme": "园林建筑",
+      "novelty": "DIFFERENT",
+      "minutes": 60,
+      "placeType": "OUTDOOR",
+      "placeName": "网师园",
+      "city": "苏州",
+      "district": "姑苏区",
+      "mapKeyword": "苏州 网师园",
+      "sourceUrl": "https://english.suzhou.gov.cn/szsenglish/sjwhyclm/201611/94b6801781dd4346a97a6e058c586a21.shtml",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
     },
     {
-      "id": "puzzle_same_route_return", "title": "面包店往返路线",
-      "statements": [
-        "甲说：去程依次经过花店和邮局，原路返回时还是先遇到花店再遇到邮局。每一程，两处都只经过一次。",
-        "乙说：去程我先经过邮局再经过花店，原路返回时先看到花店。",
-        "丙说：我去程从书店出发，到达面包店后原路返回，最后回到书店。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "a", "explanation": "原路返回会倒着经过沿途地点，所以邮局会在花店之前。"
+      "id": "weekend_suzhou_canglang",
+      "scene": "WEEKEND",
+      "title": "沧浪亭 · 从临水复廊看漏窗",
+      "change": "沧浪亭是苏州较早建成的古典园林之一。园外水面、临水复廊和园内花木能够透过漏窗相互连接。",
+      "firstStep": "先沿入口附近水岸看外侧园景，然后进园认一认复廊上的漏窗。",
+      "primaryTag": "临水园林",
+      "theme": "园林建筑",
+      "novelty": "SAFE",
+      "minutes": 55,
+      "placeType": "OUTDOOR",
+      "placeName": "沧浪亭",
+      "city": "苏州",
+      "district": "姑苏区",
+      "mapKeyword": "苏州 沧浪亭",
+      "sourceUrl": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201904/92cba6ca05a2451bb363c82895cc862e.shtml",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
     },
     {
-      "id": "puzzle_scale_and_box", "title": "手工课的电子秤",
-      "statements": [
-        "甲说：秤已归零，空盒是 180 克，放入 120 克积木后，盒子连积木是 280 克。",
-        "乙说：我用归零后的秤称两包各重 80 克的玻璃珠，两包合起来是 160 克。",
-        "丙说：包和里面的东西原来共 550 克，我只拿走一本 200 克的书，现在共 350 克。"
-      ],
-      "options": [{"id": "a", "text": "甲的证词"}, {"id": "b", "text": "乙的证词"}, {"id": "c", "text": "丙的证词"}],
-      "correctOptionId": "a", "explanation": "180 克空盒加 120 克积木，合重应为 300 克。"
+      "id": "weekend_suzhou_lion_grove",
+      "scene": "WEEKEND",
+      "title": "狮子林 · 在假山外辨认太湖石",
+      "change": "狮子林以形态各异的太湖石假山闻名。洞道、平台、池水和亭廊组合成层层相接的园林景观。",
+      "firstStep": "到园中先看假山全景，再选择适合自己的开放步道慢走。",
+      "primaryTag": "太湖石",
+      "theme": "园林建筑",
+      "novelty": "DIFFERENT",
+      "minutes": 60,
+      "placeType": "OUTDOOR",
+      "placeName": "狮子林",
+      "city": "苏州",
+      "district": "姑苏区",
+      "mapKeyword": "苏州 狮子林",
+      "sourceUrl": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/767dcf47765b40549969f1a6989c689c.shtml",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_suzhou_tongli",
+      "scene": "WEEKEND",
+      "title": "同里古镇 · 顺着三桥看水乡",
+      "change": "同里保留了河道、石桥和临水旧屋组成的水乡格局。太平桥、吉利桥、长庆桥相邻，退思园也在镇中。",
+      "firstStep": "在地图上标出同里三桥，再决定是否另留时间参观退思园。",
+      "primaryTag": "江南水乡",
+      "theme": "运河古镇",
+      "novelty": "BOLD",
+      "minutes": 120,
+      "placeType": "OUTDOOR",
+      "placeName": "同里古镇",
+      "city": "苏州",
+      "district": "吴江区",
+      "mapKeyword": "苏州 同里古镇",
+      "sourceUrl": "https://water.suzhou.gov.cn/slj/wjq/202512/41a96ec06ce4489882f8703288b26ca9.shtml",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_hangzhou_leifeng",
+      "scene": "WEEKEND",
+      "title": "雷峰塔 · 看夕照山和南线西湖",
+      "change": "雷峰塔坐落于西湖南岸夕照山，现塔重建于旧塔遗址之上。「雷峰夕照」是西湖经典景观之一。",
+      "firstStep": "从南山路找到雷峰塔景区入口，先看遗址区域，再按开放情况选择登塔。",
+      "primaryTag": "西湖古塔",
+      "theme": "古迹与湖景",
+      "novelty": "DIFFERENT",
+      "minutes": 70,
+      "placeType": "OUTDOOR",
+      "placeName": "雷峰塔",
+      "city": "杭州",
+      "district": "西湖区",
+      "mapKeyword": "杭州 雷峰塔",
+      "sourceUrl": "https://www.hzzx.gov.cn/content/2024-09/26/content_8792871_2.htm",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_hangzhou_yue_fei_temple",
+      "scene": "WEEKEND",
+      "title": "岳王庙 · 从北山路走进岳庙",
+      "change": "岳王庙位于西湖西北岸北山路，由纪念岳飞的殿堂和墓园等部分组成，旁边就是湖岸。",
+      "firstStep": "北山路到岳庙后，依次看庙门、庭院和纪念展陈，再回到西湖岸边。",
+      "primaryTag": "历史古迹",
+      "theme": "西湖人文",
+      "novelty": "SAFE",
+      "minutes": 60,
+      "placeType": "OUTDOOR",
+      "placeName": "岳王庙",
+      "city": "杭州",
+      "district": "西湖区",
+      "mapKeyword": "杭州 岳王庙",
+      "sourceUrl": "https://www.hzxcw.gov.cn/content_23314.html",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_hangzhou_liu_he",
+      "scene": "WEEKEND",
+      "title": "六和塔 · 看月轮山和钱塘江",
+      "change": "六和塔位于钱塘江畔月轮山一带，外檐层层抬高，在江岸很醒目。塔所处的山坡和江景与西湖古塔呈现不同风貌。",
+      "firstStep": "导航六和塔景区，从塔院步道走到能看清塔身的位置。",
+      "primaryTag": "江岸古塔",
+      "theme": "钱塘江",
+      "novelty": "DIFFERENT",
+      "minutes": 75,
+      "placeType": "OUTDOOR",
+      "placeName": "六和塔",
+      "city": "杭州",
+      "district": "西湖区",
+      "mapKeyword": "杭州 六和塔",
+      "sourceUrl": "https://www.hzzx.gov.cn/content/2025-08/22/content_9066281.htm",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_hangzhou_tea_museum",
+      "scene": "WEEKEND",
+      "title": "中国茶叶博物馆 · 认识制茶以前的茶叶",
+      "change": "中国茶叶博物馆设有双峰和龙井馆区。双峰馆区坐落在茶园旁，展陈可以帮助分辨茶的历史、品类和制作工艺。",
+      "firstStep": "地图明确选「双峰馆区」，先看茶史和茶类展，再到馆外看看茶田。",
+      "primaryTag": "茶文化",
+      "theme": "专题博物馆",
+      "novelty": "SAFE",
+      "minutes": 80,
+      "placeType": "INDOOR",
+      "placeName": "中国茶叶博物馆（双峰馆区）",
+      "city": "杭州",
+      "district": "西湖区",
+      "mapKeyword": "杭州 中国茶叶博物馆（双峰馆区）",
+      "sourceUrl": "https://www.teamuseum.cn/mobile/basicIntroduction.htm",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO"
+      ]
+    },
+    {
+      "id": "weekend_nanjing_presidential",
+      "scene": "WEEKEND",
+      "title": "南京总统府 · 从中轴楼房走到园林",
+      "change": "南京总统府景区包括近代办公旧址、庭院和园林。中轴建筑与西侧园林是两类不同的参观空间。",
+      "firstStep": "先在景区官网核对开放与购票，再从长江路入口进入，挑中轴或西花园走。",
+      "primaryTag": "近代史",
+      "theme": "历史建筑",
+      "novelty": "DIFFERENT",
+      "minutes": 110,
+      "placeType": "INDOOR",
+      "placeName": "南京总统府",
+      "city": "南京",
+      "district": "玄武区",
+      "mapKeyword": "南京 南京总统府",
+      "sourceUrl": "https://www.njztf.cn/index.sh",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_nanjing_jiming",
+      "scene": "WEEKEND",
+      "title": "鸡鸣寺 · 看寺塔和城墙相邻的街景",
+      "change": "鸡鸣寺坐落在南京古城北侧，药师佛塔与近处的明城墙、玄武湖组成层次分明的景观。",
+      "firstStep": "沿鸡鸣寺路往城墙方向走，先在公共步道看寺塔，再根据开放安排进寺。",
+      "primaryTag": "古寺",
+      "theme": "玄武湖周边",
+      "novelty": "SAFE",
+      "minutes": 55,
+      "placeType": "OUTDOOR",
+      "placeName": "鸡鸣寺",
+      "city": "南京",
+      "district": "玄武区",
+      "mapKeyword": "南京 鸡鸣寺",
+      "sourceUrl": "https://mzzjj.nanjing.gov.cn/mzzj/njzjgk/njfj/201809/t20180927_1198623.html",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_nanjing_zhonghua_gate",
+      "scene": "WEEKEND",
+      "title": "中华门瓮城 · 顺城门看城南街巷",
+      "change": "中华门是南京明城墙上的大型城门，层层城门和瓮城组成防御空间，也能从开放的城墙段眺望城南。",
+      "firstStep": "从中华门入口进入后，先看内外门洞，再寻找适合自己的开放登城路线。",
+      "primaryTag": "明城墙",
+      "theme": "城南古迹",
+      "novelty": "DIFFERENT",
+      "minutes": 65,
+      "placeType": "OUTDOOR",
+      "placeName": "中华门瓮城",
+      "city": "南京",
+      "district": "秦淮区",
+      "mapKeyword": "南京 中华门瓮城",
+      "sourceUrl": "https://wlj.nanjing.gov.cn/ztzl/mcq/gzqk/202302/t20230228_3838766.html",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO",
+        "WALK"
+      ]
+    },
+    {
+      "id": "weekend_nanjing_meiling",
+      "scene": "WEEKEND",
+      "title": "美龄宫 · 看林间屋顶和近代住宅",
+      "change": "美龄宫位于钟山风景区小红山，馆舍将传统屋顶式样和近代住宅布局结合在一起，周边留有林木。",
+      "firstStep": "导航美龄宫入口，先从院外看屋顶和外墙，再按参观动线看馆内。",
+      "primaryTag": "民国建筑",
+      "theme": "钟山建筑",
+      "novelty": "DIFFERENT",
+      "minutes": 70,
+      "placeType": "INDOOR",
+      "placeName": "美龄宫",
+      "city": "南京",
+      "district": "玄武区",
+      "mapKeyword": "南京 美龄宫",
+      "sourceUrl": "https://zschina.nanjing.gov.cn/fjms/jqjd/mlg/",
+      "verifiedOn": "2026-12-01",
+      "purposes": [
+        "SCENIC",
+        "PHOTO"
+      ]
     }
   ]
 }

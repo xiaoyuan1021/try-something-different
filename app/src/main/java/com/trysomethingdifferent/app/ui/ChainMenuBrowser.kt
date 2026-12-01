@@ -36,6 +36,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.trysomethingdifferent.app.data.chinaDate
+import com.trysomethingdifferent.app.data.fitsBudget
+import com.trysomethingdifferent.app.data.matchesDiningCity
+import com.trysomethingdifferent.app.data.hasCurrentOffer
 import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.RecommendationItem
 
@@ -44,31 +48,38 @@ internal fun ChainMenuBrowser(
     items: List<RecommendationItem>,
     category: FoodCategory,
     initialBrand: String?,
+    budgetFen: Int?,
+    includeMemberOffers: Boolean,
+    city: String?,
     dietExclusions: Set<String>,
     onDismiss: () -> Unit,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var allBrands by rememberSaveable { mutableStateOf(initialBrand == null) }
+    var dealsOnly by rememberSaveable { mutableStateOf(false) }
     var verifiedOnly by rememberSaveable { mutableStateOf(false) }
     var cheapestFirst by rememberSaveable { mutableStateOf(false) }
     var expandedId by rememberSaveable { mutableStateOf<String?>(null) }
     val brand = initialBrand.takeUnless { allBrands }
-    val eligible = remember(items, category, dietExclusions) {
+    val today = chinaDate(System.currentTimeMillis())
+    val eligible = remember(items, category, dietExclusions, budgetFen, today, city, includeMemberOffers) {
         items.filter { item ->
-            item.brand != null && item.foodCategory == category && item.dietTags.none(dietExclusions::contains)
+            item.brand != null && item.foodCategory == category && item.dietTags.none(dietExclusions::contains) &&
+                (includeMemberOffers || item.deal?.requiresMembership != true) && item.fitsBudget(budgetFen) && item.hasCurrentOffer(today) && item.matchesDiningCity(city)
         }
     }
-    val results = remember(eligible, brand, query, verifiedOnly, cheapestFirst) {
+    val results = remember(eligible, brand, query, verifiedOnly, cheapestFirst, dealsOnly) {
         val terms = query.trim().split(Regex("\\s+")).filter(String::isNotEmpty)
         val matching = eligible.filter { item ->
             (brand == null || item.brand == brand) &&
+                (!dealsOnly || item.deal != null) &&
                 (!verifiedOnly || item.menuPriceFen != null) &&
                 terms.all { term -> item.title.contains(term, ignoreCase = true) || item.brand.orEmpty().contains(term, ignoreCase = true) }
         }
         if (cheapestFirst) {
             matching.sortedWith(compareBy({ it.menuPriceFen ?: Int.MAX_VALUE }, { it.title }))
         } else {
-            matching.sortedWith(compareBy({ it.brand }, { it.menuPriceFen == null }, { it.title }))
+            matching.sortedWith(compareBy({ it.deal == null }, { it.brand }, { it.menuPriceFen == null }, { it.title }))
         }
     }
 
@@ -110,6 +121,7 @@ internal fun ChainMenuBrowser(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 if (initialBrand != null) Choice("跨品牌", allBrands, { allBrands = !allBrands })
+                                Choice("只看团购", dealsOnly, { dealsOnly = !dealsOnly })
                                 Choice("有公开价格", verifiedOnly, { verifiedOnly = !verifiedOnly })
                                 Choice("按公开价排序", cheapestFirst, { cheapestFirst = !cheapestFirst })
                             }
@@ -142,17 +154,18 @@ private fun ChainMenuRow(item: RecommendationItem, expanded: Boolean, onToggle: 
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(item.title, color = Ink, style = MaterialTheme.typography.titleSmall)
-            item.brand?.let { MutedText(it) }
+            MutedText(listOfNotNull(item.brand, item.deal?.platform?.label?.plus("团购")).joinToString(" · "))
         }
         Text(item.foodPriceCaption(), color = Plum, style = MaterialTheme.typography.labelLarge)
     }
     if (expanded) {
         Column(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (item.deal != null) DiningOfferDetails(item)
             item.menuLabel?.let { MutedText(it) }
             if (item.menuPriceFen != null) MutedText("售价和供应以实际门店为准。")
             else MutedText("请在门店点单页核对价格和供应。")
             if (item.menuPriceFen != null) item.verifiedOn?.let { MutedText("价格记录 $it") }
-            item.sourceUrl?.let { source ->
+            item.sourceUrl?.takeIf { item.deal == null }?.let { source ->
                 TextButton(onClick = { sourceFailed = !openLink(context, source) }) { Text("查看来源") }
                 if (sourceFailed) MutedText("暂时无法打开来源链接。")
             }

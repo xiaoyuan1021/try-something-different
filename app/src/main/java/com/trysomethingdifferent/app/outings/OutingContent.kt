@@ -35,10 +35,12 @@ internal data class OutingGuide(
     val transport: String,
     val links: List<GuideLink>,
     val intro: String?,
-    val photo: OutingPhoto?,
+    val photos: List<OutingPhoto>,
     val food: List<OutingFood>,
     val socialRoutes: List<SocialRoute>,
-)
+) {
+    val photo: OutingPhoto? get() = photos.firstOrNull()
+}
 
 internal data class SocialRoute(
     val platform: GuideSource,
@@ -105,7 +107,8 @@ private fun outingGuide(entry: JSONObject): OutingGuide? = try {
             if (httpsHost(url) == null) null else GuideLink(link.getString("title"), url, link.getString("publisher"))
         },
         intro = entry.optString("intro").takeIf(String::isNotBlank),
-        photo = entry.optJSONObject("photo")?.let(::outingPhoto),
+        photos = (listOfNotNull(entry.optJSONObject("photo")?.let(::outingPhoto)) +
+            entry.optJSONArray("photos")?.objects().orEmpty().mapNotNull(::outingPhoto)).distinctBy(OutingPhoto::asset),
         food = entry.optJSONArray("food")?.objects().orEmpty().mapNotNull(::outingFood),
         socialRoutes = entry.optJSONArray("social")?.objects().orEmpty().mapNotNull(::socialRoute),
     )
@@ -135,18 +138,24 @@ private fun outingFood(entry: JSONObject): OutingFood? {
     return OutingFood(name, description, sourceUrl, entry.optString("sourceLabel"))
 }
 
+private val photoFileName = Regex("[a-z_]+\\.jpg")
+
 private fun outingPhoto(entry: JSONObject): OutingPhoto? {
-    val asset = entry.getString("asset")
-    val source = entry.getString("source")
-    val licenseUrl = entry.getString("licenseUrl")
-    if (!asset.matches(Regex("[a-z_]+\\.jpg")) || httpsHost(source) == null || httpsHost(licenseUrl) == null) return null
+    val asset = entry.optString("asset")
+    val source = entry.optString("source")
+    val licenseUrl = entry.optString("licenseUrl")
+    if (!asset.matches(photoFileName) || httpsHost(source) == null || httpsHost(licenseUrl) == null) return null
+    val caption = entry.optString("caption").takeIf(String::isNotBlank) ?: return null
+    val originalTitle = entry.optString("originalTitle").takeIf(String::isNotBlank) ?: return null
+    val author = entry.optString("author").takeIf(String::isNotBlank) ?: return null
+    val license = entry.optString("license").takeIf(String::isNotBlank) ?: return null
     return OutingPhoto(
         asset = asset,
-        caption = entry.getString("caption"),
-        originalTitle = entry.getString("originalTitle"),
-        author = entry.getString("author"),
+        caption = caption,
+        originalTitle = originalTitle,
+        author = author,
         source = source,
-        license = entry.getString("license"),
+        license = license,
         licenseUrl = licenseUrl,
     )
 }
@@ -169,7 +178,7 @@ internal fun OutingPhotoCover(photo: OutingPhoto, detailed: Boolean, thumbnail: 
                 bitmap = image,
                 contentDescription = photo.caption,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop,
+                contentScale = if (detailed) ContentScale.Fit else ContentScale.Crop,
             )
         }
     }

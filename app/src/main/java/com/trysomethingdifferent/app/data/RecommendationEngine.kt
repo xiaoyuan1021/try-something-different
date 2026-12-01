@@ -24,9 +24,12 @@ object RecommendationEngine {
     ): List<RankedRecommendation> {
         val sceneItems = items.filter { it.scene == context.scene }
         val cityHasLocations = sceneItems.any { it.hasVerifiedLocation && sameCity(it.city, context.city) }
+        val today = chinaDate(now)
         val candidates = (sceneItems + familiarCards(context, settings))
             .filter { item ->
                 item.id !in seenIds &&
+                    !item.menuArchived && item.hasCurrentOffer(today) && item.redeemableAt(now) &&
+                    item.matchesDiningCity(context.city) &&
                     matchesConstraints(item, context, settings) &&
                     matchesLocation(item, context, cityHasLocations, allowGenericWeekend)
             }
@@ -83,31 +86,18 @@ object RecommendationEngine {
             )
         }.sortedByDescending { it.score }
 
-        return promoteExploration(ranked, themeSelections)
-    }
-
-    fun pickPuzzle(
-        puzzles: List<Puzzle>,
-        events: List<InteractionEvent>,
-        now: Long,
-        resetAt: Long = 0,
-    ): Puzzle? {
-        val recentSince = maxOf(resetAt, now - 7 * DAY_MS)
-        val lastPlayed = events.asSequence()
-            .filter {
-                it.context.scene == Scene.GAME &&
-                    (it.action == EventAction.GAME_STARTED || it.action == EventAction.GAME_COMPLETED) &&
-                    it.at in recentSince..now
-            }
-            .groupBy { it.item.id }
-            .mapValues { (_, plays) -> plays.maxOf { it.at } }
-        return puzzles.minByOrNull { lastPlayed[it.id] ?: Long.MIN_VALUE }
+        val (offers, other) = ranked.partition { it.item.deal != null }
+        return promoteExploration(offers, themeSelections) + promoteExploration(other, themeSelections)
     }
 
     private fun matchesConstraints(item: RecommendationItem, context: SessionContext, settings: Settings): Boolean {
         if (context.minutes != null && (item.minutes == null || item.minutes > context.minutes)) return false
-        if (context.budget != null && (item.maxPrice == null || item.maxPrice > context.budget)) return false
+        if (!item.fitsBudget(context.spendingLimitFen)) return false
         if (item.scene == Scene.FOOD) {
+            item.deal?.let { offer ->
+                if (offer.requiresMembership && !settings.includeMemberOffers) return false
+                if (offer.periods.isNotEmpty() && context.period !in offer.periods) return false
+            }
             if (item.dietTags.any(settings.dietExclusions::contains)) return false
             if (context.foodCategory != null && item.foodCategory != context.foodCategory) return false
             if (context.foodBrand != null && item.brand != context.foodBrand) return false
@@ -145,10 +135,12 @@ object RecommendationEngine {
             context.period == Period.LUNCH && item.scene == Scene.FOOD -> if (item.minutes <= 25) 1.0 else 0.55
             else -> 0.7
         }
+        val limit = context.spendingLimitFen
+        val price = item.menuPriceFen ?: item.maxPrice?.times(100)
         val priceFit = when {
-            context.budget == null || item.maxPrice == null -> 0.7
-            context.budget == 0 -> 1.0
-            else -> 1.0 - item.maxPrice.toDouble() / context.budget * 0.25
+            limit == null || price == null -> 0.7
+            limit == 0 -> 1.0
+            else -> 1.0 - price.toDouble() / limit * 0.25
         }
         return (timeFit + priceFit) / 2.0
     }
@@ -218,10 +210,11 @@ object RecommendationEngine {
 
     private fun reasonFor(item: RecommendationItem, context: SessionContext, explicit: String?, learned: Double): String =
         when {
+            item.deal != null -> "${item.deal.platform.label}团购 · ${item.deal.scope}"
             explicit != null -> "符合你主动设置的「" + explicit + "」偏好。"
             learned > 0 -> "你最近喜欢过类似的「" + item.primaryTag + "」尝试。"
             item.familiarPlaceId != null -> "沿用你添加的常去店铺，今天换个口味。"
-            context.budget != null -> "符合你设定的 " + context.budget + " 元预算上限。"
+            context.spendingLimitFen != null -> "符合你设定的 ${context.spendingLimitFen?.yuanText()} 元预算上限。"
             context.minutes != null -> "可以安排在你留出的 " + context.minutes + " 分钟内。"
             context.district != null && item.district != null -> "位于你选择的" + item.district + "。"
             context.placeType == PlaceType.INDOOR -> "符合你选的室内活动。"

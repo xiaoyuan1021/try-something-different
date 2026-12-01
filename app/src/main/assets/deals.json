@@ -1,10 +1,235 @@
 [
   {
+    "id": "github-student-pack",
+    "brand": "GitHub Education",
+    "title": "学生开发者礼包",
+    "benefit": "学生资格有效期间可用 GitHub Pro，并可按各合作方规则领取软件、学习资源和云服务权益。",
+    "eligibility": "年满 13 岁，正在可授予学位或文凭的项目就读，持个人 GitHub 账号及在读证明。学校可能要求验证教育邮箱。",
+    "steps": [
+      "登录 GitHub，打开教育权益申请页。",
+      "填写学校信息，按站点要求提交学校邮箱或带日期的在读材料。",
+      "通过后到学生礼包逐项查看期限，再到合作方领取。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://education.github.com/pack",
+    "channelUrl": "https://github.com/settings/education/benefits",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://api.github.com/repos/github/docs/contents/content/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student.md",
+      "markers": [
+        "at least 13 years old",
+        "degree- or diploma-granting program",
+        "student status"
+      ]
+    }
+  },
+  {
+    "id": "jetbrains-student-license",
+    "brand": "JetBrains × GitHub Education",
+    "title": "学生免费专业 IDE",
+    "benefit": "符合资格可申请 JetBrains 学生订阅，学习期间按年续签。",
+    "eligibility": "已获得 GitHub 学生认证；仅用于学习等非商业用途，续签时仍须符合资格。",
+    "steps": [
+      "登录已认证的 GitHub 账号并打开 Student Developer Pack。",
+      "找到 JetBrains 权益，前往 JetBrains 申请教育许可。",
+      "通过后用同一 JetBrains 账号登录要使用的 IDE。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://education.github.com/pack",
+    "channelUrl": "https://www.jetbrains.com/community/education/#students",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://education.github.com/pack",
+      "markers": [
+        "About JetBrains",
+        "A free subscription for students, to be renewed annually."
+      ]
+    }
+  },
+  {
+    "id": "github-pages-free",
+    "brand": "GitHub",
+    "title": "免费发布个人静态网站",
+    "benefit": "GitHub Free 账号可以用公开仓库托管静态网页，例如个人简历、项目说明或学习笔记。",
+    "eligibility": "个人 GitHub 账号和一个公开仓库。网站与公开仓库内容可被访问，发布前清理隐私资料和密钥。",
+    "steps": [
+      "创建公开仓库并上传 index.html。",
+      "在仓库的 Settings → Pages 选择发布分支和目录。",
+      "部署后打开 GitHub 提供的网址。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
+    "channelUrl": "https://github.com/new",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://api.github.com/repos/github/docs/contents/content/pages/getting-started-with-github-pages/what-is-github-pages.md",
+      "markers": [
+        "prodname_pages",
+        "static site hosting service"
+      ]
+    }
+  },
+  {
+    "id": "github-codespaces-free",
+    "brand": "GitHub",
+    "title": "Codespaces 免费云开发额度",
+    "benefit": "GitHub Free 个人账号每月含 120 核小时和 15 GB·月存储额度。使用双核机器大约可运行 60 小时。",
+    "eligibility": "个人 GitHub Free 账号；并非所有仓库都支持启动。已配置付费方式的账号需留意超额计费和预算上限。",
+    "steps": [
+      "在仓库点 Code → Codespaces，创建双核工作区。",
+      "不用时停止工作区，确认不再需要后删除。",
+      "在 Billing and licensing 查看核小时、存储用量和预算。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+    "channelUrl": "https://github.com/codespaces",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://api.github.com/repos/github/docs/contents/content/get-started/learning-about-github/githubs-plans.md",
+      "markers": [
+        "120 {% data variables.product.prodname_github_codespaces %} core hours per month",
+        "15 GB {% data variables.product.prodname_github_codespaces %} storage per month"
+      ]
+    }
+  },
+  {
+    "id": "localsend-free",
+    "brand": "LocalSend",
+    "title": "免费在手机和电脑间传文件",
+    "benefit": "在同一局域网里直接发照片、文档和文件夹，软件免费开源，平时传输无需注册账号。",
+    "eligibility": "两台兼容设备安装 LocalSend，并连接可互访的同一个局域网。",
+    "steps": [
+      "到官方安装页为手机和电脑下载对应版本。",
+      "让两台设备连同一 Wi-Fi，打开 LocalSend。",
+      "选择文件和接收设备，在接收端确认。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://github.com/localsend/localsend",
+    "channelUrl": "https://localsend.org/download",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://api.github.com/repos/localsend/localsend/releases/latest",
+      "release": true
+    },
+    "latestVersion": "v1.19.0"
+  },
+  {
+    "id": "powertoys-free",
+    "brand": "Microsoft PowerToys",
+    "title": "免费装 Windows 效率工具箱",
+    "benefit": "一次安装即可使用窗口分区、文件批量重命名和快捷键等工具。",
+    "eligibility": "支持版本的 Windows 11 或 Windows 10，下载与设备架构对应的安装包。",
+    "steps": [
+      "从微软安装说明打开 Microsoft Store 或官方 GitHub Releases。",
+      "安装并打开 PowerToys 设置。",
+      "按需要启用 FancyZones 或 PowerRename。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://github.com/microsoft/PowerToys",
+    "channelUrl": "https://learn.microsoft.com/en-us/windows/powertoys/install",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://api.github.com/repos/microsoft/PowerToys/releases/latest",
+      "release": true
+    },
+    "latestVersion": "v0.102.3290"
+  },
+  {
+    "id": "free-programming-books-zh",
+    "brand": "EbookFoundation",
+    "title": "免费中文编程书清单",
+    "benefit": "按语言和技术主题查到可免费阅读的编程教程，适合拿来搭建自己的学习书单。",
+    "eligibility": "清单可以公开浏览；各本书的访问、下载及转载规则以原站为准。",
+    "steps": [
+      "打开中文编程书清单。",
+      "用页内搜索查 Python、Java、数据库等主题。",
+      "从书目打开原始阅读站。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://github.com/EbookFoundation/free-programming-books",
+    "channelUrl": "https://github.com/EbookFoundation/free-programming-books/blob/main/books/free-programming-books-zh.md",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://api.github.com/repos/EbookFoundation/free-programming-books/contents/books/free-programming-books-zh.md",
+      "markers": [
+        "Python",
+        "Java",
+        "###"
+      ]
+    }
+  },
+  {
+    "id": "datawhale-pandas-course",
+    "brand": "Datawhale",
+    "title": "免费的 pandas 中文教程",
+    "benefit": "公开的中文教材、示例数据和练习，覆盖数据读写、索引、分组和合并。",
+    "eligibility": "可公开阅读。动手运行示例需要本地 Python 和 pandas 环境。",
+    "steps": [
+      "打开项目仓库，按首页指引进入在线教材。",
+      "从 pandas 基础章节开始，按教程下载示例数据。",
+      "把例子运行一遍，再做章末练习。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
+    "evidence": "OFFICIAL",
+    "digital": true,
+    "sourceUrl": "https://github.com/datawhalechina/joyful-pandas",
+    "channelUrl": "https://datawhalechina.github.io/joyful-pandas/",
+    "checkedOn": "2026-12-01",
+    "probe": {
+      "url": "https://api.github.com/repos/datawhalechina/joyful-pandas/contents/README.md",
+      "markers": [
+        "pandas",
+        "教程"
+      ]
+    }
+  },
+  {
     "id": "mcd-monday",
     "brand": "麦当劳",
     "title": "周一麦麦省",
-    "details": "在麦当劳 App 登录会员查看周一券。点开券面确认适用产品、餐厅和取餐方式。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [1]},
+    "benefit": "查看周一专属会员优惠。每期可用品项与减免金额以当日券面为准。",
+    "eligibility": "麦当劳 App 已登录会员，按券面所列适用餐厅、取餐渠道和时段使用。",
+    "steps": [
+      "周一打开麦当劳 App，选择常去的餐厅。",
+      "在会员优惠区点开周一券，核对品项和是否先领券。",
+      "领取后从我的卡券进入点餐，在结算前看是否抵扣。"
+    ],
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        1
+      ]
+    },
     "evidence": "OFFICIAL",
     "channelUrl": "https://www.mcdonalds.com.cn/page/latest-benefits?is_preload=1",
     "checkedOn": "2026-11-30"
@@ -13,8 +238,19 @@
     "id": "kfc-thursday",
     "brand": "肯德基",
     "title": "疯狂星期四",
-    "details": "周四到肯德基 App 或小程序看当期商品，先选门店，再看堂食、外带或外送条件。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [4]},
+    "benefit": "周四点当期活动商品可享活动标价，品项和价格按周更换。",
+    "eligibility": "仅支持点单页显示的商品、门店和取餐方式，供应量随门店变化。",
+    "steps": [
+      "周四在肯德基 App 或官方小程序选门店。",
+      "进入疯狂星期四专区，先比对单品数量和订单合计。",
+      "按活动页提示选择堂食、外带或外送。"
+    ],
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        4
+      ]
+    },
     "evidence": "OFFICIAL",
     "sourceUrl": "https://apps.apple.com/cn/app/id587238847",
     "channelUrl": "https://www.kfc.com.cn/",
@@ -24,8 +260,20 @@
     "id": "kfc-weekend",
     "brand": "肯德基",
     "title": "周末疯狂拼",
-    "details": "周末查看肯德基 App 的到店组合买优惠。当期搭配和供货看所选餐厅。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [6, 7]},
+    "benefit": "周末可在参加门店按当期组合价购买活动商品。",
+    "eligibility": "使用肯德基当期活动页指定的餐厅、商品组合和点餐渠道。",
+    "steps": [
+      "周六或周日打开肯德基 App，选到店取餐。",
+      "找到周末疯狂拼，从当期选项组合想吃的餐品。",
+      "在提交前核对组合价及数量。"
+    ],
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        6,
+        7
+      ]
+    },
     "evidence": "OFFICIAL",
     "sourceUrl": "https://ir.yumchina.com/static-files/600679c3-fa92-4319-8caf-8dcfe345e98b",
     "channelUrl": "https://www.kfc.com.cn/",
@@ -35,8 +283,16 @@
     "id": "kfc-monthly-20",
     "brand": "肯德基",
     "title": "每月 20 日 App 红包",
-    "details": "肯德基 App 的官方说明列有这个活动。具体金额、券面门槛和活动期去 App 看。",
-    "schedule": {"rhythm": "MONTHLY", "monthDay": 20},
+    "benefit": "在 App 查看当月红包，领到后按券面门槛结算。",
+    "eligibility": "已登录肯德基 App；满减门槛、有效期、活动当月是否举行以 App 为准。",
+    "steps": [
+      "每月 20 日打开肯德基 App 的会员优惠区。",
+      "使用前点开卡券，看是否有最低订单金额、适用渠道和门店。"
+    ],
+    "schedule": {
+      "rhythm": "MONTHLY",
+      "monthDay": 20
+    },
     "evidence": "OFFICIAL",
     "sourceUrl": "https://apps.apple.com/cn/app/id587238847",
     "channelUrl": "https://www.kfc.com.cn/",
@@ -46,8 +302,18 @@
     "id": "pizza-wed",
     "brand": "必胜客",
     "title": "尖叫星期三",
-    "details": "品牌曾公开列出周三主题优惠。点单前到必胜客 App 核对本周的套餐、参加门店和渠道。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "benefit": "品牌曾推出周三主题餐品优惠，可到点单页核对本周活动商品及组合价。",
+    "eligibility": "具体参加门店、堂食或外带渠道、商品限量以当期活动页为准。",
+    "steps": [
+      "在必胜客 App 或小程序选择门店和点单方式。",
+      "周三查看首页活动或卡券，再核对适用商品和结算价。"
+    ],
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        3
+      ]
+    },
     "evidence": "OFFICIAL",
     "sourceUrl": "https://ir.yumchina.com/static-files/98cb00de-898c-45b5-a7ce-7f70ff40d3cd",
     "channelUrl": "https://www.pizzahut.com.cn/",
@@ -57,8 +323,16 @@
     "id": "mcd-points",
     "brand": "麦当劳",
     "title": "麦麦积分换优惠券",
-    "details": "官方会员渠道可查积分和兑换区。兑换前看积分消耗、券的使用期和适用门店。",
-    "schedule": {"rhythm": "UNSCHEDULED"},
+    "benefit": "已有麦麦积分可到兑换区换指定券，领取后可在有效期内使用。",
+    "eligibility": "麦当劳会员有足够积分，兑换档位与适用餐厅按当期积分区规则。",
+    "steps": [
+      "进 App 的会员页查看积分余额。",
+      "打开积分兑换区，比较所需积分和券的使用期限。",
+      "兑换后从我的卡券进入点餐。"
+    ],
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
     "evidence": "OFFICIAL",
     "channelUrl": "https://www.mcdonalds.com.cn/page/latest-benefits?is_preload=1",
     "checkedOn": "2026-11-30"
@@ -68,7 +342,12 @@
     "brand": "喜茶",
     "title": "周一配送费券线索",
     "details": "参考图记了周一免配送费。选定门店和外送地址后，到喜茶官方小程序核对配送规则。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [1]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        1
+      ]
+    },
     "evidence": "REFERENCE",
     "channelUrl": "https://www.heytea.com/"
   },
@@ -77,7 +356,12 @@
     "brand": "罗森",
     "title": "周一满减券线索",
     "details": "参考图记录的旧券是满 15 元减 5 元。先在罗森会员渠道选择所在城市和门店，查看当期券包。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [1]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        1
+      ]
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -85,7 +369,12 @@
     "brand": "塔斯汀",
     "title": "周二会员日线索",
     "details": "参考图记了会员日。打开官方点餐小程序，查看你所选门店当期的会员券。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [2]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        2
+      ]
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -93,7 +382,12 @@
     "brand": "喜茶",
     "title": "周二小料券线索",
     "details": "在喜茶小程序的券包和点单页核对适用小料、规格和门店。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [2]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        2
+      ]
+    },
     "evidence": "REFERENCE",
     "channelUrl": "https://www.heytea.com/"
   },
@@ -102,7 +396,12 @@
     "brand": "CoCo 都可",
     "title": "周二加小料线索",
     "details": "参考图记了免费小料。查看所在地区的官方点单小程序是否有参加活动的门店。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [2]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        2
+      ]
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -110,7 +409,13 @@
     "brand": "达美乐",
     "title": "周二、周三折扣线索",
     "details": "参考图记录过折扣。选定门店和取餐方式后，看品牌官方 App 的当前菜单和活动。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [2, 3]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        2,
+        3
+      ]
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -118,7 +423,12 @@
     "brand": "蜜雪冰城",
     "title": "周三满减券线索",
     "details": "参考图记录的旧券是满 12 元减 2 元。以选店后看到的官方会员券包为准。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        3
+      ]
+    },
     "evidence": "REFERENCE",
     "channelUrl": "https://www.mxbc.com/"
   },
@@ -127,7 +437,12 @@
     "brand": "茶百道",
     "title": "周三会员升杯线索",
     "details": "参考图记了会员升杯。先在官方小程序查会员资格、参与杯型和门店。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        3
+      ]
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -135,7 +450,12 @@
     "brand": "古茗",
     "title": "周三限量领券线索",
     "details": "参考图记录过中午抢券和买赠活动。关注古茗官方公众号或小程序，当天再核对领取时间和名额。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        3
+      ]
+    },
     "evidence": "REFERENCE",
     "channelUrl": "https://www.gumingnc.com/"
   },
@@ -144,7 +464,12 @@
     "brand": "汉堡王",
     "title": "周三国王日线索",
     "details": "参考图记录过指定汉堡的单品券。到官方会员渠道选店，看当日券面菜品和适用条件。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        3
+      ]
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -152,7 +477,12 @@
     "brand": "海底捞",
     "title": "周三会员菜品线索",
     "details": "参考图记了会员日菜品优惠，适用门店和是否需提前领券请问餐厅。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [3]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        3
+      ]
+    },
     "evidence": "REFERENCE",
     "channelUrl": "https://www.haidilao.com/"
   },
@@ -161,7 +491,12 @@
     "brand": "华莱士",
     "title": "周五会员买赠线索",
     "details": "先看官方点单小程序的当期会员券，核对参与门店、指定商品和领取方式。",
-    "schedule": {"rhythm": "WEEKLY", "weekDays": [5]},
+    "schedule": {
+      "rhythm": "WEEKLY",
+      "weekDays": [
+        5
+      ]
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -169,7 +504,10 @@
     "brand": "古茗",
     "title": "20 日会员日线索",
     "details": "参考图记了每月 20 日会员日。当天在古茗官方小程序查你所在地区的活动。",
-    "schedule": {"rhythm": "MONTHLY", "monthDay": 20},
+    "schedule": {
+      "rhythm": "MONTHLY",
+      "monthDay": 20
+    },
     "evidence": "REFERENCE",
     "channelUrl": "https://www.gumingnc.com/"
   },
@@ -178,7 +516,10 @@
     "brand": "益禾堂",
     "title": "18 日会员券线索",
     "details": "参考图记了折扣和买赠，选定门店后在益禾堂官方小程序看当前的会员权益。",
-    "schedule": {"rhythm": "MONTHLY", "monthDay": 18},
+    "schedule": {
+      "rhythm": "MONTHLY",
+      "monthDay": 18
+    },
     "evidence": "REFERENCE"
   },
   {
@@ -186,23 +527,40 @@
     "brand": "好想来",
     "title": "8 日会员折扣线索",
     "details": "参考图记了会员折扣。到店前打开品牌会员页面查看当期门店和商品限制。",
-    "schedule": {"rhythm": "MONTHLY", "monthDay": 8},
+    "schedule": {
+      "rhythm": "MONTHLY",
+      "monthDay": 8
+    },
     "evidence": "REFERENCE"
   },
   {
     "id": "dicos-monthly-18",
     "brand": "德克士",
-    "title": "18 日买赠线索",
-    "details": "参考图记了买一送一。到官方会员小程序核对是否要领券、适用产品和领取次数。",
-    "schedule": {"rhythm": "MONTHLY", "monthDay": 18},
-    "evidence": "REFERENCE"
+    "title": "逢 8 指定第二件加 1 元",
+    "benefit": "品牌 2026-10-18 公布的规则是每月 8、18、28 日指定第二件加 1 元，需查看当期是否开放。",
+    "eligibility": "从活动页选参加门店和指定商品；可搭配的品项、参加次数与渠道看当期页面。",
+    "steps": [
+      "逢 8 打开德克士 App 或小程序并选门店。",
+      "进活动专区，选两件规则允许的商品。",
+      "付款前确认第二件显示为 1 元。"
+    ],
+    "schedule": {
+      "rhythm": "MONTHLY",
+      "monthDays": [8, 18, 28]
+    },
+    "evidence": "OFFICIAL",
+    "sourceUrl": "https://www.sina.cn/news/detail/5355321561189964.html",
+    "channelUrl": "https://www.dicos.com.cn/",
+    "checkedOn": "2026-12-01"
   },
   {
     "id": "haidilao-student",
     "brand": "海底捞",
     "title": "大学生用餐优惠线索",
     "details": "适用资格和工作日午后、夜间、周末等时段可能不同。认证后查券的说明，再向所选门店确认排队、开台或结账时间如何计算。",
-    "schedule": {"rhythm": "UNSCHEDULED"},
+    "schedule": {
+      "rhythm": "UNSCHEDULED"
+    },
     "evidence": "REFERENCE",
     "channelUrl": "https://www.haidilao.com/"
   }

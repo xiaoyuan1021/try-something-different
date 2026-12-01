@@ -63,7 +63,6 @@ internal fun DifferentApp(viewModel: AppViewModel) {
     }
     BackHandler(enabled = state.screen != AppScreen.HOME, onBack = viewModel::back)
     val cardKey = state.card?.id?.takeIf { state.screen == AppScreen.BROWSE || state.screen == AppScreen.DETAIL }
-    val puzzleKey = state.puzzle?.id?.takeIf { state.screen == AppScreen.GAME }
 
     Scaffold(
         containerColor = Paper,
@@ -91,7 +90,7 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                         MutedText(state.error.orEmpty())
                         Primary("重试", viewModel::retry, glyph = Glyph.Refresh)
                     }
-                    else -> key(state.screen, cardKey, puzzleKey) {
+                    else -> key(state.screen, cardKey) {
                         val scrolling = if (state.screen == AppScreen.RELAX) {
                             Modifier
                         } else {
@@ -106,9 +105,9 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                                 AppScreen.HOME -> HomeScreen(state, viewModel)
                                 AppScreen.BROWSE -> BrowseScreen(state, viewModel)
                                 AppScreen.DETAIL -> DetailScreen(state, viewModel)
-                                AppScreen.GAMES -> GameHub(viewModel::startDeduction, viewModel::startRelax)
-                                AppScreen.GAME -> GameScreen(state, viewModel)
+                                AppScreen.GAMES -> GameHub(viewModel::startRelax, viewModel::startMerge)
                                 AppScreen.RELAX -> RelaxScreen()
+                                AppScreen.MERGE -> MergeScreen()
                                 AppScreen.DEALS -> DealsScreen()
                                 AppScreen.HISTORY -> HistoryScreen(state, viewModel)
                                 AppScreen.SETTINGS -> SettingsScreen(state, viewModel)
@@ -209,7 +208,7 @@ private fun HomeScreen(state: AppState, viewModel: AppViewModel) {
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             GlyphTile("周末去哪", "景点、路线、当地美食", Glyph.Weekend, Mint, viewModel::openOutings)
-            GlyphTile("玩一局", "推理、戳泡泡", Glyph.Game, Lilac, viewModel::startGame)
+            GlyphTile("玩一局", "2048、戳泡泡", Glyph.Game, Lilac, viewModel::startGame)
         }
     }
 
@@ -239,8 +238,8 @@ private fun AppScreen.header(): String = when (this) {
     AppScreen.BROWSE -> "换一点"
     AppScreen.DETAIL -> "建议详情"
     AppScreen.GAMES -> "玩一局"
-    AppScreen.GAME -> "玩一局"
     AppScreen.RELAX -> "戳泡泡"
+    AppScreen.MERGE -> "慢慢合 · 2048"
     AppScreen.DEALS -> "羊毛搜集"
     AppScreen.HISTORY -> "历史"
     AppScreen.SETTINGS -> "偏好设置"
