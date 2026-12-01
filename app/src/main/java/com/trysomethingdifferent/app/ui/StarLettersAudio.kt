@@ -22,7 +22,9 @@ import com.trysomethingdifferent.app.R
 internal enum class StarCue(val priority: Int) {
     FLIP(1),
     MATCH(2),
-    COMPLETE(3),
+    COMPLETE(3);
+
+    val channel: Int get() = if (this == FLIP) 0 else 1
 }
 
 @Composable
@@ -73,8 +75,8 @@ internal class StarLettersAudio(
 
     private val loadedSamples = mutableMapOf<Int, Boolean>()
     private val samples: Map<StarCue, Int>
-    private var pendingCue: PendingCue? = null
-    private var activeStream = 0
+    private val pendingCues = arrayOfNulls<PendingCue>(SOUND_CHANNELS)
+    private val activeStreams = IntArray(SOUND_CHANNELS)
     private var released = false
 
     init {
@@ -89,13 +91,14 @@ internal class StarLettersAudio(
         if (sample == 0 || loaded == false) return
 
         val now = nowMs()
-        val waiting = pendingCue
+        val channel = cue.channel
+        val waiting = pendingCues[channel]
         if (waiting != null && now < waiting.expiresAt && cue.priority < waiting.cue.priority) return
-        pendingCue = null
+        pendingCues[channel] = null
         if (loaded == true) {
             start(cue, sample)
         } else {
-            pendingCue = PendingCue(cue, now + LOAD_GRACE_MS)
+            pendingCues[channel] = PendingCue(cue, now + LOAD_GRACE_MS)
         }
     }
 
@@ -120,24 +123,27 @@ internal class StarLettersAudio(
     private fun onSampleLoaded(sample: Int, success: Boolean) {
         if (released) return
         loadedSamples[sample] = success
-        val waiting = pendingCue ?: return
-        if (sample != samples.getValue(waiting.cue)) return
-        pendingCue = null
+        val waiting = pendingCues.firstOrNull { it != null && samples.getValue(it.cue) == sample } ?: return
+        pendingCues[waiting.cue.channel] = null
         if (success && nowMs() < waiting.expiresAt) start(waiting.cue, sample)
     }
 
     private fun start(cue: StarCue, sample: Int) {
-        val stream = backend.play(sample, cue.priority)
-        if (stream != 0) activeStream = stream
+        val channel = cue.channel
+        val previous = activeStreams[channel]
+        if (previous != 0) backend.stop(previous)
+        activeStreams[channel] = backend.play(sample, cue.priority)
     }
 
     private fun stopActive() {
-        pendingCue = null
-        if (activeStream != 0) backend.stop(activeStream)
-        activeStream = 0
+        pendingCues.fill(null)
+        activeStreams.filter { it != 0 }.forEach(backend::stop)
+        activeStreams.fill(0)
     }
 }
 
+// Short flips and reward melodies can play together. At most one of each is tracked.
+private const val SOUND_CHANNELS = 2
 // A tap may arrive before decoding finishes. Drop it if the feedback would be noticeably late.
 private const val LOAD_GRACE_MS = 180L
 
@@ -151,9 +157,8 @@ internal interface StarLettersSoundPool {
 }
 
 private class AndroidStarLettersSoundPool(private val context: Context) : StarLettersSoundPool {
-    // A single stream lets matching and completion take precedence over rapid flips.
     private val pool = SoundPool.Builder()
-        .setMaxStreams(1)
+        .setMaxStreams(SOUND_CHANNELS)
         .setAudioAttributes(
             AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_GAME)

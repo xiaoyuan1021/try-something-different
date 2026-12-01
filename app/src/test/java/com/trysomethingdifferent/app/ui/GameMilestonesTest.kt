@@ -50,6 +50,26 @@ class GameMilestonesTest {
     }
 
     @Test
+    fun anUnseenStarCupSurvivesReloadAndContinueConsumesIt() {
+        val before = MergeRound(MergeBoard(listOf(1024, 1024) + List(14) { 0 }))
+        val after = before.advance(requireNotNull(before.board.turn(Slide.LEFT, Random(12))).board)
+        assertEquals(TeaEnding.STAR_CUP, after.endingPending)
+        val storedWithoutEnding = MergeRound(after.board, after.previous, hasWon = after.hasWon)
+        assertEquals(after, storedWithoutEnding.restoreEnding(after.endingPending?.name))
+        assertNull(storedWithoutEnding.restoreEnding(null).endingPending)
+
+        val continued = after.acknowledgeEnding()
+        assertEquals(after.board, continued.board)
+        assertEquals(after.previous, continued.previous)
+        assertNull(continued.endingPending)
+        assertEquals(continued, continued.acknowledgeEnding())
+        assertNull(continued.restoreEnding(continued.endingPending?.name).endingPending)
+        val moved = continued.advance(requireNotNull(continued.board.turn(Slide.RIGHT, Random(12))).board)
+        assertNull(moved.endingPending)
+        assertNull(before.restoreEnding("STAR_CUP").endingPending)
+    }
+
+    @Test
     fun aFullBoardEndingCanAlsoContainTheFirstStarCup() {
         fun afterLastMerge(pair: Int): Pair<MergeRound, MergeRound> {
             val board = MergeBoard(listOf(pair, pair, 32, 64,
@@ -64,12 +84,16 @@ class GameMilestonesTest {
         assertFalse(after.board.canMove)
         assertEquals(TeaEnding.BOARD_FULL, teaGameMoment(1024, before, after)?.ending)
         assertNull(teaGameMoment(1024, after, after))
+        assertEquals(after, MergeRound(after.board, after.previous).restoreEnding("BOARD_FULL"))
+        assertNull(MergeRound(after.board, after.previous).restoreEnding(null).endingPending)
 
         val (starBefore, starAfter) = afterLastMerge(1024)
         assertFalse(starAfter.board.canMove)
         assertEquals(TeaEnding.STAR_CUP_AND_BOARD_FULL,
             teaGameMoment(4096, starBefore, starAfter)?.ending)
+        assertEquals(starAfter, MergeRound(starAfter.board, starAfter.previous).restoreEnding("STAR_CUP_AND_BOARD_FULL"))
         val undone = requireNotNull(starAfter.undo())
+        assertNull(undone.endingPending)
         assertEquals(TeaEnding.BOARD_FULL, teaGameMoment(4096, undone, undone.advance(starAfter.board))?.ending)
     }
 

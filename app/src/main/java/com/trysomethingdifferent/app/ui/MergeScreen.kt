@@ -44,12 +44,16 @@ import org.json.JSONObject
 
 private fun MergeRound.encode(): String = JSONObject().put("board", board.json()).put("hasWon", hasWon).apply {
     previous?.let { put("previous", it.json()) }
+    endingPending?.let { put("endingPending", it.name) }
 }.toString()
 
 private fun restoreMergeRound(raw: String?): MergeRound? = runCatching {
     val json = JSONObject(raw ?: return null)
-    val round = MergeRound(json.getJSONObject("board").board(), json.optJSONObject("previous")?.board())
-    if (json.optBoolean("hasWon")) round.copy(hasWon = true) else round
+    val board = json.getJSONObject("board").board()
+    val previous = json.optJSONObject("previous")?.board()
+    val round = MergeRound(board, previous)
+    val won = if (json.optBoolean("hasWon")) round.copy(hasWon = true) else round
+    won.restoreEnding(json.optString("endingPending"))
 }.getOrNull()
 
 private fun MergeBoard.json() = JSONObject().put("tiles", JSONArray(tiles)).put("score", score)
@@ -83,7 +87,8 @@ internal fun MergeScreen() {
     var playback by remember { mutableStateOf<MergePlayback?>(null) }
     var queued by remember { mutableStateOf<Slide?>(null) }
     var newTier by remember { mutableIntStateOf(0) }
-    var ending by rememberSaveable { mutableStateOf<TeaEnding?>(null) }
+    var confirming by rememberSaveable { mutableStateOf(false) }
+    var showingCollection by rememberSaveable { mutableStateOf(false) }
     val feedback by rememberUpdatedState(rememberMergeFeedback(sound, vibration))
 
     fun save(next: MergeRound) {
@@ -93,7 +98,7 @@ internal fun MergeScreen() {
     }
 
     fun move(direction: Slide) {
-        if (ending != null) return
+        if (round.endingPending != null || confirming || showingCollection) return
         if (playback != null) {
             queued = direction
             return
@@ -104,11 +109,8 @@ internal fun MergeScreen() {
         val moment = teaGameMoment(highestSeen, round, next)
         playback = MergePlayback(turn)
         save(next)
-        moment?.newTier?.let { newTier = it }
-        moment?.ending?.let {
-            newTier = 0
-            ending = it
-        }
+        if (moment?.ending != null) newTier = 0
+        else moment?.newTier?.let { newTier = it }
         feedback(0)
     }
 
@@ -116,7 +118,6 @@ internal fun MergeScreen() {
         playback = null
         queued = null
         newTier = 0
-        ending = null
         save(next)
     }
 
@@ -141,11 +142,10 @@ internal fun MergeScreen() {
         playback = null
         val pending = queued
         queued = null
-        if (ending == null) pending?.let(::move)
+        if (round.endingPending == null) pending?.let(::move)
     }
 
-    var confirming by rememberSaveable { mutableStateOf(false) }
-    var showingCollection by rememberSaveable { mutableStateOf(false) }
+    val ending = round.endingPending
     val board = round.board
     val maxTile = board.tiles.max()
     val canMove = remember(board) { board.canMove }
@@ -188,17 +188,28 @@ internal fun MergeScreen() {
             OutlinedButton(
                 onClick = { move(direction) },
                 modifier = Modifier.weight(1f).semantics { contentDescription = label },
+                enabled = ending == null,
                 contentPadding = PaddingValues(8.dp),
             ) { Text(arrow, style = MaterialTheme.typography.titleMedium) }
         }
     }
 
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-        TextButton(onClick = ::undo, enabled = round.previous != null && ending == null) {
+        TextButton(onClick = { if (round.endingPending == null) undo() }, enabled = round.previous != null && ending == null) {
             Text("撤销一步")
         }
-        TextButton(onClick = { queued = null; confirming = true }, enabled = ending == null) { Text("重新开局") }
-        TextButton(onClick = { queued = null; showingCollection = true }, enabled = ending == null) { Text("茶饮图鉴") }
+        TextButton(onClick = {
+            if (round.endingPending == null) {
+                queued = null
+                confirming = true
+            }
+        }, enabled = ending == null) { Text("重新开局") }
+        TextButton(onClick = {
+            if (round.endingPending == null) {
+                queued = null
+                showingCollection = true
+            }
+        }, enabled = ending == null) { Text("茶饮图鉴") }
     }
 
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -212,13 +223,17 @@ internal fun MergeScreen() {
         }, label = { Text("震动") })
     }
 
-    val result = ending
-    if (result != null && playback == null) {
+    if (ending != null && playback == null) {
         TeaRoundCelebration(
-            result, maxTile, board.score, round.previous != null,
-            onDismiss = { ending = null; queued = null },
-            onUndo = ::undo,
-            onReplay = { reset(MergeRound(MergeBoard.fresh())) },
+            ending, maxTile, board.score, round.previous != null,
+            onDismiss = {
+                if (round.endingPending != null) {
+                    queued = null
+                    save(round.acknowledgeEnding())
+                }
+            },
+            onUndo = { if (round.endingPending != null) undo() },
+            onReplay = { if (round.endingPending != null) reset(MergeRound(MergeBoard.fresh())) },
         )
     } else if (confirming) AlertDialog(
         onDismissRequest = { confirming = false },

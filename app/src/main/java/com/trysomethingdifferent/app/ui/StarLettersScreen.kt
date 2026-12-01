@@ -75,7 +75,6 @@ internal fun StarLettersScreen() {
     var round by remember(preferences) { mutableStateOf(restored ?: StarLettersRound.fresh()) }
     var reading by rememberSaveable { mutableStateOf<Int?>(null) }
     var confirmReplay by rememberSaveable { mutableStateOf(false) }
-    var showEnding by rememberSaveable { mutableStateOf(false) }
     var boardGeneration by remember { mutableIntStateOf(0) }
     var trail by remember { mutableStateOf<MatchedTrail?>(null) }
     var milestone by remember { mutableStateOf<LetterGameMoment?>(null) }
@@ -91,7 +90,7 @@ internal fun StarLettersScreen() {
         reading = null
         trail = null
         milestone = null
-        showEnding = false
+        confirmReplay = false
         boardGeneration++
         save(StarLettersRound.fresh())
     }
@@ -103,11 +102,12 @@ internal fun StarLettersScreen() {
     }
 
     fun tap(index: Int) {
-        if (showEnding) return
+        if (round.endingPending || confirmReplay) return
         val previous = round
         if (previous.isLit(index)) {
             milestone = null
             reading = previous.cards[index]
+            if (soundEnabled) starSound?.play(StarCue.FLIP)
             return
         }
         val next = previous.reveal(index)
@@ -123,8 +123,7 @@ internal fun StarLettersScreen() {
         save(next)
         if (reward == LetterGameMoment.COMPLETE) {
             milestone = null
-            showEnding = true
-        } else if (matched) {
+        } else if (reward != null) {
             milestone = reward
         }
         if (soundEnabled) starSound?.play(when {
@@ -158,6 +157,10 @@ internal fun StarLettersScreen() {
         if (trail == active) trail = null
     }
 
+    fun acknowledgeEnding() {
+        if (round.endingPending) save(round.acknowledgeEnding())
+    }
+
     val openedLetter = reading?.takeIf(round::hasLetter) ?: round.latestLetter
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -165,9 +168,11 @@ internal fun StarLettersScreen() {
             verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
             Box {
-                StarLettersHeader(round, soundEnabled, ::toggleSound, replayEnabled = !showEnding) {
-                    if (round.complete || (round.pairCount == 0 && round.first == null)) newRound()
-                    else confirmReplay = true
+                StarLettersHeader(round, soundEnabled, ::toggleSound, replayEnabled = !round.endingPending) {
+                    if (!round.endingPending) {
+                        if (round.complete || (round.pairCount == 0 && round.first == null)) newRound()
+                        else confirmReplay = true
+                    }
                 }
                 val moment = milestone
                 if (moment == LetterGameMoment.FIRST_LETTER || moment == LetterGameMoment.HALFWAY) {
@@ -187,18 +192,18 @@ internal fun StarLettersScreen() {
         }
     }
 
-    if (showEnding && trail == null) {
+    if (round.endingPending && trail == null) {
         val lastLetter = letterConstellations[round.latestLetter ?: 0]
         GameEndingDialog(
             title = "八封信，都已送达",
             body = "今晚的星光，有一半是你点亮的。",
             summary = "8 对星座已点亮，随时可以重读来信。",
             backdrop = listOf(starNight, Color(0xFF31284F), Color(0xFF315B68)),
-            onDismiss = { showEnding = false },
+            onDismiss = ::acknowledgeEnding,
             art = { Canvas(Modifier.size(90.dp)) { drawConstellation(lastLetter, true) } },
         ) {
-            Primary("回到星空", { showEnding = false }, Modifier.fillMaxWidth())
-            Secondary("再玩一局", ::newRound, Modifier.fillMaxWidth())
+            Primary("回到星空", ::acknowledgeEnding, Modifier.fillMaxWidth())
+            Secondary("再玩一局", { if (round.endingPending) newRound() }, Modifier.fillMaxWidth())
             StarSoundButton(soundEnabled, ::toggleSound)
         }
     } else if (confirmReplay) {
@@ -206,7 +211,7 @@ internal fun StarLettersScreen() {
             onDismissRequest = { confirmReplay = false },
             title = { Text("重新洗牌？") },
             text = { Text("会开始一局新的星河来信。") },
-            confirmButton = { TextButton(onClick = { newRound(); confirmReplay = false }) { Text("重新洗牌") } },
+            confirmButton = { TextButton(onClick = ::newRound) { Text("重新洗牌") } },
             dismissButton = { TextButton(onClick = { confirmReplay = false }) { Text("继续这局") } },
         )
     }

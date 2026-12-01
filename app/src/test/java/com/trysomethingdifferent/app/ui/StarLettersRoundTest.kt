@@ -91,6 +91,35 @@ class StarLettersRoundTest {
     }
 
     @Test
+    fun interruptedFinalPairKeepsItsEndingUntilAcknowledged() {
+        val next = (0 until STAR_LETTER_PAIRS).fold(orderedRound()) { round, constellation ->
+            round.reveal(constellation).reveal(constellation + STAR_LETTER_PAIRS)
+        }
+        assertTrue(next.endingPending)
+        val reopened = requireNotNull(StarLettersRound.restore(next.encode()))
+        assertTrue(reopened.endingPending)
+        assertEquals(8, reopened.pairCount)
+
+        val acknowledged = reopened.acknowledgeEnding()
+        val afterRestart = requireNotNull(StarLettersRound.restore(acknowledged.encode()))
+        assertFalse(afterRestart.endingPending)
+        assertTrue(afterRestart.complete)
+        assertEquals(next.latestLetter, afterRestart.latestLetter)
+        assertSame(afterRestart, afterRestart.acknowledgeEnding())
+        assertFalse(StarLettersRound.fresh(Random(8)).endingPending)
+    }
+
+    @Test
+    fun oldCompletedSaveStaysReadableWithoutCreatingAnEnding() {
+        val cards = orderedRound().cards.joinToString("")
+        val legacy = requireNotNull(StarLettersRound.restore("1|$cards|255|-1|7"))
+        assertTrue(legacy.complete)
+        assertFalse(legacy.endingPending)
+        assertEquals(7, legacy.latestLetter)
+        assertNull(StarLettersRound.restore("2|$cards|0|-1|-1|1"))
+    }
+
+    @Test
     fun invalidSavedDecksAndInconsistentLetterChoicesCanBeReplaced() {
         val cards = orderedRound().cards.joinToString("")
         assertNull(StarLettersRound.restore(null))

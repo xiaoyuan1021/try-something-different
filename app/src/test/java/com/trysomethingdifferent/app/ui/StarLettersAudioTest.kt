@@ -6,25 +6,29 @@ import org.junit.Test
 
 class StarLettersAudioTest {
     @Test
-    fun completionOutranksRapidCardCuesAndCanStillBeStoppedAfterRejectedPlays() {
+    fun rapidFlipsPlayWithoutCuttingOffTheMatchingOrCompletionMelody() {
         val pool = FakeSoundPool()
         val audio = player(pool)
         pool.finishLoading()
 
-        audio.play(StarCue.FLIP)
         audio.play(StarCue.MATCH)
-        audio.play(StarCue.COMPLETE)
-        val celebration = pool.activeStream
-        repeat(3) {
-            audio.play(StarCue.FLIP)
-            audio.play(StarCue.MATCH)
-        }
+        val match = pool.activeStreams.single()
+        repeat(3) { audio.play(StarCue.FLIP) }
+        assertEquals(listOf(StarCue.MATCH, StarCue.FLIP, StarCue.FLIP, StarCue.FLIP), pool.started)
+        assertEquals(2, pool.activeStreams.size)
+        assertEquals(false, match in pool.stopped)
 
-        assertEquals(listOf(StarCue.FLIP, StarCue.MATCH, StarCue.COMPLETE), pool.started)
-        assertEquals(celebration, pool.activeStream)
+        audio.play(StarCue.COMPLETE)
+        val celebration = pool.activeStreams.last()
+        audio.play(StarCue.FLIP)
+        assertEquals(true, match in pool.stopped)
+        assertEquals(true, celebration in pool.activeStreams)
+        assertEquals(StarCue.FLIP, pool.started.last())
+
+        val activeBeforeMuting = pool.activeStreams.toSet()
         audio.setSoundEnabled(false)
-        assertEquals(listOf(celebration), pool.stopped)
-        assertNull(pool.activeStream)
+        assertEquals(activeBeforeMuting, pool.stopped.takeLast(2).toSet())
+        assertEquals(emptySet<Int>(), pool.activeStreams)
     }
 
     @Test
@@ -43,7 +47,7 @@ class StarLettersAudioTest {
 
         assertEquals(listOf(StarCue.COMPLETE), pool.started)
         assertEquals(1, pool.stopped.size)
-        assertNull(pool.activeStream)
+        assertEquals(emptySet<Int>(), pool.activeStreams)
         audio.play(StarCue.FLIP)
         assertEquals(listOf(StarCue.COMPLETE, StarCue.FLIP), pool.started)
     }
@@ -66,6 +70,20 @@ class StarLettersAudioTest {
         assertEquals(emptyList<StarCue>(), pool.started)
         pool.finishLoading(StarCue.COMPLETE)
         assertEquals(listOf(StarCue.COMPLETE), pool.started)
+    }
+
+    @Test
+    fun loadingAllowsAFlipAndAMatchToWaitIndependently() {
+        val pool = FakeSoundPool()
+        val audio = player(pool)
+
+        audio.play(StarCue.MATCH)
+        audio.play(StarCue.FLIP)
+        pool.finishLoading(StarCue.FLIP)
+        pool.finishLoading(StarCue.MATCH)
+
+        assertEquals(listOf(StarCue.FLIP, StarCue.MATCH), pool.started)
+        assertEquals(2, pool.activeStreams.size)
     }
 
     @Test
@@ -106,7 +124,7 @@ class StarLettersAudioTest {
         val audio = player(pool)
         pool.finishLoading(StarCue.MATCH)
         audio.play(StarCue.MATCH)
-        val stream = pool.activeStream
+        val stream = pool.activeStreams.single()
         audio.play(StarCue.COMPLETE)
         val lateCallback = requireNotNull(pool.listener)
 
@@ -115,7 +133,7 @@ class StarLettersAudioTest {
         audio.play(StarCue.MATCH)
 
         assertNull(pool.listener)
-        assertNull(pool.activeStream)
+        assertEquals(emptySet<Int>(), pool.activeStreams)
         assertEquals(listOf(stream), pool.stopped)
         assertEquals(1, pool.releaseCount)
         assertEquals(listOf(StarCue.MATCH), pool.started)
@@ -129,11 +147,9 @@ class StarLettersAudioTest {
             private set
         val started = mutableListOf<StarCue>()
         val stopped = mutableListOf<Int>()
-        var activeStream: Int? = null
-            private set
+        val activeStreams = linkedSetOf<Int>()
         var releaseCount = 0
             private set
-        private var activePriority = 0
         private var lastStream = 0
 
         override fun setLoadListener(listener: ((Int, Boolean) -> Unit)?) {
@@ -154,17 +170,16 @@ class StarLettersAudioTest {
 
         override fun play(sample: Int, priority: Int): Int {
             check(releaseCount == 0)
-            if (activeStream != null && priority < activePriority) return 0
+            check(activeStreams.size < 2)
             started += StarCue.entries.single { sampleFor(it) == sample }
-            activePriority = priority
             val stream = ++lastStream
-            activeStream = stream
+            activeStreams += stream
             return stream
         }
 
         override fun stop(stream: Int) {
             stopped += stream
-            if (stream == activeStream) activeStream = null
+            activeStreams -= stream
         }
 
         override fun release() {

@@ -8,11 +8,35 @@ internal data class MergeRound(
     val board: MergeBoard,
     val previous: MergeBoard? = null,
     val hasWon: Boolean = maxOf(board.tiles.max(), previous?.tiles?.max() ?: 0) >= STAR_CUP_TILE,
+    val endingPending: TeaEnding? = null,
 ) {
-    fun advance(next: MergeBoard): MergeRound =
-        MergeRound(next, board, hasWon || next.tiles.max() >= STAR_CUP_TILE)
+    fun advance(next: MergeBoard): MergeRound {
+        val won = hasWon || next.tiles.max() >= STAR_CUP_TILE
+        val firstStarCup = !hasWon && won
+        val boardFull = !next.canMove
+        val ending = when {
+            firstStarCup && boardFull -> TeaEnding.STAR_CUP_AND_BOARD_FULL
+            firstStarCup -> TeaEnding.STAR_CUP
+            boardFull -> TeaEnding.BOARD_FULL
+            else -> null
+        }
+        return MergeRound(next, board, won, ending)
+    }
 
     fun undo(): MergeRound? = previous?.let { MergeRound(it, hasWon = hasWon) }
+
+    fun acknowledgeEnding(): MergeRound = if (endingPending != null) copy(endingPending = null) else this
+
+    fun restoreEnding(name: String?): MergeRound {
+        val ending = TeaEnding.entries.firstOrNull { it.name == name } ?: return this
+        val starCup = hasWon && board.tiles.max() >= STAR_CUP_TILE
+        val matchesBoard = when (ending) {
+            TeaEnding.STAR_CUP -> starCup && board.canMove
+            TeaEnding.BOARD_FULL -> !board.canMove
+            TeaEnding.STAR_CUP_AND_BOARD_FULL -> starCup && !board.canMove
+        }
+        return if (matchesBoard) copy(endingPending = ending) else this
+    }
 }
 
 internal enum class TeaEnding { STAR_CUP, BOARD_FULL, STAR_CUP_AND_BOARD_FULL }
@@ -20,16 +44,8 @@ internal enum class TeaEnding { STAR_CUP, BOARD_FULL, STAR_CUP_AND_BOARD_FULL }
 internal data class TeaGameMoment(val newTier: Int? = null, val ending: TeaEnding? = null)
 
 internal fun teaGameMoment(highestSeen: Int, before: MergeRound, after: MergeRound): TeaGameMoment? {
-    if (!before.board.canMove) return null
-    val starCup = !before.hasWon && after.hasWon
-    val boardFull = !after.board.canMove
-    val ending = when {
-        starCup && boardFull -> TeaEnding.STAR_CUP_AND_BOARD_FULL
-        starCup -> TeaEnding.STAR_CUP
-        boardFull -> TeaEnding.BOARD_FULL
-        else -> null
-    }
-    if (ending != null) return TeaGameMoment(ending = ending)
+    if (before == after || !before.board.canMove) return null
+    after.endingPending?.let { return TeaGameMoment(ending = it) }
     val nextTile = after.board.tiles.max()
     val tier = importantTeaTiles.lastOrNull { it > highestSeen && it <= nextTile } ?: return null
     return TeaGameMoment(newTier = tier)
