@@ -4,7 +4,6 @@ import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.RecommendationItem
 import com.trysomethingdifferent.app.data.fitsBudget
 import com.trysomethingdifferent.app.data.hasCurrentOffer
-import com.trysomethingdifferent.app.data.matchesDiningCity
 import java.time.LocalDate
 
 private val whitespace = Regex("\\s+")
@@ -12,7 +11,6 @@ private val whitespace = Regex("\\s+")
 internal data class MenuListing(
     val item: RecommendationItem,
     val currentOffer: Boolean,
-    val matchesCity: Boolean,
 ) {
     val searchableText = "${item.title}\n${item.brand.orEmpty()}"
 }
@@ -23,7 +21,6 @@ internal class ChainMenuIndex(
     dietExclusions: Set<String>,
     budgetFen: Int?,
     today: LocalDate,
-    city: String?,
     includeMemberOffers: Boolean,
     packagesOnly: Boolean,
 ) {
@@ -32,11 +29,9 @@ internal class ChainMenuIndex(
             (!includeMemberOffers && item.deal?.requiresMembership == true) || !item.fitsBudget(budgetFen)
         ) return@mapNotNull null
         if (packagesOnly && item.deal == null) return@mapNotNull null
-        val matchesCity = item.matchesDiningCity(city)
-        if (!matchesCity && (!packagesOnly || item.deal?.cities?.isEmpty() != true)) return@mapNotNull null
         val currentOffer = item.hasCurrentOffer(today)
         if (!packagesOnly && !currentOffer) return@mapNotNull null
-        MenuListing(item, currentOffer, matchesCity)
+        MenuListing(item, currentOffer)
     }
 
     private val byBrand by lazy(LazyThreadSafetyMode.NONE) {
@@ -53,7 +48,6 @@ internal class ChainMenuIndex(
         brand: String?,
         verifiedOnly: Boolean,
         dealsOnly: Boolean,
-        includeUnknownStores: Boolean,
         cheapestFirst: Boolean,
     ): List<MenuListing> {
         val terms = query.trim().split(whitespace).filter(String::isNotEmpty)
@@ -62,7 +56,6 @@ internal class ChainMenuIndex(
             val item = listing.item
             (brand == null || item.brand == brand) && (!dealsOnly || item.deal != null) &&
                 (!verifiedOnly || item.menuPriceFen != null) &&
-                (listing.matchesCity || includeUnknownStores) &&
                 terms.all { listing.searchableText.contains(it, ignoreCase = true) }
         }
     }

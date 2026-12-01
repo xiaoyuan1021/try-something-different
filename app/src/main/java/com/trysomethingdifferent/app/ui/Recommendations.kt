@@ -277,7 +277,6 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
         category = category,
         initialBrand = session.foodBrand,
         includeMemberOffers = state.settings.includeMemberOffers,
-        city = session.city,
         budgetFen = session.spendingLimitFen,
         dietExclusions = state.settings.dietExclusions,
         packagesOnly = checkingDeals,
@@ -444,6 +443,10 @@ internal fun DetailScreen(state: AppState, viewModel: AppViewModel) {
     val outing = if (item.scene == Scene.WEEKEND) rememberOutingGuide(item.id) else null
     var skipping by rememberSaveable { mutableStateOf(false) }
     RecommendationCard(item, state.reason, detailGuide = outing)
+    if (item.scene == Scene.FOOD) {
+        MenuSheetProductButton(item)
+        FoodPostLink(item.id)
+    }
     if (item.scene != Scene.WEEKEND) MapPanel(item, state.session?.city)
 
     when (attempt?.status) {

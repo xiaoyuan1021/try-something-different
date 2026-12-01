@@ -13,6 +13,7 @@ import com.trysomethingdifferent.app.ui.Paper
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_TrySomethingDifferent)
         super.onCreate(savedInstanceState)
         val barColor = Paper.toArgb()
         enableEdgeToEdge(
@@ -21,5 +22,6 @@ class MainActivity : ComponentActivity() {
         )
         val viewModel = ViewModelProvider(this)[AppViewModel::class.java]
         setContent { DifferentTheme { DifferentApp(viewModel) } }
+        animateLaunch(savedInstanceState == null, viewModel.state)
     }
 }

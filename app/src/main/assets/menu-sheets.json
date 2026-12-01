@@ -1,0 +1,505 @@
+[
+  {
+    "id": "chabaidao-01",
+    "brand": "茶百道",
+    "title": "鲜果冰奶与咖啡 · 热量测评 1/3",
+    "kind": "口味与热量参考",
+    "credit": "用户提供 · 图中署名「二娃爱吃吃喝喝」",
+    "scene": "drink",
+    "width": 1440,
+    "height": 1920,
+    "products": []
+  },
+  {
+    "id": "chabaidao-02",
+    "brand": "茶百道",
+    "title": "咖啡与抹茶 · 热量测评 2/3",
+    "kind": "口味与热量参考",
+    "credit": "用户提供 · 图中署名「二娃爱吃吃喝喝」",
+    "scene": "drink",
+    "width": 1440,
+    "height": 1920,
+    "products": [
+      {
+        "itemId": "chain_chabaidao_mango_pomelo",
+        "label": "杨枝甘露",
+        "rect": [
+          0.815278,
+          0.794271,
+          0.159028,
+          0.124479
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chabaidao-03",
+    "brand": "茶百道",
+    "title": "茶饮与加料 · 热量测评 3/3",
+    "kind": "口味与热量参考",
+    "credit": "用户提供 · 图中署名「二娃爱吃吃喝喝」",
+    "scene": "drink",
+    "width": 1440,
+    "height": 1920,
+    "products": [
+      {
+        "itemId": "chain_chabaidao_green_grape_jasmine",
+        "label": "青提茉莉",
+        "rect": [
+          0.028472,
+          0.154167,
+          0.145139,
+          0.121354
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chabaidao-menu",
+    "brand": "茶百道",
+    "title": "甜品奶茶与鲜果茶 · 门店菜单",
+    "kind": "门店价目表",
+    "credit": "用户提供的门店菜单照片",
+    "scene": "drink",
+    "width": 1440,
+    "height": 1043,
+    "products": []
+  },
+  {
+    "id": "guming",
+    "brand": "古茗",
+    "title": "古茗奶茶大合集",
+    "kind": "图鉴",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "drink",
+    "width": 1440,
+    "height": 1920,
+    "products": [
+      {
+        "itemId": "chain_guming_cheese_grape",
+        "label": "超A芝士葡萄",
+        "rect": [
+          0.452778,
+          0.114062,
+          0.108333,
+          0.119271
+        ]
+      },
+      {
+        "itemId": "chain_guming_light_mango_pomelo",
+        "label": "杨枝甘露轻盈版",
+        "rect": [
+          0.645833,
+          0.102083,
+          0.104861,
+          0.130729
+        ]
+      },
+      {
+        "itemId": "chain_guming_jasmine_pure",
+        "label": "曲香茉莉",
+        "rect": [
+          0.260417,
+          0.2875,
+          0.103472,
+          0.123438
+        ]
+      },
+      {
+        "itemId": "chain_guming_uncle_milk_tea",
+        "label": "大叔奶茶",
+        "rect": [
+          0.830556,
+          0.285417,
+          0.105556,
+          0.124479
+        ]
+      },
+      {
+        "itemId": "chain_guming_original_milk_tea",
+        "label": "古茗奶茶",
+        "rect": [
+          0.261111,
+          0.464583,
+          0.104861,
+          0.122917
+        ]
+      }
+    ]
+  },
+  {
+    "id": "molly-01",
+    "brand": "茉莉奶白",
+    "title": "点单攻略 · 热量速查",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "drink",
+    "width": 1440,
+    "height": 2037,
+    "products": [
+      {
+        "itemId": "chain_molly_jasmine_mango_pomelo",
+        "label": "茉莉杨枝甘露",
+        "rect": [
+          0.066667,
+          0.646048,
+          0.173611,
+          0.188513
+        ]
+      }
+    ]
+  },
+  {
+    "id": "molly-02",
+    "brand": "茉莉奶白",
+    "title": "新品速查",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "drink",
+    "width": 1440,
+    "height": 2037,
+    "products": [
+      {
+        "itemId": "chain_molinaibai_needle_grape",
+        "label": "针王葡萄",
+        "rect": [
+          0.697222,
+          0.215022,
+          0.186111,
+          0.186549
+        ]
+      }
+    ]
+  },
+  {
+    "id": "molly-03",
+    "brand": "茉莉奶白",
+    "title": "热门必点",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "drink",
+    "width": 1440,
+    "height": 2037,
+    "products": [
+      {
+        "itemId": "chain_molinaibai_orchid",
+        "label": "白兰",
+        "rect": [
+          0.102083,
+          0.213549,
+          0.157639,
+          0.187531
+        ]
+      }
+    ]
+  },
+  {
+    "id": "molly-04",
+    "brand": "茉莉奶白",
+    "title": "人气单品",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "drink",
+    "width": 1440,
+    "height": 2037,
+    "products": [
+      {
+        "itemId": "chain_molly_jasmine_mango_pomelo",
+        "label": "茉莉杨枝甘露",
+        "rect": [
+          0.095139,
+          0.213058,
+          0.173611,
+          0.189494
+        ]
+      }
+    ]
+  },
+  {
+    "id": "molly-05",
+    "brand": "茉莉奶白",
+    "title": "低卡之选",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "drink",
+    "width": 1440,
+    "height": 2037,
+    "products": [
+      {
+        "itemId": "chain_molly_gardenia_iced_tea",
+        "label": "栀子冰茶",
+        "rect": [
+          0.720833,
+          0.21404,
+          0.180556,
+          0.183112
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mixue-guide",
+    "brand": "蜜雪冰城",
+    "title": "饮品图鉴 · 果茶、奶茶与冰沙",
+    "kind": "图鉴",
+    "credit": "用户提供 · 原图带小红书署名",
+    "scene": "drink",
+    "width": 1440,
+    "height": 2145,
+    "products": [
+      {
+        "itemId": "chain_mixue_lemonade",
+        "label": "冰鲜柠檬水",
+        "rect": [
+          0.080556,
+          0.202797,
+          0.135417,
+          0.117483
+        ]
+      },
+      {
+        "itemId": "chain_mixue_passion_fruit",
+        "label": "满杯百香果",
+        "rect": [
+          0.227778,
+          0.202331,
+          0.135417,
+          0.117949
+        ]
+      },
+      {
+        "itemId": "chain_mixue_peach_oolong",
+        "label": "蜜桃四季春",
+        "rect": [
+          0.380556,
+          0.202331,
+          0.134028,
+          0.117949
+        ]
+      },
+      {
+        "itemId": "chain_mixue_boba_milk_tea",
+        "label": "珍珠奶茶",
+        "rect": [
+          0.685417,
+          0.205594,
+          0.132639,
+          0.114685
+        ]
+      },
+      {
+        "itemId": "chain_mixue_lemon_black_tea",
+        "label": "柠檬红茶",
+        "rect": [
+          0.234722,
+          0.366434,
+          0.127778,
+          0.111888
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mixue-menu",
+    "brand": "蜜雪冰城",
+    "title": "人气饮品 · 门店菜单",
+    "kind": "门店价目表",
+    "credit": "用户提供的门店菜单照片",
+    "scene": "drink",
+    "width": 1440,
+    "height": 1621,
+    "products": [
+      {
+        "itemId": "chain_mixue_jasmine_milk_tea",
+        "label": "茉莉奶绿",
+        "rect": [
+          0.446528,
+          0.340531,
+          0.063889,
+          0.118445
+        ]
+      },
+      {
+        "itemId": "chain_mixue_peach_oolong",
+        "label": "蜜桃四季春",
+        "rect": [
+          0.576389,
+          0.336212,
+          0.05625,
+          0.124614
+        ]
+      },
+      {
+        "itemId": "chain_mixue_boba_milk_tea",
+        "label": "珍珠奶茶",
+        "rect": [
+          0.824306,
+          0.338063,
+          0.060417,
+          0.125848
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yeye-guide",
+    "brand": "爷爷不泡茶",
+    "title": "爷爷不泡茶合集",
+    "kind": "图鉴",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "drink",
+    "width": 1440,
+    "height": 1906,
+    "products": [
+      {
+        "itemId": "chain_grandpa_wu_han_mo_li",
+        "label": "武汉茉莉",
+        "rect": [
+          0.802083,
+          0.109654,
+          0.165278,
+          0.129591
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yeye-menu",
+    "brand": "爷爷不泡茶",
+    "title": "轻乳茶、米酿与果茶 · 门店菜单",
+    "kind": "门店价目表",
+    "credit": "用户提供的门店菜单照片",
+    "scene": "drink",
+    "width": 1440,
+    "height": 908,
+    "products": []
+  },
+  {
+    "id": "shaxian-01",
+    "brand": "沙县小吃",
+    "title": "饭、面与云吞 · 热量测评 1/3",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "meal",
+    "width": 1440,
+    "height": 1854,
+    "products": [
+      {
+        "itemId": "chain_shaxian_duck_leg_rice",
+        "label": "鸭腿饭",
+        "rect": [
+          0.063194,
+          0.170982,
+          0.290972,
+          0.16397
+        ]
+      },
+      {
+        "itemId": "chain_shaxian_noodles",
+        "label": "花生酱拌面",
+        "rect": [
+          0.661806,
+          0.170442,
+          0.306944,
+          0.164509
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shaxian-02",
+    "brand": "沙县小吃",
+    "title": "盖饭与小吃 · 热量测评 2/3",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "meal",
+    "width": 1440,
+    "height": 1824,
+    "products": [
+      {
+        "itemId": "chain_shaxian_chicken_leg_rice",
+        "label": "鸡腿饭",
+        "rect": [
+          0.658333,
+          0.172697,
+          0.293056,
+          0.162281
+        ]
+      },
+      {
+        "itemId": "chain_shaxian_pork_cutlet_rice",
+        "label": "大排饭",
+        "rect": [
+          0.672222,
+          0.685855,
+          0.283333,
+          0.154605
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shaxian-03",
+    "brand": "沙县小吃",
+    "title": "炒饭、蒸饺与汤面 · 热量测评 3/3",
+    "kind": "口味与热量参考",
+    "credit": "用户提供的菜单图鉴",
+    "scene": "meal",
+    "width": 1440,
+    "height": 1824,
+    "products": [
+      {
+        "itemId": "chain_shaxian_egg_fried_rice",
+        "label": "蛋炒饭",
+        "rect": [
+          0.374306,
+          0.447368,
+          0.299306,
+          0.167215
+        ]
+      }
+    ]
+  },
+  {
+    "id": "homestyle-menu",
+    "brand": "老乡鸡",
+    "title": "下饭必点 · 门店菜牌",
+    "kind": "门店价目表",
+    "credit": "用户提供的门店菜单照片",
+    "scene": "meal",
+    "width": 1440,
+    "height": 857,
+    "products": [
+      {
+        "itemId": "chain_laoxiangji_black_bean_fish",
+        "label": "豉汁鱼块",
+        "rect": [
+          0.45,
+          0.553092,
+          0.111806,
+          0.135356
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_preserved_mustard_pork",
+        "label": "梅菜扣肉",
+        "rect": [
+          0.615972,
+          0.570595,
+          0.098611,
+          0.13769
+        ]
+      },
+      {
+        "itemId": "chain_laoxiangji_pickled_beef",
+        "label": "酸菜爆炒牛肉",
+        "rect": [
+          0.272222,
+          0.663944,
+          0.129167,
+          0.236873
+        ]
+      }
+    ]
+  }
+]

@@ -38,21 +38,19 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 
-private data class MergeRound(val board: MergeBoard, val previous: MergeBoard? = null) {
-    fun encode(): String = JSONObject().put("board", board.json()).apply {
-        previous?.let { put("previous", it.json()) }
-    }.toString()
+private fun MergeRound.encode(): String = JSONObject().put("board", board.json()).put("hasWon", hasWon).apply {
+    previous?.let { put("previous", it.json()) }
+}.toString()
 
-    companion object {
-        fun restore(raw: String?): MergeRound? = runCatching {
-            val json = JSONObject(raw ?: return null)
-            MergeRound(json.getJSONObject("board").board(), json.optJSONObject("previous")?.board())
-        }.getOrNull()
-    }
-}
+private fun restoreMergeRound(raw: String?): MergeRound? = runCatching {
+    val json = JSONObject(raw ?: return null)
+    val round = MergeRound(json.getJSONObject("board").board(), json.optJSONObject("previous")?.board())
+    if (json.optBoolean("hasWon")) round.copy(hasWon = true) else round
+}.getOrNull()
 
 private fun MergeBoard.json() = JSONObject().put("tiles", JSONArray(tiles)).put("score", score)
 private fun JSONObject.board(): MergeBoard {
@@ -71,7 +69,7 @@ private val slideControls = listOf(
 internal fun MergeScreen() {
     val context = LocalContext.current.applicationContext
     val preferences = remember(context) { context.getSharedPreferences("merge2048", 0) }
-    val restored = remember(preferences) { MergeRound.restore(preferences.getString("round", null)) }
+    val restored = remember(preferences) { restoreMergeRound(preferences.getString("round", null)) }
     var round by remember(preferences) { mutableStateOf(restored ?: MergeRound(MergeBoard.fresh())) }
     var highestSeen by remember(preferences) {
         mutableIntStateOf(maxOf(
@@ -84,6 +82,8 @@ internal fun MergeScreen() {
     var vibration by remember(preferences) { mutableStateOf(preferences.getBoolean("teaVibration", true)) }
     var playback by remember { mutableStateOf<MergePlayback?>(null) }
     var queued by remember { mutableStateOf<Slide?>(null) }
+    var newTier by remember { mutableIntStateOf(0) }
+    var ending by rememberSaveable { mutableStateOf<TeaEnding?>(null) }
     val feedback by rememberUpdatedState(rememberMergeFeedback(sound, vibration))
 
     fun save(next: MergeRound) {
@@ -93,25 +93,45 @@ internal fun MergeScreen() {
     }
 
     fun move(direction: Slide) {
+        if (ending != null) return
         if (playback != null) {
             queued = direction
             return
         }
         val before = round.board
         val turn = before.turn(direction) ?: return
+        val next = round.advance(turn.board)
+        val moment = teaGameMoment(highestSeen, round, next)
         playback = MergePlayback(turn)
-        save(MergeRound(turn.board, before))
+        save(next)
+        moment?.newTier?.let { newTier = it }
+        moment?.ending?.let {
+            newTier = 0
+            ending = it
+        }
         feedback(0)
     }
 
     fun reset(next: MergeRound) {
         playback = null
         queued = null
+        newTier = 0
+        ending = null
         save(next)
+    }
+
+    fun undo() {
+        round.undo()?.let(::reset)
     }
 
     LaunchedEffect(preferences) {
         if (restored == null || !preferences.contains("highestTea")) save(round)
+    }
+    LaunchedEffect(newTier) {
+        if (newTier != 0) {
+            delay(GAME_MILESTONE_DURATION_MS)
+            newTier = 0
+        }
     }
     LaunchedEffect(playback) {
         val active = playback ?: return@LaunchedEffect
@@ -121,7 +141,7 @@ internal fun MergeScreen() {
         playback = null
         val pending = queued
         queued = null
-        pending?.let(::move)
+        if (ending == null) pending?.let(::move)
     }
 
     var confirming by rememberSaveable { mutableStateOf(false) }
@@ -147,11 +167,17 @@ internal fun MergeScreen() {
                     Text(board.score.toString(), style = MaterialTheme.typography.titleLarge, color = Ink)
                 }
             }
-            MutedText(when {
-                !canMove -> "棋盘满了。可以撤销一步，或重新开局。"
-                maxTile >= 2048 -> "已经泡出星光茶盏，可以继续合成。"
-                else -> "朝一个方向滑动，相同茶饮相遇就会升级。"
-            }, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            if (newTier != 0 && canMove) {
+                GameMilestoneBanner("泡出了${teaName(newTier)}", "已收进茶饮图鉴。", WhitePaper) {
+                    TeaTilePreview(newTier, Modifier.size(30.dp))
+                }
+            } else {
+                MutedText(when {
+                    !canMove -> "棋盘满了。可以撤销一步，或重新开局。"
+                    maxTile >= STAR_CUP_TILE -> "已经泡出星光茶盏，可以继续合成。"
+                    else -> "朝一个方向滑动，相同茶饮相遇就会升级。"
+                }, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            }
         }
     }
 
@@ -168,11 +194,11 @@ internal fun MergeScreen() {
     }
 
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-        TextButton(onClick = { round.previous?.let { reset(MergeRound(it)) } }, enabled = round.previous != null) {
+        TextButton(onClick = ::undo, enabled = round.previous != null && ending == null) {
             Text("撤销一步")
         }
-        TextButton(onClick = { queued = null; confirming = true }) { Text("重新开局") }
-        TextButton(onClick = { queued = null; showingCollection = true }) { Text("茶饮图鉴") }
+        TextButton(onClick = { queued = null; confirming = true }, enabled = ending == null) { Text("重新开局") }
+        TextButton(onClick = { queued = null; showingCollection = true }, enabled = ending == null) { Text("茶饮图鉴") }
     }
 
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -186,7 +212,15 @@ internal fun MergeScreen() {
         }, label = { Text("震动") })
     }
 
-    if (confirming) AlertDialog(
+    val result = ending
+    if (result != null && playback == null) {
+        TeaRoundCelebration(
+            result, maxTile, board.score, round.previous != null,
+            onDismiss = { ending = null; queued = null },
+            onUndo = ::undo,
+            onReplay = { reset(MergeRound(MergeBoard.fresh())) },
+        )
+    } else if (confirming) AlertDialog(
         onDismissRequest = { confirming = false },
         title = { Text("重新开一局？") },
         text = { Text("当前棋盘和得分将清空。茶饮图鉴会保留。") },
@@ -194,8 +228,42 @@ internal fun MergeScreen() {
             TextButton(onClick = { reset(MergeRound(MergeBoard.fresh())); confirming = false }) { Text("开新局") }
         },
         dismissButton = { TextButton(onClick = { confirming = false }) { Text("继续玩") } },
-    )
-    if (showingCollection) TeaCollection(highestSeen, onClose = { showingCollection = false })
+    ) else if (showingCollection) TeaCollection(highestSeen, onClose = { showingCollection = false })
+}
+
+@Composable
+private fun TeaRoundCelebration(
+    result: TeaEnding,
+    maxTile: Int,
+    score: Long,
+    canUndo: Boolean,
+    onDismiss: () -> Unit,
+    onUndo: () -> Unit,
+    onReplay: () -> Unit,
+) {
+    val won = result != TeaEnding.BOARD_FULL
+    val finished = result != TeaEnding.STAR_CUP
+    GameEndingDialog(
+        title = if (won) "第一盏星光茶盏" else "这一壶，慢慢泡完了",
+        body = when (result) {
+            TeaEnding.STAR_CUP -> "从一片嫩茶芽泡到星光落盏，先请自己喝一口。"
+            TeaEnding.BOARD_FULL -> "最后一格也盛上了茶。先喝一口，棋盘会等你。"
+            TeaEnding.STAR_CUP_AND_BOARD_FULL -> "星光落盏，棋盘也装满了。最后这一口，留给你慢慢喝。"
+        },
+        summary = "本局最高 ${teaName(maxTile)} · $score 分",
+        backdrop = if (won) listOf(Plum, Spruce) else listOf(Spruce, Mint),
+        onDismiss = onDismiss,
+        art = { TeaTilePreview(if (won) STAR_CUP_TILE else maxTile, Modifier.size(76.dp)) },
+    ) {
+        if (!finished) {
+            Primary("继续合成", onDismiss, Modifier.fillMaxWidth())
+        } else if (canUndo) {
+            Primary("撤销一步", onUndo, Modifier.fillMaxWidth())
+            Secondary("重新开局", onReplay, Modifier.fillMaxWidth())
+        } else {
+            Primary("重新开局", onReplay, Modifier.fillMaxWidth())
+        }
+    }
 }
 
 @Composable

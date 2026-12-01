@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="216dp" android:height="216dp"
+    android:viewportWidth="216" android:viewportHeight="216">
+    <group android:translateX="54" android:translateY="54">
+        <path android:fillColor="#1D3027"
+            android:pathData="M22,4H86Q104,4 104,22V86Q104,104 86,104H22Q4,104 4,86V22Q4,4 22,4Z" />
+        <group android:name="star" android:pivotX="56" android:pivotY="53">
+            <path android:fillColor="#E6E994"
+                android:pathData="M57,15C60,42 67,48 92,49C67,54 61,62 59,88C54,63 47,57 21,55C46,50 53,42 57,15Z" />
+        </group>
+        <group android:name="glint" android:pivotX="81" android:pivotY="31">
+            <path android:fillColor="#FF8A68"
+                android:pathData="M81,17C82,26 85,29 94,31C85,32 82,35 80,44C79,35 76,32 67,31C76,29 79,26 81,17Z" />
+        </group>
+    </group>
+</vector>

@@ -102,7 +102,6 @@ data class Settings(
     val learningResetAt: Long = 0,
     val genericWeekend: Boolean = false,
     val foodBudgetFen: Int? = null,
-    val diningCity: String? = null,
     val includeMemberOffers: Boolean = false,
     val foodBrand: String? = null,
     val foodMinutes: Int? = null,

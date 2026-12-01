@@ -198,6 +198,9 @@ internal fun RecommendationFeed(
             } else {
                 MutedText("下滑回看", Modifier.weight(1f))
             }
+            state.session?.takeIf { it.scene == Scene.FOOD }?.let { session ->
+                MenuPhotoSheetsButton(MenuSheetScene.forCategory(session.foodCategory), session.foodBrand)
+            }
         }
     }
 }
@@ -264,7 +267,7 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
                         maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        guide?.intro ?: item.change, color = Ink, style = MaterialTheme.typography.bodyMedium,
+                        item.deal?.contents ?: guide?.intro ?: item.change, color = Ink, style = MaterialTheme.typography.bodyMedium,
                         maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis,
                     )
                     FlowRow(
@@ -275,9 +278,10 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
                         item.minutes?.let { Tag(formatMinutes(it), Glyph.Time) }
                         if (!compact && item.primaryTag.isNotBlank() && item.scene != Scene.WEEKEND) Tag(item.primaryTag)
                     }
-                    if (!compact && photo == null) {
+                    val extra = item.deal?.scope ?: item.firstStep.takeIf { !compact && photo == null }
+                    if (extra != null) {
                         Text(
-                            item.deal?.contents ?: item.firstStep, color = PlumDark,
+                            extra, color = PlumDark,
                             style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         )
                     }

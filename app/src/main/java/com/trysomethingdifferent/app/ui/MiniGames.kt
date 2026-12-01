@@ -9,12 +9,14 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,6 +64,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import com.trysomethingdifferent.app.R
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 private val bubbleColors = listOf(
     Color(0xFF8BEAC9), Color(0xFF9FB9FF), Color(0xFFFFA5C6),
@@ -135,6 +138,7 @@ internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit, onStarLetters: ()
 internal fun RelaxScreen() {
     var poppedCount by rememberSaveable { mutableIntStateOf(0) }
     var soundEnabled by rememberSaveable { mutableStateOf(true) }
+    var milestone by remember { mutableStateOf<BubbleMilestone?>(null) }
     val density = LocalDensity.current.density
     val context = LocalContext.current.applicationContext
     val haptics = LocalHapticFeedback.current
@@ -150,7 +154,9 @@ internal fun RelaxScreen() {
     }
 
     val confirmPop by rememberUpdatedState { burst: BubbleBurst ->
+        val previous = poppedCount
         poppedCount++
+        bubbleGameMoment(previous, poppedCount)?.let { milestone = it }
         fieldFrame.value = field
         haptics.performHapticFeedback(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackType.Confirm
@@ -160,6 +166,13 @@ internal fun RelaxScreen() {
     }
     val popVisible = {
         field.popVisible()?.also(confirmPop) != null
+    }
+
+    LaunchedEffect(milestone) {
+        if (milestone != null) {
+            delay(GAME_MILESTONE_DURATION_MS)
+            milestone = null
+        }
     }
 
     LaunchedEffect(field, lifecycleState) {
@@ -193,49 +206,58 @@ internal fun RelaxScreen() {
                 field.reset()
                 fieldFrame.value = field
                 poppedCount = 0
+                milestone = null
             }) {
                 Text("重来")
             }
         }
 
-        Canvas(
-            Modifier.fillMaxWidth().weight(1f)
-                .clip(Corner)
-                .background(fieldBrush)
-                .onSizeChanged { size ->
-                    field.resize(size.width / density, size.height / density)
-                    fieldFrame.value = field
-                }
-                .pointerInput(field, density) {
-                    awaitPointerEventScope {
-                        while (true) {
-                            for (press in awaitPointerEvent().changes) {
-                                if (!press.changedToDown()) continue
-                                val touch = press.position
-                                val burst = field.popAt(touch.x / density, touch.y / density) ?: continue
-                                press.consume()
-                                confirmPop(burst)
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            Canvas(
+                Modifier.fillMaxSize()
+                    .clip(Corner)
+                    .background(fieldBrush)
+                    .onSizeChanged { size ->
+                        field.resize(size.width / density, size.height / density)
+                        fieldFrame.value = field
+                    }
+                    .pointerInput(field, density) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                for (press in awaitPointerEvent().changes) {
+                                    if (!press.changedToDown()) continue
+                                    val touch = press.position
+                                    val burst = field.popAt(touch.x / density, touch.y / density) ?: continue
+                                    press.consume()
+                                    confirmPop(burst)
+                                }
                             }
                         }
                     }
+                    .onKeyEvent {
+                        if (it.type == KeyEventType.KeyUp && (it.key == Key.Enter || it.key == Key.Spacebar)) {
+                            popVisible()
+                        } else false
+                    }
+                    .focusable()
+                    .semantics {
+                        contentDescription = "漂浮泡泡游戏区域"
+                        onClick("戳破一个泡泡", popVisible)
+                    },
+            ) {
+                val drawing = fieldFrame.value
+                for (bubble in drawing.bubbles) {
+                    drawBubble(bubble.colorIndex, Offset(bubble.x * density, bubble.y * density), bubble.radius * density)
                 }
-                .onKeyEvent {
-                    if (it.type == KeyEventType.KeyUp && (it.key == Key.Enter || it.key == Key.Spacebar)) {
-                        popVisible()
-                    } else false
+                for (burst in drawing.bursts) {
+                    drawBurst(burst.colorIndex, Offset(burst.x * density, burst.y * density), burst.radius * density, burst.progress)
                 }
-                .focusable()
-                .semantics {
-                    contentDescription = "漂浮泡泡游戏区域"
-                    onClick("戳破一个泡泡", popVisible)
-                },
-        ) {
-            val drawing = fieldFrame.value
-            for (bubble in drawing.bubbles) {
-                drawBubble(bubble.colorIndex, Offset(bubble.x * density, bubble.y * density), bubble.radius * density)
             }
-            for (burst in drawing.bursts) {
-                drawBurst(burst.colorIndex, Offset(burst.x * density, burst.y * density), burst.radius * density, burst.progress)
+            milestone?.let { reward ->
+                GameMilestoneBanner(
+                    reward.title, "已戳破 ${reward.count} 个。还可以慢慢玩。", WhitePaper,
+                    Modifier.align(Alignment.BottomCenter).padding(12.dp).widthIn(max = 304.dp),
+                ) { BubbleArt(3, Modifier.size(30.dp)) }
             }
         }
     }

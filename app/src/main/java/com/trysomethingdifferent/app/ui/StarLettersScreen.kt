@@ -75,8 +75,12 @@ internal fun StarLettersScreen() {
     var round by remember(preferences) { mutableStateOf(restored ?: StarLettersRound.fresh()) }
     var reading by rememberSaveable { mutableStateOf<Int?>(null) }
     var confirmReplay by rememberSaveable { mutableStateOf(false) }
+    var showEnding by rememberSaveable { mutableStateOf(false) }
     var boardGeneration by remember { mutableIntStateOf(0) }
     var trail by remember { mutableStateOf<MatchedTrail?>(null) }
+    var milestone by remember { mutableStateOf<LetterGameMoment?>(null) }
+    var soundEnabled by remember(preferences) { mutableStateOf(preferences.getBoolean("soundEnabled", true)) }
+    val starSound = rememberStarLettersAudio(soundEnabled)
 
     fun save(next: StarLettersRound) {
         round = next
@@ -86,29 +90,58 @@ internal fun StarLettersScreen() {
     fun newRound() {
         reading = null
         trail = null
+        milestone = null
+        showEnding = false
         boardGeneration++
         save(StarLettersRound.fresh())
     }
 
+    fun toggleSound() {
+        soundEnabled = !soundEnabled
+        starSound?.setSoundEnabled(soundEnabled)
+        preferences.edit().putBoolean("soundEnabled", soundEnabled).apply()
+    }
+
     fun tap(index: Int) {
+        if (showEnding) return
         val previous = round
         if (previous.isLit(index)) {
+            milestone = null
             reading = previous.cards[index]
             return
         }
         val next = previous.reveal(index)
         if (next == previous) return
-        if (next.lit != previous.lit) {
+        val matched = next.lit != previous.lit
+        val reward = letterGameMoment(previous.pairCount, next.pairCount)
+        if (matched) {
             val start = requireNotNull(previous.first)
             val constellation = previous.cards[index]
             trail = MatchedTrail(start, index, constellation)
             reading = constellation
         }
         save(next)
+        if (reward == LetterGameMoment.COMPLETE) {
+            milestone = null
+            showEnding = true
+        } else if (matched) {
+            milestone = reward
+        }
+        if (soundEnabled) starSound?.play(when {
+            reward == LetterGameMoment.COMPLETE -> StarCue.COMPLETE
+            matched -> StarCue.MATCH
+            else -> StarCue.FLIP
+        })
     }
 
     LaunchedEffect(preferences) {
         if (restored == null) save(round)
+    }
+    LaunchedEffect(milestone) {
+        if (milestone != null) {
+            delay(GAME_MILESTONE_DURATION_MS)
+            milestone = null
+        }
     }
     val unpaired = round.takeIf { it.second != null }
     LaunchedEffect(unpaired) {
@@ -131,9 +164,21 @@ internal fun StarLettersScreen() {
             Modifier.widthIn(max = 428.dp).fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
-            StarLettersHeader(round) {
-                if (round.complete || (round.pairCount == 0 && round.first == null)) newRound()
-                else confirmReplay = true
+            Box {
+                StarLettersHeader(round, soundEnabled, ::toggleSound, replayEnabled = !showEnding) {
+                    if (round.complete || (round.pairCount == 0 && round.first == null)) newRound()
+                    else confirmReplay = true
+                }
+                val moment = milestone
+                if (moment == LetterGameMoment.FIRST_LETTER || moment == LetterGameMoment.HALFWAY) {
+                    val first = moment == LetterGameMoment.FIRST_LETTER
+                    GameMilestoneBanner(
+                        if (first) "收到第一封来信" else "四封来信已送达",
+                        if (first) "遥远的两颗星，认出了彼此。" else "半片夜空，已经有了回音。",
+                        Paper,
+                        Modifier.align(Alignment.BottomStart).padding(6.dp),
+                    ) { Mark(Glyph.Spark, Modifier.size(23.dp), Plum) }
+                }
             }
             key(boardGeneration) {
                 StarLettersBoard(round, trail, trailPosition, ::tap)
@@ -142,7 +187,21 @@ internal fun StarLettersScreen() {
         }
     }
 
-    if (confirmReplay) {
+    if (showEnding && trail == null) {
+        val lastLetter = letterConstellations[round.latestLetter ?: 0]
+        GameEndingDialog(
+            title = "八封信，都已送达",
+            body = "今晚的星光，有一半是你点亮的。",
+            summary = "8 对星座已点亮，随时可以重读来信。",
+            backdrop = listOf(starNight, Color(0xFF31284F), Color(0xFF315B68)),
+            onDismiss = { showEnding = false },
+            art = { Canvas(Modifier.size(90.dp)) { drawConstellation(lastLetter, true) } },
+        ) {
+            Primary("回到星空", { showEnding = false }, Modifier.fillMaxWidth())
+            Secondary("再玩一局", ::newRound, Modifier.fillMaxWidth())
+            StarSoundButton(soundEnabled, ::toggleSound)
+        }
+    } else if (confirmReplay) {
         AlertDialog(
             onDismissRequest = { confirmReplay = false },
             title = { Text("重新洗牌？") },
@@ -154,7 +213,13 @@ internal fun StarLettersScreen() {
 }
 
 @Composable
-private fun StarLettersHeader(round: StarLettersRound, onReplay: () -> Unit) {
+private fun StarLettersHeader(
+    round: StarLettersRound,
+    soundEnabled: Boolean,
+    onToggleSound: () -> Unit,
+    replayEnabled: Boolean,
+    onReplay: () -> Unit,
+) {
     val background = Brush.linearGradient(listOf(starNight, Color(0xFF2A254C), Color(0xFF244658)))
     Box(Modifier.fillMaxWidth().clip(Corner).background(background)) {
         Canvas(Modifier.matchParentSize()) {
@@ -171,7 +236,10 @@ private fun StarLettersHeader(round: StarLettersRound, onReplay: () -> Unit) {
                     Modifier.weight(1f), color = starWhite,
                     style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
                 )
-                TextButton(onClick = onReplay) { Text(if (round.complete) "再玩一局" else "重玩", color = starGold) }
+                StarSoundButton(soundEnabled, onToggleSound, starGold)
+                TextButton(onClick = onReplay, enabled = replayEnabled) {
+                    Text(if (round.complete) "再玩一局" else "重玩", color = starGold)
+                }
             }
             Row(
                 Modifier.padding(top = 2.dp),
@@ -194,6 +262,11 @@ private fun StarLettersHeader(round: StarLettersRound, onReplay: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun StarSoundButton(enabled: Boolean, onToggle: () -> Unit, color: Color = Plum) {
+    TextButton(onClick = onToggle) { Text(if (enabled) "音效开" else "音效关", color = color) }
 }
 
 @Composable

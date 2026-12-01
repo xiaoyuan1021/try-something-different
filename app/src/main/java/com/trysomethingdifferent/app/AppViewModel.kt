@@ -32,6 +32,7 @@ import com.trysomethingdifferent.app.data.hasCurrentOffer
 import com.trysomethingdifferent.app.data.redeemableAt
 import com.trysomethingdifferent.app.data.restoreFeedOrder
 import com.trysomethingdifferent.app.data.outingCityKey
+import com.trysomethingdifferent.app.data.withoutLegacyDiningLocation
 import java.time.LocalTime
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
@@ -124,7 +125,6 @@ class AppViewModel(
         val puzzles = completedPuzzles()
         mutableState.update {
             it.copy(
-                loading = false,
                 settings = settings,
                 availableItems = catalog.items,
                 outingCities = catalog.outingCities,
@@ -136,7 +136,8 @@ class AppViewModel(
         val historical = history.find { it.id == storedHistoryId }
         val persistedCard = active
         val emptyBrowse = savedState.get<Bundle>("emptyBrowse")
-        browseSession = persistedCard?.context ?: emptyBrowse?.getString("session")?.let(StoredJson::session)
+        browseSession = persistedCard?.context
+            ?: emptyBrowse?.getString("session")?.let(StoredJson::session)?.withoutLegacyDiningLocation()
         allowGeneric = persistedCard?.allowGenericWeekend ?: (emptyBrowse?.getBoolean("allowGenericWeekend") == true)
         if (restoredScreen == AppScreen.DETAIL && historical != null) {
             showHistorical(historical)
@@ -158,6 +159,7 @@ class AppViewModel(
         } else {
             setScreen(AppScreen.HOME)
         }
+        mutableState.update { it.copy(loading = false) }
     }
 
     fun goHome() = action { setScreen(AppScreen.HOME) }
@@ -259,7 +261,6 @@ class AppViewModel(
             drinkMinutes = if (scene == Scene.FOOD && drinks) minutes else settings.drinkMinutes,
             budget = if (scene == Scene.WEEKEND) budgetFen?.div(100) else settings.budget,
             foodBudgetFen = if (scene == Scene.FOOD && !drinks) budgetFen else settings.foodBudgetFen,
-            diningCity = if (scene == Scene.FOOD) selectedCity else settings.diningCity,
             drinkBudgetFen = if (scene == Scene.FOOD && drinks) budgetFen else settings.drinkBudgetFen,
             city = if (scene == Scene.WEEKEND) selectedCity else settings.city,
             district = if (scene == Scene.WEEKEND) district.clean() else settings.district,
@@ -757,11 +758,7 @@ class AppViewModel(
             },
             budget = budget.takeIf { scene == Scene.WEEKEND },
             budgetFen = (if (drinks) drinkBudgetFen else foodBudgetFen).takeIf { scene == Scene.FOOD },
-            city = when (scene) {
-                Scene.FOOD -> diningCity
-                Scene.WEEKEND -> weekendCity
-                Scene.GAME -> null
-            },
+            city = weekendCity.takeIf { scene == Scene.WEEKEND },
             district = district.takeIf { scene == Scene.WEEKEND && city != null },
             novelty = novelty,
             placeType = placeType.takeIf { scene == Scene.WEEKEND },

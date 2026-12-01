@@ -53,7 +53,7 @@ internal fun ConditionDialog(
 ) {
     var minutes by rememberSaveable { mutableStateOf(initialMinutes?.toString().orEmpty()) }
     var budget by rememberSaveable { mutableStateOf(initialBudgetFen?.yuanText().orEmpty()) }
-    val startingCity = initialCity.takeUnless { weekend && state.settings.genericWeekend }
+    val startingCity = initialCity.takeIf { weekend && !state.settings.genericWeekend }
     var city by rememberSaveable { mutableStateOf(startingCity.orEmpty()) }
     var district by rememberSaveable { mutableStateOf(initialDistrict.takeIf { !startingCity.isNullOrBlank() }.orEmpty()) }
     var noveltyName by rememberSaveable { mutableStateOf(initialNovelty.name) }
@@ -73,21 +73,6 @@ internal fun ConditionDialog(
                 Modifier.fillMaxWidth().heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (!weekend) {
-                    OutlinedTextField(
-                        value = city,
-                        onValueChange = { city = it.take(25) },
-                        modifier = Modifier.fillMaxWidth(),
-                        label = { Text("团购城市") },
-                        placeholder = { Text("不限地区") },
-                        singleLine = true,
-                    )
-                    val offerCities = state.availableItems.flatMap { it.deal?.cities.orEmpty() }.distinct().sorted()
-                    if (offerCities.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Choice("不限地区", selectedCity == null, { city = "" })
-                        offerCities.forEach { name -> Choice(name, selectedCity == name, { city = name }) }
-                    }
-                }
                 if (weekend) {
                     OutlinedTextField(
                         value = city,

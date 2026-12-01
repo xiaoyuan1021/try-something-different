@@ -35,8 +35,8 @@ internal fun RecommendationItem.redeemableAt(now: Long): Boolean {
     return Instant.ofEpochMilli(now).atZone(ZoneId.of("Asia/Shanghai")).toLocalTime().isBefore(cutoff)
 }
 
-internal fun RecommendationItem.matchesDiningCity(city: String?): Boolean =
-    deal == null || city == null || deal.cities.any { outingCityKey(it) == outingCityKey(city) }
+internal fun SessionContext.withoutLegacyDiningLocation(): SessionContext =
+    if (scene == Scene.FOOD && (city != null || district != null)) copy(city = null, district = null) else this
 
 internal fun Int.yuanText(): String = BigDecimal.valueOf(toLong(), 2).stripTrailingZeros().toPlainString()
 

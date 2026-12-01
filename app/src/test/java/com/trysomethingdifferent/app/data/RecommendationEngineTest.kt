@@ -22,11 +22,35 @@ class RecommendationEngineTest {
         val items = listOf(cheaper, expired, future, bundle, bundle.copy(id = "above", menuPriceFen = 1991))
         assertEquals(listOf("bundle", "ordinary"), rank(items, food.copy(budgetFen = 1990, city = "上海市")).map { it.item.id })
         assertEquals(listOf("ordinary"), rank(items, food.copy(budgetFen = 1989)).map { it.item.id })
-        assertEquals(listOf("ordinary"), rank(items, food.copy(budgetFen = 1990, city = "杭州")).map { it.item.id })
+        assertEquals(listOf("bundle", "ordinary"), rank(items, food.copy(budgetFen = 1990, city = "杭州")).map { it.item.id })
         assertTrue(rank(items, food.copy(budgetFen = 995)).isEmpty())
         assertEquals(1990, yuanToFen("19.90"))
         assertEquals(null, yuanToFen("19.901"))
         assertEquals(null, yuanToFen("-1"))
+    }
+
+    @Test
+    fun mealAndDrinkOffersKeepTheirScopesWithWeekendAndLegacyDiningLocations() {
+        val date = chinaDate(now).toString()
+        val shanghai = DiningDeal(DiningPlatform.MEITUAN, "上海参与门店", "到店套餐", "核销", cities = setOf("上海"))
+        val unknown = shanghai.copy(scope = "限参与门店，名单待核对", cities = emptySet())
+        val preferences = Settings(city = "杭州", district = "西湖区")
+        for (category in listOf(FoodCategory.MEAL, FoodCategory.MILK_TEA)) {
+            val regional = item("regional").copy(
+                brand = "同一品牌", foodCategory = category, deal = shanghai, verifiedOn = date, menuPriceFen = 899,
+            )
+            val unlisted = regional.copy(id = "unlisted", deal = unknown)
+            val items = listOf(regional, unlisted)
+            val newSession = food.copy(foodCategory = category)
+            val legacySession = newSession.copy(city = "南京", district = "鼓楼区")
+
+            assertEquals(items.toSet(), rank(items, newSession, preferences).map { it.item }.toSet())
+            assertEquals(items.toSet(), rank(items, legacySession, preferences).map { it.item }.toSet())
+            assertEquals(newSession, legacySession.withoutLegacyDiningLocation())
+        }
+
+        val outing = weekend.copy(district = "黄浦区")
+        assertEquals(outing, outing.withoutLegacyDiningLocation())
     }
 
     @Test

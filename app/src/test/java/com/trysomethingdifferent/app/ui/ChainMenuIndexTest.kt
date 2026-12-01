@@ -12,18 +12,21 @@ import org.junit.Test
 
 class ChainMenuIndexTest {
     private val today = LocalDate.of(2026, 12, 1)
-    private val offer = DiningDeal(DiningPlatform.MEITUAN, "门店", "饮品一杯", "核销", cities = setOf("上海"))
+    private val offer = DiningDeal(DiningPlatform.MEITUAN, "上海参与门店", "饮品一杯", "核销", cities = setOf("上海"))
     private val standard = item("tea", "珍珠奶茶", 799)
-    private val ShanghaiOffer = item("shanghai", "经典奶茶", 900).copy(deal = offer, verifiedOn = "2026-12-01")
+    private val shanghaiOffer = item("shanghai", "经典奶茶", 900).copy(deal = offer, verifiedOn = "2026-12-01")
+    private val hangzhouOffer = shanghaiOffer.copy(
+        id = "hangzhou", menuPriceFen = 850, deal = offer.copy(scope = "杭州参与门店", cities = setOf("杭州")),
+    )
     private val expired = item("expired", "过期奶茶", 100).copy(deal = offer, verifiedOn = "2026-11-01")
     private val unknownStore = item("unknown", "芒果奶茶", 500).copy(
-        deal = offer.copy(cities = emptySet()), verifiedOn = "2026-12-01",
+        deal = offer.copy(scope = "名单待核对", cities = emptySet()), verifiedOn = "2026-12-01",
     )
 
     @Test fun matchingTermsAcrossBrandAndProductPreserveBothSortOrders() {
         val otherBrand = item("other", "经典奶茶", 300).copy(brand = "另一家")
         val unpriced = item("unpriced", "现泡奶茶", null)
-        val index = index(listOf(standard, ShanghaiOffer, otherBrand, unpriced, expired))
+        val index = index(listOf(standard, shanghaiOffer, otherBrand, unpriced, expired))
 
         assertEquals(listOf("shanghai", "tea", "unpriced"), index.ids("COco  奶茶"))
         assertEquals(listOf("tea", "shanghai", "unpriced"), index.ids("COco 奶茶", cheapest = true))
@@ -32,31 +35,35 @@ class ChainMenuIndexTest {
         assertEquals(listOf("other", "tea", "shanghai", "unpriced"), index.ids(" 奶茶 ", cheapest = true))
     }
 
-    @Test fun packagesKeepExpiredQuotesLastAndAllowUnknownStoresExplicitly() {
-        val index = index(listOf(standard, expired, ShanghaiOffer, unknownStore), packagesOnly = true)
-        assertEquals(listOf("unknown", "shanghai", "expired"), index.ids("", cheapest = true, unknown = true))
-        assertEquals(listOf("shanghai", "expired"), index.ids("", cheapest = true, unknown = false))
-        assertEquals(listOf(true, false), index.search("", null, false, false, false, true).map { it.currentOffer })
+    @Test fun menuAndPackagesShowDifferentRegionsAndUnlistedStoresWithTheirOriginalScopes() {
+        val items = listOf(standard, expired, shanghaiOffer, hangzhouOffer, unknownStore)
+        val packages = index(items, packagesOnly = true).search("", null, false, false, true)
+        assertEquals(listOf("unknown", "hangzhou", "shanghai", "expired"), packages.map { it.item.id })
+        assertEquals(listOf("名单待核对", "杭州参与门店", "上海参与门店", "上海参与门店"),
+            packages.map { it.item.deal?.scope })
+        assertEquals(listOf(true, true, true, false), packages.map { it.currentOffer })
+        val menu = index(items)
+        assertEquals(listOf("unknown", "hangzhou", "shanghai"), menu.ids("", deals = true, cheapest = true))
     }
 
     @Test fun budgetDietAndMembershipRemainAppliedBeforeSearch() {
         val member = unknownStore.copy(id = "member", deal = offer.copy(requiresMembership = true))
         val dairy = standard.copy(id = "dairy", menuPriceFen = 499, dietTags = setOf("含蛋奶"))
         val historical = standard.copy(id = "history", menuPriceFen = 399, priceHistorical = true)
-        val items = listOf(standard, ShanghaiOffer, member, dairy, historical)
-        val filtered = ChainMenuIndex(items, FoodCategory.MILK_TEA, setOf("含蛋奶"), 799, today, "上海", false, false)
+        val items = listOf(standard, shanghaiOffer, member, dairy, historical)
+        val filtered = ChainMenuIndex(items, FoodCategory.MILK_TEA, setOf("含蛋奶"), 799, today, false, false)
         assertEquals(listOf("tea"), filtered.ids(""))
-        val members = ChainMenuIndex(items, FoodCategory.MILK_TEA, setOf("含蛋奶"), 799, today, "上海", true, false)
+        val members = ChainMenuIndex(items, FoodCategory.MILK_TEA, setOf("含蛋奶"), 799, today, true, false)
         assertEquals(listOf("member", "tea"), members.ids(""))
     }
 
     private fun index(items: List<RecommendationItem>, packagesOnly: Boolean = false) =
-        ChainMenuIndex(items, FoodCategory.MILK_TEA, emptySet(), null, today, "上海市", false, packagesOnly)
+        ChainMenuIndex(items, FoodCategory.MILK_TEA, emptySet(), null, today, false, packagesOnly)
 
     private fun ChainMenuIndex.ids(
         query: String, brand: String? = null, verified: Boolean = false, deals: Boolean = false,
-        unknown: Boolean = false, cheapest: Boolean = false,
-    ) = search(query, brand, verified, deals, unknown, cheapest).map { it.item.id }
+        cheapest: Boolean = false,
+    ) = search(query, brand, verified, deals, cheapest).map { it.item.id }
 
     private fun item(id: String, title: String, price: Int?) = RecommendationItem(
         id = id, scene = Scene.FOOD, title = title, change = "试试", firstStep = "查看门店", primaryTag = "奶茶",

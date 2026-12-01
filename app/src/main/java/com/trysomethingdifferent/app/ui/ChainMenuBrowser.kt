@@ -58,7 +58,6 @@ internal fun ChainMenuBrowser(
     initialBrand: String?,
     budgetFen: Int?,
     includeMemberOffers: Boolean,
-    city: String?,
     dietExclusions: Set<String>,
     onDismiss: () -> Unit,
     packagesOnly: Boolean = false,
@@ -67,22 +66,21 @@ internal fun ChainMenuBrowser(
     var allBrands by rememberSaveable { mutableStateOf(initialBrand == null) }
     var dealsOnly by rememberSaveable { mutableStateOf(false) }
     var verifiedOnly by rememberSaveable { mutableStateOf(false) }
-    var includeUnknownStores by rememberSaveable { mutableStateOf(true) }
     var cheapestFirst by rememberSaveable { mutableStateOf(false) }
     var expandedId by rememberSaveable { mutableStateOf<String?>(null) }
     var showingFilters by rememberSaveable { mutableStateOf(false) }
     val brand = initialBrand.takeUnless { allBrands }
     val today = chinaDate(System.currentTimeMillis())
-    val index = remember(items, category, dietExclusions, budgetFen, today, city, includeMemberOffers, packagesOnly) {
-        ChainMenuIndex(items, category, dietExclusions, budgetFen, today, city, includeMemberOffers, packagesOnly)
+    val index = remember(items, category, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly) {
+        ChainMenuIndex(items, category, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly)
     }
     val search = query.trim()
-    val results = remember(index, brand, search, verifiedOnly, cheapestFirst, dealsOnly, includeUnknownStores) {
-        index.search(search, brand, verifiedOnly, dealsOnly, includeUnknownStores, cheapestFirst)
+    val results = remember(index, brand, search, verifiedOnly, cheapestFirst, dealsOnly) {
+        index.search(search, brand, verifiedOnly, dealsOnly, cheapestFirst)
     }
     val listState = rememberLazyListState()
     val queryOptions by rememberUpdatedState(listOf(
-        search, brand, verifiedOnly, cheapestFirst, dealsOnly, includeUnknownStores,
+        search, brand, verifiedOnly, cheapestFirst, dealsOnly,
     ))
     LaunchedEffect(listState) {
         snapshotFlow { queryOptions }.drop(1).collectLatest { listState.scrollToItem(0) }
@@ -105,8 +103,9 @@ internal fun ChainMenuBrowser(
                             )
                             MutedText("${brand ?: "全部品牌"} · ${results.size} 项")
                         }
+                        if (!packagesOnly) MenuPhotoSheetsButton(MenuSheetScene.forCategory(category), brand)
                         val filtersActive = cheapestFirst || dealsOnly || verifiedOnly ||
-                            (initialBrand != null && allBrands) || (packagesOnly && city != null && !includeUnknownStores)
+                            (initialBrand != null && allBrands)
                         TextButton(
                             onClick = { focus.clearFocus(); showingFilters = !showingFilters },
                             modifier = Modifier.semantics { stateDescription = if (showingFilters) "已展开" else "已收起" },
@@ -141,9 +140,7 @@ internal fun ChainMenuBrowser(
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             if (initialBrand != null) Choice("跨品牌", allBrands, { allBrands = !allBrands })
-                            if (packagesOnly) {
-                                if (city != null) Choice("含门店待核对", includeUnknownStores, { includeUnknownStores = !includeUnknownStores })
-                            } else {
+                            if (!packagesOnly) {
                                 Choice("只看团购", dealsOnly, { dealsOnly = !dealsOnly })
                                 Choice("有公开价格", verifiedOnly, { verifiedOnly = !verifiedOnly })
                             }
@@ -152,7 +149,7 @@ internal fun ChainMenuBrowser(
                     }
                     LazyColumn(Modifier.fillMaxWidth().weight(1f), state = listState) {
                         if (results.isEmpty()) item {
-                            MutedText(if (packagesOnly) "当前条件下没有收录套餐，可调整品牌、城市或预算。" else "没有找到匹配的商品。试试修改关键词或筛选条件。", Modifier.padding(vertical = 12.dp))
+                            MutedText(if (packagesOnly) "当前条件下没有收录套餐，可调整品牌或预算。" else "没有找到匹配的商品。试试修改关键词或筛选条件。", Modifier.padding(vertical = 12.dp))
                         }
                         items(results, key = { it.item.id }, contentType = { it.item.deal != null }) { listing ->
                             val item = listing.item
@@ -181,11 +178,15 @@ private fun ChainMenuRow(item: RecommendationItem, expanded: Boolean, currentOff
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(item.title, color = Ink, style = MaterialTheme.typography.titleSmall)
             MutedText(listOfNotNull(item.brand, item.deal?.platform?.label?.plus("团购"), "历史报价".takeUnless { currentOffer }).joinToString(" · "))
+            if (!expanded) item.deal?.let {
+                Text(it.scope, color = Muted, style = MaterialTheme.typography.bodySmall)
+            }
         }
         Text(item.foodPriceCaption(), color = Plum, style = MaterialTheme.typography.labelLarge)
     }
     if (expanded) {
         Column(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            MenuSheetProductButton(item)
             if (item.deal != null) {
                 DiningOfferDetails(item)
                 return@Column
@@ -194,6 +195,7 @@ private fun ChainMenuRow(item: RecommendationItem, expanded: Boolean, currentOff
             if (item.menuPriceFen != null) MutedText("售价和供应以实际门店为准。")
             else MutedText("请在门店点单页核对价格和供应。")
             if (item.menuPriceFen != null) item.verifiedOn?.let { MutedText("价格记录 $it") }
+            FoodPostLink(item.id)
             item.sourceUrl?.let { source ->
                 TextButton(onClick = { sourceFailed = !openLink(context, source) }) { Text("查看来源") }
                 if (sourceFailed) MutedText("暂时无法打开来源链接。")

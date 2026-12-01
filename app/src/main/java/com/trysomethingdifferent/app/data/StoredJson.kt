@@ -194,7 +194,6 @@ internal object StoredJson {
         put("learningResetAt", value.learningResetAt)
         put("genericWeekend", value.genericWeekend)
         put("foodBudgetFen", value.foodBudgetFen)
-        put("diningCity", value.diningCity)
         put("includeMemberOffers", value.includeMemberOffers)
         put("foodBrand", value.foodBrand)
         put("foodMinutes", value.foodMinutes)
@@ -233,7 +232,6 @@ internal object StoredJson {
             learningResetAt = json.optLong("learningResetAt"),
             genericWeekend = json.optBoolean("genericWeekend"),
             foodBudgetFen = json.intOrNull("foodBudgetFen") ?: oldBudget.takeUnless { legacyDrink }?.times(100),
-            diningCity = json.stringOrNull("diningCity"),
             includeMemberOffers = json.optBoolean("includeMemberOffers"),
             foodBrand = oldBrand.takeUnless { legacyDrink },
             foodMinutes = if (separateDining) json.intOrNull("foodMinutes") else oldMinutes.takeUnless { legacyDrink },
@@ -260,7 +258,7 @@ internal object StoredJson {
     fun activeCard(raw: String): ActiveCard {
         val json = JSONObject(raw)
         return ActiveCard(
-            context = session(json.getJSONObject("context")),
+            context = session(json.getJSONObject("context")).withoutLegacyDiningLocation(),
             item = item(json.getJSONObject("item")),
             seenIds = json.strings("seenIds").toSet(),
             attemptId = json.stringOrNull("attemptId"),

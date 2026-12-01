@@ -29,7 +29,6 @@ object RecommendationEngine {
             .filter { item ->
                 item.id !in seenIds &&
                     !item.menuArchived && item.hasCurrentOffer(today) && item.redeemableAt(now) &&
-                    item.matchesDiningCity(context.city) &&
                     matchesConstraints(item, context, settings) &&
                     matchesLocation(item, context, cityHasLocations, allowGenericWeekend)
             }
