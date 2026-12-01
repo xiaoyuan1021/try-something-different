@@ -29,12 +29,39 @@ test("retired restaurant brands stay out of the source registry and bundled cata
   for (const item of [...sources, ...catalog.items]) assert.equal(retiredBrands.has(item.brand), false);
 });
 
-test("each supported food and tea brand has a usable bundled menu", async () => {
+test("each of the original food and tea brands keeps a usable bundled menu", async () => {
   const catalog = JSON.parse(await readFile(new URL("../app/src/main/assets/chain-menu.json", import.meta.url), "utf8"));
   const counts = new Map();
-  for (const item of catalog.items) counts.set(item.brand, (counts.get(item.brand) ?? 0) + 1);
+  for (const { brand, category } of catalog.items) {
+    if (category !== "COFFEE") counts.set(brand, (counts.get(brand) ?? 0) + 1);
+  }
   assert.equal(counts.size, 28);
   for (const [brand, count] of counts) assert.ok(count >= 7, `${brand} only has ${count} entries`);
+});
+
+test("coffee has separate verified source records and Grandpa's milk tea stays selectable", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../app/src/main/assets/chain-menu.json", import.meta.url), "utf8"));
+  const coffee = catalog.items.filter(({ category }) => category === "COFFEE");
+  const minimums = new Map([["瑞幸咖啡", 10], ["库迪咖啡", 5], ["幸运咖", 4]]);
+  const registered = new Map(sources.filter(({ category }) => category === "COFFEE").map((source) => [source.id, source]));
+  assert.ok(catalog.version > 10, "existing clients need to import the new catalog");
+  assert.deepEqual(new Set(coffee.map(({ id }) => id)), new Set(registered.keys()));
+  for (const [brand, count] of minimums) {
+    const items = catalog.items.filter((item) => item.brand === brand);
+    assert.ok(items.length >= count, brand);
+    for (const item of items) {
+      assert.equal(item.category, "COFFEE", item.id);
+      assert.equal(item.sourceUrl, registered.get(item.id).sourceUrl, item.id);
+      if (registered.get(item.id).parser === "listed") {
+        assert.equal(item.menuPriceFen, null, item.id);
+        assert.equal(item.minPrice, null, item.id);
+        assert.equal(item.maxPrice, null, item.id);
+        assert.match(item.menuLabel, /门店现价待查/);
+      }
+    }
+  }
+  assert.ok(catalog.items.some(({ brand, category, title }) =>
+    brand === "爷爷不泡茶" && category === "MILK_TEA" && title === "塞外玫瑰烤奶"));
 });
 
 test("archived restaurant prices retain the source and do not count as current prices", async () => {

@@ -42,7 +42,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -73,8 +72,8 @@ internal fun MenuPhotoSheetsButton(
     modifier: Modifier = Modifier,
 ) {
     val catalog = rememberMenuSheetCatalog()
-    if (catalog?.pages(scene).isNullOrEmpty()) return
-    var open by rememberSaveable(scene) { mutableStateOf(false) }
+    if (catalog?.pages(scene)?.any { initialBrand == null || it.brand == initialBrand } != true) return
+    var open by rememberSaveable(scene, initialBrand) { mutableStateOf(false) }
     TextButton(modifier = modifier, onClick = { open = true }) { Text("菜单图鉴") }
     if (open) MenuPhotoGallery(scene, initialBrand, onDismiss = { open = false })
 }
@@ -408,22 +407,5 @@ private fun MenuSheetZoomButton(label: String, symbol: String, compact: Boolean,
         }
     } else {
         TextButton(onClick = onClick, enabled = enabled) { Text(label) }
-    }
-}
-
-@Composable
-internal fun MenuSheetProductCrop(match: MenuSheetMatch, bitmap: ImageBitmap, modifier: Modifier = Modifier) {
-    val crop = remember(match, bitmap) { match.product.rect.pixels(bitmap.width, bitmap.height) }
-    Canvas(modifier.semantics { contentDescription = "图鉴单品图 ${match.product.label}" }) {
-        val viewport = IntSize(size.width.roundToInt(), size.height.roundToInt())
-        val target = fitted(crop.width, crop.height, viewport)
-        drawImage(
-            bitmap,
-            srcOffset = IntOffset(crop.left, crop.top),
-            srcSize = IntSize(crop.width, crop.height),
-            dstOffset = IntOffset((viewport.width - target.width) / 2, (viewport.height - target.height) / 2),
-            dstSize = target,
-            filterQuality = FilterQuality.Medium,
-        )
     }
 }

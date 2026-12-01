@@ -69,6 +69,7 @@ import com.trysomethingdifferent.app.outings.rememberOutingGuide
 @Composable
 internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
     val session = state.session ?: return
+    val coffeeBudget = session.foodCategory == FoodCategory.COFFEE && session.spendingLimitFen != null
     var filtering by rememberSaveable { mutableStateOf(false) }
     var outingFilters by rememberSaveable { mutableStateOf(false) }
     var skipping by rememberSaveable(session.id) { mutableStateOf<String?>(null) }
@@ -96,10 +97,16 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
             )
             else -> EmptyBrowse(
                 "还没有符合条件的建议",
-                if (session.scene == Scene.FOOD) "试试切换品牌、放宽预算和时长，或检查饮食排除项。"
-                else "可以放宽时长、预算或区域，再看看有哪些选择。",
-                "调整条件", { filtering = true },
+                when {
+                    coffeeBudget ->
+                        "部分咖啡门店价待查。清除预算上限可以浏览这些款式。"
+                    session.scene == Scene.FOOD -> "试试切换品牌、放宽预算和时长，或检查饮食排除项。"
+                    else -> "可以放宽时长、预算或区域，再看看有哪些选择。"
+                },
+                if (coffeeBudget) "改为不限预算" else "调整条件",
+                { if (coffeeBudget) viewModel.chooseFoodBudget(null) else filtering = true },
                 if (session.scene == Scene.WEEKEND) viewModel::useGenericWeekend else null,
+                adjust = if (coffeeBudget) ({ filtering = true }) else null,
                 adjustPreferences = if (session.scene == Scene.FOOD) viewModel::openSettings else null,
             )
         }
@@ -220,16 +227,29 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
     val brands = remember(state.availableItems, category) {
         state.availableItems.asSequence().filter { it.foodCategory == category }.mapNotNull { it.brand }.distinct().sorted().toList()
     }
+    val hasPackages = remember(state.availableItems, category) {
+        state.availableItems.any { it.foodCategory == category && it.deal != null }
+    }
+    if (category != FoodCategory.MEAL) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            FoodCategory.entries.filterNot { it == FoodCategory.MEAL }.forEach { type ->
+                Choice(type.label, category == type, {
+                    if (type != category) viewModel.chooseDrinkCategory(type)
+                })
+            }
+        }
+    }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         val summary = listOfNotNull(
-            if (category != FoodCategory.MEAL) category.label else null,
             session.foodBrand,
             session.spendingLimitFen?.let { "¥${it.yuanText()} 以内" },
         )
         Text(summary.joinToString(" · ").ifBlank { "全部品牌" }, Modifier.weight(1f),
             style = MaterialTheme.typography.labelMedium, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         TextButton(onClick = { browsingMenu = true }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("查菜单") }
-        TextButton(onClick = { checkingDeals = true }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("团购套餐") }
+        if (hasPackages) {
+            TextButton(onClick = { checkingDeals = true }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("团购套餐") }
+        }
         FilterButton("餐饮筛选") { editingFilters = true }
     }
     if (editingFilters) AlertDialog(
@@ -245,15 +265,6 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
                 Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (category != FoodCategory.MEAL) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        FoodCategory.entries.filterNot { it == FoodCategory.MEAL }.forEach { type ->
-                            Choice(type.label, category == type, {
-                                if (type != category) viewModel.chooseDrinkCategory(type)
-                            })
-                        }
-                    }
-                }
                 Secondary(session.foodBrand ?: "全部品牌", {
                     editingFilters = false
                     choosingBrand = true

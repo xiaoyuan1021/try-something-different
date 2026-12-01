@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -2876,6 +2876,158 @@
       "primaryTag": "孜然", "theme": "德克士", "novelty": "DIFFERENT", "minutes": 20,
       "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
       "mapKeyword": "德克士", "sourceUrl": "https://www.sina.cn/media/2245171881", "verifiedOn": "2026-12-01", "menuLabel": "2026-11-30 品牌官方夜肆新品发布 · 夜间供应，单份售价待查"
+    },
+    {
+      "id": "chain_luckin_coconut_latte", "title": "生椰拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想试椰浆和浓缩咖啡的搭配，可以选这款。",
+      "firstStep": "在瑞幸咖啡菜单里找「生椰拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "椰香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_classic_latte", "title": "拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想喝牛奶与意式浓缩搭配的奶咖，可以从拿铁开始。",
+      "firstStep": "在瑞幸咖啡菜单里找「拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_velvet_latte", "title": "丝绒拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想把普通拿铁换成口感厚一点的奶咖，可以看看丝绒款。",
+      "firstStep": "在瑞幸咖啡菜单里找「丝绒拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_light_coconut_jasmine_latte", "title": "轻椰茉莉拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "喜欢茉莉茶香，也想喝到浓缩咖啡，可以试这杯。",
+      "firstStep": "在瑞幸咖啡菜单里找「轻椰茉莉拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_jasmine_latte", "title": "茉莉花香拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想在咖啡里换一点茉莉花香，可以看这款。",
+      "firstStep": "在瑞幸咖啡菜单里找「茉莉花香拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_butter_latte", "title": "小黄油拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "喜欢黄油风味，可以试这种奶咖。",
+      "firstStep": "在瑞幸咖啡菜单里找「小黄油拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_thai_yuen_yeung_latte", "title": "泰奶鸳鸯拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想同时喝到泰式红茶与浓缩咖啡，可以试试鸳鸯款。",
+      "firstStep": "在瑞幸咖啡菜单里找「泰奶鸳鸯拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_mini_cheese_latte", "title": "小奶酪拿铁", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想在牛奶和浓缩咖啡外再尝一点奶酪香，可以选这款。",
+      "firstStep": "在瑞幸咖啡菜单里找「小奶酪拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://lkcoffee.com/products?categoryId=0", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_standard_americano", "title": "标准美式", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想喝浓缩咖啡加水的经典黑咖啡，可以选标准美式。",
+      "firstStep": "在瑞幸咖啡菜单里找「标准美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://www.lkcoffee.com/faq/customization", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网点单说明 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckin_strong_americano", "title": "加浓美式", "brand": "瑞幸咖啡", "category": "COFFEE",
+      "change": "想试比标准美式更浓的咖啡风味，可以选加浓款。",
+      "firstStep": "在瑞幸咖啡菜单里找「加浓美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "瑞幸咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "瑞幸咖啡", "sourceUrl": "https://www.lkcoffee.com/faq/customization", "verifiedOn": "2026-12-01", "menuLabel": "瑞幸咖啡官网点单说明 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_cotti_classic_latte", "title": "经典拿铁", "brand": "库迪咖啡", "category": "COFFEE",
+      "change": "想喝牛奶和咖啡味平衡的热饮，可以选经典拿铁。",
+      "firstStep": "在库迪咖啡菜单里找「经典拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "库迪咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "库迪咖啡", "sourceUrl": "https://www.sina.cn/news/detail/5370530208940621.html", "verifiedOn": "2026-12-01", "menuLabel": "库迪咖啡官方发布 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_cotti_flat_white", "title": "精萃澳白", "brand": "库迪咖啡", "category": "COFFEE",
+      "change": "想喝咖啡风味较浓的奶咖，可以试试澳白。",
+      "firstStep": "在库迪咖啡菜单里找「精萃澳白」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "库迪咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "库迪咖啡", "sourceUrl": "https://www.sina.cn/news/detail/5370530208940621.html", "verifiedOn": "2026-12-01", "menuLabel": "库迪咖啡官方发布 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_cotti_cappuccino", "title": "卡布奇诺", "brand": "库迪咖啡", "category": "COFFEE",
+      "change": "想换成奶泡更明显的热咖啡，可以选卡布奇诺。",
+      "firstStep": "在库迪咖啡菜单里找「卡布奇诺」，核对门店供应和规格后再点单。",
+      "primaryTag": "奶香", "theme": "库迪咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "库迪咖啡", "sourceUrl": "https://www.sina.cn/news/detail/5370530208940621.html", "verifiedOn": "2026-12-01", "menuLabel": "库迪咖啡官方发布 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_cotti_yirgacheffe_americano", "title": "SOE耶加雪菲美式", "brand": "库迪咖啡", "category": "COFFEE",
+      "change": "喜欢花香和柑橘调的黑咖啡，可以看看这款美式。",
+      "firstStep": "在库迪咖啡菜单里找「SOE耶加雪菲美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "咖香", "theme": "库迪咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "库迪咖啡", "sourceUrl": "https://www.sina.cn/news/detail/5367630925661121.html", "verifiedOn": "2026-12-01", "menuLabel": "库迪咖啡官方发布 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_cotti_mango_coconut_latte", "title": "芒芒生打椰拿铁", "brand": "库迪咖啡", "category": "COFFEE",
+      "change": "想试芒果、厚椰乳和咖啡的搭配，可以看看这杯。",
+      "firstStep": "在库迪咖啡菜单里找「芒芒生打椰拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "库迪咖啡", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "库迪咖啡", "sourceUrl": "https://www.sina.cn/news/detail/5370877312763160.html", "verifiedOn": "2026-12-01", "menuLabel": "库迪咖啡官方发布 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckycup_guava_iced_latte", "title": "芭乐冰拿铁", "brand": "幸运咖", "category": "COFFEE",
+      "change": "想给冰拿铁加一点芭乐风味，可以看看这款。",
+      "firstStep": "在幸运咖菜单里找「芭乐冰拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "幸运咖", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因", "含蛋奶"],
+      "mapKeyword": "幸运咖", "sourceUrl": "https://www.xingyunka.com/product", "verifiedOn": "2026-12-01", "menuLabel": "幸运咖官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckycup_green_grape_iced_coffee", "title": "青提冰萃咖", "brand": "幸运咖", "category": "COFFEE",
+      "change": "想换清爽的青提风味咖啡，可以试试这杯。",
+      "firstStep": "在幸运咖菜单里找「青提冰萃咖」，核对门店供应和规格后再点单。",
+      "primaryTag": "果香", "theme": "幸运咖", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "幸运咖", "sourceUrl": "https://www.xingyunka.com/product", "verifiedOn": "2026-12-01", "menuLabel": "幸运咖官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckycup_shaken_coconut_americano", "title": "摇摇冰椰美式", "brand": "幸运咖", "category": "COFFEE",
+      "change": "想尝椰香风味的冰美式，可以看这款。",
+      "firstStep": "在幸运咖菜单里找「摇摇冰椰美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "椰香", "theme": "幸运咖", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "幸运咖", "sourceUrl": "https://www.xingyunka.com/product", "verifiedOn": "2026-12-01", "menuLabel": "幸运咖官网产品介绍 · 中国大陆单杯门店现价待查"
+    },
+    {
+      "id": "chain_luckycup_coconut_latte", "title": "椰椰拿铁", "brand": "幸运咖", "category": "COFFEE",
+      "change": "想尝椰香和阿拉比卡咖啡的搭配，可以试这杯。",
+      "firstStep": "在幸运咖菜单里找「椰椰拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "椰香", "theme": "幸运咖", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "幸运咖", "sourceUrl": "https://www.sina.cn/news/detail/5290170514936793.html", "verifiedOn": "2026-12-01", "menuLabel": "幸运咖官方发布 · 中国大陆单杯门店现价待查"
     }
   ]
 }

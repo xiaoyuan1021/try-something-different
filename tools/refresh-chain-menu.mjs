@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { retiredBrands, sources, teaMenuLabel } from "./chain-menu-sources.mjs";
 
 const asset = fileURLToPath(new URL("../app/src/main/assets/chain-menu.json", import.meta.url));
-const categories = new Set(["MEAL", "MILK_TEA", "FRUIT_TEA", "PURE_TEA"]);
+const categories = new Set(["MEAL", "MILK_TEA", "FRUIT_TEA", "PURE_TEA", "COFFEE"]);
 const checkedOn = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
 const requestIntervalMs = 300;
 

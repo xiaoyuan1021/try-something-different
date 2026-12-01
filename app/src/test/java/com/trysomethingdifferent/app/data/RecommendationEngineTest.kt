@@ -204,6 +204,27 @@ class RecommendationEngineTest {
     }
 
     @Test
+    fun coffeeAndGrandpasMilkTeaStayInTheirOwnRecommendations() {
+        val luckin = item("luckin").copy(
+            brand = "瑞幸咖啡", foodCategory = FoodCategory.COFFEE, minPrice = null, maxPrice = null,
+        )
+        val cotti = luckin.copy(id = "cotti", brand = "库迪咖啡")
+        val luckyCup = luckin.copy(id = "luckycup", brand = "幸运咖")
+        val grandpa = item("grandpa").copy(title = "塞外玫瑰烤奶", brand = "爷爷不泡茶", foodCategory = FoodCategory.MILK_TEA)
+        val fruitTea = item("fruit").copy(foodCategory = FoodCategory.FRUIT_TEA)
+        val items = listOf(luckin, cotti, luckyCup, grandpa, fruitTea)
+        val coffee = food.copy(foodCategory = FoodCategory.COFFEE)
+
+        assertEquals(setOf(luckin, cotti, luckyCup), rank(items, coffee).map { it.item }.toSet())
+        assertEquals(listOf(cotti), rank(items, coffee.copy(foodBrand = "库迪咖啡")).map { it.item })
+        assertTrue(rank(items, coffee.copy(budgetFen = 1500)).isEmpty())
+        assertEquals(listOf(grandpa), rank(items, food.copy(
+            foodCategory = FoodCategory.MILK_TEA, foodBrand = "爷爷不泡茶",
+        )).map { it.item })
+        assertEquals(listOf(fruitTea), rank(items, food.copy(foodCategory = FoodCategory.FRUIT_TEA)).map { it.item })
+    }
+
+    @Test
     fun decimalMenuPriceRespectsTheWholeYuanBudget() {
         val noodles = item("noodles").copy(minPrice = 19, maxPrice = 20, menuPriceFen = 1999)
         assertTrue(rank(listOf(noodles), food.copy(budget = 19)).isEmpty())

@@ -2,7 +2,7 @@ package com.trysomethingdifferent.app.data
 
 enum class Scene { FOOD, WEEKEND, GAME }
 enum class FoodCategory(val label: String) {
-    MEAL("正餐"), FRUIT_TEA("果茶"), MILK_TEA("奶茶"), PURE_TEA("纯茶"),
+    MEAL("正餐"), FRUIT_TEA("果茶"), MILK_TEA("奶茶"), PURE_TEA("纯茶"), COFFEE("咖啡"),
 }
 enum class OutingPurpose(val label: String) {
     SCENIC("看景点"), PHOTO("拍照打卡"), WALK("散步"),

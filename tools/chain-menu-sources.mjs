@@ -674,4 +674,55 @@ const restaurants = [
     ]),
 ];
 
-export const sources = [...teas, ...expandedTeas, ...restaurants];
+const luckinProducts = "https://lkcoffee.com/products?categoryId=0";
+const luckinCustomization = "https://www.lkcoffee.com/faq/customization";
+const cottiClassicCoffees = "https://www.sina.cn/news/detail/5370530208940621.html";
+const cottiCoffeeMenuLabel = "库迪咖啡官方发布 · 中国大陆单杯门店现价待查";
+const luckyCoffeeMenuLabel = "幸运咖官网产品介绍 · 中国大陆单杯门店现价待查";
+
+function coffees(brand, prefix, sourceUrl, menuLabel, entries) {
+  return meals(brand, prefix, sourceUrl, "listed", menuLabel,
+    entries.map(([id, title, tag, change, dietTags = []]) => [
+      id, title, tag, change, ["含咖啡因", ...dietTags], { category: "COFFEE" },
+    ]),
+  );
+}
+
+const coffeeDrinks = [
+  ...coffees("瑞幸咖啡", "luckin", luckinProducts, "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查", [
+    ["coconut_latte", "生椰拿铁", "椰香", "想试椰浆和浓缩咖啡的搭配，可以选这款。"],
+    ["classic_latte", "拿铁", "奶香", "想喝牛奶与意式浓缩搭配的奶咖，可以从拿铁开始。", ["含蛋奶"]],
+    ["velvet_latte", "丝绒拿铁", "奶香", "想把普通拿铁换成口感厚一点的奶咖，可以看看丝绒款。", ["含蛋奶"]],
+    ["light_coconut_jasmine_latte", "轻椰茉莉拿铁", "花香", "喜欢茉莉茶香，也想喝到浓缩咖啡，可以试这杯。"],
+    ["jasmine_latte", "茉莉花香拿铁", "花香", "想在咖啡里换一点茉莉花香，可以看这款。", ["含蛋奶"]],
+    ["butter_latte", "小黄油拿铁", "奶香", "喜欢黄油风味，可以试这种奶咖。", ["含蛋奶"]],
+    ["thai_yuen_yeung_latte", "泰奶鸳鸯拿铁", "茶香", "想同时喝到泰式红茶与浓缩咖啡，可以试试鸳鸯款。", ["含蛋奶"]],
+    ["mini_cheese_latte", "小奶酪拿铁", "奶香", "想在牛奶和浓缩咖啡外再尝一点奶酪香，可以选这款。", ["含蛋奶"]],
+  ]),
+  ...coffees("瑞幸咖啡", "luckin", luckinCustomization, "瑞幸咖啡官网点单说明 · 中国大陆单杯门店现价待查", [
+    ["standard_americano", "标准美式", "咖香", "想喝浓缩咖啡加水的经典黑咖啡，可以选标准美式。"],
+    ["strong_americano", "加浓美式", "咖香", "想试比标准美式更浓的咖啡风味，可以选加浓款。"],
+  ]),
+  ...coffees("库迪咖啡", "cotti", cottiClassicCoffees, cottiCoffeeMenuLabel, [
+    ["classic_latte", "经典拿铁", "奶香", "想喝牛奶和咖啡味平衡的热饮，可以选经典拿铁。", ["含蛋奶"]],
+    ["flat_white", "精萃澳白", "咖香", "想喝咖啡风味较浓的奶咖，可以试试澳白。", ["含蛋奶"]],
+    ["cappuccino", "卡布奇诺", "奶香", "想换成奶泡更明显的热咖啡，可以选卡布奇诺。", ["含蛋奶"]],
+  ]),
+  ...coffees("库迪咖啡", "cotti", "https://www.sina.cn/news/detail/5367630925661121.html", cottiCoffeeMenuLabel, [
+    ["yirgacheffe_americano", "SOE耶加雪菲美式", "咖香", "喜欢花香和柑橘调的黑咖啡，可以看看这款美式。"],
+  ]),
+  ...coffees("库迪咖啡", "cotti", "https://www.sina.cn/news/detail/5370877312763160.html", cottiCoffeeMenuLabel, [
+    ["mango_coconut_latte", "芒芒生打椰拿铁", "果香", "想试芒果、厚椰乳和咖啡的搭配，可以看看这杯。", ["含蛋奶"]],
+  ]),
+  ...coffees("幸运咖", "luckycup", "https://www.xingyunka.com/product", luckyCoffeeMenuLabel, [
+    ["guava_iced_latte", "芭乐冰拿铁", "果香", "想给冰拿铁加一点芭乐风味，可以看看这款。", ["含蛋奶"]],
+    ["green_grape_iced_coffee", "青提冰萃咖", "果香", "想换清爽的青提风味咖啡，可以试试这杯。"],
+    ["shaken_coconut_americano", "摇摇冰椰美式", "椰香", "想尝椰香风味的冰美式，可以看这款。"],
+  ]),
+  ...coffees("幸运咖", "luckycup", "https://www.sina.cn/news/detail/5290170514936793.html",
+    "幸运咖官方发布 · 中国大陆单杯门店现价待查", [
+      ["coconut_latte", "椰椰拿铁", "椰香", "想尝椰香和阿拉比卡咖啡的搭配，可以试这杯。"],
+    ]),
+];
+
+export const sources = [...teas, ...expandedTeas, ...restaurants, ...coffeeDrinks];

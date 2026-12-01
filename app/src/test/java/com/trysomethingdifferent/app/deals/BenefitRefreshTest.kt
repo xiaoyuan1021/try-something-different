@@ -10,67 +10,83 @@ import org.junit.Test
 
 class BenefitRefreshTest {
     private val today = LocalDate.parse("2026-12-01")
-    private val offerId = "offer-d9e7ce5b347005930d6a"
-    private val candidate = BenefitCandidate(offerId, "古茗饮品券抽奖", "抽奖有机会获得免单券", today)
+    private val brand = Deal(
+        id = "kfc-thursday", brand = "肯德基", title = "疯狂星期四", details = "指定门店",
+        schedule = DealSchedule(DealRhythm.WEEKLY, weekDays = setOf(4)), evidence = DealEvidence.OFFICIAL,
+        category = DealCategory.BRAND_OFFICIAL, kind = DealKind.DISCOUNT,
+        sourceUrl = "https://apps.apple.com/cn/app/KFC/id587238847", checkedOn = today,
+        benefit = "周四专享价", eligibility = "活动门店", steps = listOf("选店"), claimChannel = "品牌 App",
+        sourceLabel = "官方应用介绍", sourceChecks = listOf("疯狂星期四", "周四上App"),
+    )
+    private val bank = brand.copy(
+        id = "psbc-debit", category = DealCategory.BANK_DISCOUNT, kind = DealKind.PAYMENT_DISCOUNT,
+        sourceUrl = "https://www.psbc.com/cn/grfw/yxk/jjkyhhd/202607/t20260703_437077.html",
+        schedule = DealSchedule(DealRhythm.DATE_RANGE, start = today.plusDays(9), end = today.plusDays(30)),
+        debitCardEligible = true,
+    )
+    private val ai = brand.copy(
+        id = "aliyun-trial", category = DealCategory.AI_OFFICIAL, kind = DealKind.TRIAL,
+        sourceUrl = "https://help.aliyun.com/zh/model-studio/new-free-quota",
+        schedule = DealSchedule(), trialDays = 90,
+    )
 
     @Test
-    fun `known source only imports relevant recent RSS entries and checks details`() {
-        val xml = """<rss><channel>
-            <item><guid>coupon:$offerId</guid><title>古茗饮品券抽奖</title>
-            <link>https://sheng.playai.ren/offers/$offerId</link><pubDate>Tue, 01 Dec 2026 05:00:01 GMT</pubDate>
-            <description>抽饮品免单券</description></item>
-            <item><guid>coupon:$offerId</guid><title>免费开发者礼包</title>
-            <link>https://sheng.playai.ren/offers/$offerId</link><pubDate>Tue, 01 Dec 2026 05:00:01 GMT</pubDate>
-            <description>软件会员</description></item></channel></rss>""".trimIndent()
-        assertEquals(listOf(candidate.title), parseBenefitFeed(xml, today).map(BenefitCandidate::title))
-        assertFalse(benefitAddressAllowed("https://sheng.ganfan.work@outside.example/offers/$offerId"))
-        assertTrue(benefitAddressAllowed(candidate.sourceUrl))
-        assertEquals(DealStatus.LEAD, readCommunityOffer(candidate, detail("active"), today)?.statusAt(today, LocalTime.NOON))
-        assertEquals(DealKind.COUPON, readCommunityOffer(candidate, detail("active"), today)?.kind)
-        assertEquals(DealStatus.SOLD_OUT, readCommunityOffer(candidate, detail("sold_out"), today)?.statusAt(today, LocalTime.NOON))
-        assertNull(readCommunityOffer(candidate, detail("active").replace("2026-12-04", "2026-02-30"), today))
+    fun `legacy cache community results and credit card offers are not admitted through search or favorites`() {
+        val legacy = brand.copy(id = "old-id", category = null)
+        val personal = brand.copy(id = "personal:old-id", evidence = DealEvidence.PERSONAL)
+        val community = brand.copy(id = "old-rss", sourceUrl = "https://sheng.ganfan.work/offers/offer-f2bed2879220cc7f20bc")
+        val credit = bank.copy(id = "credit", debitCardEligible = false)
+        val bankCoupon = bank.copy(id = "bank-coupon", kind = DealKind.COUPON)
+        val unknownTrial = ai.copy(id = "ordinary-free-tier", trialDays = null)
+        val offers = listOf(brand, bank, ai, legacy, personal, community, credit, bankCoupon, unknownTrial)
+
+        assertEquals(setOf(brand.id, bank.id, ai.id),
+            selectPublicDeals(offers, null, "", null, today, LocalTime.NOON).map(Deal::id).toSet())
+        val saved = offers.map(Deal::id).toSet() - brand.id
+        assertEquals(listOf(bank.id),
+            selectPublicDeals(offers, DealCategory.BANK_DISCOUNT, "肯德基 周四", saved, today, LocalTime.NOON).map(Deal::id))
+        assertTrue(selectPublicDeals(offers, DealCategory.BRAND_OFFICIAL, "", saved, today, LocalTime.NOON).isEmpty())
     }
 
     @Test
-    fun `bank parser skips a prior term and credit card restrictions follow current slot`() {
-        val raw = term("2026年11月1日（10：00）-2026年11月30日（17：00）", "200") +
-            term("2026年12月1日（10：00）-2026年12月31日（17：00）", "2600")
-        val item = readSpdbTeaOffers(raw, today).single()
-        assertEquals(LocalTime.of(10, 0), item.schedule.dailyStartsAt)
-        assertTrue(item.details.contains("2600"))
-        assertEquals(DealStatus.UPCOMING, item.statusAt(today, LocalTime.NOON))
-        val saturday = LocalDate.parse("2026-12-05")
-        assertEquals(DealStatus.UPCOMING, item.statusAt(saturday, LocalTime.of(9, 59)))
-        assertEquals(DealStatus.CLAIMABLE, item.statusAt(saturday, LocalTime.of(10, 0)))
-        assertEquals(DealStatus.EXPIRED, item.statusAt(LocalDate.parse("2026-12-31"), LocalTime.of(17, 1)))
+    fun `official rule change hides an offer and transport failures preserve last confirmation`() {
+        val html = "<h1>官方活动说明与当期参与条件，参加前先查看可用门店和商品明细</h1><p>疯狂星期四&#58; 周四上<b>APP</b></p>"
+        val checked = requireNotNull(verifyBenefitSource(brand, html, today.plusDays(1)))
+        assertTrue(checked.confirmed)
+        assertEquals(today.plusDays(1), brand.applyBenefitCheck(checked).checkedOn)
+        assertNull(verifyBenefitSource(brand, "<title>Access Denied</title>", today.plusDays(2)))
+        assertEquals(today.plusDays(1), brand.applyBenefitCheck(checked).applyBenefitCheck(null).checkedOn)
+        val changed = requireNotNull(verifyBenefitSource(brand, html.replace("周四上", "下周再上"), today.plusDays(2)))
+        assertFalse(changed.confirmed)
+        val ended = requireNotNull(verifyBenefitSource(brand, html + "<p>本活动已提前结束</p>", today.plusDays(2)))
+        assertFalse(ended.confirmed)
+        assertTrue(selectPublicDeals(listOf(brand.applyBenefitCheck(changed)), null, "", null, today.plusDays(2),
+            LocalTime.NOON).isEmpty())
+        val newRules = brand.copy(sourceChecks = listOf("新版条件"), checkedOn = today.plusDays(3))
+        assertEquals(newRules, newRules.applyBenefitCheck(changed))
     }
 
     @Test
-    fun `community data never replaces official condition or favorite identity`() {
-        val lead = checkNotNull(readCommunityOffer(candidate, detail("active"), today))
-        val local = lead.copy(id = "original-favorite-id", evidence = DealEvidence.OFFICIAL,
-            status = DealStatus.CLAIMABLE, sourceUrl = spdbTeaUrl)
-        assertEquals(listOf(local), mergeBenefitCatalog(listOf(local), listOf(lead)))
-        assertEquals(listOf(lead), mergeBenefitCatalog(emptyList(), listOf(lead)))
-        assertEquals(listOf(local), mergeBenefitCatalog(listOf(local), emptyList()))
-        val editorial = lead.copy(id = "editorial-id", sourceUrl = "https://example.com/article", eligibility = "门槛已人工核对")
-        assertEquals(listOf(editorial), mergeBenefitCatalog(listOf(editorial), listOf(lead)))
-        val newerReading = lead.copy(checkedOn = today.plusDays(1))
-        assertEquals(listOf(lead), mergeBenefitCatalog(listOf(lead), listOf(newerReading)))
-        assertEquals(DealStatus.PERSONAL, local.copy(evidence = DealEvidence.PERSONAL).statusAt(today.plusDays(90), LocalTime.NOON))
+    fun `natural expiry and scheduled availability use official calendar even offline`() {
+        val noon = LocalTime.NOON
+        assertEquals(DealStatus.UPCOMING, brand.statusAt(today, noon))
+        assertEquals(DealStatus.CLAIMABLE, brand.statusAt(today.plusDays(2), noon))
+        assertEquals(DealStatus.LEAD, brand.statusAt(today.plusDays(46), noon))
+        assertEquals(DealStatus.UPCOMING, bank.statusAt(today, noon))
+        assertEquals(DealStatus.CLAIMABLE, bank.statusAt(today.plusDays(9), noon))
+        assertEquals(DealStatus.EXPIRED, bank.statusAt(today.plusDays(31), noon))
+        val endOnly = DealSchedule(DealRhythm.DATE_RANGE, end = today.plusDays(30))
+        assertEquals("截至 2026-12-31", endOnly.label())
+        assertTrue(endOnly.includes(today))
+        assertFalse(endOnly.includes(today.plusDays(31)))
     }
 
-    private fun detail(status: String) = """
-        <h1>古茗饮品券抽奖</h1><span class="cp-issuer">古茗</span>
-        <span data-status="$status">${if (status == "sold_out") "已领完" else "进行中"}</span>
-        <div class="cp-reward"><h3>抽奖有机会获得古茗饮品免单券。</h3><p><b>领取／报名渠道：</b>微信</p></div>
-        <ul class="cp-steps"><li><p>打开古茗小程序查询活动。</p></li></ul>
-        <dl><dt>活动期间</dt><dd>2026-12-01 至 2026-12-04</dd></dl>
-    """.trimIndent()
-
-    private fun term(period: String, quota: String) = """
-        <strong>一、活动时间</strong>$period
-        <p>浦发银行个人信用卡主卡；浦大喜奔；每月累计限购买1次。</p>
-        <table><tr><td>10:00场</td><td>瑞幸咖啡</td><td>周六1元购：活动期间每周六1元购瑞幸咖啡饮品兑换券</td><td>$quota/活动日</td></tr></table>
-    """.trimIndent()
+    @Test
+    fun `official source boundary rejects alternate authority and credit card paths`() {
+        assertFalse(approvedBenefitSource(DealCategory.BRAND_OFFICIAL, "https://apps.apple.com@elsewhere.com/cn/app/KFC/id587238847"))
+        assertFalse(approvedBenefitSource(DealCategory.BRAND_OFFICIAL, "https://apps.apple.com/cn/app/KFC/id0000000"))
+        assertFalse(approvedBenefitSource(DealCategory.AI_OFFICIAL, brand.sourceUrl.orEmpty()))
+        assertFalse(approvedBenefitSource(DealCategory.BANK_DISCOUNT, "https://www.psbc.com/cn/grfw/xyk/tyhd/qgthhd/202609/p.html"))
+        assertTrue(approvedBenefitSource(DealCategory.BANK_DISCOUNT, bank.sourceUrl.orEmpty()))
+    }
 }

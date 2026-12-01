@@ -11,7 +11,7 @@ const items = new Map(["chain-menu.json", "dining-deals.json"].flatMap((name) =>
 const kinds = new Set(["图鉴", "门店价目表", "口味与热量参考"]);
 const scenes = new Set(["meal", "drink"]);
 
-function jpegDimensions(bytes, id) {
+export function jpegDimensions(bytes, id) {
   assert(bytes.length >= 8 && bytes.readUInt16BE(0) === 0xffd8 && bytes.readUInt16BE(bytes.length - 2) === 0xffd9,
     `Invalid JPEG for ${id}`);
   let marker = 2;

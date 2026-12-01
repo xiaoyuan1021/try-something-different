@@ -211,7 +211,7 @@ private fun HomeScreen(state: AppState, viewModel: AppViewModel) {
         val compact = maxWidth < 310.dp || LocalDensity.current.fontScale > 1.3f
         val entries = listOf(
             HomeEntry("今天吃什么", "连锁正餐", Glyph.Food, Butter, viewModel::openMeals),
-            HomeEntry("今天喝什么", "果茶、奶茶、纯茶", Glyph.Drink, Salmon, viewModel::openDrinks),
+            HomeEntry("今天喝什么", "果茶、奶茶、纯茶、咖啡", Glyph.Drink, Salmon, viewModel::openDrinks),
             HomeEntry("周末去哪", "景点、路线、当地美食", Glyph.Weekend, Mint, viewModel::openOutings),
             HomeEntry("玩一局", "星河来信、2048、戳泡泡", Glyph.Game, Lilac, viewModel::startGame),
         )

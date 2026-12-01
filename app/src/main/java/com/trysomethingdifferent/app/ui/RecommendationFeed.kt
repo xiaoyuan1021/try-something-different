@@ -198,7 +198,7 @@ internal fun RecommendationFeed(
             } else {
                 MutedText("下滑回看", Modifier.weight(1f))
             }
-            state.session?.takeIf { it.scene == Scene.FOOD }?.let { session ->
+            state.session?.takeIf { it.scene == Scene.FOOD && it.foodCategory != FoodCategory.COFFEE }?.let { session ->
                 MenuPhotoSheetsButton(MenuSheetScene.forCategory(session.foodCategory), session.foodBrand)
             }
         }

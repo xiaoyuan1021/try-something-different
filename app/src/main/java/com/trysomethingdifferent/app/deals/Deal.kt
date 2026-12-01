@@ -13,11 +13,18 @@ internal enum class DealEvidence(val label: String) {
 }
 
 internal enum class DealKind(val label: String) {
-    FREE_DRINK("免费饮品"), BUY_ONE_GET_ONE("买赠"), COUPON("优惠券"), OTHER("其他"),
+    FREE_DRINK("免费饮品"), BUY_ONE_GET_ONE("买赠"), COUPON("优惠券"), DISCOUNT("活动特价"),
+    TRIAL("限时体验"), DRAW("活动抽奖"), PAYMENT_DISCOUNT("支付立减金"), OTHER("其他"),
+}
+
+internal enum class DealCategory(val label: String) {
+    BRAND_OFFICIAL("品牌官方活动"),
+    AI_OFFICIAL("AI 平台官方活动"),
+    BANK_DISCOUNT("银行卡立减金"),
 }
 
 internal enum class DealStatus(val label: String) {
-    CLAIMABLE("可参与"), UPCOMING("待开领"), LEAD("仅线索"), SOLD_OUT("已领完"), EXPIRED("已过期"), PERSONAL("个人记录"),
+    CLAIMABLE("可参与"), UPCOMING("待开领"), LEAD("待核实"), SOLD_OUT("已领完"), EXPIRED("已过期"), PERSONAL("个人记录"),
 }
 
 internal data class DealSchedule(
@@ -33,7 +40,7 @@ internal data class DealSchedule(
     fun includes(date: LocalDate): Boolean = when (rhythm) {
         DealRhythm.WEEKLY -> date.dayOfWeek.value in weekDays
         DealRhythm.MONTHLY -> date.dayOfMonth == monthDay || date.dayOfMonth in monthDays
-        DealRhythm.DATE_RANGE -> start != null && end != null && date in start..end &&
+        DealRhythm.DATE_RANGE -> end != null && date <= end && (start == null || date >= start) &&
             (weekDays.isEmpty() || date.dayOfWeek.value in weekDays)
         DealRhythm.UNSCHEDULED -> false
     }
@@ -45,7 +52,11 @@ internal data class DealSchedule(
         DealRhythm.WEEKLY -> weekDays.sorted().joinToString("、", transform = ::weekDayLabel)
         DealRhythm.MONTHLY -> "每月 ${(monthDays + listOfNotNull(monthDay)).sorted().joinToString("、")} 日"
         DealRhythm.DATE_RANGE -> buildString {
-            append(if (start == end) start.toString() else "$start 至 $end")
+            append(when (start) {
+                null -> "截至 $end"
+                end -> end.toString()
+                else -> "$start 至 $end"
+            })
             if (weekDays.isNotEmpty()) append(" · 每${weekDays.sorted().joinToString("、", transform = ::weekDayLabel)}")
             dailyStartsAt?.let { append(" · $it 起") }
             lastDayEndsAt?.let { append(" · 末日 $it 截止") }
@@ -72,8 +83,11 @@ internal data class Deal(
     val scope: String = "",
     val sourceLabel: String = "",
     val claimChannel: String = "",
-    val collector: String? = null,
-    val campaignKey: String? = null,
+    val category: DealCategory? = null,
+    val debitCardEligible: Boolean = false,
+    val trialDays: Int? = null,
+    val sourceChecks: List<String> = emptyList(),
+    val sourceUnconfirmed: Boolean = false,
 ) {
     fun matches(query: String): Boolean = (listOf(brand, title, details, benefit, eligibility, scope, claimChannel) + steps)
         .any { it.contains(query, ignoreCase = true) }
@@ -82,7 +96,8 @@ internal data class Deal(
         evidence == DealEvidence.PERSONAL -> DealStatus.PERSONAL
         status == DealStatus.EXPIRED || schedule.expired(date, time) -> DealStatus.EXPIRED
         status == DealStatus.SOLD_OUT -> DealStatus.SOLD_OUT
-        status == DealStatus.LEAD || evidence != DealEvidence.OFFICIAL || sourceUrl == null -> DealStatus.LEAD
+        status == DealStatus.LEAD || evidence != DealEvidence.OFFICIAL || sourceUrl == null ||
+            sourceUnconfirmed || (schedule.end == null && checkedOn?.isBefore(date.minusDays(45)) == true) -> DealStatus.LEAD
         status == DealStatus.UPCOMING || (schedule.rhythm != DealRhythm.UNSCHEDULED && !schedule.includes(date)) -> DealStatus.UPCOMING
         schedule.dailyStartsAt?.let { time < it } == true -> DealStatus.UPCOMING
         else -> DealStatus.CLAIMABLE

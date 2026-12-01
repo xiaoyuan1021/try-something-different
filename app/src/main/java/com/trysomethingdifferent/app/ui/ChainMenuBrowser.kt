@@ -63,13 +63,19 @@ internal fun ChainMenuBrowser(
     packagesOnly: Boolean = false,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    var allBrands by rememberSaveable { mutableStateOf(initialBrand == null) }
+    var brand by rememberSaveable(initialBrand) { mutableStateOf(initialBrand) }
     var dealsOnly by rememberSaveable { mutableStateOf(false) }
     var verifiedOnly by rememberSaveable { mutableStateOf(false) }
     var cheapestFirst by rememberSaveable { mutableStateOf(false) }
     var expandedId by rememberSaveable { mutableStateOf<String?>(null) }
     var showingFilters by rememberSaveable { mutableStateOf(false) }
-    val brand = initialBrand.takeUnless { allBrands }
+    val coffeeBrands = remember(items, category, packagesOnly) {
+        if (category == FoodCategory.COFFEE && !packagesOnly) {
+            items.asSequence().filter { it.foodCategory == category }.mapNotNull { it.brand }
+                .distinct().sorted().toList()
+        } else emptyList()
+    }
+    val hasPackages = remember(items, category) { items.any { it.foodCategory == category && it.deal != null } }
     val today = chinaDate(System.currentTimeMillis())
     val index = remember(items, category, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly) {
         ChainMenuIndex(items, category, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly)
@@ -103,9 +109,10 @@ internal fun ChainMenuBrowser(
                             )
                             MutedText("${brand ?: "全部品牌"} · ${results.size} 项")
                         }
-                        if (!packagesOnly) MenuPhotoSheetsButton(MenuSheetScene.forCategory(category), brand)
-                        val filtersActive = cheapestFirst || dealsOnly || verifiedOnly ||
-                            (initialBrand != null && allBrands)
+                        if (!packagesOnly && category != FoodCategory.COFFEE) {
+                            MenuPhotoSheetsButton(MenuSheetScene.forCategory(category), brand)
+                        }
+                        val filtersActive = cheapestFirst || dealsOnly || verifiedOnly || brand != initialBrand
                         TextButton(
                             onClick = { focus.clearFocus(); showingFilters = !showingFilters },
                             modifier = Modifier.semantics { stateDescription = if (showingFilters) "已展开" else "已收起" },
@@ -139,9 +146,15 @@ internal fun ChainMenuBrowser(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            if (initialBrand != null) Choice("跨品牌", allBrands, { allBrands = !allBrands })
+                            if (coffeeBrands.isNotEmpty()) {
+                                for (coffeeBrand in listOf(null) + coffeeBrands) {
+                                    Choice(coffeeBrand ?: "全部品牌", brand == coffeeBrand, { brand = coffeeBrand })
+                                }
+                            } else if (initialBrand != null) {
+                                Choice("跨品牌", brand == null, { brand = initialBrand.takeIf { brand == null } })
+                            }
                             if (!packagesOnly) {
-                                Choice("只看团购", dealsOnly, { dealsOnly = !dealsOnly })
+                                if (hasPackages) Choice("只看团购", dealsOnly, { dealsOnly = !dealsOnly })
                                 Choice("有公开价格", verifiedOnly, { verifiedOnly = !verifiedOnly })
                             }
                             Choice("按公开价排序", cheapestFirst, { cheapestFirst = !cheapestFirst })
