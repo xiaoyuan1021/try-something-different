@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -3108,6 +3108,342 @@
       "primaryTag": "咖香", "theme": "星巴克", "novelty": "DIFFERENT", "minutes": 10,
       "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
       "mapKeyword": "星巴克", "sourceUrl": "https://www.starbucks.com.cn/menu/beverages/cold-brew/", "verifiedOn": "2026-12-01", "menuLabel": "星巴克中国官网冷萃系列 · 冰饮 · 中国大陆限量供应，门店现价待查"
+    },
+    {
+      "id": "chain_shaxian_plain_wontons", "title": "美味净云吞", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想单吃云吞，可以看看这款，并问清门店的馅料。",
+      "firstStep": "在沙县小吃菜单里找「美味净云吞」，核对门店供应和规格后再点单。",
+      "primaryTag": "云吞", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_peanut_sauce_noodles", "title": "花生酱拌面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃花生酱拌的干面，可以按这个名字找。",
+      "firstStep": "在沙县小吃菜单里找「花生酱拌面」，核对门店供应和规格后再点单。",
+      "primaryTag": "花生香", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_egg_noodle_soup", "title": "鸡蛋面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃一碗配鸡蛋的面，可以先看看门店的做法。",
+      "firstStep": "在沙县小吃菜单里找「鸡蛋面」，核对门店供应和规格后再点单。",
+      "primaryTag": "面食", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_chicken_leg_noodles", "title": "鸡腿面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想把鸡腿饭换成面，可以看看鸡腿面。",
+      "firstStep": "在沙县小吃菜单里找「鸡腿面」，核对门店供应和规格后再点单。",
+      "primaryTag": "面食", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_duck_leg_noodles", "title": "鸭腿面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃鸭腿又想点面，可以看这款。",
+      "firstStep": "在沙县小吃菜单里找「鸭腿面」，核对门店供应和规格后再点单。",
+      "primaryTag": "面食", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_spicy_chicken_rice", "title": "辣子鸡米饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃带点辣味的鸡肉配饭，可以看这款。",
+      "firstStep": "在沙县小吃菜单里找「辣子鸡米饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "辣味盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["辣", "含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_kung_pao_chicken_rice", "title": "宫保鸡丁米饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想点宫保风味的鸡丁配米饭时，可以选这道。",
+      "firstStep": "在沙县小吃菜单里找「宫保鸡丁米饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "鸡丁盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_beef_brisket_rice", "title": "牛腩饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想换成牛腩配饭，可以先确认门店提供的是饭。",
+      "firstStep": "在沙县小吃菜单里找「牛腩饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_braised_pork_trotter_rice", "title": "红烧猪脚饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃红烧猪脚配米饭，可以看看当餐的供应。",
+      "firstStep": "在沙县小吃菜单里找「红烧猪脚饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "红烧盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_beijing_bean_sauce_noodles", "title": "老北京炸酱面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想换成炸酱拌面，可以按这个名字找。",
+      "firstStep": "在沙县小吃菜单里找「老北京炸酱面」，核对门店供应和规格后再点单。",
+      "primaryTag": "酱香", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_xiaolongbao", "title": "小笼包", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想点一笼蒸包，可以先问清馅料和个数。",
+      "firstStep": "在沙县小吃菜单里找「小笼包」，核对门店供应和规格后再点单。",
+      "primaryTag": "蒸点", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_sour_spicy_noodles", "title": "酸辣粉", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃酸辣口的粉，可以问门店能不能调辣度。",
+      "firstStep": "在沙县小吃菜单里找「酸辣粉」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸辣", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["辣"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_preserved_mustard_pork_rice", "title": "梅菜扣肉饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃梅菜和扣肉配饭，可以看看门店的份量。",
+      "firstStep": "在沙县小吃菜单里找「梅菜扣肉饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_beer_duck_rice", "title": "啤酒鸭米饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想换一种鸭肉盖饭，可以看看有没有啤酒鸭。",
+      "firstStep": "在沙县小吃菜单里找「啤酒鸭米饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "鸭肉盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_egg_fried_rice_noodles", "title": "蛋炒米粉", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃细米粉配鸡蛋，可以找蛋炒米粉。",
+      "firstStep": "在沙县小吃菜单里找「蛋炒米粉」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒粉", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_steamed_dumplings", "title": "蒸饺", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃一笼蒸饺，可以先问清馅料和一份有几个。",
+      "firstStep": "在沙县小吃菜单里找「蒸饺」，核对门店供应和规格后再点单。",
+      "primaryTag": "蒸点", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_egg_fried_flat_rice_noodles", "title": "蛋炒河粉", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃宽河粉和鸡蛋干炒，可以找蛋炒河粉。",
+      "firstStep": "在沙县小吃菜单里找「蛋炒河粉」，核对门店供应和规格后再点单。",
+      "primaryTag": "炒粉", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_tossed_wontons", "title": "香拌云吞", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想尝拌着吃的云吞，可以问清馅料和拌汁。",
+      "firstStep": "在沙县小吃菜单里找「香拌云吞」，核对门店供应和规格后再点单。",
+      "primaryTag": "云吞", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_braised_pork_rib_rice", "title": "红烧排骨饭", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想吃红烧排骨配米饭，可以先看看门店供应。",
+      "firstStep": "在沙县小吃菜单里找「红烧排骨饭」，核对门店供应和规格后再点单。",
+      "primaryTag": "红烧盖饭", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_pork_tripe_noodles", "title": "猪肚汤面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想换一种猪肚浇头的汤面，可以点猪肚汤面。",
+      "firstStep": "在沙县小吃菜单里找「猪肚汤面」，核对门店供应和规格后再点单。",
+      "primaryTag": "汤面", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_pork_heart_noodles", "title": "猪心汤面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想尝猪心配汤面，可以先问这家有没有。",
+      "firstStep": "在沙县小吃菜单里找「猪心汤面」，核对门店供应和规格后再点单。",
+      "primaryTag": "汤面", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_shaxian_silkie_chicken_noodles", "title": "乌鸡面", "brand": "沙县小吃", "category": "MEAL",
+      "change": "想把鸡腿面换成乌鸡口味，可以看这款。",
+      "firstStep": "在沙县小吃菜单里找「乌鸡面」，核对门店供应和规格后再点单。",
+      "primaryTag": "面食", "theme": "沙县小吃", "novelty": "DIFFERENT", "minutes": 20,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含肉", "含麸质"],
+      "mapKeyword": "沙县小吃", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/shaxian-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的沙县小吃菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_qilan_cream_grape", "title": "奇兰奶霜葡萄", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "喜欢葡萄和奶霜叠在一起的口感，可以看看这杯。",
+      "firstStep": "在茉莉奶白菜单里找「奇兰奶霜葡萄」，核对门店供应和规格后再点单。",
+      "primaryTag": "葡萄香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_qilan_grape_iced_tea", "title": "奇兰葡萄冰茶", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "想喝冰镇葡萄茶，可以按这个名字找。",
+      "firstStep": "在茉莉奶白菜单里找「奇兰葡萄冰茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "葡萄香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_jasmine_mint_chocolate", "title": "茉莉薄巧", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "喜欢清凉薄荷和巧克力的搭配，可以尝尝茉莉薄巧。",
+      "firstStep": "在茉莉奶白菜单里找「茉莉薄巧」，核对门店供应和规格后再点单。",
+      "primaryTag": "薄荷巧克力", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_mint_chocolate_chip_shake", "title": "薄巧碎碎奶昔", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想换成奶昔口感，可以试试薄巧碎碎奶昔。",
+      "firstStep": "在茉莉奶白菜单里找「薄巧碎碎奶昔」，核对门店供应和规格后再点单。",
+      "primaryTag": "薄荷巧克力", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_jasmine_mint_chocolate_foam", "title": "茉莉薄巧奶芙", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想尝茉莉薄巧配奶芙，可以选这杯。",
+      "firstStep": "在茉莉奶白菜单里找「茉莉薄巧奶芙」，核对门店供应和规格后再点单。",
+      "primaryTag": "薄荷巧克力", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_matcha_bailan", "title": "抹茶白兰", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想在白兰风味里尝到抹茶，可以看这杯。",
+      "firstStep": "在茉莉奶白菜单里找「抹茶白兰」，核对门店供应和规格后再点单。",
+      "primaryTag": "抹茶", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_pistachio_jasmine_coconut", "title": "开心果茉莉椰", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想尝开心果、茉莉和椰香的搭配，可以选这款。",
+      "firstStep": "在茉莉奶白菜单里找「开心果茉莉椰」，核对门店供应和规格后再点单。",
+      "primaryTag": "开心果", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_matcha_jasmine_salted_cheese", "title": "抹茶茉莉咸酪乳", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "喜欢抹茶配咸酪乳，也想要茉莉香，可以选这款。",
+      "firstStep": "在茉莉奶白菜单里找「抹茶茉莉咸酪乳」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸酪乳", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_matcha_zhenwang", "title": "抹茶针王", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想尝针王系列搭配抹茶的口味，可以选抹茶针王。",
+      "firstStep": "在茉莉奶白菜单里找「抹茶针王」，核对门店供应和规格后再点单。",
+      "primaryTag": "抹茶", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_zhenwang_apple", "title": "针王苹果", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "想尝针王系列的苹果口味，可以看看这杯。",
+      "firstStep": "在茉莉奶白菜单里找「针王苹果」，核对门店供应和规格后再点单。",
+      "primaryTag": "苹果香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_gardenia_longan_water_chestnut", "title": "栀香龙眼马蹄", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "想尝龙眼和马蹄的搭配，可以看看这杯。",
+      "firstStep": "在茉莉奶白菜单里找「栀香龙眼马蹄」，核对门店供应和规格后再点单。",
+      "primaryTag": "龙眼", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-04.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_zhenwang_peach", "title": "针王蜜桃", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "喜欢蜜桃风味，可以在针王系列里找这款。",
+      "firstStep": "在茉莉奶白菜单里找「针王蜜桃」，核对门店供应和规格后再点单。",
+      "primaryTag": "蜜桃香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-04.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_matcha_gardenia_salted_cheese", "title": "抹茶栀子咸酪乳", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想尝栀子花香的抹茶咸酪乳，可以点这杯。",
+      "firstStep": "在茉莉奶白菜单里找「抹茶栀子咸酪乳」，核对门店供应和规格后再点单。",
+      "primaryTag": "咸酪乳", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-04.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_pistachio_orchid", "title": "开心小兰花", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "喜欢杯口带碎粒的茶饮，可以对照菜单看看开心小兰花。",
+      "firstStep": "在茉莉奶白菜单里找「开心小兰花」，核对门店供应和规格后再点单。",
+      "primaryTag": "花香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-04.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_jasmine_zhenwang", "title": "茉莉针王", "brand": "茉莉奶白", "category": "MILK_TEA",
+      "change": "想喝茉莉花香，可以看看这款茉莉针王。",
+      "firstStep": "在茉莉奶白菜单里找「茉莉针王」，核对门店供应和规格后再点单。",
+      "primaryTag": "茉莉香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-04.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_zhenwang_iced_tea", "title": "针王冰茶", "brand": "茉莉奶白", "category": "PURE_TEA",
+      "change": "想喝针王系列的冰茶，可以看这杯。",
+      "firstStep": "在茉莉奶白菜单里找「针王冰茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "茶香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-05.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_jasmine_coconut_iced_tea", "title": "茉莉椰冰茶", "brand": "茉莉奶白", "category": "PURE_TEA",
+      "change": "想在茉莉冰茶里尝到椰香，可以找这款。",
+      "firstStep": "在茉莉奶白菜单里找「茉莉椰冰茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "椰香", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-05.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_zhenwang_longan_amla", "title": "针王龙眼油柑", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "想试龙眼配油柑的果茶，可以选针王龙眼油柑。",
+      "firstStep": "在茉莉奶白菜单里找「针王龙眼油柑」，核对门店供应和规格后再点单。",
+      "primaryTag": "龙眼", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-05.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_green_mango_wampee_iced_tea", "title": "青芒黄皮冰茶", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "想尝青芒和黄皮搭配的果香，可以看看这款冰茶。",
+      "firstStep": "在茉莉奶白菜单里找「青芒黄皮冰茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "青芒", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-05.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_molly_green_mango_pomelo_olive", "title": "青芒香柚橄榄", "brand": "茉莉奶白", "category": "FRUIT_TEA",
+      "change": "想换一杯青芒配香柚和橄榄的饮品，可以看看这款。",
+      "firstStep": "在茉莉奶白菜单里找「青芒香柚橄榄」，核对门店供应和规格后再点单。",
+      "primaryTag": "青芒", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-05.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
     }
   ]
 }

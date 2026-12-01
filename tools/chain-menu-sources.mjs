@@ -749,4 +749,95 @@ const coffeeDrinks = [
     ]),
 ];
 
-export const sources = [...teas, ...expandedTeas, ...restaurants, ...coffeeDrinks];
+export function menuSheet(brand, prefix, category, sheetId, sha256, entries) {
+  const sourceUrl = "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/" +
+    encodeURIComponent(sheetId) + ".jpg";
+  const menuLabel = "用户提供的" + brand + "菜单图鉴 · 品名参考，门店现价待核对";
+  return entries.map(([id, title, primaryTag, change, dietTags = []]) => ({
+    id: "chain_" + prefix + "_" + id,
+    brand, title, category, primaryTag, change, dietTags, sourceUrl, menuLabel,
+    parser: "menuSheet",
+    evidenceAsset: sheetId,
+    evidenceSha256: sha256,
+  }));
+}
+
+const menuSheetSources = [
+  ...menuSheet("沙县小吃", "shaxian", "MEAL", "shaxian-01",
+    "9dab303b390139c29d8ab6ecd1745a41d121048f4b5926e393eae0f69a1e237b", [
+      ["plain_wontons", "美味净云吞", "云吞", "想单吃云吞，可以看看这款，并问清门店的馅料。", ["含麸质"]],
+      ["peanut_sauce_noodles", "花生酱拌面", "花生香", "想吃花生酱拌的干面，可以按这个名字找。", ["含麸质"]],
+      ["egg_noodle_soup", "鸡蛋面", "面食", "想吃一碗配鸡蛋的面，可以先看看门店的做法。", ["含蛋奶", "含麸质"]],
+      ["chicken_leg_noodles", "鸡腿面", "面食", "想把鸡腿饭换成面，可以看看鸡腿面。", ["含肉", "含麸质"]],
+      ["duck_leg_noodles", "鸭腿面", "面食", "想吃鸭腿又想点面，可以看这款。", ["含肉", "含麸质"]],
+      ["spicy_chicken_rice", "辣子鸡米饭", "辣味盖饭", "想吃带点辣味的鸡肉配饭，可以看这款。", ["辣", "含肉"]],
+      ["kung_pao_chicken_rice", "宫保鸡丁米饭", "鸡丁盖饭", "想点宫保风味的鸡丁配米饭时，可以选这道。", ["含肉"]],
+      ["beef_brisket_rice", "牛腩饭", "盖饭", "想换成牛腩配饭，可以先确认门店提供的是饭。", ["含肉"]],
+    ]),
+  ...menuSheet("沙县小吃", "shaxian", "MEAL", "shaxian-02",
+    "83acab94029865476e1a82e919363a58fe09130fb12bb6cfab608363d6ad8767", [
+      ["braised_pork_trotter_rice", "红烧猪脚饭", "红烧盖饭", "想吃红烧猪脚配米饭，可以看看当餐的供应。", ["含肉"]],
+      ["beijing_bean_sauce_noodles", "老北京炸酱面", "酱香", "想换成炸酱拌面，可以按这个名字找。", ["含麸质"]],
+      ["xiaolongbao", "小笼包", "蒸点", "想点一笼蒸包，可以先问清馅料和个数。", ["含麸质"]],
+      ["sour_spicy_noodles", "酸辣粉", "酸辣", "想吃酸辣口的粉，可以问门店能不能调辣度。", ["辣"]],
+      ["preserved_mustard_pork_rice", "梅菜扣肉饭", "盖饭", "想吃梅菜和扣肉配饭，可以看看门店的份量。", ["含肉"]],
+      ["beer_duck_rice", "啤酒鸭米饭", "鸭肉盖饭", "想换一种鸭肉盖饭，可以看看有没有啤酒鸭。", ["含肉"]],
+    ]),
+  ...menuSheet("沙县小吃", "shaxian", "MEAL", "shaxian-03",
+    "5404d013dfadb2ce58074b56894e5c7cf2a80468eebaf60c5c904280fd875ef3", [
+      ["egg_fried_rice_noodles", "蛋炒米粉", "炒粉", "想吃细米粉配鸡蛋，可以找蛋炒米粉。", ["含蛋奶"]],
+      ["steamed_dumplings", "蒸饺", "蒸点", "想吃一笼蒸饺，可以先问清馅料和一份有几个。", ["含麸质"]],
+      ["egg_fried_flat_rice_noodles", "蛋炒河粉", "炒粉", "想吃宽河粉和鸡蛋干炒，可以找蛋炒河粉。", ["含蛋奶"]],
+      ["tossed_wontons", "香拌云吞", "云吞", "想尝拌着吃的云吞，可以问清馅料和拌汁。", ["含麸质"]],
+      ["braised_pork_rib_rice", "红烧排骨饭", "红烧盖饭", "想吃红烧排骨配米饭，可以先看看门店供应。", ["含肉"]],
+      ["pork_tripe_noodles", "猪肚汤面", "汤面", "想换一种猪肚浇头的汤面，可以点猪肚汤面。", ["含肉", "含麸质"]],
+      ["pork_heart_noodles", "猪心汤面", "汤面", "想尝猪心配汤面，可以先问这家有没有。", ["含肉", "含麸质"]],
+      ["silkie_chicken_noodles", "乌鸡面", "面食", "想把鸡腿面换成乌鸡口味，可以看这款。", ["含肉", "含麸质"]],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "FRUIT_TEA", "molly-02",
+    "67a2dd57720b5943dd5a566da46ae7d0dbcb54be69b864f72cf08a2ce43255ed", [
+      ["qilan_cream_grape", "奇兰奶霜葡萄", "葡萄香", "喜欢葡萄和奶霜叠在一起的口感，可以看看这杯。"],
+      ["qilan_grape_iced_tea", "奇兰葡萄冰茶", "葡萄香", "想喝冰镇葡萄茶，可以按这个名字找。"],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "MILK_TEA", "molly-02",
+    "67a2dd57720b5943dd5a566da46ae7d0dbcb54be69b864f72cf08a2ce43255ed", [
+      ["jasmine_mint_chocolate", "茉莉薄巧", "薄荷巧克力", "喜欢清凉薄荷和巧克力的搭配，可以尝尝茉莉薄巧。"],
+      ["mint_chocolate_chip_shake", "薄巧碎碎奶昔", "薄荷巧克力", "想换成奶昔口感，可以试试薄巧碎碎奶昔。"],
+      ["jasmine_mint_chocolate_foam", "茉莉薄巧奶芙", "薄荷巧克力", "想尝茉莉薄巧配奶芙，可以选这杯。"],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "MILK_TEA", "molly-03",
+    "3bc4941b23dbbe691abd7c2d0308b944de249633eeee68357d1d81bcec87ef61", [
+      ["matcha_bailan", "抹茶白兰", "抹茶", "想在白兰风味里尝到抹茶，可以看这杯。"],
+      ["pistachio_jasmine_coconut", "开心果茉莉椰", "开心果", "想尝开心果、茉莉和椰香的搭配，可以选这款。"],
+      ["matcha_jasmine_salted_cheese", "抹茶茉莉咸酪乳", "咸酪乳", "喜欢抹茶配咸酪乳，也想要茉莉香，可以选这款。"],
+      ["matcha_zhenwang", "抹茶针王", "抹茶", "想尝针王系列搭配抹茶的口味，可以选抹茶针王。"],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "FRUIT_TEA", "molly-03",
+    "3bc4941b23dbbe691abd7c2d0308b944de249633eeee68357d1d81bcec87ef61", [
+      ["zhenwang_apple", "针王苹果", "苹果香", "想尝针王系列的苹果口味，可以看看这杯。"],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "FRUIT_TEA", "molly-04",
+    "06a62e8410279867679bc8e956b53de483fb8e875ea0d7ef9fe6baf7f0677ad2", [
+      ["gardenia_longan_water_chestnut", "栀香龙眼马蹄", "龙眼", "想尝龙眼和马蹄的搭配，可以看看这杯。"],
+      ["zhenwang_peach", "针王蜜桃", "蜜桃香", "喜欢蜜桃风味，可以在针王系列里找这款。"],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "MILK_TEA", "molly-04",
+    "06a62e8410279867679bc8e956b53de483fb8e875ea0d7ef9fe6baf7f0677ad2", [
+      ["matcha_gardenia_salted_cheese", "抹茶栀子咸酪乳", "咸酪乳", "想尝栀子花香的抹茶咸酪乳，可以点这杯。"],
+      ["pistachio_orchid", "开心小兰花", "花香", "喜欢杯口带碎粒的茶饮，可以对照菜单看看开心小兰花。"],
+      ["jasmine_zhenwang", "茉莉针王", "茉莉香", "想喝茉莉花香，可以看看这款茉莉针王。"],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "PURE_TEA", "molly-05",
+    "80362d2acf227562645812415b25a41535ab50c4e641b166ce098eebe017d2a9", [
+      ["zhenwang_iced_tea", "针王冰茶", "茶香", "想喝针王系列的冰茶，可以看这杯。"],
+      ["jasmine_coconut_iced_tea", "茉莉椰冰茶", "椰香", "想在茉莉冰茶里尝到椰香，可以找这款。"],
+    ]),
+  ...menuSheet("茉莉奶白", "molly", "FRUIT_TEA", "molly-05",
+    "80362d2acf227562645812415b25a41535ab50c4e641b166ce098eebe017d2a9", [
+      ["zhenwang_longan_amla", "针王龙眼油柑", "龙眼", "想试龙眼配油柑的果茶，可以选针王龙眼油柑。"],
+      ["green_mango_wampee_iced_tea", "青芒黄皮冰茶", "青芒", "想尝青芒和黄皮搭配的果香，可以看看这款冰茶。"],
+      ["green_mango_pomelo_olive", "青芒香柚橄榄", "青芒", "想换一杯青芒配香柚和橄榄的饮品，可以看看这款。"],
+    ]),
+];
+
+export const sources = [...teas, ...expandedTeas, ...restaurants, ...coffeeDrinks, ...menuSheetSources];

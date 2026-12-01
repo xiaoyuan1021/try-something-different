@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { retiredBrands, sources } from "./chain-menu-sources.mjs";
-import { readListedDish, readPinnedPrice, readReport, readStoreMenu, readTea } from "./refresh-chain-menu.mjs";
+import { readListedDish, readMenuSheet, readPinnedPrice, readReport, readStoreMenu, readTea } from "./refresh-chain-menu.mjs";
 
 test("a documented historical price stays tied to the verified archive", () => {
   const verified = Buffer.from("price sheet for the original serving");
@@ -14,6 +14,65 @@ test("a documented historical price stays tied to the verified archive", () => {
   };
   assert.deepEqual(readPinnedPrice(verified, source), { title: source.title, priceFen: 3750 });
   assert.throws(() => readPinnedPrice(Buffer.from("different price sheet"), source), /需要重新核对/);
+});
+
+test("Shaxian sheets expand the offline menu without turning image text into a price", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../app/src/main/assets/chain-menu.json", import.meta.url), "utf8"));
+  assert.ok(catalog.version > 12, "existing installs need to import the new sheet dishes");
+  const expectedByPage = {
+    "shaxian-01": ["美味净云吞", "花生酱拌面", "鸡蛋面", "鸡腿面", "鸭腿面", "辣子鸡米饭", "宫保鸡丁米饭", "牛腩饭"],
+    "shaxian-02": ["红烧猪脚饭", "老北京炸酱面", "小笼包", "酸辣粉", "梅菜扣肉饭", "啤酒鸭米饭"],
+    "shaxian-03": ["蛋炒米粉", "蒸饺", "蛋炒河粉", "香拌云吞", "红烧排骨饭", "猪肚汤面", "猪心汤面", "乌鸡面"],
+  };
+  const registered = sources.filter(({ brand, parser }) => brand === "沙县小吃" && parser === "menuSheet");
+  const stored = new Map(catalog.items.filter(({ brand }) => brand === "沙县小吃").map((item) => [item.id, item]));
+  assert.deepEqual([...new Set(registered.map(({ evidenceAsset }) => evidenceAsset))], Object.keys(expectedByPage));
+  for (const [page, titles] of Object.entries(expectedByPage)) {
+    const image = await readFile(new URL(`../app/src/main/assets/menu-sheets/${page}.jpg`, import.meta.url));
+    const pageSources = registered.filter(({ evidenceAsset }) => evidenceAsset === page);
+    assert.deepEqual(pageSources.map(({ title }) => title), titles);
+    for (const source of pageSources) {
+      assert.deepEqual(readMenuSheet(image, source), { title: source.title, priceFen: null });
+      const item = stored.get(source.id);
+      assert.equal(item.title, source.title);
+      assert.equal(item.category, "MEAL");
+      assert.equal(item.sourceUrl, source.sourceUrl);
+      assert.match(item.sourceUrl, new RegExp(`/menu-sheets/${page}\\.jpg$`));
+      assert.deepEqual([item.menuPriceFen, item.minPrice, item.maxPrice], [null, null, null]);
+      assert.match(item.menuLabel, /用户提供的沙县小吃菜单图鉴.*门店现价待核对/);
+      assert.doesNotMatch(JSON.stringify(item), /kcal|热量值/i);
+    }
+    assert.throws(() => readMenuSheet(Buffer.from("replaced image"), pageSources[0]), /重新核对品名/);
+  }
+  for (const id of ["duck_leg_rice", "chicken_leg_rice", "pork_cutlet_rice", "egg_fried_rice", "leaf_dumplings"]) {
+    assert.ok(stored.has("chain_shaxian_" + id), id);
+  }
+});
+
+test("Molly menu-sheet drinks stay in their own drink filters", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../app/src/main/assets/chain-menu.json", import.meta.url), "utf8"));
+  const molly = catalog.items.filter(({ brand }) => brand === "茉莉奶白");
+  const byId = new Map(molly.map((item) => [item.id, item]));
+  const registered = sources.filter(({ brand, parser }) => brand === "茉莉奶白" && parser === "menuSheet");
+  assert.ok(molly.length >= 32);
+  assert.equal(registered.length, 20);
+  const counts = { MILK_TEA: 0, FRUIT_TEA: 0, PURE_TEA: 0 };
+  const images = new Map();
+  for (const source of registered) {
+    if (!images.has(source.evidenceAsset)) {
+      images.set(source.evidenceAsset, await readFile(new URL(
+        `../app/src/main/assets/menu-sheets/${source.evidenceAsset}.jpg`, import.meta.url,
+      )));
+    }
+    assert.deepEqual(readMenuSheet(images.get(source.evidenceAsset), source), { title: source.title, priceFen: null });
+    const stored = byId.get(source.id);
+    assert.ok(Object.hasOwn(counts, stored.category), source.id);
+    counts[stored.category]++;
+    assert.equal(stored.category, source.category);
+    assert.equal(stored.sourceUrl, source.sourceUrl);
+    assert.deepEqual([stored.menuPriceFen, stored.minPrice, stored.maxPrice], [null, null, null]);
+  }
+  assert.deepEqual(counts, { MILK_TEA: 10, FRUIT_TEA: 8, PURE_TEA: 2 });
 });
 
 test("the price parser requires the registered serving and a unique posted price", () => {

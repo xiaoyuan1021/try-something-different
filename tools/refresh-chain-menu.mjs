@@ -121,6 +121,12 @@ export function readPinnedPrice(bytes, source) {
   return { title: source.title, priceFen: toFen(source.evidencePrice) };
 }
 
+export function readMenuSheet(bytes, source) {
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  if (digest !== source.evidenceSha256) throw new Error("随包图鉴已变更，需要重新核对品名");
+  return { title: source.title, priceFen: null };
+}
+
 async function publicResponse(url, accept = "text/html") {
   const response = await fetch(url, {
     headers: { accept, "user-agent": "TrySomethingDifferent-menu-refresh/1.0" },
@@ -278,13 +284,21 @@ export async function refresh(catalog, original, dryRun, selectedSources) {
   let preserved = 0;
   for (const source of selectedSources) {
     try {
-      const address = source.evidenceUrl ?? source.sourceUrl;
+      const sheet = source.parser === "menuSheet";
+      if (sheet && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(source.evidenceAsset ?? "")) {
+        throw new Error("无效图鉴图片名");
+      }
+      const address = sheet ? new URL("../app/src/main/assets/menu-sheets/" + source.evidenceAsset + ".jpg", import.meta.url).href
+        : source.evidenceUrl ?? source.sourceUrl;
       if (!articles.has(address)) {
-        // Pace distinct requests and reuse a shared source page across its dishes.
-        await pause(requestIntervalMs);
-        articles.set(address, source.evidenceUrl
-          ? publicResponse(address, source.evidenceMime ?? "image/jpeg").then((response) => response.arrayBuffer())
-          : publicHtml(address));
+        if (sheet) articles.set(address, readFile(new URL(address)));
+        else {
+          // Pace distinct requests and reuse a shared source page across its dishes.
+          await pause(requestIntervalMs);
+          articles.set(address, source.evidenceUrl
+            ? publicResponse(address, source.evidenceMime ?? "image/jpeg").then((response) => response.arrayBuffer())
+            : publicHtml(address));
+        }
       }
       const html = await articles.get(address);
       let listing;
@@ -295,6 +309,7 @@ export async function refresh(catalog, original, dryRun, selectedSources) {
         case "storeMenu": listing = readStoreMenu(html, source); break;
         case "report": listing = readReport(html, source); break;
         case "pinnedPrice": listing = readPinnedPrice(html, source); break;
+        case "menuSheet": listing = readMenuSheet(html, source); break;
         default: throw new Error("未配置菜单来源解析器");
       }
       if (!listing) throw new Error("官方菜单缺少对应商品的唯一人民币价目");
@@ -340,7 +355,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (option === "--discover" && argument && !rest.length) {
       await discoverMenu(argument);
     } else if ((!argument && [undefined, "--check", "--dry-run"].includes(option)) ||
-        (option === "--new-only" && !rest.length && (!argument || argument === "--dry-run")) ||
+        (["--new-only", "--menu-sheets"].includes(option) && !rest.length && (!argument || argument === "--dry-run")) ||
         (option === "--brand" && argument && (!rest.length || (rest.length === 1 && rest[0] === "--dry-run")))) {
       const original = await readFile(asset, "utf8");
       const catalog = JSON.parse(original);
@@ -349,7 +364,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       else {
         const knownIds = new Set(catalog.items.map(({ id }) => id));
         const selectedSources = option === "--brand" ? sources.filter((source) => source.brand === argument)
-          : option === "--new-only" ? sources.filter((source) => !knownIds.has(source.id)) : sources;
+          : option === "--new-only" ? sources.filter((source) => !knownIds.has(source.id))
+          : option === "--menu-sheets" ? sources.filter((source) => source.parser === "menuSheet") : sources;
         if (!selectedSources.length && option === "--new-only") console.log("没有尚未收录的菜单来源");
         else {
           if (!selectedSources.length) throw new Error(`未配置品牌来源（${argument}）`);
@@ -357,7 +373,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         }
       }
     } else {
-      throw new Error("用法  node tools/refresh-chain-menu.mjs [--check | --dry-run | --new-only [--dry-run] | --brand 品牌 [--dry-run] | --discover 公开菜单URL]");
+      throw new Error("用法  node tools/refresh-chain-menu.mjs [--check | --dry-run | --new-only [--dry-run] | --menu-sheets [--dry-run] | --brand 品牌 [--dry-run] | --discover 公开菜单URL]");
     }
   } catch (error) {
     console.error(error.message);

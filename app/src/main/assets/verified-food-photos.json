@@ -47,6 +47,38 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "按原图方向旋正，缩放后重新编码；随包照片沿用 CC BY-SA 4.0。",
       "sha256": "c122be61e93895147be599a0538f04677562265869d3bb470567f0ff5d6a5127"
+    },
+    {
+      "sourceKey": "starbucks_cappuccino",
+      "itemId": "chain_starbucks_cappuccino",
+      "title": "卡布奇诺",
+      "brand": "星巴克",
+      "serving": "大杯冰饮（Grande）· 2025 年东莞门店",
+      "asset": "verified-food-photos/starbucks_cappuccino.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Starbucks_Cappuccino_Ice_%28August_28%2C_2025%29.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Starbucks_Cappuccino_Ice_%28August_28%2C_2025%29.jpg",
+      "photoTitle": "Starbucks Cappuccino Ice (August 28, 2025)",
+      "author": "茅野ふたば",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "遮挡订单信息，保留杯贴品名与规格，缩放后重新编码；随包照片沿用 CC BY-SA 4.0。",
+      "sha256": "97654ebdafbc3e22438fb0fe4e2e7c386536b5a5057833c5d959387f593b9f07"
+    },
+    {
+      "sourceKey": "starbucks_americano",
+      "itemId": "chain_starbucks_caffe_americano",
+      "title": "美式咖啡",
+      "brand": "星巴克",
+      "serving": "大杯冰饮（Grande）· 2025 年东莞门店",
+      "asset": "verified-food-photos/starbucks_americano.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%98%9F%E5%B7%B4%E5%85%8B%E7%BE%8E%E5%BC%8F%E5%92%96%E5%95%A1%EF%BC%882025%E5%B9%B410%E6%9C%8830%E6%97%A5%EF%BC%89.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/%E6%98%9F%E5%B7%B4%E5%85%8B%E7%BE%8E%E5%BC%8F%E5%92%96%E5%95%A1%EF%BC%882025%E5%B9%B410%E6%9C%8830%E6%97%A5%EF%BC%89.jpg",
+      "photoTitle": "星巴克美式咖啡（2025年10月30日）",
+      "author": "茅野ふたば",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "遮挡订单信息与背景二维码，保留杯贴品名与规格，缩放后重新编码；随包照片沿用 CC BY-SA 4.0。",
+      "sha256": "7f5136bb2281b320785df4333e5359c5cd33365ec1c8db9b6403a775cb37a004"
     }
   ]
 }

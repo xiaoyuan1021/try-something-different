@@ -195,6 +195,28 @@
     "height": 2037,
     "products": [
       {
+        "itemId": "chain_molly_qilan_cream_grape",
+        "label": "奇兰奶霜葡萄",
+        "rect": [
+          0.109028,
+          0.214531,
+          0.186806,
+          0.187531
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_qilan_grape_iced_tea",
+        "label": "奇兰葡萄冰茶",
+        "rect": [
+          0.400694,
+          0.216004,
+          0.189583,
+          0.186058
+        ],
+        "cover": true
+      },
+      {
         "itemId": "chain_molinaibai_needle_grape",
         "label": "针王葡萄",
         "rect": [
@@ -202,6 +224,39 @@
           0.215022,
           0.186111,
           0.186549
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_jasmine_mint_chocolate",
+        "label": "茉莉薄巧",
+        "rect": [
+          0.106944,
+          0.61512,
+          0.189583,
+          0.186549
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_mint_chocolate_chip_shake",
+        "label": "薄巧碎碎奶昔",
+        "rect": [
+          0.4,
+          0.613157,
+          0.190972,
+          0.188513
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_jasmine_mint_chocolate_foam",
+        "label": "茉莉薄巧奶芙",
+        "rect": [
+          0.690972,
+          0.612175,
+          0.198611,
+          0.189494
         ],
         "cover": true
       }
@@ -224,6 +279,61 @@
           0.102083,
           0.213549,
           0.157639,
+          0.187531
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_matcha_bailan",
+        "label": "抹茶白兰",
+        "rect": [
+          0.400694,
+          0.215513,
+          0.189583,
+          0.186058
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_pistachio_jasmine_coconut",
+        "label": "开心果茉莉椰",
+        "rect": [
+          0.713889,
+          0.215513,
+          0.195833,
+          0.186058
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_matcha_jasmine_salted_cheese",
+        "label": "抹茶茉莉咸酪乳",
+        "rect": [
+          0.082639,
+          0.605793,
+          0.197917,
+          0.185567
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_zhenwang_apple",
+        "label": "针王苹果",
+        "rect": [
+          0.399306,
+          0.605302,
+          0.19375,
+          0.187531
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_matcha_zhenwang",
+        "label": "抹茶针王",
+        "rect": [
+          0.694444,
+          0.605302,
+          0.203472,
           0.187531
         ],
         "cover": true
@@ -250,6 +360,61 @@
           0.189494
         ],
         "cover": true
+      },
+      {
+        "itemId": "chain_molly_gardenia_longan_water_chestnut",
+        "label": "栀香龙眼马蹄",
+        "rect": [
+          0.398611,
+          0.211586,
+          0.195833,
+          0.189494
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_zhenwang_peach",
+        "label": "针王蜜桃",
+        "rect": [
+          0.711111,
+          0.212568,
+          0.197222,
+          0.188513
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_matcha_gardenia_salted_cheese",
+        "label": "抹茶栀子咸酪乳",
+        "rect": [
+          0.082639,
+          0.602847,
+          0.197917,
+          0.18164
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_pistachio_orchid",
+        "label": "开心小兰花",
+        "rect": [
+          0.396528,
+          0.603829,
+          0.197917,
+          0.188022
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_jasmine_zhenwang",
+        "label": "茉莉针王",
+        "rect": [
+          0.709028,
+          0.603829,
+          0.201389,
+          0.188022
+        ],
+        "cover": true
       }
     ]
   },
@@ -264,6 +429,28 @@
     "height": 2037,
     "products": [
       {
+        "itemId": "chain_molly_zhenwang_iced_tea",
+        "label": "针王冰茶",
+        "rect": [
+          0.08125,
+          0.212568,
+          0.199306,
+          0.186549
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_jasmine_coconut_iced_tea",
+        "label": "茉莉椰冰茶",
+        "rect": [
+          0.398611,
+          0.213058,
+          0.193056,
+          0.186549
+        ],
+        "cover": true
+      },
+      {
         "itemId": "chain_molly_gardenia_iced_tea",
         "label": "栀子冰茶",
         "rect": [
@@ -271,6 +458,39 @@
           0.21404,
           0.180556,
           0.183112
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_zhenwang_longan_amla",
+        "label": "针王龙眼油柑",
+        "rect": [
+          0.082639,
+          0.603338,
+          0.197222,
+          0.186549
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_green_mango_wampee_iced_tea",
+        "label": "青芒黄皮冰茶",
+        "rect": [
+          0.396528,
+          0.603338,
+          0.198611,
+          0.188513
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_molly_green_mango_pomelo_olive",
+        "label": "青芒香柚橄榄",
+        "rect": [
+          0.694444,
+          0.603338,
+          0.204167,
+          0.189003
         ],
         "cover": true
       }
@@ -450,6 +670,94 @@
           0.306944,
           0.164509
         ]
+      },
+      {
+        "itemId": "chain_shaxian_plain_wontons",
+        "label": "美味净云吞",
+        "rect": [
+          0.355694,
+          0.166775,
+          0.303194,
+          0.168608
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_peanut_sauce_noodles",
+        "label": "花生酱拌面",
+        "rect": [
+          0.672361,
+          0.168932,
+          0.296944,
+          0.16753
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_egg_noodle_soup",
+        "label": "鸡蛋面",
+        "rect": [
+          0.066111,
+          0.441855,
+          0.278194,
+          0.168608
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_chicken_leg_noodles",
+        "label": "鸡腿面",
+        "rect": [
+          0.359167,
+          0.439159,
+          0.29625,
+          0.169687
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_duck_leg_noodles",
+        "label": "鸭腿面",
+        "rect": [
+          0.674444,
+          0.439698,
+          0.285833,
+          0.169687
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_spicy_chicken_rice",
+        "label": "辣子鸡米饭",
+        "rect": [
+          0.079306,
+          0.694283,
+          0.296944,
+          0.163754
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_kung_pao_chicken_rice",
+        "label": "宫保鸡丁米饭",
+        "rect": [
+          0.377917,
+          0.693743,
+          0.293472,
+          0.165372
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_beef_brisket_rice",
+        "label": "牛腩饭",
+        "rect": [
+          0.675833,
+          0.694283,
+          0.292778,
+          0.163754
+        ],
+        "cover": true
       }
     ]
   },
@@ -496,6 +804,72 @@
           0.291667,
           0.157895
         ]
+      },
+      {
+        "itemId": "chain_shaxian_braised_pork_trotter_rice",
+        "label": "红烧猪脚饭",
+        "rect": [
+          0.072361,
+          0.172259,
+          0.292778,
+          0.165351
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_beijing_bean_sauce_noodles",
+        "label": "老北京炸酱面",
+        "rect": [
+          0.363333,
+          0.175,
+          0.291389,
+          0.162061
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_xiaolongbao",
+        "label": "小笼包",
+        "rect": [
+          0.071667,
+          0.428289,
+          0.284444,
+          0.165899
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_sour_spicy_noodles",
+        "label": "酸辣粉",
+        "rect": [
+          0.668194,
+          0.427741,
+          0.287222,
+          0.167544
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_preserved_mustard_pork_rice",
+        "label": "梅菜扣肉饭",
+        "rect": [
+          0.086944,
+          0.683772,
+          0.300417,
+          0.156031
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_beer_duck_rice",
+        "label": "啤酒鸭米饭",
+        "rect": [
+          0.393194,
+          0.683224,
+          0.276806,
+          0.156579
+        ],
+        "cover": true
       }
     ]
   },
@@ -525,6 +899,94 @@
           0.297917,
           0.167215
         ]
+      },
+      {
+        "itemId": "chain_shaxian_egg_fried_rice_noodles",
+        "label": "蛋炒米粉",
+        "rect": [
+          0.073056,
+          0.182675,
+          0.29,
+          0.168092
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_steamed_dumplings",
+        "label": "蒸饺",
+        "rect": [
+          0.3675,
+          0.182675,
+          0.286528,
+          0.168092
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_egg_fried_flat_rice_noodles",
+        "label": "蛋炒河粉",
+        "rect": [
+          0.660556,
+          0.182675,
+          0.279583,
+          0.168092
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_tossed_wontons",
+        "label": "香拌云吞",
+        "rect": [
+          0.073056,
+          0.448026,
+          0.294861,
+          0.168092
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_braised_pork_rib_rice",
+        "label": "红烧排骨饭",
+        "rect": [
+          0.676528,
+          0.448026,
+          0.297639,
+          0.16864
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_pork_tripe_noodles",
+        "label": "猪肚汤面",
+        "rect": [
+          0.081389,
+          0.690899,
+          0.290694,
+          0.157675
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_pork_heart_noodles",
+        "label": "猪心汤面",
+        "rect": [
+          0.377222,
+          0.690899,
+          0.287917,
+          0.157675
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_shaxian_silkie_chicken_noodles",
+        "label": "乌鸡面",
+        "rect": [
+          0.669583,
+          0.690899,
+          0.276806,
+          0.158772
+        ],
+        "cover": true
       }
     ]
   },

@@ -254,6 +254,8 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
                     ) {
                         if (photo != null && compact) {
                             OutingPhotoCover(photo, detailed = false, thumbnail = true, modifier = Modifier.size(46.dp).clip(Corner))
+                        } else if (compact && (photoImage != null || menuImage != null)) {
+                            FoodFeedCover(item, menuImage, photoImage, Modifier.size(46.dp).clip(Corner), thumbnail = true)
                         } else if (!hasHero) {
                             Box(
                                 Modifier.size(35.dp).clip(RoundedCornerShape(11.dp)).background(WhitePaper),

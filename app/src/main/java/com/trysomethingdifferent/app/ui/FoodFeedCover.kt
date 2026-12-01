@@ -95,7 +95,10 @@ internal fun rememberMenuCoverImage(match: MenuSheetMatch): MenuCoverImage? = ke
 }
 
 @Composable
-internal fun FoodFeedCover(item: RecommendationItem, crop: MenuCoverImage?, photo: ImageBitmap?, modifier: Modifier = Modifier) {
+internal fun FoodFeedCover(
+    item: RecommendationItem, crop: MenuCoverImage?, photo: ImageBitmap?,
+    modifier: Modifier = Modifier, thumbnail: Boolean = false,
+) {
     if (photo == null && crop == null) {
         IllustratedFoodCover(item, modifier)
         return
@@ -105,13 +108,13 @@ internal fun FoodFeedCover(item: RecommendationItem, crop: MenuCoverImage?, phot
     val image = photo ?: requireNotNull(crop).image
     val imageModifier = if (isPhoto) Modifier.fillMaxSize() else with(LocalDensity.current) {
         Modifier.sizeIn(maxWidth = (image.width * 2.6f).toDp(), maxHeight = (image.height * 2.6f).toDp())
-            .fillMaxSize().padding(6.dp)
+            .fillMaxSize().padding(if (thumbnail) 2.dp else 6.dp)
     }
     Box(modifier.background(if (isPhoto) Color(0xFFF8F5F1) else requireNotNull(crop).paper),
         contentAlignment = Alignment.Center) {
         Image(image, "${item.brand} · ${item.title}${if (isPhoto) "实拍" else "菜单图"}",
             imageModifier, contentScale = ContentScale.Fit, alpha = 0.93f)
-        CoverLabel(label, Modifier.align(Alignment.BottomEnd))
+        if (!thumbnail) CoverLabel(label, Modifier.align(Alignment.BottomEnd))
     }
 }
 
