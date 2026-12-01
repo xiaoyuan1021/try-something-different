@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -3444,6 +3444,503 @@
       "primaryTag": "青芒", "theme": "茉莉奶白", "novelty": "DIFFERENT", "minutes": 10,
       "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
       "mapKeyword": "茉莉奶白", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/molly-05.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茉莉奶白菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_orange_yogurt_ice", "title": "鲜橙粒酸奶冰", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝鲜橙配酸奶的冰饮，可以留意这款。",
+      "firstStep": "在茶百道菜单里找「鲜橙粒酸奶冰」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜橙酸奶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_orange_iced_tea", "title": "鲜橙角冰茶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "喜欢柑橘果香，可以从这杯橙味冰茶看起。",
+      "firstStep": "在茶百道菜单里找「鲜橙角冰茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜橙冰茶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_matcha_yuzu_ice", "title": "抹茶柚子冰", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想试试抹茶配柚子，可以按这个名字找。",
+      "firstStep": "在茶百道菜单里找「抹茶柚子冰」，核对门店供应和规格后再点单。",
+      "primaryTag": "抹茶与柚子", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_wampee_ice_milk", "title": "真香黄皮冰奶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "更想尝黄皮的酸香，可以看看这款果味冰奶。",
+      "firstStep": "在茶百道菜单里找「真香黄皮冰奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "黄皮果香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_lemon_ice_milk_tart", "title": "柠檬冰奶（冰爽果酸版）", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "偏爱明显的柠檬果酸时，认准冰爽果酸版。",
+      "firstStep": "在茶百道菜单里找「柠檬冰奶（冰爽果酸版）」，核对门店供应和规格后再点单。",
+      "primaryTag": "果酸柠檬", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_lemon_ice_milk_light", "title": "柠檬冰奶（轻盈柠香版）", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想试茶香更明显的柠檬冰奶，可以找轻盈柠香版。",
+      "firstStep": "在茶百道菜单里找「柠檬冰奶（轻盈柠香版）」，核对门店供应和规格后再点单。",
+      "primaryTag": "清香柠檬", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_jasmine_watermelon_ice_liter", "title": "鲜榨茉莉西瓜冰（1L装）", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝大杯的茉莉西瓜冰，可以核对门店的1升规格。",
+      "firstStep": "在茶百道菜单里找「鲜榨茉莉西瓜冰（1L装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "茉莉与西瓜", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_super_watermelon_liter", "title": "超级大瓜（1L装）", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想找超级大瓜时，可以先核对门店的1升规格。",
+      "firstStep": "在茶百道菜单里找「超级大瓜（1L装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "大杯西瓜", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_wheatgrass_ice_milk", "title": "小麦草冰奶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝带草本清香的冰奶，可以看看小麦草这一杯。",
+      "firstStep": "在茶百道菜单里找「小麦草冰奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "草本冰奶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_jasmine_grape_ice_milk", "title": "茉莉葡萄冰奶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝葡萄和茉莉风味的冰奶时，可以找这款。",
+      "firstStep": "在茶百道菜单里找「茉莉葡萄冰奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "葡萄茉莉", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_melon_ice_milk", "title": "蜜瓜冰奶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "喜欢瓜果香的话，可以看看蜜瓜口味的冰奶。",
+      "firstStep": "在茶百道菜单里找「蜜瓜冰奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "蜜瓜冰奶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_lychee_ice_milk", "title": "荔枝冰奶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "曾随荔枝产季供应，茶百道曾公告自2026年7月10日起陆续下架。",
+      "firstStep": "在茶百道菜单里找「荔枝冰奶」，核对门店供应和规格后再点单。",
+      "primaryTag": "荔枝冰奶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 品牌曾公告下架",
+      "menuArchived": true
+    },
+    {
+      "id": "chain_chabaidao_ethiopia_gesha_americano", "title": "埃塞瑰夏美式", "brand": "茶百道", "category": "COFFEE",
+      "change": "想尝埃塞瑰夏系列，偏好美式时可以看这款。",
+      "firstStep": "在茶百道菜单里找「埃塞瑰夏美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "瑰夏美式", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_ethiopia_gesha_latte", "title": "埃塞瑰夏拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "想找瑰夏系列的拿铁时，可以按这个名字找。",
+      "firstStep": "在茶百道菜单里找「埃塞瑰夏拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "瑰夏拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_gesha_apple_americano", "title": "瑰夏苹果流沙美式", "brand": "茶百道", "category": "COFFEE",
+      "change": "想喝苹果风味的瑰夏咖啡，可以看流沙美式。",
+      "firstStep": "在茶百道菜单里找「瑰夏苹果流沙美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "苹果美式", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_gesha_apple_ice_milk_latte", "title": "瑰夏苹果冰奶拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "想尝苹果冰奶搭配瑰夏咖啡，可以看这款拿铁。",
+      "firstStep": "在茶百道菜单里找「瑰夏苹果冰奶拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "苹果冰奶拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_citron_iced_coffee", "title": "电解质佛手冰咖", "brand": "茶百道", "category": "COFFEE",
+      "change": "想试佛手风味的冰咖，可以按这个名字找。",
+      "firstStep": "在茶百道菜单里找「电解质佛手冰咖」，核对门店供应和规格后再点单。",
+      "primaryTag": "佛手冰咖", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_coconut_latte_light", "title": "生椰拿铁（清爽版）", "brand": "茶百道", "category": "COFFEE",
+      "change": "想喝清爽版生椰拿铁时，留意菜单上的版本标注。",
+      "firstStep": "在茶百道菜单里找「生椰拿铁（清爽版）」，核对门店供应和规格后再点单。",
+      "primaryTag": "清爽椰香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_pistachio_cloud_latte", "title": "开心果云顶拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "偏好开心果搭配拿铁，可以看看云顶这一杯。",
+      "firstStep": "在茶百道菜单里找「开心果云顶拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "开心果拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_pistachio_coconut_americano", "title": "开心果香椰美式", "brand": "茶百道", "category": "COFFEE",
+      "change": "想喝开心果配椰香的美式，可以看看这款。",
+      "firstStep": "在茶百道菜单里找「开心果香椰美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "开心果香椰", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-01.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_americano", "title": "美式", "brand": "茶百道", "category": "COFFEE",
+      "change": "想从基础款咖啡试起，可以先看美式。",
+      "firstStep": "在茶百道菜单里找「美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "美式咖啡", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_fresh_orange_c_americano", "title": "鲜果橙C美式", "brand": "茶百道", "category": "COFFEE",
+      "change": "想让美式带一点鲜橙果香，可以看这一款。",
+      "firstStep": "在茶百道菜单里找「鲜果橙C美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜橙美式", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_fresh_orange_c_latte", "title": "鲜果橙C拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "想喝鲜橙风味的拿铁，可以看鲜果橙C系列。",
+      "firstStep": "在茶百道菜单里找「鲜果橙C拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜橙拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_fresh_milk_latte", "title": "鲜牛乳拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "想点鲜牛乳拿铁时，可以在这页对照杯型。",
+      "firstStep": "在茶百道菜单里找「鲜牛乳拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜牛乳拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_vanilla_ice_cream_latte", "title": "香草冰淇淋拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "想喝配香草冰淇淋的拿铁，可以看这款。",
+      "firstStep": "在茶百道菜单里找「香草冰淇淋拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "香草拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_coconut_latte", "title": "生椰拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "想喝经典生椰拿铁时，可以看这款。",
+      "firstStep": "在茶百道菜单里找「生椰拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "生椰拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_lemon_sparkling_americano_liter", "title": "1升柠没事气泡美式", "brand": "茶百道", "category": "COFFEE",
+      "change": "想选大杯青柠气泡咖啡，可以认准1升规格。",
+      "firstStep": "在茶百道菜单里找「1升柠没事气泡美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "青柠气泡咖啡", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_watermelon_sparkling_americano_liter", "title": "1升爱吃瓜气泡美式", "brand": "茶百道", "category": "COFFEE",
+      "change": "想喝西瓜风味的气泡美式，可以先核对1升规格。",
+      "firstStep": "在茶百道菜单里找「1升爱吃瓜气泡美式」，核对门店供应和规格后再点单。",
+      "primaryTag": "西瓜气泡咖啡", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_kale_avocado_latte", "title": "羽衣甘蓝牛油果拿铁", "brand": "茶百道", "category": "COFFEE",
+      "change": "想尝羽衣甘蓝搭牛油果的拿铁，可以看这款咖啡。",
+      "firstStep": "在茶百道菜单里找「羽衣甘蓝牛油果拿铁」，核对门店供应和规格后再点单。",
+      "primaryTag": "牛油果拿铁", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_super_fruit_tea", "title": "超级杯水果茶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝一杯混合水果茶，可以找超级杯。",
+      "firstStep": "在茶百道菜单里找「超级杯水果茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "水果茶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_citron_lemonade_liter", "title": "佛手柠檬水（1L装）", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想拿大杯佛手柠檬水，可以先确认1升规格。",
+      "firstStep": "在茶百道菜单里找「佛手柠檬水（1L装）」，核对门店供应和规格后再点单。",
+      "primaryTag": "大杯柠檬水", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_citron_lemonade", "title": "佛手柠檬水", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝佛手和柠檬的组合，可以先看常规款。",
+      "firstStep": "在茶百道菜单里找「佛手柠檬水」，核对门店供应和规格后再点单。",
+      "primaryTag": "佛手柠檬水", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_wheatgrass_fruit_drink", "title": "清体小麦草", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想试草本配果香，可以找这款小麦草饮品。",
+      "firstStep": "在茶百道菜单里找「清体小麦草」，核对门店供应和规格后再点单。",
+      "primaryTag": "小麦草与果香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_sour_papaya_green_mango", "title": "酸木瓜青芒嘢", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "偏爱青芒的酸香，可以找酸木瓜系列的青芒款。",
+      "firstStep": "在茶百道菜单里找「酸木瓜青芒嘢」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸木瓜与青芒", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_sour_papaya_amla", "title": "酸木瓜油柑嘢", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想试油柑风味，可以找酸木瓜系列的油柑款。",
+      "firstStep": "在茶百道菜单里找「酸木瓜油柑嘢」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸木瓜与油柑", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_sour_papaya_wampee", "title": "酸木瓜黄皮嘢", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想尝黄皮的果香，可以找酸木瓜系列的黄皮款。",
+      "firstStep": "在茶百道菜单里找「酸木瓜黄皮嘢」，核对门店供应和规格后再点单。",
+      "primaryTag": "酸木瓜与黄皮", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_gardenia_lemon_tea", "title": "栀兰柠檬茶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝带花香的柠檬茶，可以看栀兰这一杯。",
+      "firstStep": "在茶百道菜单里找「栀兰柠檬茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "柠檬与花香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_hibiscus_plum_lemon_tea", "title": "洛神梅子柠檬茶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想尝洛神、梅子和柠檬的组合，可以看这款。",
+      "firstStep": "在茶百道菜单里找「洛神梅子柠檬茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "洛神与梅子", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_green_plum_iced_tea", "title": "青梅冰茶", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "偏爱青梅风味，可以看看这款冰茶。",
+      "firstStep": "在茶百道菜单里找「青梅冰茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "青梅冰茶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_grape_jelly", "title": "葡萄冻冻", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝带冻冻的葡萄饮，可以看看这款。",
+      "firstStep": "在茶百道菜单里找「葡萄冻冻」，核对门店供应和规格后再点单。",
+      "primaryTag": "葡萄冻冻", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_passion_pineapple_cold", "title": "百香果凤梨（冷饮）", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝冰爽的百香果凤梨，点单时找冷饮版。",
+      "firstStep": "在茶百道菜单里找「百香果凤梨（冷饮）」，核对门店供应和规格后再点单。",
+      "primaryTag": "百香果凤梨", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_passion_pineapple_hot", "title": "百香果凤梨（热饮）", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想喝温热的百香果凤梨，点单时找热饮版。",
+      "firstStep": "在茶百道菜单里找「百香果凤梨（热饮）」，核对门店供应和规格后再点单。",
+      "primaryTag": "温热果饮", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_extra_mango_pomelo", "title": "多芒杨枝甘露", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想点图鉴里的多芒版本，可以认准完整品名。",
+      "firstStep": "在茶百道菜单里找「多芒杨枝甘露」，核对门店供应和规格后再点单。",
+      "primaryTag": "多芒果香", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_grape_ice_blend", "title": "葡萄冰浆", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想把葡萄果饮换成冰浆口感，可以看看这款。",
+      "firstStep": "在茶百道菜单里找「葡萄冰浆」，核对门店供应和规格后再点单。",
+      "primaryTag": "葡萄冰浆", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_avocado_kale", "title": "牛油果羽衣甘蓝", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想试牛油果配羽衣甘蓝的饮品，可以找这一杯。",
+      "firstStep": "在茶百道菜单里找「牛油果羽衣甘蓝」，核对门店供应和规格后再点单。",
+      "primaryTag": "牛油果与羽衣甘蓝", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_citron_ice_cream_tea", "title": "佛手冰淇淋", "brand": "茶百道", "category": "FRUIT_TEA",
+      "change": "想尝佛手配冰淇淋和茶底的喝法，可以看看这款。",
+      "firstStep": "在茶百道菜单里找「佛手冰淇淋」，核对门店供应和规格后再点单。",
+      "primaryTag": "佛手冰淇淋茶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_double_scoop_black_tea", "title": "双球冰淇淋红茶", "brand": "茶百道", "category": "MILK_TEA",
+      "change": "想喝红茶配冰淇淋，可以留意标明双球的这款。",
+      "firstStep": "在茶百道菜单里找「双球冰淇淋红茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "冰淇淋红茶", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_chabaidao_vanilla_matcha_ice", "title": "香草抹茶冰", "brand": "茶百道", "category": "MILK_TEA",
+      "change": "想尝加了香草风味的抹茶冰，可以找这一款。",
+      "firstStep": "在茶百道菜单里找「香草抹茶冰」，核对门店供应和规格后再点单。",
+      "primaryTag": "抹茶冰饮", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-03.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+    },
+    {
+      "id": "chain_mixue_taro_grape", "title": "芋圆葡萄", "brand": "蜜雪冰城", "category": "FRUIT_TEA",
+      "change": "想尝葡萄风味搭配芋圆，可以找这杯。",
+      "firstStep": "在蜜雪冰城菜单里找「芋圆葡萄」，核对门店供应和规格后再点单。",
+      "primaryTag": "葡萄香", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/mixue-menu.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的蜜雪冰城门店菜单海报 · 大杯品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_mixue_fresh_orange", "title": "棒打鲜橙", "brand": "蜜雪冰城", "category": "FRUIT_TEA",
+      "change": "想喝有鲜橙风味的果饮，可以按这个名字找。",
+      "firstStep": "在蜜雪冰城菜单里找「棒打鲜橙」，核对门店供应和规格后再点单。",
+      "primaryTag": "鲜橙香", "theme": "蜜雪冰城", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "蜜雪冰城", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/mixue-menu.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的蜜雪冰城门店菜单海报 · 大杯品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_xianning_osmanthus", "title": "咸宁桂花", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "喜欢桂花、碧螺春和牛奶的搭配，可以看看咸宁桂花。",
+      "firstStep": "在爷爷不泡茶菜单里找「咸宁桂花」，核对门店供应和规格后再点单。",
+      "primaryTag": "桂花香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_red_apple", "title": "红苹果", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "想喝苹果和牛奶调在一起的口味，可以找红苹果。",
+      "firstStep": "在爷爷不泡茶菜单里找「红苹果」，核对门店供应和规格后再点单。",
+      "primaryTag": "苹果奶香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_rich_matcha_white_orchid", "title": "满分浓抹白兰", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "想尝浓抹茶配白兰风味，可以按这个全名点。",
+      "firstStep": "在爷爷不泡茶菜单里找「满分浓抹白兰」，核对门店供应和规格后再点单。",
+      "primaryTag": "抹茶", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_pink_guava", "title": "美美芭乐", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "想喝加入牛奶和奶盖的芭乐茶饮，可以先看看供应。",
+      "firstStep": "在爷爷不泡茶菜单里找「美美芭乐」，核对门店供应和规格后再点单。",
+      "primaryTag": "芭乐奶香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_fresh_strawberry_qingshan", "title": "鲜草莓青山", "brand": "爷爷不泡茶", "category": "MILK_TEA",
+      "change": "想尝鲜草莓配抹茶和牛奶，可以看看这一款。",
+      "firstStep": "在爷爷不泡茶菜单里找「鲜草莓青山」，核对门店供应和规格后再点单。",
+      "primaryTag": "草莓抹茶", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含蛋奶"],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_apple_rice_brew", "title": "苹果冰酿", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "喜欢苹果和米酿的搭配，可以先确认门店供应。",
+      "firstStep": "在爷爷不泡茶菜单里找「苹果冰酿」，核对门店供应和规格后再点单。",
+      "primaryTag": "苹果米酿", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_fresh_strawberry_rice_brew", "title": "鲜草莓冰酿", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "想试鲜草莓配米酿，可以对照菜单找鲜草莓冰酿。",
+      "firstStep": "在爷爷不泡茶菜单里找「鲜草莓冰酿」，核对门店供应和规格后再点单。",
+      "primaryTag": "草莓米酿", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_white_orchid_green_grape", "title": "白兰青提", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "想尝白兰茶香配青提，可先确认门店是否供应。",
+      "firstStep": "在爷爷不泡茶菜单里找「白兰青提」，核对门店供应和规格后再点单。",
+      "primaryTag": "青提花香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_first_love_rose_green_grape", "title": "初恋玫瑰青提", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "喜欢青提果肉搭配花香，可以看看初恋玫瑰青提。",
+      "firstStep": "在爷爷不泡茶菜单里找「初恋玫瑰青提」，核对门店供应和规格后再点单。",
+      "primaryTag": "青提玫瑰", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_hand_pounded_peach", "title": "手捣桃桃", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "想喝蜜桃配柠檬的酸甜味道，可以看看手捣桃桃。",
+      "firstStep": "在爷爷不泡茶菜单里找「手捣桃桃」，核对门店供应和规格后再点单。",
+      "primaryTag": "蜜桃香", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_apple_pomelo_fresh_tea", "title": "苹果香柚鲜茶", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "想换成苹果和香柚的果茶口味，可先问门店供应。",
+      "firstStep": "在爷爷不泡茶菜单里找「苹果香柚鲜茶」，核对门店供应和规格后再点单。",
+      "primaryTag": "苹果香柚", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
+    },
+    {
+      "id": "chain_grandpa_fresh_strawberry_jasmine", "title": "鲜草莓茉莉", "brand": "爷爷不泡茶", "category": "FRUIT_TEA",
+      "change": "想喝鲜草莓和茉莉茶的酸甜搭配，可以看这款。",
+      "firstStep": "在爷爷不泡茶菜单里找「鲜草莓茉莉」，核对门店供应和规格后再点单。",
+      "primaryTag": "草莓茉莉", "theme": "爷爷不泡茶", "novelty": "DIFFERENT", "minutes": 10,
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
+      "mapKeyword": "爷爷不泡茶", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/yeye-guide.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的爷爷不泡茶菜单图鉴 · 品名参考，门店现价待核对"
     }
   ]
 }

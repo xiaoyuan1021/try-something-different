@@ -8,7 +8,209 @@
     "scene": "drink",
     "width": 1440,
     "height": 1920,
-    "products": []
+    "products": [
+      {
+        "itemId": "chain_chabaidao_orange_yogurt_ice",
+        "label": "鲜橙粒酸奶冰",
+        "rect": [
+          0.033565,
+          0.153646,
+          0.149306,
+          0.123264
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_orange_iced_tea",
+        "label": "鲜橙角冰茶",
+        "rect": [
+          0.222222,
+          0.153646,
+          0.166667,
+          0.122396
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_matcha_yuzu_ice",
+        "label": "抹茶柚子冰",
+        "rect": [
+          0.431713,
+          0.152778,
+          0.153935,
+          0.124132
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_wampee_ice_milk",
+        "label": "真香黄皮冰奶",
+        "rect": [
+          0.62963,
+          0.157118,
+          0.141204,
+          0.119792
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_lemon_ice_milk_tart",
+        "label": "柠檬冰奶（冰爽果酸版）",
+        "rect": [
+          0.813657,
+          0.157986,
+          0.164352,
+          0.118924
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_lemon_ice_milk_light",
+        "label": "柠檬冰奶（轻盈柠香版）",
+        "rect": [
+          0.023148,
+          0.37066,
+          0.158565,
+          0.118056
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_jasmine_watermelon_ice_liter",
+        "label": "鲜榨茉莉西瓜冰（1L装）",
+        "rect": [
+          0.226852,
+          0.368924,
+          0.162037,
+          0.115451
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_super_watermelon_liter",
+        "label": "超级大瓜（1L装）",
+        "rect": [
+          0.412037,
+          0.368924,
+          0.171296,
+          0.119792
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_wheatgrass_ice_milk",
+        "label": "小麦草冰奶",
+        "rect": [
+          0.618056,
+          0.369792,
+          0.162037,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_jasmine_grape_ice_milk",
+        "label": "茉莉葡萄冰奶",
+        "rect": [
+          0.836806,
+          0.368924,
+          0.12963,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_melon_ice_milk",
+        "label": "蜜瓜冰奶",
+        "rect": [
+          0.03125,
+          0.577257,
+          0.137731,
+          0.119792
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_lychee_ice_milk",
+        "label": "荔枝冰奶",
+        "rect": [
+          0.244213,
+          0.573785,
+          0.12963,
+          0.124132
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_ethiopia_gesha_americano",
+        "label": "埃塞瑰夏美式",
+        "rect": [
+          0.421296,
+          0.580729,
+          0.166667,
+          0.116319
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_ethiopia_gesha_latte",
+        "label": "埃塞瑰夏拿铁",
+        "rect": [
+          0.618056,
+          0.577257,
+          0.165509,
+          0.119792
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_gesha_apple_americano",
+        "label": "瑰夏苹果流沙美式",
+        "rect": [
+          0.832176,
+          0.577257,
+          0.150463,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_gesha_apple_ice_milk_latte",
+        "label": "瑰夏苹果冰奶拿铁",
+        "rect": [
+          0.023148,
+          0.795139,
+          0.162037,
+          0.122396
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_citron_iced_coffee",
+        "label": "电解质佛手冰咖",
+        "rect": [
+          0.221065,
+          0.796007,
+          0.159722,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_coconut_latte_light",
+        "label": "生椰拿铁（清爽版）",
+        "rect": [
+          0.414352,
+          0.793403,
+          0.175926,
+          0.123264
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_pistachio_cloud_latte",
+        "label": "开心果云顶拿铁",
+        "rect": [
+          0.62963,
+          0.792535,
+          0.140046,
+          0.123264
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_pistachio_coconut_americano",
+        "label": "开心果香椰美式",
+        "rect": [
+          0.831019,
+          0.792535,
+          0.145833,
+          0.124132
+        ]
+      }
+    ],
+    "sha256": "5ee3665ad1a07cd5e08b296e4f31385882b05ca562695d2b09141902dbb649dd"
   },
   {
     "id": "chabaidao-02",
@@ -21,6 +223,196 @@
     "height": 1920,
     "products": [
       {
+        "itemId": "chain_chabaidao_americano",
+        "label": "美式",
+        "rect": [
+          0.040509,
+          0.152778,
+          0.126157,
+          0.125
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_fresh_orange_c_americano",
+        "label": "鲜果橙C美式",
+        "rect": [
+          0.233796,
+          0.152778,
+          0.138889,
+          0.124132
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_fresh_orange_c_latte",
+        "label": "鲜果橙C拿铁",
+        "rect": [
+          0.438657,
+          0.153646,
+          0.12963,
+          0.124132
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_fresh_milk_latte",
+        "label": "鲜牛乳拿铁",
+        "rect": [
+          0.625,
+          0.152778,
+          0.163194,
+          0.125
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_vanilla_ice_cream_latte",
+        "label": "香草冰淇淋拿铁",
+        "rect": [
+          0.829861,
+          0.151042,
+          0.140046,
+          0.127604
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_coconut_latte",
+        "label": "生椰拿铁",
+        "rect": [
+          0.040509,
+          0.368924,
+          0.127315,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_lemon_sparkling_americano_liter",
+        "label": "1升没事气泡美式",
+        "rect": [
+          0.22338,
+          0.369792,
+          0.15162,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_watermelon_sparkling_americano_liter",
+        "label": "1升爱吃瓜气泡美式",
+        "rect": [
+          0.399306,
+          0.369792,
+          0.167824,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_kale_avocado_latte",
+        "label": "羽衣甘蓝牛油果拿铁",
+        "rect": [
+          0.623843,
+          0.37066,
+          0.155093,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_super_fruit_tea",
+        "label": "超级杯水果茶",
+        "rect": [
+          0.834491,
+          0.368924,
+          0.146991,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_citron_lemonade_liter",
+        "label": "佛手柠檬水（1L装）",
+        "rect": [
+          0.020833,
+          0.578125,
+          0.16088,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_citron_lemonade",
+        "label": "佛手柠檬水",
+        "rect": [
+          0.219907,
+          0.577257,
+          0.164352,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_wheatgrass_fruit_drink",
+        "label": "清体小麦草",
+        "rect": [
+          0.417824,
+          0.578125,
+          0.163194,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_sour_papaya_green_mango",
+        "label": "酸木瓜青芒嘢",
+        "rect": [
+          0.62037,
+          0.578125,
+          0.159722,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_sour_papaya_amla",
+        "label": "酸木瓜油柑嘢",
+        "rect": [
+          0.825231,
+          0.579861,
+          0.153935,
+          0.119792
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_sour_papaya_wampee",
+        "label": "酸木瓜黄皮嘢",
+        "rect": [
+          0.019676,
+          0.795139,
+          0.170139,
+          0.124132
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_gardenia_lemon_tea",
+        "label": "栀兰柠檬茶",
+        "rect": [
+          0.224537,
+          0.794271,
+          0.159722,
+          0.125
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_hibiscus_plum_lemon_tea",
+        "label": "洛神梅子柠檬茶",
+        "rect": [
+          0.422454,
+          0.796875,
+          0.157407,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_green_plum_iced_tea",
+        "label": "青梅冰茶",
+        "rect": [
+          0.653935,
+          0.795139,
+          0.111111,
+          0.122396
+        ]
+      },
+      {
         "itemId": "chain_chabaidao_mango_pomelo",
         "label": "杨枝甘露",
         "rect": [
@@ -30,7 +422,8 @@
           0.124479
         ]
       }
-    ]
+    ],
+    "sha256": "73876a2c295672413f4dcf3b38d1bf402d5bdef97778e66a2507508c28d57b32"
   },
   {
     "id": "chabaidao-03",
@@ -51,8 +444,99 @@
           0.145139,
           0.121354
         ]
+      },
+      {
+        "itemId": "chain_chabaidao_grape_jelly",
+        "label": "葡萄冻冻",
+        "rect": [
+          0.292824,
+          0.152778,
+          0.12963,
+          0.123264
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_passion_pineapple_cold",
+        "label": "百香果凤梨（冷饮）",
+        "rect": [
+          0.548611,
+          0.154514,
+          0.155093,
+          0.121528
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_passion_pineapple_hot",
+        "label": "百香果凤梨（热饮）",
+        "rect": [
+          0.789352,
+          0.153646,
+          0.162037,
+          0.122396
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_extra_mango_pomelo",
+        "label": "多芒杨枝甘露",
+        "rect": [
+          0.017361,
+          0.375,
+          0.168981,
+          0.111979
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_grape_ice_blend",
+        "label": "葡萄冰浆",
+        "rect": [
+          0.28125,
+          0.373264,
+          0.157407,
+          0.112847
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_avocado_kale",
+        "label": "牛油果羽衣甘蓝",
+        "rect": [
+          0.555556,
+          0.369792,
+          0.148148,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_double_scoop_black_tea",
+        "label": "双球冰淇淋红茶",
+        "rect": [
+          0.805556,
+          0.371528,
+          0.133102,
+          0.118056
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_vanilla_matcha_ice",
+        "label": "香草抹茶冰",
+        "rect": [
+          0.033565,
+          0.577257,
+          0.143519,
+          0.12066
+        ]
+      },
+      {
+        "itemId": "chain_chabaidao_citron_ice_cream_tea",
+        "label": "佛手冰淇淋",
+        "rect": [
+          0.284722,
+          0.578125,
+          0.15162,
+          0.118924
+        ]
       }
-    ]
+    ],
+    "sha256": "c518e01720a8a1480c89c0480f79c7a62c9eed8512e41917b418555efe8afd9d"
   },
   {
     "id": "chabaidao-menu",
@@ -63,7 +547,8 @@
     "scene": "drink",
     "width": 1440,
     "height": 1043,
-    "products": []
+    "products": [],
+    "sha256": "6918ee2912ab57368493cdc44b621ddcaa025cd7e11dced5ce44d3536cb14d6d"
   },
   {
     "id": "guming",
@@ -160,7 +645,8 @@
           0.13125
         ]
       }
-    ]
+    ],
+    "sha256": "628a84171d31fea7911f3b6da36efa46defff88513e30e61b096f96e3c6cef31"
   },
   {
     "id": "molly-01",
@@ -182,7 +668,8 @@
           0.188513
         ]
       }
-    ]
+    ],
+    "sha256": "a4cc90dd84eaaed83d08725626c5ecd1d09d736734deee440fbd81143bbc44bb"
   },
   {
     "id": "molly-02",
@@ -260,7 +747,8 @@
         ],
         "cover": true
       }
-    ]
+    ],
+    "sha256": "67a2dd57720b5943dd5a566da46ae7d0dbcb54be69b864f72cf08a2ce43255ed"
   },
   {
     "id": "molly-03",
@@ -338,7 +826,8 @@
         ],
         "cover": true
       }
-    ]
+    ],
+    "sha256": "3bc4941b23dbbe691abd7c2d0308b944de249633eeee68357d1d81bcec87ef61"
   },
   {
     "id": "molly-04",
@@ -416,7 +905,8 @@
         ],
         "cover": true
       }
-    ]
+    ],
+    "sha256": "06a62e8410279867679bc8e956b53de483fb8e875ea0d7ef9fe6baf7f0677ad2"
   },
   {
     "id": "molly-05",
@@ -494,7 +984,8 @@
         ],
         "cover": true
       }
-    ]
+    ],
+    "sha256": "80362d2acf227562645812415b25a41535ab50c4e641b166ce098eebe017d2a9"
   },
   {
     "id": "mixue-guide",
@@ -514,7 +1005,8 @@
           0.202797,
           0.135417,
           0.117483
-        ]
+        ],
+        "cover": false
       },
       {
         "itemId": "chain_mixue_passion_fruit",
@@ -524,7 +1016,8 @@
           0.202331,
           0.135417,
           0.117949
-        ]
+        ],
+        "cover": false
       },
       {
         "itemId": "chain_mixue_peach_oolong",
@@ -534,7 +1027,8 @@
           0.202331,
           0.134028,
           0.117949
-        ]
+        ],
+        "cover": false
       },
       {
         "itemId": "chain_mixue_boba_milk_tea",
@@ -544,7 +1038,8 @@
           0.205594,
           0.132639,
           0.114685
-        ]
+        ],
+        "cover": false
       },
       {
         "itemId": "chain_mixue_lemon_black_tea",
@@ -554,9 +1049,11 @@
           0.366434,
           0.127778,
           0.111888
-        ]
+        ],
+        "cover": false
       }
-    ]
+    ],
+    "sha256": "ad01d515ee30e4851d68f554b0a25e5c0f43ce7c42c02944372db3333b75e5dd"
   },
   {
     "id": "mixue-menu",
@@ -576,7 +1073,8 @@
           0.340531,
           0.063889,
           0.118445
-        ]
+        ],
+        "cover": false
       },
       {
         "itemId": "chain_mixue_peach_oolong",
@@ -586,7 +1084,8 @@
           0.336212,
           0.05625,
           0.124614
-        ]
+        ],
+        "cover": false
       },
       {
         "itemId": "chain_mixue_boba_milk_tea",
@@ -596,9 +1095,33 @@
           0.338063,
           0.060417,
           0.125848
-        ]
+        ],
+        "cover": false
+      },
+      {
+        "itemId": "chain_mixue_taro_grape",
+        "label": "芋圆葡萄",
+        "rect": [
+          0.583333,
+          0.012338,
+          0.144444,
+          0.277606
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_mixue_fresh_orange",
+        "label": "棒打鲜橙",
+        "rect": [
+          0.734722,
+          0.014806,
+          0.175,
+          0.287477
+        ],
+        "cover": true
       }
-    ]
+    ],
+    "sha256": "ad3e85d4005682aa9bfdf526689ac1ea958a431cde29a22ef11372efb9af8f1a"
   },
   {
     "id": "yeye-guide",
@@ -620,8 +1143,141 @@
           0.129591
         ],
         "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_apple_rice_brew",
+        "label": "苹果冰酿",
+        "rect": [
+          0.02375,
+          0.109759,
+          0.183056,
+          0.129381
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_fresh_strawberry_rice_brew",
+        "label": "鲜草莓冰酿",
+        "rect": [
+          0.41125,
+          0.110808,
+          0.195556,
+          0.128856
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_xianning_osmanthus",
+        "label": "咸宁桂花",
+        "rect": [
+          0.619583,
+          0.112382,
+          0.167778,
+          0.127807
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_red_apple",
+        "label": "红苹果",
+        "rect": [
+          0.018889,
+          0.292865,
+          0.190694,
+          0.124659
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_rich_matcha_white_orchid",
+        "label": "满分浓抹白兰",
+        "rect": [
+          0.416806,
+          0.288143,
+          0.187917,
+          0.129381
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_white_orchid_green_grape",
+        "label": "白兰青提",
+        "rect": [
+          0.808472,
+          0.283421,
+          0.173333,
+          0.134103
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_pink_guava",
+        "label": "美美芭乐",
+        "rect": [
+          0.2175,
+          0.471773,
+          0.192778,
+          0.128856
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_first_love_rose_green_grape",
+        "label": "初恋玫瑰青提",
+        "rect": [
+          0.425833,
+          0.467576,
+          0.17125,
+          0.135152
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_hand_pounded_peach",
+        "label": "手捣桃桃",
+        "rect": [
+          0.025833,
+          0.655404,
+          0.185139,
+          0.126233
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_fresh_strawberry_qingshan",
+        "label": "鲜草莓青山",
+        "rect": [
+          0.222361,
+          0.639664,
+          0.181667,
+          0.141973
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_apple_pomelo_fresh_tea",
+        "label": "苹果香柚鲜茶",
+        "rect": [
+          0.609861,
+          0.638615,
+          0.180972,
+          0.144596
+        ],
+        "cover": true
+      },
+      {
+        "itemId": "chain_grandpa_fresh_strawberry_jasmine",
+        "label": "鲜草莓茉莉",
+        "rect": [
+          0.014028,
+          0.82382,
+          0.205278,
+          0.128332
+        ],
+        "cover": true
       }
-    ]
+    ],
+    "sha256": "ed8796b68d8436f818f92e6e38a6ea536f13e8d7e1d68db87e046dff8ebc1b80"
   },
   {
     "id": "yeye-menu",
@@ -632,7 +1288,8 @@
     "scene": "drink",
     "width": 1440,
     "height": 908,
-    "products": []
+    "products": [],
+    "sha256": "a3f1643dcfde89af1f6cb842fcae262defc61ee43d9a15c1352231579bb3f3a4"
   },
   {
     "id": "shaxian-01",
@@ -759,7 +1416,8 @@
         ],
         "cover": true
       }
-    ]
+    ],
+    "sha256": "9dab303b390139c29d8ab6ecd1745a41d121048f4b5926e393eae0f69a1e237b"
   },
   {
     "id": "shaxian-02",
@@ -871,7 +1529,8 @@
         ],
         "cover": true
       }
-    ]
+    ],
+    "sha256": "83acab94029865476e1a82e919363a58fe09130fb12bb6cfab608363d6ad8767"
   },
   {
     "id": "shaxian-03",
@@ -988,7 +1647,8 @@
         ],
         "cover": true
       }
-    ]
+    ],
+    "sha256": "5404d013dfadb2ce58074b56894e5c7cf2a80468eebaf60c5c904280fd875ef3"
   },
   {
     "id": "homestyle-menu",
@@ -1030,6 +1690,7 @@
           0.236873
         ]
       }
-    ]
+    ],
+    "sha256": "e929815503e128d19c71949f49afd2977553ccf5656a7126741649f39c28981a"
   }
 ]

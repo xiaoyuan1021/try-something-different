@@ -16,6 +16,25 @@ test("a documented historical price stays tied to the verified archive", () => {
   assert.throws(() => readPinnedPrice(Buffer.from("different price sheet"), source), /需要重新核对/);
 });
 
+test("every menu-sheet listing links to its product on the reviewed original", async () => {
+  const assets = new URL("../app/src/main/assets/", import.meta.url);
+  const pages = JSON.parse(await readFile(new URL("menu-sheets.json", assets), "utf8"));
+  const catalog = JSON.parse(await readFile(new URL("chain-menu.json", assets), "utf8"));
+  const items = new Map(catalog.items.map((item) => [item.id, item]));
+  const originals = new Map(pages.map((page) => [page.id, page]));
+  for (const source of sources.filter(({ parser }) => parser === "menuSheet")) {
+    const page = originals.get(source.evidenceAsset);
+    assert.equal(page?.sha256, source.evidenceSha256, source.id);
+    assert.equal(page.brand, source.brand, source.id);
+    assert.equal(page.products.filter(({ itemId }) => itemId === source.id).length, 1, source.id);
+    const item = items.get(source.id);
+    assert.ok(item, source.id);
+    assert.equal(item.title, source.title, source.id);
+    assert.equal(item.sourceUrl, source.sourceUrl, source.id);
+    assert.equal(item.category, source.category, source.id);
+  }
+});
+
 test("Shaxian sheets expand the offline menu without turning image text into a price", async () => {
   const catalog = JSON.parse(await readFile(new URL("../app/src/main/assets/chain-menu.json", import.meta.url), "utf8"));
   assert.ok(catalog.version > 12, "existing installs need to import the new sheet dishes");

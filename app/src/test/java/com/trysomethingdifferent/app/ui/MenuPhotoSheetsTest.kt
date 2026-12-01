@@ -69,6 +69,29 @@ class MenuPhotoSheetsTest {
     }
 
     @Test
+    fun detailPrefersTheCoverSheetWhenAnOlderSheetLinksTheSameProduct() {
+        val crop = rect(0.1, 0.1, 0.3, 0.4)
+        val product = MenuSheetProduct("tea", "茉莉薄巧", crop)
+        val other = sheet("guide", "茉莉奶白", MenuSheetScene.DRINK, listOf(product))
+        val cover = other.copy(id = "photo", products = listOf(product.copy(coverRect = crop)))
+        val item = RecommendationItem(id = product.itemId, title = product.label, brand = cover.brand,
+            scene = Scene.FOOD, foodCategory = FoodCategory.MILK_TEA, change = "", firstStep = "",
+            primaryTag = "", theme = "", novelty = Novelty.SAFE)
+        assertEquals(cover, MenuSheetCatalog(listOf(other, cover)).match(item)?.sheet)
+        val store = other.copy(id = "store", kind = MenuSheetKind.PRICE_LIST)
+        assertEquals(store, MenuSheetCatalog(listOf(other, store)).match(item)?.sheet)
+    }
+
+    @Test
+    fun focusingNearTheEdgeKeepsTheProductInViewWithoutShowingOutsideTheImage() {
+        val size = IntSize(400, 400)
+        val (zoom, pan) = menuSheetFocus(rect(0.8, 0.0, 0.2, 0.2), size, size)
+        assertEquals(3.25f, zoom, 0.001f)
+        assertEquals(Offset(-450f, 450f), pan)
+        assertEquals(1f to Offset.Zero, menuSheetFocus(rect(0.0, 0.0, 1.0, 1.0), size, size))
+    }
+
+    @Test
     fun panIsBoundedByTheZoomedImageExterior() {
         val fit = IntSize(200, 300)
         val viewport = IntSize(320, 320)

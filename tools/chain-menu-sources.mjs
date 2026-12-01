@@ -1,3 +1,7 @@
+import { chabaidaoSheetMenu } from "./chabaidao-sheet-menu.mjs";
+import { grandpaSheetSources } from "./grandpa-sheet-menu.mjs";
+import { mixueSheetMenu } from "./mixue-sheet-menu.mjs";
+
 const teaBase = "https://www.nckfhsm.com/products/";
 const tastienStudy = "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=acc865b7dbdfac4dd1a9f41e44860e96&objid=52_56_56_56_52";
 const haidilaoStudy = "https://www.cmbi.com.hk/upload/202508/20250821106451.pdf";
@@ -763,6 +767,9 @@ export function menuSheet(brand, prefix, category, sheetId, sha256, entries) {
 }
 
 const menuSheetSources = [
+  ...chabaidaoSheetMenu(menuSheet),
+  ...mixueSheetMenu(menuSheet),
+  ...grandpaSheetSources(menuSheet),
   ...menuSheet("沙县小吃", "shaxian", "MEAL", "shaxian-01",
     "9dab303b390139c29d8ab6ecd1745a41d121048f4b5926e393eae0f69a1e237b", [
       ["plain_wontons", "美味净云吞", "云吞", "想单吃云吞，可以看看这款，并问清门店的馅料。", ["含麸质"]],

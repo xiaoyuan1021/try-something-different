@@ -61,6 +61,7 @@ for (const page of pages) {
   presentScenes.add(page.scene);
   const bytes = readFileSync(new URL(name, directory));
   const hash = createHash("sha256").update(bytes).digest("hex");
+  assert.equal(hash, page.sha256, `Source image changed for ${page.id}; review its product coordinates`);
   assert(!hashes.has(hash), `Duplicate image for ${page.id}`);
   hashes.add(hash);
   const [width, height] = jpegDimensions(bytes, page.id);

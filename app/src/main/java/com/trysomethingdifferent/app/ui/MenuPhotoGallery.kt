@@ -40,7 +40,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -83,7 +86,10 @@ internal fun MenuSheetProductButton(item: RecommendationItem) {
     val match = rememberMenuSheetMatch(item) ?: return
     var open by rememberSaveable(item.id) { mutableStateOf(false) }
     TextButton(onClick = { open = true }) { Text("查看图鉴整页") }
-    if (open) MenuPhotoGallery(match.sheet.scene, match.sheet.brand, match.sheet.id) { open = false }
+    if (open) MenuPhotoGallery(
+        match.sheet.scene, match.sheet.brand, match.sheet.id,
+        selectedProduct = match.product.takeIf { it.label == item.title && item.deal == null },
+    ) { open = false }
 }
 
 @Composable
@@ -91,6 +97,7 @@ internal fun MenuPhotoGallery(
     scene: MenuSheetScene,
     initialBrand: String?,
     initialSheetId: String? = null,
+    selectedProduct: MenuSheetProduct? = null,
     onDismiss: () -> Unit,
 ) {
     val catalog = rememberMenuSheetCatalog()
@@ -117,7 +124,7 @@ internal fun MenuPhotoGallery(
                     } else {
                         key(brand) {
                             MenuSheetPager(
-                                pages, initialSheetId, wide,
+                                pages, initialSheetId, selectedProduct, wide,
                                 header = { MenuSheetGalleryHeader(scene, compact = wide, onDismiss = onDismiss) },
                                 brandPicker = { MenuSheetBrandPicker(brands, brand) { requestedBrand = it } },
                             )
@@ -171,6 +178,7 @@ private fun MenuSheetBrandPicker(brands: List<String>, brand: String?, select: (
 private fun MenuSheetPager(
     pages: List<MenuPhotoSheet>,
     initialSheetId: String?,
+    selectedProduct: MenuSheetProduct?,
     wide: Boolean,
     header: @Composable () -> Unit,
     brandPicker: @Composable () -> Unit,
@@ -210,12 +218,14 @@ private fun MenuSheetPager(
             },
         ) { index ->
             val sheet = pages[index]
-            MenuSheetZoomPage(sheet, active = index == current, compact = wide) { zoomed ->
+            MenuSheetZoomPage(sheet, selectedProduct.takeIf { sheet.id == initialSheetId },
+                active = index == current, compact = wide) { zoomed ->
                 if (zoomed) zoomedSheet = sheet.id
                 else if (zoomedSheet == sheet.id) zoomedSheet = null
             }
         }
     }
+    val selectedLabel = selectedProduct?.label?.takeIf { page.id == initialSheetId }
     val paging: @Composable () -> Unit = {
         MenuSheetPaging(current, pages.size, compact = wide, onMove = { move(it) })
     }
@@ -231,7 +241,7 @@ private fun MenuSheetPager(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     brandPicker()
-                    MenuSheetDetails(page, compact = true)
+                    MenuSheetDetails(page, selectedLabel, compact = true)
                     MutedText("图片中的口味、热量和价格供参考。")
                 }
                 paging()
@@ -243,14 +253,14 @@ private fun MenuSheetPager(
             header()
             brandPicker()
             viewer(Modifier.fillMaxWidth().weight(1f))
-            MenuSheetDetails(page, compact = false)
+            MenuSheetDetails(page, selectedLabel, compact = false)
             paging()
         }
     }
 }
 
 @Composable
-private fun MenuSheetDetails(page: MenuPhotoSheet, compact: Boolean) {
+private fun MenuSheetDetails(page: MenuPhotoSheet, selectedLabel: String?, compact: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             page.title, Modifier.semantics { heading() }, color = Ink,
@@ -258,7 +268,7 @@ private fun MenuSheetDetails(page: MenuPhotoSheet, compact: Boolean) {
             maxLines = if (compact) Int.MAX_VALUE else 2,
             overflow = TextOverflow.Ellipsis,
         )
-        MutedText("${page.brand} · ${page.kind.label}")
+        MutedText(if (selectedLabel == null) "${page.brand} · ${page.kind.label}" else "${page.brand} · 图中已标出$selectedLabel")
         MutedText(page.credit)
     }
 }
@@ -314,9 +324,19 @@ internal fun menuSheetPan(offset: Offset, zoom: Float, fit: IntSize, viewport: I
     )
 }
 
+internal fun menuSheetFocus(rect: MenuSheetRect, fit: IntSize, viewport: IntSize): Pair<Float, Offset> {
+    if (viewport.width <= 0 || viewport.height <= 0) return 1f to Offset.Zero
+    val zoom = minOf(viewport.width / (fit.width * rect.w), viewport.height / (fit.height * rect.h))
+        .times(0.65).toFloat().coerceIn(1f, 5f)
+    val center = Offset(((0.5 - rect.x - rect.w / 2) * fit.width * zoom).toFloat(),
+        ((0.5 - rect.y - rect.h / 2) * fit.height * zoom).toFloat())
+    return zoom to menuSheetPan(center, zoom, fit, viewport)
+}
+
 @Composable
 private fun MenuSheetZoomPage(
     sheet: MenuPhotoSheet,
+    product: MenuSheetProduct?,
     active: Boolean,
     compact: Boolean,
     onZoomChanged: (Boolean) -> Unit,
@@ -351,7 +371,7 @@ private fun MenuSheetZoomPage(
                     Modifier.fillMaxSize().clipToBounds().onSizeChanged { viewport = it }
                         .transformable(gesture, canPan = { zoom > 1f })
                         .semantics {
-                            contentDescription = sheet.title
+                            contentDescription = product?.let { "${sheet.title} · 图中已标出${it.label}" } ?: sheet.title
                             stateDescription = "${(zoom * 100).roundToInt()}% 缩放"
                             customActions = if (zoom > 1f) listOf(
                                 CustomAccessibilityAction("查看左侧") { transform(zoom, Offset(viewport.width * .3f, 0f)); true },
@@ -365,15 +385,21 @@ private fun MenuSheetZoomPage(
                     val width = (target.width * zoom).roundToInt().coerceAtLeast(1)
                     val height = (target.height * zoom).roundToInt().coerceAtLeast(1)
                     val pan = menuSheetPan(offset, zoom, target, viewport)
+                    val origin = IntOffset(((size.width - width) / 2 + pan.x).roundToInt(),
+                        ((size.height - height) / 2 + pan.y).roundToInt())
                     drawImage(
                         image,
-                        dstOffset = IntOffset(
-                            ((size.width - width) / 2 + pan.x).roundToInt(),
-                            ((size.height - height) / 2 + pan.y).roundToInt(),
-                        ),
+                        dstOffset = origin,
                         dstSize = IntSize(width, height),
                         filterQuality = FilterQuality.Medium,
                     )
+                    product?.rect?.let { rect ->
+                        val bounds = rect.pixels(width, height)
+                        val topLeft = Offset((origin.x + bounds.left).toFloat(), (origin.y + bounds.top).toFloat())
+                        val outline = Size(bounds.width.toFloat(), bounds.height.toFloat())
+                        drawRect(Color.White, topLeft, outline, style = Stroke(4.dp.toPx()))
+                        drawRect(PlumDark, topLeft, outline, style = Stroke(2.dp.toPx()))
+                    }
                 }
             }
         }
@@ -385,9 +411,17 @@ private fun MenuSheetZoomPage(
             MenuSheetZoomButton("缩小", "−", compact, enabled = image != null && zoom > 1f) {
                 transform(zoom / 1.5f, Offset.Zero)
             }
-            MenuSheetZoomButton("还原", "↺", compact, enabled = image != null && zoom > 1f) {
-                offset = Offset.Zero
-                transform(1f, Offset.Zero)
+            if (product != null && zoom == 1f) {
+                MenuSheetZoomButton("定位此款", "◎", compact, enabled = image != null && viewport.width > 0) {
+                    val (scale, pan) = menuSheetFocus(product.rect, fit, viewport)
+                    offset = Offset.Zero
+                    transform(scale, pan)
+                }
+            } else {
+                MenuSheetZoomButton("还原", "↺", compact, enabled = image != null && zoom > 1f) {
+                    offset = Offset.Zero
+                    transform(1f, Offset.Zero)
+                }
             }
             MenuSheetZoomButton("放大", "+", compact, enabled = image != null && zoom < 5f) {
                 transform(zoom * 1.5f, Offset.Zero)

@@ -101,9 +101,12 @@ internal class MenuSheetCatalog(sheets: List<MenuPhotoSheet>) {
 
     fun match(item: RecommendationItem): MenuSheetMatch? {
         if (item.scene != Scene.FOOD || item.brand == null) return null
-        return cropsByItem[item.id]?.firstOrNull {
+        val matches = cropsByItem[item.id].orEmpty().filter {
             it.sheet.brand == item.brand && it.sheet.scene == MenuSheetScene.forCategory(item.foodCategory)
         }
+        val exact = matches.filter { it.product.label == item.title }
+        return coverFor(item) ?: exact.firstOrNull { it.sheet.kind == MenuSheetKind.PRICE_LIST }
+            ?: exact.firstOrNull() ?: matches.firstOrNull()
     }
 }
 
