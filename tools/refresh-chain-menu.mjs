@@ -1,7 +1,7 @@
 import { readFile, rename, writeFile, unlink } from "node:fs/promises";
 import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { sources } from "./chain-menu-sources.mjs";
+import { ikeaMenu, ikeaMenuLabel, sources, teaMenuLabel } from "./chain-menu-sources.mjs";
 
 const asset = fileURLToPath(new URL("../app/src/main/assets/chain-menu.json", import.meta.url));
 const categories = new Set(["MEAL", "MILK_TEA", "FRUIT_TEA", "PURE_TEA"]);
@@ -9,7 +9,8 @@ const checkedOn = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }
 const requestIntervalMs = 300;
 
 function textOf(html) {
-  return html.replace(/<[^>]*>/g, " ").replace(/&nbsp;|[\u200b\s]+/g, " ").trim();
+  return html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]*>/g, " ").replace(/&nbsp;|[\u200b\s]+/g, " ").trim();
 }
 
 function toFen(price) {
@@ -42,26 +43,42 @@ function readTea(html, sourceUrl, expectedBrand) {
   return { title: product.name, priceFen: toFen(product.offers.price), brand: product.brand.name };
 }
 
-function readIkeaMenu(html, source) {
-  const cards = [...html.matchAll(/<article\b[^>]*\bbc[\w-]*__card\b[\s\S]*?<\/article>/gi)];
-  for (const [card] of cards) {
-    const title = card.match(/class="bcms-image-text-cards__title"[^>]*>([\s\S]*?)<\/div>/)?.[1];
-    if (!title || textOf(title) !== source.title) continue;
+function ikeaCards(html) {
+  const cards = new Map();
+  for (const [card] of html.matchAll(/<article\b[^>]*\bbc[\w-]*__card\b[\s\S]*?<\/article>/gi)) {
+    const title = textOf(card.match(/class="bcms-image-text-cards__title"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "");
+    if (!title) continue;
     const prices = [...card.matchAll(/class="bcms-image-text-cards__price"[^>]*>([\s\S]*?)<\/div>/g)]
       .map((match) => textOf(match[1]));
-    if (prices.length !== 1) throw new Error("官方菜单缺少唯一价目");
-    const match = prices[0].match(/^¥(\d+(?:\.\d{1,2})?)(?:\s*\/\s*(.+))?$/);
-    if (!match) throw new Error(`官方菜单价目格式变更（${prices[0]}）`);
-    const [, price, serving] = match;
-    return { title: serving ? `${source.title}（${serving}）` : source.title, priceFen: toFen(price) };
+    const match = prices.length === 1 ? prices[0].match(/^¥(\d+(?:\.\d{1,2})?)(?:\s*\/\s*(.+))?$/) : null;
+    if (cards.has(title) || !match) cards.set(title, null);
+    else {
+      const [, price, serving] = match;
+      cards.set(title, { title: serving ? `${title}（${serving}）` : title, priceFen: toFen(price) });
+    }
   }
-  throw new Error("官方菜单没有匹配菜品");
+  return cards;
 }
 
 function readReport(html, source) {
   const matches = [...textOf(html).matchAll(new RegExp(source.pricePattern, "g"))];
   if (matches.length !== 1) throw new Error("报道中没有找到唯一的价格证据");
   return { title: source.title, priceFen: toFen(matches[0][1]) };
+}
+
+function readMenuSnapshot(html, source) {
+  const json = linkedData(html).flatMap((entry) => entry["@graph"] ?? [entry]);
+  const menu = json.find((entry) => entry["@type"] === "Menu" && entry.url === source.sourceUrl);
+  const brand = json.find((entry) => entry["@id"] === menu?.about?.["@id"]);
+  if (brand?.name !== source.brand || !html.includes(source.photoUrl)) {
+    throw new Error("菜单品牌或原始照片与已核对来源不匹配");
+  }
+  const offers = menu.hasMenuSection.flatMap((section) => section.hasMenuItem)
+    .filter((item) => item?.["@type"] === "MenuItem" && item.name === source.menuTitle)
+    .flatMap((item) => item.offers)
+    .filter((offer) => offer?.["@type"] === "Offer" && offer.name === source.offerName && offer.priceCurrency === "CNY");
+  if (offers.length !== 1) throw new Error("菜单找不到指定规格的唯一人民币标价");
+  return { title: source.title, priceFen: toFen(offers[0].price) };
 }
 
 async function publicHtml(url) {
@@ -166,38 +183,55 @@ function makeItem(source, listing, previous) {
   return changed ? { ...item, verifiedOn: checkedOn } : previous;
 }
 
-async function discoverMenu(url) {
-  const address = new URL(url);
-  if (address.origin !== "https://www.nckfhsm.com" || !/^\/brands\/[a-z0-9-]+\/menu\/available$/.test(address.pathname) || address.search || address.hash) {
-    throw new Error("请使用公开品牌在售菜单链接");
-  }
+async function discoverTea(address) {
   const model = linkedData(await publicHtml(address))
     .find((json) => json["@type"] === "ItemList" && Array.isArray(json.itemListElement));
   if (!model) throw new Error("没有读取到公开在售商品列表");
   const candidates = [];
+  const seenUrls = new Set();
   for (const { item } of model.itemListElement) {
     if (!isHttps(item?.url)) continue;
     const productUrl = new URL(item.url);
     if (productUrl.origin !== address.origin || !/^\/products\/[a-z0-9-]+$/i.test(productUrl.pathname) ||
-        productUrl.search || productUrl.hash) continue;
+        productUrl.search || productUrl.hash || seenUrls.has(productUrl.href)) continue;
+    seenUrls.add(productUrl.href);
     try {
       await pause(requestIntervalMs);
-      const listing = readTea(await publicHtml(productUrl), productUrl.toString());
-      candidates.push({ ...listing, sourceUrl: productUrl.toString() });
+      const listing = readTea(await publicHtml(productUrl), productUrl.href);
+      candidates.push({ ...listing, sourceUrl: productUrl.href, verifiedOn: checkedOn, menuLabel: teaMenuLabel });
     } catch (error) {
       console.error(`略过 ${item.name}（${error.message}）`);
     }
   }
+  return candidates;
+}
+
+async function discoverMenu(url) {
+  const address = new URL(url);
+  let candidates;
+  if (address.href === ikeaMenu) {
+    candidates = [...ikeaCards(await publicHtml(address)).values()].filter(Boolean)
+      .map((listing) => ({ ...listing, brand: "宜家餐厅", sourceUrl: ikeaMenu, verifiedOn: checkedOn, menuLabel: ikeaMenuLabel }));
+  } else if (address.origin === "https://www.nckfhsm.com" && !address.username && !address.password &&
+      /^\/brands\/[a-z0-9-]+\/menu\/available$/.test(address.pathname) && !address.hash &&
+      (!address.search || /^\?page=[1-9]\d?$/.test(address.search))) {
+    candidates = await discoverTea(address);
+  } else {
+    throw new Error("请使用中国大陆饮品在售列表或宜家中国官方菜单链接");
+  }
+  if (!candidates.length) throw new Error("没有找到可核对的人民币单品价");
   console.log(JSON.stringify(candidates, null, 2));
 }
 
-async function refresh(catalog, original, dryRun) {
+async function refresh(catalog, original, dryRun, selectedSources) {
   const articles = new Map();
+  let ikea;
   const byId = new Map(catalog.items.map((item) => [item.id, item]));
   const errors = [];
   let added = 0;
   let updated = 0;
-  for (const source of sources) {
+  let preserved = 0;
+  for (const source of selectedSources) {
     try {
       if (!articles.has(source.sourceUrl)) {
         // Pace distinct requests and reuse a shared source page across its dishes.
@@ -205,20 +239,29 @@ async function refresh(catalog, original, dryRun) {
         articles.set(source.sourceUrl, publicHtml(source.sourceUrl));
       }
       const html = await articles.get(source.sourceUrl);
+      if (source.parser === "ikea" && !ikea) ikea = ikeaCards(html);
       const listing = source.parser === "tea" ? readTea(html, source.sourceUrl, source.brand)
-        : source.parser === "ikea" ? readIkeaMenu(html, source) : readReport(html, source);
+        : source.parser === "ikea" ? ikea.get(source.title)
+        : source.parser === "menuSnapshot" ? readMenuSnapshot(html, source) : readReport(html, source);
+      if (!listing) throw new Error("官方菜单缺少对应商品的唯一人民币价目");
       const previous = byId.get(source.id);
       const item = makeItem(source, listing, previous);
       if (!previous) added++;
       else if (item !== previous) updated++;
       byId.set(source.id, item);
     } catch (error) {
+      if (byId.has(source.id)) preserved++;
       errors.push(`${source.brand} / ${source.title ?? source.id}  ${error.message}`);
     }
   }
-  if (errors.length) throw new Error(`有 ${errors.length} 项无法核对，菜单文件保持原样\n${errors.join("\n")}`);
+  if (errors.length === selectedSources.length) {
+    throw new Error(`本次所有菜单来源均无法核对，菜单文件保持原样\n${errors.join("\n")}`);
+  }
+  if (errors.length) {
+    console.error(`${errors.length} 项本次无法核对，保留 ${preserved} 项原价及核验日期，跳过 ${errors.length - preserved} 项新增候选\n${errors.join("\n")}`);
+  }
   if (added + updated === 0) {
-    console.log(`菜单已是最新，共 ${catalog.items.length} 项，版本 ${catalog.version}`);
+    console.log(`本次核对 ${selectedSources.length - errors.length} 项，有效价目无变化，目录 ${catalog.items.length} 项，版本 ${catalog.version}`);
     return;
   }
   const next = { version: catalog.version + 1, items: [...byId.values()] };
@@ -234,21 +277,26 @@ async function refresh(catalog, original, dryRun) {
       throw error;
     }
   }
-  console.log(`${dryRun ? "预计新增" : "新增"} ${added} 项，更新 ${updated} 项，共 ${next.items.length} 项，菜单版本 ${next.version}`);
+  console.log(`本次核对 ${selectedSources.length - errors.length} 项，${dryRun ? "预计新增" : "新增"} ${added} 项，更新 ${updated} 项，共 ${next.items.length} 项，菜单版本 ${next.version}`);
 }
 
 try {
   const [option, argument, ...rest] = process.argv.slice(2);
   if (option === "--discover" && argument && !rest.length) {
     await discoverMenu(argument);
-  } else if (!argument && [undefined, "--check", "--dry-run"].includes(option)) {
+  } else if ((!argument && [undefined, "--check", "--dry-run"].includes(option)) ||
+      (option === "--brand" && argument && (!rest.length || (rest.length === 1 && rest[0] === "--dry-run")))) {
     const original = await readFile(asset, "utf8");
     const catalog = JSON.parse(original);
     validateCatalog(catalog);
     if (option === "--check") console.log(`菜单版本 ${catalog.version}，${catalog.items.length} 项通过校验`);
-    else await refresh(catalog, original, option === "--dry-run");
+    else {
+      const selectedSources = option === "--brand" ? sources.filter((source) => source.brand === argument) : sources;
+      if (!selectedSources.length) throw new Error(`未配置品牌来源（${argument}）`);
+      await refresh(catalog, original, option === "--dry-run" || rest[0] === "--dry-run", selectedSources);
+    }
   } else {
-    throw new Error("用法  node tools/refresh-chain-menu.mjs [--check | --dry-run | --discover 公开品牌菜单URL]");
+    throw new Error("用法  node tools/refresh-chain-menu.mjs [--check | --dry-run | --brand 品牌 [--dry-run] | --discover 公开菜单URL]");
   }
 } catch (error) {
   console.error(error.message);

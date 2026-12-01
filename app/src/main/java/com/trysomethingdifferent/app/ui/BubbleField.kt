@@ -43,8 +43,8 @@ internal class BubbleField(private val random: Random = Random.Default) {
         popping.removeAll { it.progress >= 1f }
     }
 
-    fun popAt(x: Float, y: Float): Boolean {
-        if (x !in 0f..width || y !in 0f..height) return false
+    fun popAt(x: Float, y: Float): BubbleBurst? {
+        if (x !in 0f..width || y !in 0f..height) return null
         var nearest = -1
         var nearestDistance = 24f * 24f
         for (index in floating.lastIndex downTo 0) {
@@ -62,14 +62,15 @@ internal class BubbleField(private val random: Random = Random.Default) {
         return pop(nearest)
     }
 
-    fun popVisible(): Boolean = pop(floating.indexOfLast { it.y in 0f..height })
+    fun popVisible(): BubbleBurst? = pop(floating.indexOfLast { it.y in 0f..height })
 
-    private fun pop(index: Int): Boolean {
-        if (index < 0) return false
+    private fun pop(index: Int): BubbleBurst? {
+        if (index < 0) return null
         val bubble = floating.removeAt(index)
-        popping += BubbleBurst(bubble.x, bubble.y, bubble.radius, bubble.colorIndex)
+        val burst = BubbleBurst(bubble.x, bubble.y, bubble.radius, bubble.colorIndex)
+        popping += burst
         floating.add(0, spawn())
-        return true
+        return burst
     }
 
     private fun spawn(y: Float? = null): FloatingBubble {

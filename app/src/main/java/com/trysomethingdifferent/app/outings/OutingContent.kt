@@ -67,8 +67,22 @@ internal data class OutingPhoto(
 
 @Composable
 internal fun rememberOutingGuide(id: String): OutingGuide? {
+    val guides = rememberOutingGuidesJson()
+    return remember(guides, id) { guides?.optJSONObject(id)?.let(::outingGuide) }
+}
+
+@Composable
+internal fun rememberOutingGuides(ids: List<String>): Map<String, OutingGuide> {
+    val guides = rememberOutingGuidesJson()
+    return remember(guides, ids) {
+        ids.mapNotNull { id -> guides?.optJSONObject(id)?.let(::outingGuide)?.let { id to it } }.toMap()
+    }
+}
+
+@Composable
+private fun rememberOutingGuidesJson(): JSONObject? {
     val context = LocalContext.current
-    val guides = remember(context) {
+    return remember(context) {
         try {
             context.assets.open("outing-guides.json").bufferedReader(Charsets.UTF_8).use {
                 JSONObject(it.readText())
@@ -79,7 +93,6 @@ internal fun rememberOutingGuide(id: String): OutingGuide? {
             null
         }
     }
-    return remember(guides, id) { guides?.optJSONObject(id)?.let(::outingGuide) }
 }
 
 private fun outingGuide(entry: JSONObject): OutingGuide? = try {
@@ -139,10 +152,10 @@ private fun outingPhoto(entry: JSONObject): OutingPhoto? {
 }
 
 @Composable
-internal fun OutingPhotoCover(photo: OutingPhoto, detailed: Boolean) = key(photo.asset) {
+internal fun OutingPhotoCover(photo: OutingPhoto, detailed: Boolean, thumbnail: Boolean = false) = key(photo.asset) {
     val context = LocalContext.current
-    val bitmap by produceState<ImageBitmap?>(null, context, photo.asset) {
-        value = withContext(Dispatchers.IO) { readPhoto(context, photo.asset) }
+    val bitmap by produceState<ImageBitmap?>(null, context, photo.asset, thumbnail) {
+        value = withContext(Dispatchers.IO) { readPhoto(context, photo.asset, thumbnail) }
     }
     Box(
         Modifier.fillMaxWidth().aspectRatio(if (detailed) 1.65f else 2.2f).background(Lilac),
@@ -162,8 +175,9 @@ internal fun OutingPhotoCover(photo: OutingPhoto, detailed: Boolean) = key(photo
     }
 }
 
-private fun readPhoto(context: Context, name: String): ImageBitmap? = try {
-    context.assets.open("outing-photos/$name").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+private fun readPhoto(context: Context, name: String, thumbnail: Boolean): ImageBitmap? = try {
+    val options = BitmapFactory.Options().apply { inSampleSize = if (thumbnail) 2 else 1 }
+    context.assets.open("outing-photos/$name").use { BitmapFactory.decodeStream(it, null, options)?.asImageBitmap() }
 } catch (_: IOException) {
     null
 }

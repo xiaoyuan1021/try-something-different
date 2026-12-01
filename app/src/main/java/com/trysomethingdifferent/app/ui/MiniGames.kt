@@ -7,7 +7,6 @@ import android.os.Build
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -46,6 +45,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -61,7 +61,6 @@ import androidx.lifecycle.compose.currentStateAsState
 import com.trysomethingdifferent.app.R
 import kotlin.math.cos
 import kotlin.math.sin
-import kotlin.random.Random
 
 private val bubbleColors = listOf(
     Color(0xFF8BEAC9), Color(0xFF9FB9FF), Color(0xFFFFA5C6),
@@ -142,17 +141,17 @@ internal fun RelaxScreen() {
         onDispose { audio.release() }
     }
 
-    val confirmPop by rememberUpdatedState {
+    val confirmPop by rememberUpdatedState { burst: BubbleBurst ->
         poppedCount++
         fieldFrame.value = field
         haptics.performHapticFeedback(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackType.Confirm
             else HapticFeedbackType.VirtualKey,
         )
-        if (soundEnabled) sound?.play()
+        if (soundEnabled) sound?.play(burst.radius)
     }
     val popVisible = {
-        field.popVisible().also { if (it) confirmPop() }
+        field.popVisible()?.also(confirmPop) != null
     }
 
     LaunchedEffect(field, lifecycleState) {
@@ -194,9 +193,17 @@ internal fun RelaxScreen() {
                     fieldFrame.value = field
                 }
                 .pointerInput(field, density) {
-                    detectTapGestures(onTap = { tap ->
-                        if (field.popAt(tap.x / density, tap.y / density)) confirmPop()
-                    })
+                    awaitPointerEventScope {
+                        while (true) {
+                            for (press in awaitPointerEvent().changes) {
+                                if (!press.changedToDown()) continue
+                                val touch = press.position
+                                val burst = field.popAt(touch.x / density, touch.y / density) ?: continue
+                                press.consume()
+                                confirmPop(burst)
+                            }
+                        }
+                    }
                 }
                 .onKeyEvent {
                     if (it.type == KeyEventType.KeyUp && (it.key == Key.Enter || it.key == Key.Spacebar)) {
@@ -277,8 +284,9 @@ private class BubbleAudio(context: Context) {
         sample = pool.load(context, R.raw.bubble_pop, 1)
     }
 
-    fun play() {
-        if (ready) pool.play(sample, 0.5f, 0.5f, 1, 0, 0.92f + Random.nextFloat() * 0.19f)
+    fun play(radius: Float) {
+        val pitch = (1.28f - radius * 0.012f).coerceIn(0.8f, 1.15f)
+        if (ready) pool.play(sample, 0.5f, 0.5f, 1, 0, pitch)
     }
 
     fun release() {

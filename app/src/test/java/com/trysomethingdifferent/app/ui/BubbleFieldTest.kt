@@ -4,6 +4,8 @@ import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -44,10 +46,13 @@ class BubbleFieldTest {
         val oldCount = field.bubbles.size
         val tapped = field.bubbles.last()
 
-        assertFalse(field.popAt(-1f, tapped.y))
-        assertTrue(field.popAt(tapped.x, tapped.y))
+        assertNull(field.popAt(-1f, tapped.y))
+        val burst = requireNotNull(field.popAt(tapped.x, tapped.y))
         assertFalse(tapped in field.bubbles)
-        assertEquals(0f, field.bursts.single().progress, 0f)
+        assertSame(burst, field.bursts.single())
+        assertEquals(tapped.radius, burst.radius, 0f)
+        assertEquals(tapped.colorIndex, burst.colorIndex)
+        assertEquals(0f, burst.progress, 0f)
         assertEquals(oldCount, field.bubbles.size)
         val replacement = field.bubbles.first()
         assertTrue(replacement.y > 580f)
@@ -60,6 +65,21 @@ class BubbleFieldTest {
     }
 
     @Test
+    fun distinctTouchesCanPopTwoBubblesBeforeTheNextFrame() {
+        val field = field()
+        val top = field.bubbles.first()
+        val bottom = field.bubbles.last()
+        val count = field.bubbles.size
+
+        val firstBurst = requireNotNull(field.popAt(top.x, top.y))
+        val secondBurst = requireNotNull(field.popAt(bottom.x, bottom.y))
+
+        assertEquals(listOf(firstBurst, secondBurst), field.bursts)
+        assertEquals(count, field.bubbles.size)
+        assertTrue(field.bursts.all { it.progress == 0f })
+    }
+
+    @Test
     fun bubblesThatLeaveTheTopReplenishAndResetClearsBursts() {
         val field = field()
         val initial = field.bubbles.toSet()
@@ -68,7 +88,7 @@ class BubbleFieldTest {
 
         assertEquals(initial.size, field.bubbles.size)
         assertFalse(field.bubbles.any(initial::contains))
-        assertTrue(field.popVisible())
+        assertSame(requireNotNull(field.popVisible()), field.bursts.single())
         assertEquals(1, field.bursts.size)
 
         field.reset()

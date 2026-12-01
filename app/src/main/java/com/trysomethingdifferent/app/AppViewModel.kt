@@ -60,6 +60,7 @@ data class AppState(
     val notice: String? = null,
     val availableItems: List<RecommendationItem> = emptyList(),
     val outingCities: List<String> = emptyList(),
+    val outingGallery: List<RankedRecommendation>? = null,
     val needsCity: Boolean = false,
     val completedPuzzles: List<CompletedPuzzle> = emptyList(),
 )
@@ -266,6 +267,39 @@ class AppViewModel(
     fun openDetail() = action {
         val card = active ?: return@action
         if (card.exhausted) return@action
+        showCardDetail(card)
+    }
+
+    fun openOutingGallery() = action {
+        val session = browseSession ?: return@action
+        if (current.screen != AppScreen.BROWSE || session.scene != Scene.WEEKEND ||
+            allowGeneric || !isCuratedCity(session.city)
+        ) return@action
+        val options = rank(session, generic = false).filter { it.item.hasVerifiedLocation }
+        mutableState.update { it.copy(outingGallery = options) }
+    }
+
+    fun closeOutingGallery() {
+        mutableState.update { it.copy(outingGallery = null) }
+    }
+
+    fun openOutingFromGallery(id: String) = action {
+        val previous = active ?: return@action
+        val gallery = current.outingGallery ?: return@action
+        val selected = gallery.firstOrNull { it.item.id == id } ?: return@action
+        val card = previous.copy(
+            item = selected.item,
+            attemptId = previous.attemptId.takeIf { previous.item.id == id },
+            reason = selected.reason,
+            seenIds = previous.seenIds + id,
+            exhausted = false,
+            orderedIds = gallery.map { it.item.id },
+        )
+        repository.setActiveCard(card)
+        showCardDetail(card)
+    }
+
+    private suspend fun showCardDetail(card: ActiveCard) {
         logCard(card, EventAction.OPEN, key = "open")
         applyCard(card, AppScreen.DETAIL)
     }
@@ -468,6 +502,7 @@ class AppViewModel(
                 attempt = null,
                 browseStatus = BrowseStatus.EMPTY,
                 needsCity = session.needsWeekendCity(generic),
+                outingGallery = null,
             )
         }
         setScreen(screen)
@@ -527,6 +562,7 @@ class AppViewModel(
                 attempt = attempt.takeUnless { value.exhausted },
                 browseStatus = if (value.exhausted) BrowseStatus.EXHAUSTED else BrowseStatus.READY,
                 needsCity = false,
+                outingGallery = null,
             )
         }
         setScreen(screen)

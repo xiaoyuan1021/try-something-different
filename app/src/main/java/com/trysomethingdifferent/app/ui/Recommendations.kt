@@ -61,6 +61,7 @@ import com.trysomethingdifferent.app.outings.OutingGuide
 import com.trysomethingdifferent.app.outings.OutingGuidePanel
 import com.trysomethingdifferent.app.outings.OutingPhoto
 import com.trysomethingdifferent.app.outings.OutingPhotoCover
+import com.trysomethingdifferent.app.outings.OutingPhotoGallery
 import com.trysomethingdifferent.app.outings.rememberOutingGuide
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -70,6 +71,8 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
     var filtering by rememberSaveable { mutableStateOf(false) }
     var skipping by rememberSaveable { mutableStateOf(false) }
     val card = state.card
+    val curatedOuting = session.scene == Scene.WEEKEND && !state.settings.genericWeekend &&
+        outingCityKey(session.city) in state.outingCities
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (session.scene == Scene.WEEKEND) {
@@ -93,10 +96,18 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
                     Mark(Glyph.Filter, color = Plum)
                 }
             }
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Choice("全部目的", session.outingPurpose == null, { viewModel.chooseOutingPurpose(null) })
-                OutingPurpose.entries.forEach { purpose ->
-                    Choice(purpose.label, session.outingPurpose == purpose, { viewModel.chooseOutingPurpose(purpose) })
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Choice("全部目的", session.outingPurpose == null, { viewModel.chooseOutingPurpose(null) })
+                    OutingPurpose.entries.forEach { purpose ->
+                        Choice(purpose.label, session.outingPurpose == purpose, { viewModel.chooseOutingPurpose(purpose) })
+                    }
+                }
+                if (curatedOuting) {
+                    TextButton(onClick = viewModel::openOutingGallery) { Text("景点图集") }
                 }
             }
         }
@@ -157,6 +168,14 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
             }
         }
     }
+    state.outingGallery?.let { gallery ->
+        OutingPhotoGallery(
+            city = session.city.orEmpty(),
+            places = gallery.map { it.item },
+            onOpen = viewModel::openOutingFromGallery,
+            onDismiss = viewModel::closeOutingGallery,
+        )
+    }
     if (filtering) ConditionDialog(
         state = state,
         weekend = session.scene == Scene.WEEKEND,
@@ -193,6 +212,7 @@ internal fun BrowseScreen(state: AppState, viewModel: AppViewModel) {
 private fun FoodFilters(state: AppState, session: SessionContext, viewModel: AppViewModel, onAdjust: () -> Unit) {
     val category = session.foodCategory ?: FoodCategory.MEAL
     var choosingBrand by rememberSaveable { mutableStateOf(false) }
+    var browsingMenu by rememberSaveable { mutableStateOf(false) }
     val brands = remember(state.availableItems, category) {
         state.availableItems.filter { it.foodCategory == category }.mapNotNull { it.brand }.distinct().sorted()
     }
@@ -204,8 +224,9 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
         }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Secondary(session.foodBrand ?: "全部品牌", { choosingBrand = true }, Modifier.weight(1f), glyph = Glyph.Filter)
-        Secondary("调整条件", onAdjust, Modifier.weight(1f), glyph = Glyph.Time)
+        Secondary(session.foodBrand ?: "全部品牌", { choosingBrand = true }, Modifier.weight(1f))
+        Secondary("调整条件", onAdjust, Modifier.weight(1f))
+        Secondary("查菜单", { browsingMenu = true }, Modifier.weight(1f), glyph = Glyph.Food)
     }
     val presets = if (category == FoodCategory.MEAL) listOf(15, 25, 40) else listOf(10, 15, 25)
     val customBudget = session.budget?.takeUnless(presets::contains)
@@ -215,6 +236,13 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
             Choice("¥$budget 以内", session.budget == budget, { viewModel.chooseFoodBudget(budget) })
         }
     }
+    if (browsingMenu) ChainMenuBrowser(
+        items = state.availableItems,
+        category = category,
+        initialBrand = session.foodBrand,
+        dietExclusions = state.settings.dietExclusions,
+        onDismiss = { browsingMenu = false },
+    )
     if (choosingBrand) AlertDialog(
         onDismissRequest = { choosingBrand = false },
         title = { Text("选择品牌") },
@@ -289,7 +317,7 @@ private fun RecommendationCard(
             Text(item.change, style = MaterialTheme.typography.bodyMedium, color = Ink)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 item.minutes?.let { Tag(formatMinutes(it), Glyph.Time) } ?: Tag("时长待确认", Glyph.Time)
-                Tag(if (item.brand != null) "参考 ${item.priceLabel()}" else item.priceLabel(), Glyph.Money)
+                Tag(if (item.brand != null) item.foodPriceCaption() else item.priceLabel(), Glyph.Money)
                 Tag(item.primaryTag)
             }
             Panel(color = WhitePaper.copy(alpha = .71f)) {
@@ -453,7 +481,7 @@ private fun MapPanel(item: RecommendationItem, sessionCity: String?) {
             if (area.isNotBlank()) MutedText(area)
             if (item.brand != null) {
                 item.menuLabel?.let { MutedText(it) }
-                MutedText("参考价格和供应情况以门店点单页为准。")
+                MutedText(if (item.menuPriceFen != null) "售价和供应以实际门店为准。" else "请在门店点单页核对价格和供应。")
             }
             if (item.scene == Scene.WEEKEND) {
                 MutedText("建议时长为活动停留时间。往返路程与营业状态可在地图查看。")
@@ -476,7 +504,12 @@ private fun MapPanel(item: RecommendationItem, sessionCity: String?) {
             }
             item.verifiedOn?.let { verified ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (item.brand == null) "地点核对 $verified" else "菜单核对 $verified", style = MaterialTheme.typography.bodySmall, color = Muted)
+                    val label = when {
+                        item.brand == null -> "地点核对"
+                        item.menuPriceFen != null -> "价格记录"
+                        else -> "商品资料"
+                    }
+                    Text("$label $verified", style = MaterialTheme.typography.bodySmall, color = Muted)
                     item.sourceUrl?.let { source ->
                         TextButton(onClick = { mapFailed = !openLink(context, source) }) { Text("查看来源") }
                     }
@@ -498,7 +531,7 @@ private fun MapPanel(item: RecommendationItem, sessionCity: String?) {
     )
 }
 
-private fun openLink(context: Context, url: String): Boolean = try {
+internal fun openLink(context: Context, url: String): Boolean = try {
     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     true
 } catch (_: ActivityNotFoundException) {
@@ -509,6 +542,12 @@ private fun openLink(context: Context, url: String): Boolean = try {
 
 private fun copyText(context: Context, value: String) {
     context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("地图关键词", value))
+}
+
+internal fun RecommendationItem.foodPriceCaption(): String = when {
+    menuPriceFen != null -> "参考 ${priceLabel()}"
+    minPrice != null || maxPrice != null -> "估算 ${priceLabel()}"
+    else -> "价格待核对"
 }
 
 private fun RecommendationItem.priceLabel(): String = when {

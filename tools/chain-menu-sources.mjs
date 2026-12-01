@@ -1,6 +1,12 @@
 const teaBase = "https://www.nckfhsm.com/products/";
-const ikeaMenu = "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/";
+export const ikeaMenu = "https://www.ikea.cn/cn/zh/landing-page/1e0d9f6a97d045d5b669126f8c8969fd/";
+export const teaMenuLabel = "中国大陆饮品资料库 · 默认规格 · 未指定门店";
+export const ikeaMenuLabel = "宜家中国官方菜单 · 各商场供应和价格可能不同";
 const weijiaReport = "https://www.jjckb.cn/20260731/7b64794b672846e8a52a5cc117febac7/c.html";
+const laoxiangjiReport = "https://static.cdsb.com/micropub/Articles/202605/f56b9700877084d6cd89fa9c0556496a.html";
+const weijiaMealsReport = "https://news.ifeng.com/c/8vIMRZ8YP1t";
+const shakeShackMenu = "https://seeat.ai/zh/menus/cn/shake-shack";
+const shakeShackPhoto = "https://storage.googleapis.com/seeat-webapp-production-images/website-menu-pages/source-pages/16f45574a94163b7c79829ed168c22cf30e544adc6a6f52156d5824522bcaaaa.jpg";
 
 function tea(brand, prefix, category, entries) {
   return entries.map(([id, slug, primaryTag, change, dietTags]) => ({
@@ -12,7 +18,7 @@ function tea(brand, prefix, category, entries) {
     dietTags: dietTags ?? (category === "MILK_TEA" ? ["含蛋奶"] : []),
     sourceUrl: teaBase + slug,
     parser: "tea",
-    menuLabel: "公开饮品资料库参考价 · 中国大陆 · 默认规格",
+    menuLabel: teaMenuLabel,
   }));
 }
 
@@ -114,6 +120,72 @@ const teas = [
     ["orchid", "bai-lan", "花香", "在花香奶茶里换成白兰的风味。"],
     ["hojicha_soy", "bei-cha-yu-dou-ru", "豆香", "试试偏烘焙的焙茶与豆乳搭在一起。"],
   ]),
+  ...tea("CoCo都可", "coco", "MILK_TEA", [
+    ["pearl_milk_tea", "zhen-zhu-nai-cha-33366", "奶香", "点一杯基础奶茶，搭配有嚼劲的珍珠。"],
+    ["milk_tea_trio", "nai-cha-san-xiong-di-33364", "奶香", "想喝带多种小料的奶茶时可以试这杯。"],
+    ["brown_sugar_boba", "hei-tang-zhen-zhu-nai-cha-coco-dou-ke", "奶香", "用黑糖珍珠给经典奶茶添一点焦糖香。"],
+    ["salted_cheese_oolong", "xian-lao-ya-shi-xiang", "茶香", "试试鸭屎香乌龙搭配带咸味的奶盖。"],
+  ]),
+  ...tea("CoCo都可", "coco", "FRUIT_TEA", [
+    ["passion_duo", "xian-bai-xiang-shuang-xiang-pao-33582", "果香", "用百香果的酸香换掉平时的奶味。"],
+    ["passion_green", "bai-xiang-lv-cha-coco-dou-ke", "果香", "想喝一杯清爽的酸甜果茶，可以点百香绿茶。"],
+    ["lemon_tea", "shou-da-ning-meng-cha-coco-dou-ke", "清爽", "想喝味道更直接的柠檬茶，可以试试手打版。"],
+    ["guava_lemon", "ba-le-ning-meng-coco-dou-ke", "果香", "试试芭乐和柠檬混在一起的果香。"],
+  ]),
+  ...tea("乐乐茶", "leletea", "MILK_TEA", [
+    ["brown_sugar_boba", "hei-tang-bo-ba-zang-zang-cha", "奶香", "试试黑糖波霸的焦香和嚼劲。"],
+    ["matcha_boba", "xian-fa-lao-mo-cha-zang-zang-cha", "茶香", "想换掉红茶底时，可以试试抹茶搭配黑糖珍珠。"],
+    ["taro_boba", "xian-fa-lao-yu-ni-bo-ba-xi-lan-hong-cha-xian-tian-jiao-xiang", "奶香", "用芋泥和波霸给锡兰红茶加一点软糯口感。"],
+  ]),
+  ...tea("乐乐茶", "leletea", "FRUIT_TEA", [
+    ["mango_pomelo", "yang-zhi-gan-lu-bai-he-bu-ni", "果香", "想点芒果口味时可以试试杨枝甘露。", ["含蛋奶"]],
+    ["grape_cheese", "pu-tao-lao-lao", "果香", "想喝葡萄味，也想留一点奶酪的醇厚感时选它。", ["含蛋奶"]],
+    ["strawberry_peach_cheese", "cao-mei-tao-zi-lao-lao", "果香", "试试草莓和桃子的甜香搭配奶酪。", ["含蛋奶"]],
+    ["hawthorn_strawberry", "ye-shan-zha-cao-mei-bing-suan-tian-qing-tou", "果香", "想多一点酸味，可以选山楂加草莓。"],
+  ]),
+  ...tea("7分甜", "sevenfen", "MILK_TEA", [
+    ["caramel_biscuit", "jiao-tang-bing-gan-bo-bo-nai-cha", "奶香", "想喝偏甜点风味的奶茶，可以尝试焦糖饼干味。"],
+    ["caramel_brulee", "jiao-tang-hou-bu-lei-bo-bo-nai-cha", "奶香", "试试焦糖布蕾风味搭配波波小料。"],
+  ]),
+  ...tea("7分甜", "sevenfen", "FRUIT_TEA", [
+    ["mango_pomelo", "yang-zhi-gan-lu-jing-dian-ban-2", "果香", "喜欢芒果和柚子搭配时，可以点经典规格。", ["含蛋奶"]],
+    ["strawberry_mango", "cao-mei-gu-ti-yang-zhi-gan-lu", "果香", "想在杨枝甘露风味上加一些草莓香，可以试这款。", ["含蛋奶"]],
+    ["juicy_orange", "bao-zhi-xian-cheng-2", "果香", "这次试试橙子的酸甜滋味。"],
+  ]),
+  ...tea("柠檬向右", "lemonright", "FRUIT_TEA", [
+    ["apple_lemon", "yi-ke-ping-guo-ning-meng-cha", "果香", "喜欢苹果香时，可以用它替换基础柠檬茶。"],
+    ["oolong_lemon", "ya-shi-xiang-ning-meng-cha-6", "清爽", "想让柠檬茶多一点乌龙香，可以点鸭屎香茶底。"],
+    ["dahongpao_lemon", "yan-yun-da-hong-pao-ning-meng-cha-ning-meng-xiang-you", "茶香", "试试焙火更明显的大红袍搭柠檬。"],
+    ["grape_pomelo_lemon", "pu-tao-bai-you-ning-meng-cha", "果香", "柠檬之外再加葡萄和白柚，果味更丰富。"],
+  ]),
+  ...tea("柠檬向右", "lemonright", "MILK_TEA", [
+    ["sesame_milk", "da-hong-pao-hei-zhi-ma-qing-ru-cha", "茶香", "想喝带黑芝麻香的轻乳茶，可以从这杯入手。"],
+  ]),
+  ...tea("爷爷不泡茶", "grandpa", "MILK_TEA", [
+    ["rose_roasted_milk", "sai-wai-mei-gui-kao-nai", "花香", "想试试玫瑰搭烤奶的风味时，可以点这杯。"],
+    ["matcha_brown_sugar", "mo-cha-hei-tang-zhen-zhu-ye-ye-bu-pao-cha", "茶香", "用抹茶替换常点的红茶底，保留黑糖珍珠。"],
+    ["handmade_boba", "you-jue-tou-shou-ao-zhen-zhu", "奶香", "想要更明显的小料嚼感，可以试手熬珍珠。"],
+    ["berry_milk", "qq-mei-mei-nai-cha-ye-ye-bu-pao-cha", "果香", "想点带莓果风味的奶茶时，可以试这一杯。"],
+  ]),
+  ...tea("益禾堂", "yihetang", "MILK_TEA", [
+    ["roasted_milk", "yi-he-kao-nai", "奶香", "初次点这家，想尝带烘烤香的奶茶可以选它。"],
+    ["pearl_milk_tea", "zhen-zhu-nai-cha", "奶香", "想喝经典奶茶并保留珍珠，可以从这款开始。"],
+    ["thai_milk", "zhen-xuan-tai-nai-yi-he-tang", "茶香", "试试泰式奶茶的浓甜茶味。"],
+  ]),
+  ...tea("益禾堂", "yihetang", "FRUIT_TEA", [
+    ["mango_pomelo", "yang-zhi-gan-lu-1", "果香", "想把奶茶换成芒果甜香主导的饮品，可以点它。", ["含蛋奶"]],
+    ["jasmine_peach", "mi-tao-mo-li-bing-cha-yi-he-tang", "花香", "用蜜桃甜香搭茉莉茶，可以点一杯冰饮。"],
+    ["strawberry_ice_tea", "hong-yan-cao-mei-bing-cha", "果香", "拿草莓果茶换掉偏甜的奶茶。"],
+  ]),
+  ...tea("KOI", "koi", "MILK_TEA", [
+    ["roasted_oolong", "tan-wu-long-nai-cha", "茶香", "想喝焙火香更清楚的奶茶，可以试碳乌龙。"],
+    ["earl_grey", "bo-jue-nai-cha", "茶香", "用伯爵红茶的香气换掉平时的奶茶茶底。"],
+    ["boba", "bo-ba-nai-cha-1", "奶香", "想喝带大颗小料的奶茶时，可以点波霸。"],
+    ["golden_boba", "huang-jin-zhen-nai", "奶香", "想尝这家的经典珍珠口感，可以试这杯。"],
+  ]),
+  ...tea("KOI", "koi", "FRUIT_TEA", [
+    ["strawberry_tea", "san-chong-cao-mei-guo-cha", "果香", "喜欢草莓风味时，可以试果茶这个版本。"],
+  ]),
 ];
 
 function meals(brand, prefix, sourceUrl, parser, menuLabel, entries) {
@@ -133,7 +205,7 @@ function meals(brand, prefix, sourceUrl, parser, menuLabel, entries) {
 }
 
 const restaurants = [
-  ...meals("宜家餐厅", "ikea", ikeaMenu, "ikea", "宜家中国官方参考菜单 · 餐厅标价", [
+  ...meals("宜家餐厅", "ikea", ikeaMenu, "ikea", ikeaMenuLabel, [
     ["swedish_meatballs", "瑞典式肉丸", "咸香", "想吃肉丸，又想用土豆泥换掉米饭时可以试试。", ["含肉", "含蛋奶"]],
     ["salmon_vegetables", "香烤三文鱼配时蔬", "清鲜", "一份烤鱼配时蔬，想换淡一点的正餐可以选它。", ["含肉"]],
     ["steak_potatoes", "香烤牛排配V薯", "咸香", "用烤牛排和薯块换一顿西式主餐。", ["含肉"]],
@@ -146,6 +218,14 @@ const restaurants = [
     ["cheese_meat_pasta", "意式芝士肉酱面", "酱香", "想吃奶酪和肉酱，可以选意面。", ["含肉", "含麸质", "含蛋奶"]],
     ["plant_meatballs", "植物蛋白素肉丸", "咸香", "想尝植物蛋白做的丸子，可以选这份。", []],
     ["curry_plant_meatballs", "咖喱植物蛋白素肉丸", "酱香", "用咖喱丸子配饭，换一份不一样的主食。", []],
+    ["smoked_salmon", "热熏三文鱼", "清鲜", "换成烟熏风味的三文鱼，搭配喜欢的配菜。", ["含肉"]],
+    ["salmon_wrap", "烟熏三文鱼卷", "清鲜", "想吃轻便一点的主食，可以选烟熏鱼卷。", ["含肉", "含麸质"]],
+    ["beef_cheese_wrap", "牛肉芝士卷", "咸香", "用薄饼把牛肉和芝士卷起来，换掉米饭主食。", ["含肉", "含麸质", "含蛋奶"]],
+    ["chicken_caesar", "鸡肉凯撒色拉", "清鲜", "想换成菜叶和鸡肉搭配的轻食时可以选它。", ["含肉"]],
+    ["plant_burger", "植物基迷你汉堡", "咸香", "想试试小份植物基汉堡的人可以点它。", ["含麸质"]],
+    ["falafel", "鹰嘴豆泥丸", "豆香", "想换一种豆类为主的搭配，可以试试鹰嘴豆泥丸。", []],
+    ["chicken_leg", "香烤鸡腿", "咸香", "喜欢烤制鸡肉的口感，可以点鸡腿再搭配主食。", ["含肉"]],
+    ["plant_chicken_pasta", "植物素鸡块意面儿童餐", "酱香", "想给孩子换一份意面，可以看看这份植物素鸡块搭配。", ["含麸质"]],
   ]),
   ...meals("魏家凉皮", "weijia", weijiaReport, "report", "2026-07-31 公开门店调价报道 · 上海门店有价格调整", [
     ["sesame_cold_noodles", "麻酱凉皮", "酱香", "想吃凉口主食时，可以点一份麻酱凉皮。", ["含麸质", "含坚果"], {
@@ -159,6 +239,37 @@ const restaurants = [
     }],
     ["angus_cheeseburger", "安格斯牛肉芝士堡", "咸香", "想换份汉堡，可以试试牛肉芝士的组合。", ["含肉", "含麸质", "含蛋奶"], {
       pricePattern: "“安格斯牛肉芝士堡”从\\d+元涨至(\\d+)元",
+    }],
+  ]),
+  ...meals("魏家凉皮", "weijia", weijiaMealsReport, "report", "2026-08 上海、西安等门店标价 · 公开报道", [
+    ["signature_liangpi", "秘制凉皮", "酱香", "试试另一款凉皮调味，点餐时可以问需不需要辣。", ["含麸质"], {
+      pricePattern: "秘制凉皮、粉皮从\\d+元涨至(\\d+)元",
+    }],
+    ["ribs_rice", "排骨米饭套餐", "咸香", "想点带荤菜的米饭套餐，可以选排骨。", ["含肉"], {
+      pricePattern: "排骨米饭套餐、卤肉饭套餐从\\d+元涨至(\\d+)元",
+    }],
+    ["braised_pork_rice", "卤肉饭套餐", "酱香", "喜欢酱汁配米饭，可以试一下卤肉饭套餐。", ["含肉"], {
+      pricePattern: "排骨米饭套餐、卤肉饭套餐从\\d+元涨至(\\d+)元",
+    }],
+  ]),
+  ...meals("老乡鸡", "laoxiangji", laoxiangjiReport, "report", "2026-04-22 老乡鸡小程序外卖订单 · 受访门店示例", [
+    ["chicken_soup_small", "金牌老母鸡汤小份", "清鲜", "点一份小碗鸡汤，可按需要单点配菜和米饭。", ["含肉"], {
+      pricePattern: "金牌老母鸡汤小份的价格为\\d+元，22日为(\\d+)元",
+    }],
+    ["cabbage_tofu", "白菜炖豆腐", "豆香", "想加一道白菜配豆腐的热菜时，可以选这份。", [], {
+      pricePattern: "白菜炖豆腐的价格为\\d+元，22日变成了(\\d+)元",
+    }],
+  ]),
+  ...meals("Shake Shack", "shakeshack", shakeShackMenu, "menuSnapshot", "秦皇岛阿那亚门店 · 2026-10 上传菜单照片", [
+    ["shackburger_single", "招牌牛肉堡（单层）", "咸香", "想换成一份带芝士和蔬菜的牛肉汉堡，可以从单层开始。", ["含肉", "含麸质", "含蛋奶"], {
+      photoUrl: shakeShackPhoto,
+      menuTitle: "招牌牛肉堡",
+      offerName: "单层",
+    }],
+    ["shackburger_double", "招牌牛肉堡（双层）", "咸香", "想吃双层牛肉饼时，可以点这份招牌汉堡。", ["含肉", "含麸质", "含蛋奶"], {
+      photoUrl: shakeShackPhoto,
+      menuTitle: "招牌牛肉堡",
+      offerName: "双层",
     }],
   ]),
 ];
