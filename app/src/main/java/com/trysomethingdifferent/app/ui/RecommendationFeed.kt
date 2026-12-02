@@ -33,6 +33,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -211,12 +212,12 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
     val item = entry.item
     val guide = if (item.scene == Scene.WEEKEND) rememberOutingGuide(item.id) else null
     val photo = guide?.photo
-    val menuCover = if (item.scene == Scene.FOOD && item.brand != null) rememberMenuSheetCatalog()?.coverFor(item) else null
-    val productPhoto = rememberVerifiedPhoto(item)
-    val photoImage = productPhoto?.let { rememberVerifiedBitmap(it) }
-    val menuImage = if (photoImage == null && menuCover != null) rememberMenuCoverImage(menuCover) else null
-    val foodCover = photoImage != null || menuImage != null ||
-        (productPhoto == null && menuCover == null && hasFoodFeedCover(item))
+    val productPhoto = rememberVerifiedPhoto(item)?.let { source ->
+        rememberVerifiedBitmap(source)?.let { FoodCoverImage(it, Color(0xFFF8F5F1), source.caption) }
+    }
+    val foodCover = productPhoto ?: if (item.scene == Scene.FOOD && item.brand != null && item.deal == null) {
+        rememberMenuSheetCatalog()?.coverFor(item)?.let { rememberMenuCoverImage(it) }
+    } else null
     val tint = when {
         item.scene == Scene.WEEKEND -> Mint
         item.foodCategory == FoodCategory.MEAL -> Butter
@@ -227,7 +228,7 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
         .distinct().joinToString(" · ").ifBlank { item.scene.label() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val compact = maxHeight < 340.dp || LocalDensity.current.fontScale > 1.3f
-        val hasHero = !compact && (photo != null || foodCover)
+        val hasHero = !compact && (photo != null || foodCover != null)
         Panel(
             Modifier.fillMaxSize().clip(Corner)
                 .combinedClickable(
@@ -239,8 +240,8 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
             Column {
                 if (hasHero && photo != null) {
                     OutingPhotoCover(photo, detailed = false, modifier = Modifier.fillMaxWidth().weight(1f))
-                } else if (hasHero && foodCover) {
-                    FoodFeedCover(item, menuImage, photoImage, Modifier.fillMaxWidth().weight(1f))
+                } else if (hasHero && foodCover != null) {
+                    FoodFeedCover(foodCover, title, Modifier.fillMaxWidth().weight(1f))
                 }
                 Column(
                     Modifier.fillMaxWidth().then(if (hasHero) Modifier else Modifier.weight(1f))
@@ -254,8 +255,8 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
                     ) {
                         if (photo != null && compact) {
                             OutingPhotoCover(photo, detailed = false, thumbnail = true, modifier = Modifier.size(46.dp).clip(Corner))
-                        } else if (compact && (photoImage != null || menuImage != null)) {
-                            FoodFeedCover(item, menuImage, photoImage, Modifier.size(46.dp).clip(Corner), thumbnail = true)
+                        } else if (compact && foodCover != null) {
+                            FoodFeedCover(foodCover, title, Modifier.size(46.dp).clip(Corner), thumbnail = true)
                         } else if (!hasHero) {
                             Box(
                                 Modifier.size(35.dp).clip(RoundedCornerShape(11.dp)).background(WhitePaper),
@@ -265,8 +266,13 @@ private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -
                                 Mark(glyph, Modifier.size(22.dp), Plum)
                             }
                         }
-                        Text(subtitle, Modifier.weight(1f), color = Plum,
-                            style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Column(Modifier.weight(1f)) {
+                            Text(subtitle, color = Plum, style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (foodCover != null) {
+                                Text(foodCover.caption, color = PlumDark, style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
                     }
                     Text(
                         title, Modifier.semantics { heading() }, color = Ink,

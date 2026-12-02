@@ -1,9 +1,11 @@
 package com.trysomethingdifferent.app.ui
 
 import com.trysomethingdifferent.app.data.FoodCategory
+import com.trysomethingdifferent.app.data.PriceKind
 import com.trysomethingdifferent.app.data.RecommendationItem
 import com.trysomethingdifferent.app.data.fitsBudget
 import com.trysomethingdifferent.app.data.hasCurrentOffer
+import com.trysomethingdifferent.app.data.priceKind
 import java.time.LocalDate
 
 private val whitespace = Regex("\\s+")
@@ -13,6 +15,7 @@ internal data class MenuListing(
     val currentOffer: Boolean,
 ) {
     val searchableText = "${item.title}\n${item.brand.orEmpty()}"
+    val publicPriceFen = if (currentOffer && item.priceKind == PriceKind.PUBLIC_QUOTE) item.menuPriceFen else null
 }
 
 internal class ChainMenuIndex(
@@ -30,17 +33,18 @@ internal class ChainMenuIndex(
         ) return@mapNotNull null
         if (packagesOnly && item.deal == null) return@mapNotNull null
         val currentOffer = item.hasCurrentOffer(today)
-        if (!packagesOnly && !currentOffer) return@mapNotNull null
+        if (!currentOffer && (!packagesOnly || budgetFen != null)) return@mapNotNull null
         MenuListing(item, currentOffer)
     }
 
     private val byBrand by lazy(LazyThreadSafetyMode.NONE) {
         eligible.sortedWith(compareBy({ !it.currentOffer }, { it.item.deal == null },
-            { it.item.brand }, { it.item.menuPriceFen == null }, { it.item.title }))
+            { it.item.brand }, { it.publicPriceFen == null }, { it.item.title }))
     }
 
     private val byPrice by lazy(LazyThreadSafetyMode.NONE) {
-        eligible.sortedWith(compareBy({ !it.currentOffer }, { it.item.menuPriceFen ?: Int.MAX_VALUE }, { it.item.title }))
+        eligible.sortedWith(compareBy({ !it.currentOffer }, { it.publicPriceFen == null },
+            { it.publicPriceFen }, { it.item.title }))
     }
 
     fun search(
@@ -55,7 +59,7 @@ internal class ChainMenuIndex(
         return ordered.filter { listing ->
             val item = listing.item
             (brand == null || item.brand == brand) && (!dealsOnly || item.deal != null) &&
-                (!verifiedOnly || item.menuPriceFen != null) &&
+                (!verifiedOnly || listing.publicPriceFen != null) &&
                 terms.all { listing.searchableText.contains(it, ignoreCase = true) }
         }
     }

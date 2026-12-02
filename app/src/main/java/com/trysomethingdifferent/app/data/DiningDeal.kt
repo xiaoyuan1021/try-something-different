@@ -48,9 +48,23 @@ internal fun yuanToFen(text: String): Int? {
 internal val SessionContext.spendingLimitFen: Int?
     get() = budgetFen ?: budget?.times(100)
 
-internal fun RecommendationItem.fitsBudget(limitFen: Int?): Boolean {
-    if (limitFen == null) return true
-    if (priceHistorical || menuArchived) return false
-    val upperBound = menuPriceFen?.toLong() ?: maxPrice?.toLong()?.times(100) ?: return false
-    return upperBound <= limitFen
-}
+internal enum class PriceKind { PUBLIC_QUOTE, ESTIMATE, HISTORICAL, ARCHIVED, UNKNOWN }
+
+internal val RecommendationItem.priceKind: PriceKind
+    get() = when {
+        menuArchived -> PriceKind.ARCHIVED
+        priceHistorical -> PriceKind.HISTORICAL
+        menuPriceFen != null -> PriceKind.PUBLIC_QUOTE
+        minPrice != null || maxPrice != null -> PriceKind.ESTIMATE
+        else -> PriceKind.UNKNOWN
+    }
+
+internal val RecommendationItem.budgetUpperBoundFen: Long?
+    get() = when (priceKind) {
+        PriceKind.PUBLIC_QUOTE -> menuPriceFen?.toLong()
+        PriceKind.ESTIMATE -> maxPrice?.toLong()?.times(100)
+        else -> null
+    }
+
+internal fun RecommendationItem.fitsBudget(limitFen: Int?): Boolean =
+    limitFen == null || budgetUpperBoundFen?.let { it <= limitFen } == true

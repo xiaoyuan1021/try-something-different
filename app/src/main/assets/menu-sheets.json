@@ -283,16 +283,6 @@
         ]
       },
       {
-        "itemId": "chain_chabaidao_lemon_sparkling_americano_liter",
-        "label": "1升没事气泡美式",
-        "rect": [
-          0.22338,
-          0.369792,
-          0.15162,
-          0.121528
-        ]
-      },
-      {
         "itemId": "chain_chabaidao_watermelon_sparkling_americano_liter",
         "label": "1升爱吃瓜气泡美式",
         "rect": [
@@ -1188,6 +1178,7 @@
       {
         "itemId": "chain_mixue_taro_grape",
         "label": "芋圆葡萄",
+        "coverServing": "大杯",
         "rect": [
           0.551389,
           0.006169,
@@ -1205,6 +1196,7 @@
       {
         "itemId": "chain_mixue_fresh_orange",
         "label": "棒打鲜橙",
+        "coverServing": "大杯",
         "rect": [
           0.699306,
           0.016656,
@@ -1534,16 +1526,6 @@
           0.169903,
           0.29375,
           0.16343
-        ]
-      },
-      {
-        "itemId": "chain_shaxian_noodles",
-        "label": "花生酱拌面",
-        "rect": [
-          0.661806,
-          0.170442,
-          0.306944,
-          0.164509
         ]
       },
       {

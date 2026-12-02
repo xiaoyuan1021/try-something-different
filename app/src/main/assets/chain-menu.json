@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "items": [
     {
       "id": "chain_kfc_spicy_chicken_burger", "title": "香辣鸡腿堡", "brand": "肯德基", "category": "MEAL",
@@ -3659,8 +3659,8 @@
       "change": "想选大杯青柠气泡咖啡，可以认准1升规格。",
       "firstStep": "在茶百道菜单里找「1升柠没事气泡美式」，核对门店供应和规格后再点单。",
       "primaryTag": "青柠气泡咖啡", "theme": "茶百道", "novelty": "DIFFERENT", "minutes": 10,
-      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": [],
-      "mapKeyword": "茶百道", "sourceUrl": "https://github.com/xiaoyuan1021/try-something-different/blob/v0.11.0/app/src/main/assets/menu-sheets/chabaidao-02.jpg", "verifiedOn": "2026-12-01", "menuLabel": "用户提供的茶百道口味测评图鉴 · 门店供应及现价待核对"
+      "minPrice": null, "maxPrice": null, "menuPriceFen": null, "dietTags": ["含咖啡因"],
+      "mapKeyword": "茶百道", "sourceUrl": "https://www.sina.cn/news/detail/5285446947967394.html", "verifiedOn": "2026-04-08", "menuLabel": "茶百道官方微博 · 1升装 · 门店供应及现价待核对"
     },
     {
       "id": "chain_chabaidao_watermelon_sparkling_americano_liter", "title": "1升爱吃瓜气泡美式", "brand": "茶百道", "category": "COFFEE",

@@ -30,6 +30,7 @@ import com.trysomethingdifferent.app.data.chinaDate
 import com.trysomethingdifferent.app.data.focusOn
 import com.trysomethingdifferent.app.data.hasCurrentOffer
 import com.trysomethingdifferent.app.data.redeemableAt
+import com.trysomethingdifferent.app.data.restoreFeed
 import com.trysomethingdifferent.app.data.restoreFeedOrder
 import com.trysomethingdifferent.app.data.outingCityKey
 import com.trysomethingdifferent.app.data.withoutLegacyDiningLocation
@@ -44,20 +45,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class AppScreen { HOME, BROWSE, DETAIL, GAMES, RELAX, MERGE, STAR_LETTERS, DEALS, HISTORY, SETTINGS }
-
 enum class BrowseStatus { READY, EMPTY, EXHAUSTED }
 
 data class CompletedPuzzle(val title: String, val completedAt: Long)
-
-private enum class FeedOperation { SELECT, OPEN, ACCEPT, REJECT, BACK }
-
-private data class FeedWork(
-    val operation: FeedOperation,
-    val sessionId: String? = null,
-    val itemId: String? = null,
-    val reason: SkipReason? = null,
-)
 
 data class AppState(
     val loading: Boolean = true,
@@ -96,9 +86,10 @@ class AppViewModel(
     private var historyReturn = AppScreen.HISTORY
     private var settingsReturn = AppScreen.HOME
     private var gamesReturn = AppScreen.HOME
-    private var working = false
-    private val pendingFeedWork = ArrayDeque<FeedWork>()
-    private var runningFeedWork: FeedWork? = null
+    private val actions = RecommendationActionQueue(viewModelScope) { failure ->
+        Log.e("TrySomethingDifferent", "Unable to update app state", failure)
+        mutableState.update { it.copy(loading = false, error = "暂时未能读取或保存数据，请重试。") }
+    }
 
     init { retry() }
 
@@ -107,14 +98,10 @@ class AppViewModel(
         repository.initialize()
         catalog = repository.catalog.first()
         active = repository.activeCard.first()
-        val restoredName: String? = savedState["screen"]
-        val restoredScreen = if (restoredName == "GAME") AppScreen.GAMES else AppScreen.entries.firstOrNull { it.name == restoredName }
-        val restoredSettingsReturn: String? = savedState["settingsReturn"]
-        val restoredHistoryReturn: String? = savedState["historyReturn"]
-        val restoredGamesReturn: String? = savedState["gamesReturn"]
-        settingsReturn = AppScreen.entries.find { it.name == restoredSettingsReturn } ?: AppScreen.HOME
-        historyReturn = AppScreen.entries.find { it.name == restoredHistoryReturn } ?: AppScreen.HISTORY
-        gamesReturn = AppScreen.entries.find { it.name == restoredGamesReturn } ?: AppScreen.HOME
+        val savedScreen = AppScreen.fromSavedName(savedState["screen"])
+        settingsReturn = AppScreen.fromSavedName(savedState["settingsReturn"]) ?: AppScreen.HOME
+        historyReturn = AppScreen.fromSavedName(savedState["historyReturn"]) ?: AppScreen.HISTORY
+        gamesReturn = AppScreen.fromSavedName(savedState["gamesReturn"]) ?: AppScreen.HOME
         val history: List<Attempt> = repository.attempts.first()
         val previousSettings = repository.settings.first()
         val settings = previousSettings.copy(
@@ -133,31 +120,22 @@ class AppViewModel(
             )
         }
         val storedHistoryId: String? = savedState["historyDetailId"]
-        val historical = history.find { it.id == storedHistoryId }
+        val historical = if (savedScreen == AppScreen.DETAIL) history.find { it.id == storedHistoryId } else null
         val persistedCard = active
         val emptyBrowse = savedState.get<Bundle>("emptyBrowse")
         browseSession = persistedCard?.context
             ?: emptyBrowse?.getString("session")?.let(StoredJson::session)?.withoutLegacyDiningLocation()
         allowGeneric = persistedCard?.allowGenericWeekend ?: (emptyBrowse?.getBoolean("allowGenericWeekend") == true)
-        if (restoredScreen == AppScreen.DETAIL && historical != null) {
-            showHistorical(historical)
-        } else if (restoredScreen != null && restoredScreen in listOf(
-                AppScreen.HISTORY, AppScreen.SETTINGS, AppScreen.GAMES, AppScreen.RELAX, AppScreen.MERGE, AppScreen.STAR_LETTERS, AppScreen.DEALS,
-            )) {
-            setScreen(restoredScreen)
-        } else if (persistedCard != null) {
-            val toDetail = restoredScreen == AppScreen.DETAIL ||
-                (restoredScreen == null && persistedCard.attemptId != null && !persistedCard.exhausted)
-            when {
-                toDetail && refreshChangedFood(persistedCard) -> Unit
-                toDetail -> applyCard(persistedCard, AppScreen.DETAIL)
-                restoredScreen == AppScreen.HOME -> applyCard(persistedCard, AppScreen.HOME)
-                else -> resumeBrowse()
+        when (val screen = restoredDestination(savedScreen, persistedCard, historical != null, browseSession != null)) {
+            AppScreen.DETAIL -> if (historical != null) {
+                showHistorical(historical)
+            } else {
+                val card = checkNotNull(persistedCard)
+                if (!refreshChangedFood(card)) applyCard(card, screen)
             }
-        } else if (restoredScreen == AppScreen.BROWSE && browseSession != null) {
-            resumeBrowse()
-        } else {
-            setScreen(AppScreen.HOME)
+            AppScreen.BROWSE -> resumeBrowse()
+            AppScreen.HOME -> if (persistedCard != null) applyCard(persistedCard, screen) else setScreen(screen)
+            else -> setScreen(screen)
         }
         mutableState.update { it.copy(loading = false) }
     }
@@ -186,20 +164,22 @@ class AppViewModel(
     fun openOutings() = action { begin(Scene.WEEKEND) }
 
     fun chooseDrinkCategory(category: FoodCategory) = updateDining(category) { settings, _ ->
-        settings.copy(drinkCategory = category, drinkBrand = null)
+        if (settings.drinkCategory == category) settings else settings.copy(drinkCategory = category, drinkBrand = null)
     }
 
     fun chooseFoodBrand(brand: String?) = updateDining { settings, drinks ->
-        if (drinks) settings.copy(drinkBrand = brand) else settings.copy(foodBrand = brand)
+        // A queued brand click can belong to the drink category shown before a filter finished.
+        if (brand != null && availableBrand(brand, browseSession?.foodCategory) == null) settings
+        else if (drinks) settings.copy(drinkBrand = brand) else settings.copy(foodBrand = brand)
     }
 
-    fun includeMemberOffers(include: Boolean) = updateDining { settings, _ -> settings.copy(includeMemberOffers = include) }
+    fun toggleMemberOffers() = updateDining { settings, _ -> settings.toggleMemberOffers() }
 
     fun chooseFoodBudget(limitFen: Int?) = updateDining { settings, drinks ->
         if (drinks) settings.copy(drinkBudgetFen = limitFen) else settings.copy(foodBudgetFen = limitFen)
     }
 
-    fun chooseOutingCity(city: String) = action {
+    fun chooseOutingCity(city: String) = action(AppScreen.BROWSE, Scene.WEEKEND) {
         val selected = outingCityKey(city) ?: return@action
         if (outingCityKey(browseSession?.city) == selected && !allowGeneric) return@action
         val settings = current.settings
@@ -208,7 +188,7 @@ class AppViewModel(
         begin(Scene.WEEKEND)
     }
 
-    fun chooseOutingPurpose(purpose: OutingPurpose?) = action {
+    fun chooseOutingPurpose(purpose: OutingPurpose?) = action(AppScreen.BROWSE, Scene.WEEKEND) {
         if (purpose != current.settings.outingPurpose) {
             saveSettings(current.settings.copy(outingPurpose = purpose))
             val previous = browseSession
@@ -223,18 +203,18 @@ class AppViewModel(
     private fun updateDining(
         category: FoodCategory? = null,
         transform: (Settings, Boolean) -> Settings,
-    ) = action {
+    ) = action(AppScreen.BROWSE, Scene.FOOD) {
         val previousCategory = browseSession?.foodCategory ?: FoodCategory.MEAL
         val settings = transform(current.settings, previousCategory != FoodCategory.MEAL)
-        if (settings != current.settings || browseSession?.scene != Scene.FOOD) {
+        if (settings != current.settings || (category != null && category != previousCategory)) {
             saveSettings(settings)
             begin(Scene.FOOD, category = category ?: previousCategory)
         }
     }
 
-    fun updateSettings(settings: Settings) = action {
+    fun updateSettings(transform: (Settings) -> Settings) = action(AppScreen.SETTINGS) {
         val previous = current.settings
-        val updated = settings.copy(learningResetAt = previous.learningResetAt)
+        val updated = transform(previous)
         if (updated != previous) {
             saveSettings(updated)
             val scene = browseSession?.scene ?: active?.context?.scene
@@ -250,7 +230,7 @@ class AppViewModel(
         district: String?,
         novelty: Novelty,
         placeType: PlaceType?,
-    ) = action {
+    ) = action(AppScreen.BROWSE) {
         val scene = browseSession?.scene ?: active?.context?.scene ?: Scene.FOOD
         val drinks = browseSession?.foodCategory?.let { it != FoodCategory.MEAL } == true
         val settings = current.settings
@@ -283,9 +263,9 @@ class AppViewModel(
         enqueueFeedWork(FeedWork(FeedOperation.REJECT, sessionId, id, reason))
 
     fun backFromFeed(sessionId: String, id: String?) {
-        if (current.session?.id != sessionId) return
+        if (current.screen != AppScreen.BROWSE || current.session?.id != sessionId) return
         if (id != null) selectFeedItem(sessionId, id)
-        back()
+        enqueueFeedWork(FeedWork(FeedOperation.BACK, sessionId))
     }
 
     private fun feedEntry(work: FeedWork): RankedRecommendation? {
@@ -296,28 +276,13 @@ class AppViewModel(
 
     private fun enqueueFeedWork(work: FeedWork) {
         if (work.operation != FeedOperation.BACK && feedEntry(work) == null) return
-        if (work.operation == FeedOperation.SELECT) {
-            // Coalesce consecutive settlements without moving them past a deliberate click or back press.
-            if (pendingFeedWork.lastOrNull()?.operation == FeedOperation.SELECT) pendingFeedWork.removeLast()
-            if (pendingFeedWork.isEmpty() && work == runningFeedWork) return
-        } else if (work == runningFeedWork || work in pendingFeedWork) {
-            return
-        }
-        pendingFeedWork.addLast(work)
-        dispatchFeedWork()
-    }
-
-    private fun dispatchFeedWork() {
-        if (working) return
-        val work = pendingFeedWork.removeFirstOrNull() ?: return
-        runningFeedWork = work
-        action {
+        actions.submit(work) {
             if (work.operation == FeedOperation.BACK) {
                 navigateBack()
-                return@action
+                return@submit
             }
-            val entry = feedEntry(work) ?: return@action
-            val card = focusFeedItem(work, entry) ?: return@action
+            val entry = feedEntry(work) ?: return@submit
+            val card = focusFeedItem(work, entry) ?: return@submit
             when (work.operation) {
                 FeedOperation.OPEN -> showCardDetail(card)
                 FeedOperation.ACCEPT -> acceptCard(card)
@@ -349,7 +314,7 @@ class AppViewModel(
         if (session != null) browse(session.copy(id = newId(), period = period()), allowGeneric)
     }
 
-    fun useGenericWeekend() = action {
+    fun useGenericWeekend() = action(AppScreen.BROWSE, Scene.WEEKEND) {
         saveSettings(current.settings.copy(genericWeekend = true))
         val session = sessionFor(Scene.WEEKEND).copy(district = null)
         browse(session, generic = true)
@@ -434,7 +399,7 @@ class AppViewModel(
 
     fun startRelax() = action { setScreen(AppScreen.RELAX) }
 
-    fun resetLearning() = action {
+    fun resetLearning() = action(AppScreen.SETTINGS) {
         saveSettings(current.settings.copy(learningResetAt = now()))
         val activeSession = browseSession
         if (activeSession != null) {
@@ -444,7 +409,8 @@ class AppViewModel(
     }
 
     fun back() {
-        if (runningFeedWork != null || pendingFeedWork.isNotEmpty()) enqueueFeedWork(FeedWork(FeedOperation.BACK))
+        val session = current.session
+        if (current.screen == AppScreen.BROWSE && session != null) backFromFeed(session.id, null)
         else action { navigateBack() }
     }
 
@@ -491,22 +457,10 @@ class AppViewModel(
 
     fun clearNotice() { mutableState.update { it.copy(notice = null) } }
 
-    private fun action(operation: suspend () -> Unit) {
-        if (working) return
-        working = true
-        viewModelScope.launch {
-            try {
-                operation()
-            } catch (failure: Exception) {
-                if (failure is CancellationException) throw failure
-                Log.e("TrySomethingDifferent", "Unable to update app state", failure)
-                mutableState.update { it.copy(loading = false, error = "暂时未能读取或保存数据，请重试。") }
-            } finally {
-                runningFeedWork = null
-                working = false
-                dispatchFeedWork()
-            }
-        }
+    private fun action(screen: AppScreen? = null, scene: Scene? = null, operation: suspend () -> Unit) {
+        if (screen != null && current.screen != screen) return
+        if (scene != null && current.session?.scene != scene) return
+        actions.submit(operation = operation)
     }
 
     private suspend fun saveSettings(value: Settings) {
@@ -558,9 +512,13 @@ class AppViewModel(
         )
         val currentItem = rank(context, false).firstOrNull { it.item.id == card.item.id }?.item
         if (currentItem == card.item) return false
+        restartAfterMenuChange(context)
+        return true
+    }
+
+    private suspend fun restartAfterMenuChange(context: SessionContext) {
         browse(context.copy(id = newId()), generic = false)
         mutableState.update { it.copy(notice = "菜单或团购条件已变，已按当前报价重新推荐") }
-        return true
     }
 
     private suspend fun resumeBrowse() {
@@ -570,23 +528,20 @@ class AppViewModel(
             session?.scene == Scene.FOOD && availableBrand(session.foodBrand, session.foodCategory) != session.foodBrand ->
                 begin(Scene.FOOD, category = session.foodCategory ?: FoodCategory.MEAL)
             card?.isOldFood() == true -> begin(Scene.FOOD)
-            card != null && refreshChangedFood(card) -> Unit
             session?.scene == Scene.WEEKEND && allowGeneric && !current.settings.genericWeekend && isCuratedCity(session.city) ->
                 browse(session.copy(id = newId(), city = outingCityKey(session.city)), generic = false)
             session?.scene == Scene.WEEKEND && allowGeneric && session.district != null ->
                 browse(session.copy(id = newId()), generic = true)
-            card != null && card.attemptId == null && catalog.items.any { it.id == card.item.id && it != card.item } ->
-                browse(card.context.copy(id = newId()), card.allowGenericWeekend)
             card != null -> {
-                val feed = restoreFeedOrder(rank(card.context, card.allowGenericWeekend), card.orderedIds)
-                val selected = feed.firstOrNull { it.item.id == card.item.id }
-                if (selected == null) {
-                    browse(card.context.copy(id = newId()), card.allowGenericWeekend)
-                } else {
-                    val ids = feed.map { it.item.id }
-                    val restored = card.copy(item = selected.item, reason = selected.reason, orderedIds = ids)
-                    if (restored != card) repository.setActiveCard(restored)
-                    applyCard(restored, AppScreen.BROWSE, feed)
+                val restored = card.restoreFeed(rank(card.context, card.allowGenericWeekend))
+                when {
+                    restored != null -> {
+                        if (restored.card != card) repository.setActiveCard(restored.card)
+                        applyCard(restored.card, AppScreen.BROWSE, restored.items)
+                    }
+                    card.item.scene == Scene.FOOD && card.attemptId == null ->
+                        restartAfterMenuChange(card.context.copy(period = period()))
+                    else -> browse(card.context.copy(id = newId()), card.allowGenericWeekend)
                 }
             }
             session != null -> applyEmptyBrowse(session, allowGeneric, AppScreen.BROWSE)
@@ -742,6 +697,7 @@ class AppViewModel(
     }
 
     private fun setScreen(screen: AppScreen) {
+        if (screen != current.screen) actions.screenChanged(screen)
         savedState["screen"] = screen.name
         mutableState.update { it.copy(screen = screen) }
     }

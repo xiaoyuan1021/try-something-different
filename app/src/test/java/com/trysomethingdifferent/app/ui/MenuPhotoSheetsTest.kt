@@ -3,6 +3,8 @@ package com.trysomethingdifferent.app.ui
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
+import com.trysomethingdifferent.app.data.DiningDeal
+import com.trysomethingdifferent.app.data.DiningPlatform
 import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.Novelty
 import com.trysomethingdifferent.app.data.RecommendationItem
@@ -30,7 +32,7 @@ class MenuPhotoSheetsTest {
     }
 
     @Test
-    fun productCropsRequireTheSameIdBrandAndScene() {
+    fun productCropsRequireTheSameIdTitleBrandAndScene() {
         val product = MenuSheetProduct("menu_match", "珍珠奶茶", rect(0.0, 0.1, 0.2, 0.25))
         val expected = sheet("photo_one", "茶铺甲", MenuSheetScene.DRINK, listOf(product))
         val otherBrand = expected.copy(id = "photo_two", brand = "茶铺乙")
@@ -45,9 +47,29 @@ class MenuPhotoSheetsTest {
         assertNull(catalog.match(item.copy(brand = "茶铺丙")))
         assertNull(catalog.match(item.copy(id = "other_id")))
         assertNull(catalog.match(item.copy(scene = Scene.WEEKEND)))
+        assertNull(catalog.match(item.copy(title = "双杯珍珠奶茶")))
         assertNull(MenuSheetCatalog(listOf(wrongScene)).match(item))
         assertEquals(listOf(otherBrand, expected, cutOnly), catalog.pages(MenuSheetScene.DRINK))
         assertEquals(listOf(wrongScene), catalog.pages(MenuSheetScene.MEAL))
+    }
+
+    @Test
+    fun menuSheetsDoNotAttachToDealsOrLegacyUncategorizedItems() {
+        val crop = rect(0.1, 0.1, 0.5, 0.7)
+        val product = MenuSheetProduct("noodles", "飘香拌面", crop, coverRect = crop)
+        val sheet = sheet("shaxian", "沙县小吃", MenuSheetScene.MEAL, listOf(product))
+        val item = RecommendationItem(id = product.itemId, title = product.label, brand = sheet.brand,
+            scene = Scene.FOOD, foodCategory = FoodCategory.MEAL, change = "", firstStep = "", primaryTag = "",
+            theme = "", novelty = Novelty.SAFE)
+        val deal = DiningDeal(DiningPlatform.MEITUAN, "参与门店", "拌面一份", "到店核销")
+        val catalog = MenuSheetCatalog(listOf(sheet))
+
+        assertEquals(MenuSheetMatch(sheet, product), catalog.coverFor(item))
+        assertEquals(emptyList<MenuSheetMatch>(), catalog.sourcesFor(item.copy(deal = deal)))
+        assertNull(catalog.coverFor(item.copy(deal = deal)))
+        assertEquals(emptyList<MenuSheetMatch>(), catalog.sourcesFor(item.copy(foodCategory = null)))
+        assertNull(catalog.coverFor(item.copy(foodCategory = null)))
+        assertEquals(listOf(sheet), catalog.pages(MenuSheetScene.MEAL))
     }
 
     @Test

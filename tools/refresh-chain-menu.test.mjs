@@ -3,7 +3,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { retiredBrands, sources } from "./chain-menu-sources.mjs";
-import { checkProductTarget } from "./check-menu-sheets.mjs";
+import {
+  checkCoverServing, checkMenuSheetReview, checkProductSeparation, checkProductTarget, menuSheetReviewDigest,
+} from "./check-menu-sheets.mjs";
 import { readListedDish, readMenuSheet, readPinnedPrice, readReport, readStoreMenu, readTea } from "./refresh-chain-menu.mjs";
 
 test("a documented historical price stays tied to the verified archive", () => {
@@ -57,6 +59,77 @@ test("store menu rows require an exact title and cannot supply a cover", async (
     assert.throws(() => checkProductTarget({ ...product, coverRect: product.rect }, page, item), /cannot be a cover/);
     assert.throws(() => checkProductTarget({ ...product, target: "unknown" }, page, item), /Unknown product target/);
   }
+});
+
+test("every product crop requires an exact title", () => {
+  const page = { id: "shaxian-01", kind: "图鉴" };
+  const crop = { itemId: "chain_shaxian_noodles", label: "花生酱拌面" };
+  assert.throws(() => checkProductTarget(crop, page, { title: "飘香拌面" }), /crop title does not match/);
+});
+
+test("a product crop cannot cover the center of a neighboring product", () => {
+  const first = { itemId: "first", rect: [0.1, 0.2, 0.2, 0.2] };
+  const second = { itemId: "second", rect: [0.35, 0.2, 0.2, 0.2] };
+  const page = { id: "two-products", products: [first, second] };
+  assert.doesNotThrow(() => checkProductSeparation(page));
+
+  const overlappingCover = { ...first, cover: true, coverRect: [0.05, 0.15, 0.5, 0.3] };
+  assert.throws(() => checkProductSeparation({ ...page, products: [overlappingCover, second] }),
+    /another product center/);
+
+  const duplicatedDetail = { ...first, rect: second.rect };
+  assert.throws(() => checkProductSeparation({ ...page, products: [duplicatedDetail, second] }),
+    /another product center/);
+});
+
+test("a serving label belongs to an enabled cover and must fit on the card", () => {
+  assert.doesNotThrow(() => checkCoverServing({ cover: true, coverServing: "大杯" }, "product"));
+  assert.throws(() => checkCoverServing({ coverServing: "大杯" }, "product"), /Invalid serving label/);
+  assert.throws(() => checkCoverServing({ cover: true, coverServing: " " }, "product"), /Invalid serving label/);
+  assert.throws(() => checkCoverServing({ cover: true, coverServing: "大".repeat(17) }, "product"), /Invalid serving label/);
+});
+
+test("visual review binds source bytes, product assignments, and both crop coordinates", async () => {
+  const assets = new URL("../app/src/main/assets/", import.meta.url);
+  const pages = JSON.parse(await readFile(new URL("menu-sheets.json", assets), "utf8"));
+  const page = pages.find(({ id }) => id === "guming");
+  const expected = menuSheetReviewDigest(page);
+  assert.doesNotThrow(() => checkMenuSheetReview(page, expected));
+
+  const [first, second] = page.products;
+  const changes = [
+    { ...page, sha256: "0".repeat(64) },
+    { ...page, products: [{ ...first, rect: second.rect }, ...page.products.slice(1)] },
+    { ...page, products: [{ ...first, coverRect: second.coverRect }, ...page.products.slice(1)] },
+    { ...page, products: [{ ...first, itemId: second.itemId, label: second.label }, ...page.products.slice(1)] },
+    { ...page, products: [{ ...first, cover: false }, ...page.products.slice(1)] },
+    { ...page, products: [{ ...first, coverServing: "大杯" }, ...page.products.slice(1)] },
+  ];
+  for (const changed of changes) {
+    assert.throws(() => checkMenuSheetReview(changed, expected), /differs from the visual review/);
+  }
+});
+
+test("the lemon sparkling Americano uses the brand announcement with its full one-liter product name", async () => {
+  const assets = new URL("../app/src/main/assets/", import.meta.url);
+  const catalog = JSON.parse(await readFile(new URL("chain-menu.json", assets), "utf8"));
+  const pages = JSON.parse(await readFile(new URL("menu-sheets.json", assets), "utf8"));
+  const id = "chain_chabaidao_lemon_sparkling_americano_liter";
+  const [source, ...duplicates] = sources.filter((candidate) => candidate.id === id);
+  const item = catalog.items.find((candidate) => candidate.id === id);
+  assert.equal(duplicates.length, 0);
+  assert.ok(catalog.version > 16, "existing installs need to import the corrected listing source");
+  assert.equal(source.parser, "listed");
+  assert.equal(item.sourceUrl, "https://www.sina.cn/news/detail/5285446947967394.html");
+  assert.equal(item.sourceUrl, source.sourceUrl);
+  assert.equal(item.verifiedOn, source.observedOn);
+  assert.deepEqual([item.menuPriceFen, item.minPrice, item.maxPrice], [null, null, null]);
+  assert.ok(!pages.some((page) => page.products.some((product) => product.itemId === id)));
+
+  const announcement = "<p>微博认证：茶百道官方微博</p><p>新品包含1升柠没事气泡美式</p>";
+  assert.deepEqual(readListedDish(announcement, source), { title: item.title, priceFen: null });
+  assert.throws(() => readListedDish(announcement.replace("升柠", "升"), source), /缺少对应菜品/);
+  assert.throws(() => readListedDish(announcement.replace("官方微博", "用户"), source), /公开商品供应条件变更/);
 });
 
 test("Shaxian sheets expand the offline menu without turning image text into a price", async () => {

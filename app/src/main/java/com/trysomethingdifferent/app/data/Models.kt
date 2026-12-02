@@ -110,7 +110,14 @@ data class Settings(
     val drinkBudgetFen: Int? = null,
     val drinkMinutes: Int? = null,
     val outingPurpose: OutingPurpose? = null,
-)
+) {
+    internal fun toggleMemberOffers() = copy(includeMemberOffers = !includeMemberOffers)
+    internal fun toggleDietExclusion(tag: String) = copy(dietExclusions = dietExclusions.toggled(tag))
+    internal fun toggleFoodLike(tag: String) = copy(foodLikes = foodLikes.toggled(tag))
+    internal fun toggleWeekendLike(tag: String) = copy(weekendLikes = weekendLikes.toggled(tag))
+
+    private fun Set<String>.toggled(tag: String) = if (tag in this) this - tag else this + tag
+}
 
 data class FamiliarPlace(val id: String, val name: String)
 

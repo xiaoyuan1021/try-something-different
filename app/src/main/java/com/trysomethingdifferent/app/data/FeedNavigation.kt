@@ -10,6 +10,17 @@ internal fun restoreFeedOrder(ranked: List<RankedRecommendation>, savedIds: List
     }
 }
 
+internal data class RestoredFeed(val card: ActiveCard, val items: List<RankedRecommendation>)
+
+internal fun ActiveCard.restoreFeed(ranked: List<RankedRecommendation>): RestoredFeed? {
+    val selected = ranked.firstOrNull { it.item.id == item.id } ?: return null
+    if (attemptId == null && selected.item != item) return null
+
+    val feed = restoreFeedOrder(ranked, orderedIds)
+    val restored = copy(item = selected.item, reason = selected.reason, orderedIds = feed.map { it.item.id })
+    return RestoredFeed(restored, feed)
+}
+
 internal fun ActiveCard.focusOn(entry: RankedRecommendation, history: List<Attempt>): ActiveCard = copy(
     item = entry.item,
     reason = entry.reason,

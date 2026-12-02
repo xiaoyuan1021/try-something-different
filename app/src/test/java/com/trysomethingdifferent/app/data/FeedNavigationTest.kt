@@ -33,4 +33,36 @@ class FeedNavigationTest {
         assertEquals(setOf(first.item.id, second.item.id), back.seenIds)
         assertEquals(next, back.focusOn(second, history))
     }
+
+    @Test fun restoreReopensTheFocusedCardInTheSameSessionWithItsSavedPosition() {
+        val added = entry("new_dish")
+        val saved = ActiveCard(session, first.item, setOf(second.item.id, first.item.id),
+            orderedIds = listOf(second.item.id, "withdrawn", first.item.id))
+        val reranked = first.copy(score = 2.0, reason = "新的推荐理由")
+
+        val restored = requireNotNull(saved.restoreFeed(listOf(added, reranked, second)))
+
+        assertEquals(listOf(second, reranked, added), restored.items)
+        assertEquals(saved.copy(reason = reranked.reason,
+            orderedIds = listOf(second.item.id, first.item.id, added.item.id)), restored.card)
+    }
+
+    @Test fun changedUnacceptedCardOrMissingCandidateRequiresANewSession() {
+        val saved = ActiveCard(session, first.item)
+        val changed = first.copy(item = first.item.copy(title = "新套餐"))
+
+        assertNull(saved.restoreFeed(listOf(second, changed)))
+        assertNull(saved.restoreFeed(listOf(second)))
+        assertNull(saved.copy(attemptId = "saved").restoreFeed(emptyList()))
+    }
+
+    @Test fun restoredAcceptedCardKeepsItsAttemptWhenTheCatalogDescriptionChanges() {
+        val saved = ActiveCard(session, first.item, setOf(first.item.id), attemptId = "saved",
+            orderedIds = listOf(first.item.id))
+        val changed = first.copy(item = first.item.copy(change = "新介绍"))
+
+        val restored = requireNotNull(saved.restoreFeed(listOf(changed)))
+
+        assertEquals(saved.copy(item = changed.item, reason = changed.reason), restored.card)
+    }
 }

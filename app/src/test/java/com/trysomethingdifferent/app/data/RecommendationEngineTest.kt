@@ -236,6 +236,14 @@ class RecommendationEngineTest {
     }
 
     @Test
+    fun zeroBudgetStillIncludesFreeOutingsWithLegacyYuanPrices() {
+        val free = place("free", 1).copy(minPrice = 0, maxPrice = 0)
+        val paid = free.copy(id = "paid", maxPrice = 10)
+        val unknown = free.copy(id = "unknown", maxPrice = null)
+        assertEquals(listOf(free), rank(listOf(paid, unknown, free), weekend.copy(budget = 0)).map { it.item })
+    }
+
+    @Test
     fun outingPurposeIntersectsWithLocationAndBudget() {
         val walk = place("walk", 1).copy(outingPurposes = setOf(OutingPurpose.WALK, OutingPurpose.PHOTO))
         val scenic = place("museum", 1).copy(outingPurposes = setOf(OutingPurpose.SCENIC))

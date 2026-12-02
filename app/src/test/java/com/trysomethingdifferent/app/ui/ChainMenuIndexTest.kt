@@ -57,6 +57,31 @@ class ChainMenuIndexTest {
         assertEquals(listOf("member", "tea"), members.ids(""))
     }
 
+    @Test fun publicPriceSearchAndSortUseOnlyCurrentExactPrices() {
+        val historical = item("history", "A", 99).copy(priceHistorical = true)
+        val archived = item("archived", "B", 199).copy(menuArchived = true)
+        val estimated = item("range", "C", null).copy(minPrice = 3, maxPrice = 5)
+        val unpriced = item("unknown", "D", null)
+        val menu = index(listOf(standard, historical, archived, estimated, unpriced, shanghaiOffer))
+
+        assertEquals(listOf("tea", "shanghai"), menu.ids("", verified = true, cheapest = true))
+        assertEquals(listOf("tea", "shanghai", "history", "archived", "range", "unknown"),
+            menu.ids("", cheapest = true))
+    }
+
+    @Test fun budgetsUseTheUpperEstimateAndOnlyCurrentPackageQuotes() {
+        val estimate = item("estimate", "A", null).copy(minPrice = 1, maxPrice = 8)
+        val startingPrice = item("from", "B", null).copy(minPrice = 1)
+        val items = listOf(standard, estimate, startingPrice, expired, shanghaiOffer)
+        fun budget(limit: Int, packagesOnly: Boolean = false) =
+            ChainMenuIndex(items, FoodCategory.MILK_TEA, emptySet(), limit, today, false, packagesOnly)
+
+        assertEquals(listOf("tea"), budget(799).ids("", cheapest = true))
+        assertEquals(listOf("tea", "estimate"), budget(800).ids("", cheapest = true))
+        assertEquals(listOf("shanghai"), budget(900, packagesOnly = true).ids(""))
+        assertEquals(listOf("shanghai", "expired"), index(items, packagesOnly = true).ids(""))
+    }
+
     @Test fun coffeeSearchCanUseItemAndBrandWithoutShowingMilkTea() {
         val luckin = item("luckin", "标准美式", null).copy(brand = "瑞幸咖啡", foodCategory = FoodCategory.COFFEE)
         val luckyCup = luckin.copy(id = "luckycup", title = "摇摇冰椰美式", brand = "幸运咖")

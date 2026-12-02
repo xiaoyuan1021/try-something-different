@@ -135,7 +135,7 @@ object RecommendationEngine {
             else -> 0.7
         }
         val limit = context.spendingLimitFen
-        val price = item.menuPriceFen ?: item.maxPrice?.times(100)
+        val price = item.budgetUpperBoundFen
         val priceFit = when {
             limit == null || price == null -> 0.7
             limit == 0 -> 1.0

@@ -54,11 +54,13 @@ import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.Novelty
 import com.trysomethingdifferent.app.data.OutingPurpose
 import com.trysomethingdifferent.app.data.PlaceType
+import com.trysomethingdifferent.app.data.PriceKind
 import com.trysomethingdifferent.app.data.RecommendationItem
 import com.trysomethingdifferent.app.data.Scene
 import com.trysomethingdifferent.app.data.SessionContext
 import com.trysomethingdifferent.app.data.SkipReason
 import com.trysomethingdifferent.app.data.outingCityKey
+import com.trysomethingdifferent.app.data.priceKind
 import com.trysomethingdifferent.app.outings.OutingGuide
 import com.trysomethingdifferent.app.outings.OutingGuidePanel
 import com.trysomethingdifferent.app.outings.OutingPhoto
@@ -233,9 +235,7 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
     if (category != FoodCategory.MEAL) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             FoodCategory.entries.filterNot { it == FoodCategory.MEAL }.forEach { type ->
-                Choice(type.label, category == type, {
-                    if (type != category) viewModel.chooseDrinkCategory(type)
-                })
+                Choice(type.label, category == type, { viewModel.chooseDrinkCategory(type) })
             }
         }
     }
@@ -276,7 +276,7 @@ private fun FoodFilters(state: AppState, session: SessionContext, viewModel: App
                     }
                 }
                 if (memberOffers) {
-                    Choice("含会员价", state.settings.includeMemberOffers, { viewModel.includeMemberOffers(!state.settings.includeMemberOffers) })
+                    Choice("含会员价", state.settings.includeMemberOffers, viewModel::toggleMemberOffers)
                 }
             }
         },
@@ -599,13 +599,12 @@ private fun copyText(context: Context, value: String) {
     context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("地图关键词", value))
 }
 
-internal fun RecommendationItem.foodPriceCaption(): String = when {
-    menuArchived -> "往期商品"
-    priceHistorical && menuPriceFen != null -> "历史 ¥${menuPriceFen.yuanText()}"
-    deal != null -> "整份报价 ${priceLabel()}"
-    menuPriceFen != null -> "参考 ${priceLabel()}"
-    minPrice != null || maxPrice != null -> "估算 ${priceLabel()}"
-    else -> "价格待核对"
+internal fun RecommendationItem.foodPriceCaption(): String = when (priceKind) {
+    PriceKind.ARCHIVED -> "往期商品"
+    PriceKind.HISTORICAL -> "历史 ${priceLabel()}"
+    PriceKind.PUBLIC_QUOTE -> if (deal != null) "整份报价 ${priceLabel()}" else "参考 ${priceLabel()}"
+    PriceKind.ESTIMATE -> "估算 ${priceLabel()}"
+    PriceKind.UNKNOWN -> "价格待核对"
 }
 
 internal fun RecommendationItem.priceLabel(): String = when {

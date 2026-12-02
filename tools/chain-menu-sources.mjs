@@ -697,6 +697,12 @@ function coffees(brand, prefix, sourceUrl, menuLabel, entries) {
 }
 
 const coffeeDrinks = [
+  ...coffees("茶百道", "chabaidao", "https://www.sina.cn/news/detail/5285446947967394.html",
+    "茶百道官方微博 · 1升装 · 门店供应及现价待核对", [
+      ["lemon_sparkling_americano_liter", "1升柠没事气泡美式", "青柠气泡咖啡",
+        "想选大杯青柠气泡咖啡，可以认准1升规格。", [],
+        { listingMarker: "茶百道官方微博", observedOn: "2026-04-08" }],
+    ]),
   ...coffees("瑞幸咖啡", "luckin", luckinProducts, "瑞幸咖啡官网产品介绍 · 中国大陆单杯门店现价待查", [
     ["coconut_latte", "生椰拿铁", "椰香", "想试椰浆和浓缩咖啡的搭配，可以选这款。"],
     ["classic_latte", "拿铁", "奶香", "想喝牛奶与意式浓缩搭配的奶咖，可以从拿铁开始。", ["含蛋奶"]],

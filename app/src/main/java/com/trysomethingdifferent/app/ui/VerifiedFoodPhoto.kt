@@ -39,9 +39,11 @@ import org.json.JSONObject
 internal data class VerifiedFoodPhoto(
     val itemId: String, val brand: String, val title: String, val serving: String, val asset: String,
     val photoTitle: String, val author: String, val license: String, val licenseUrl: String,
-    val sourceUrl: String, val changes: String,
+    val sourceUrl: String, val changes: String, val displayServing: String,
 ) {
-    fun matches(item: RecommendationItem) = item.scene == Scene.FOOD && item.deal == null &&
+    val caption: String get() = "实拍 · $displayServing"
+
+    fun matches(item: RecommendationItem) = displayServing.isNotBlank() && item.scene == Scene.FOOD && item.deal == null &&
         item.id == itemId && item.brand == brand && item.title == title
 }
 
@@ -64,7 +66,7 @@ private object VerifiedPhotoAssets {
                     VerifiedFoodPhoto(row.getString("itemId"), row.getString("brand"), row.getString("title"),
                         row.getString("serving"), row.getString("asset"), row.getString("photoTitle"),
                         row.getString("author"), row.getString("license"), row.getString("licenseUrl"),
-                        row.getString("sourceUrl"), row.getString("changes"))
+                        row.getString("sourceUrl"), row.getString("changes"), row.optString("displayServing"))
                 }.groupBy { it.itemId }.mapNotNull { (id, photos) -> photos.singleOrNull()?.let { id to it } }.toMap()
             } catch (_: IOException) {
                 emptyMap()
@@ -106,7 +108,7 @@ internal fun VerifiedFoodPhotoDetails(item: RecommendationItem) {
     val context = LocalContext.current
     var opened by remember(photo) { mutableStateOf(false) }
     var failed by remember(photo) { mutableStateOf(false) }
-    TextButton(onClick = { opened = true }) { Text("查看同款实拍与来源") }
+    TextButton(onClick = { opened = true }) { Text("查看实拍与来源") }
     if (opened) AlertDialog(onDismissRequest = { opened = false },
         title = { Text(photo.title) },
         text = {

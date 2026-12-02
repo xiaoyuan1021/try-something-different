@@ -6,8 +6,8 @@ const assets = new URL("../app/src/main/assets/", import.meta.url);
 const directory = new URL("menu-sheets/", assets);
 const readJson = (name) => JSON.parse(readFileSync(new URL(name, assets), "utf8"));
 const pages = readJson("menu-sheets.json");
-const items = new Map(["chain-menu.json", "dining-deals.json"].flatMap((name) =>
-  readJson(name).items.map((item) => [item.id, item])));
+const items = new Map(readJson("chain-menu.json").items.map((item) => [item.id, item]));
+const reviews = new Map(Object.entries(JSON.parse(readFileSync(new URL("menu-sheet-reviews.json", import.meta.url), "utf8"))));
 const kinds = new Set(["图鉴", "门店价目表", "口味与热量参考"]);
 const scenes = new Set(["meal", "drink"]);
 
@@ -43,12 +43,53 @@ function checkRectangle(rect, id) {
 }
 
 export function checkProductTarget(crop, page, item) {
-  if (!Object.hasOwn(crop, "target")) return;
   const id = `${page.id} / ${crop.itemId}`;
-  assert.equal(crop.target, "menuRow", `Unknown product target for ${id}`);
-  assert.equal(page.kind, "门店价目表", `Menu row must belong to a store price list for ${id}`);
-  assert.equal(crop.label, item.title, `Menu row title does not match the catalog product for ${id}`);
-  assert(crop.cover !== true && !Object.hasOwn(crop, "coverRect"), `Menu row cannot be a cover for ${id}`);
+  assert.equal(crop.label, item.title, `Menu crop title does not match the catalog product for ${id}`);
+  if (Object.hasOwn(crop, "target")) {
+    assert.equal(crop.target, "menuRow", `Unknown product target for ${id}`);
+    assert.equal(page.kind, "门店价目表", `Menu row must belong to a store price list for ${id}`);
+    assert(crop.cover !== true && !Object.hasOwn(crop, "coverRect"), `Menu row cannot be a cover for ${id}`);
+  }
+}
+
+function containsCenter([x, y, width, height], [productX, productY, productWidth, productHeight]) {
+  const centerX = productX + productWidth / 2;
+  const centerY = productY + productHeight / 2;
+  return centerX >= x && centerX <= x + width && centerY >= y && centerY <= y + height;
+}
+
+export function checkProductSeparation(page) {
+  for (const product of page.products) {
+    for (const other of page.products) {
+      if (product === other) continue;
+      const includesOtherProduct = containsCenter(product.rect, other.rect) ||
+        (product.cover === true && containsCenter(product.coverRect ?? product.rect, other.rect));
+      assert(!includesOtherProduct,
+        `Crop includes another product center on ${page.id} / ${product.itemId} / ${other.itemId}`);
+    }
+  }
+}
+
+export function checkCoverServing(crop, id) {
+  if (Object.hasOwn(crop, "coverServing")) {
+    const { coverServing } = crop;
+    assert(crop.cover === true && typeof coverServing === "string" && coverServing.trim() === coverServing &&
+      coverServing.length > 0 && coverServing.length <= 16, `Invalid serving label for ${id}`);
+  }
+}
+
+// Bind the reviewed image to the fields that identify and display each crop.
+export function menuSheetReviewDigest(page) {
+  const crops = page.products.map(({ itemId, label, rect, target, cover, coverRect, coverServing }) =>
+    [itemId, label, rect, target ?? null, cover === true, coverRect ?? null, coverServing ?? null]);
+  const evidence = [page.id, page.brand, page.title, page.credit, page.kind, page.scene,
+    page.sha256, page.width, page.height, crops];
+  return createHash("sha256").update(JSON.stringify(evidence)).digest("hex");
+}
+
+export function checkMenuSheetReview(page, expected) {
+  assert.equal(menuSheetReviewDigest(page), expected,
+    `Menu sheet ${page.id} differs from the visual review. Check the labels and crops against the original image before updating menu-sheet-reviews.json.`);
 }
 
 assert(Array.isArray(pages) && pages.length > 0, "The menu gallery has no pages");
@@ -89,6 +130,7 @@ for (const page of pages) {
     const id = `${page.id} / ${crop.itemId}`;
     checkRectangle(crop.rect, id);
     checkProductTarget(crop, page, item);
+    checkCoverServing(crop, id);
     if (crop.target === "menuRow") menuRows += 1;
     if (Object.hasOwn(crop, "cover")) assert.equal(typeof crop.cover, "boolean", `Invalid cover flag for ${id}`);
     if (Object.hasOwn(crop, "coverRect")) {
@@ -96,21 +138,21 @@ for (const page of pages) {
       checkRectangle(crop.coverRect, `${id} cover`);
     }
     if (crop.cover === true) {
-      assert.equal(crop.label, item.title, `Cover title does not match the catalog product for ${id}`);
       assert(!coverProducts.has(crop.itemId), `Multiple covers for ${crop.itemId}`);
-      const [x, y, w, h] = crop.coverRect ?? crop.rect;
+      const cover = crop.coverRect ?? crop.rect;
+      const [, , w, h] = cover;
       assert(Math.round(w * width) >= 160 && Math.round(h * height) >= 210, `Cover is too small for ${id}`);
-      const [detailX, detailY, detailW, detailH] = crop.rect;
-      const centerX = detailX + detailW / 2;
-      const centerY = detailY + detailH / 2;
-      assert(centerX >= x && centerX <= x + w && centerY >= y && centerY <= y + h,
-        `Cover does not contain the linked product center for ${id}`);
+      assert(containsCenter(cover, crop.rect), `Cover does not contain the linked product center for ${id}`);
       coverProducts.add(crop.itemId);
     }
     matchedProducts.add(crop.itemId);
     crops += 1;
   }
+  checkProductSeparation(page);
+  checkMenuSheetReview(page, reviews.get(page.id));
+  reviews.delete(page.id);
 }
 assert.equal(files.size, 0, `Unlisted menu sheets: ${[...files].join(", ")}`);
+assert.equal(reviews.size, 0, `Unknown menu sheet reviews: ${[...reviews.keys()].join(", ")}`);
 assert.deepEqual(presentScenes, scenes, "Both food and drink must have gallery pages");
 console.log(`${pages.length} menu sheets, ${crops} links for ${matchedProducts.size} products (${menuRows} menu rows), and ${coverProducts.size} cover crops passed validation.`);

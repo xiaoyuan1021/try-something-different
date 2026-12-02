@@ -189,14 +189,14 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
 
     val food = state.availableItems.filter { it.scene == Scene.FOOD }
     val weekend = state.availableItems.filter { it.scene == Scene.WEEKEND }
-    PreferenceGroup("排除的食物", "选中的食物会从吃饭建议中筛掉。", food.flatMap { it.dietTags }.toSet(), settings.dietExclusions) {
-        viewModel.updateSettings(settings.copy(dietExclusions = settings.dietExclusions.toggled(it)))
+    PreferenceGroup("排除的食物", "选中的食物会从吃饭建议中筛掉。", food.flatMap { it.dietTags }.toSet(), settings.dietExclusions) { tag ->
+        viewModel.updateSettings { it.toggleDietExclusion(tag) }
     }
-    PreferenceGroup("偏爱的口味", null, food.map { it.primaryTag }.toSet(), settings.foodLikes) {
-        viewModel.updateSettings(settings.copy(foodLikes = settings.foodLikes.toggled(it)))
+    PreferenceGroup("偏爱的口味", null, food.map { it.primaryTag }.toSet(), settings.foodLikes) { tag ->
+        viewModel.updateSettings { it.toggleFoodLike(tag) }
     }
-    PreferenceGroup("感兴趣的周末活动", null, weekend.map { it.primaryTag }.toSet(), settings.weekendLikes) {
-        viewModel.updateSettings(settings.copy(weekendLikes = settings.weekendLikes.toggled(it)))
+    PreferenceGroup("感兴趣的周末活动", null, weekend.map { it.primaryTag }.toSet(), settings.weekendLikes) { tag ->
+        viewModel.updateSettings { it.toggleWeekendLike(tag) }
     }
 
     Panel {
@@ -206,7 +206,11 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
             settings.familiarPlaces.forEach { place ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(place.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                    TextButton(onClick = { viewModel.updateSettings(settings.copy(familiarPlaces = settings.familiarPlaces.filterNot { it.id == place.id })) }) {
+                    TextButton(onClick = {
+                        viewModel.updateSettings { latest ->
+                            latest.copy(familiarPlaces = latest.familiarPlaces.filterNot { it.id == place.id })
+                        }
+                    }) {
                         Text("移除")
                     }
                 }
@@ -227,10 +231,10 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
         state, true, settings.minutes, settings.budget?.times(100), outingCity, settings.district, settings.novelty, settings.placeType,
         onDismiss = { editConditions = false },
         onSave = { minutes, budget, city, district, novelty, placeType ->
-            viewModel.updateSettings(settings.copy(
-                minutes = minutes, budget = budget?.div(100), city = city, district = district,
-                novelty = novelty, placeType = placeType, genericWeekend = city == null,
-            ))
+            viewModel.updateSettings {
+                it.copy(minutes = minutes, budget = budget?.div(100), city = city, district = district,
+                    novelty = novelty, placeType = placeType, genericWeekend = city == null)
+            }
             editConditions = false
         },
     )
@@ -249,7 +253,10 @@ internal fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
         confirmButton = {
             TextButton(enabled = placeName.isNotBlank() && settings.familiarPlaces.none { it.name == placeName.trim() }, onClick = {
                 val added = FamiliarPlace(id = UUID.randomUUID().toString(), name = placeName.trim())
-                viewModel.updateSettings(settings.copy(familiarPlaces = settings.familiarPlaces + added))
+                viewModel.updateSettings { latest ->
+                    if (latest.familiarPlaces.any { it.name == added.name }) latest
+                    else latest.copy(familiarPlaces = latest.familiarPlaces + added)
+                }
                 addingPlace = false
             }) { Text("添加") }
         },
@@ -273,10 +280,10 @@ private fun PreferenceGroup(title: String, guidance: String?, options: Set<Strin
             SectionTitle(title)
             if (guidance != null) MutedText(guidance)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                (options + selected).sorted().forEach { label -> Choice(label, label in selected, { change(label) }) }
+                (options + selected).sorted().forEach { label ->
+                    Choice(label, label in selected, { change(label) })
+                }
             }
         }
     }
 }
-
-private fun Set<String>.toggled(item: String): Set<String> = if (item in this) this - item else this + item

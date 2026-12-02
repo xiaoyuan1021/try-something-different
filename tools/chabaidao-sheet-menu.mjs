@@ -44,7 +44,6 @@ export function chabaidaoSheetMenu(menuSheet) {
         ["fresh_milk_latte", "鲜牛乳拿铁", "鲜牛乳拿铁", "想点鲜牛乳拿铁时，可以在这页对照杯型。", ["含蛋奶"]],
         ["vanilla_ice_cream_latte", "香草冰淇淋拿铁", "香草拿铁", "想喝配香草冰淇淋的拿铁，可以看这款。", ["含蛋奶"]],
         ["coconut_latte", "生椰拿铁", "生椰拿铁", "想喝经典生椰拿铁时，可以看这款。"],
-        ["lemon_sparkling_americano_liter", "1升柠没事气泡美式", "青柠气泡咖啡", "想选大杯青柠气泡咖啡，可以认准1升规格。"],
         ["watermelon_sparkling_americano_liter", "1升爱吃瓜气泡美式", "西瓜气泡咖啡", "想喝西瓜风味的气泡美式，可以先核对1升规格。"],
         ["kale_avocado_latte", "羽衣甘蓝牛油果拿铁", "牛油果拿铁", "想尝羽衣甘蓝搭牛油果的拿铁，可以看这款咖啡。"],
       ],

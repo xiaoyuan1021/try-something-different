@@ -69,6 +69,7 @@ internal data class MenuSheetProduct(
     val rect: MenuSheetRect,
     val coverRect: MenuSheetRect? = null,
     val menuRow: Boolean = false,
+    val coverServing: String? = null,
 ) {
     val locationCaption: String get() = if (menuRow) "已标出${label}的价目行" else "图中已标出$label"
 }
@@ -94,29 +95,29 @@ internal class MenuSheetCatalog(sheets: List<MenuPhotoSheet>) {
 
     fun pages(scene: MenuSheetScene): List<MenuPhotoSheet> = pages.filter { it.scene == scene }
 
-    fun coverFor(item: RecommendationItem): MenuSheetMatch? {
-        if (item.scene != Scene.FOOD || item.brand == null || item.deal != null) return null
-        return cropsByItem[item.id]?.singleOrNull {
-            !it.product.menuRow && it.product.coverRect != null && it.product.label == item.title &&
-                it.sheet.brand == item.brand && it.sheet.scene == MenuSheetScene.forCategory(item.foodCategory)
-        }
-    }
+    fun coverFor(item: RecommendationItem): MenuSheetMatch? = coverIn(matchesFor(item))
 
     fun sourcesFor(item: RecommendationItem): List<MenuSheetMatch> {
-        if (item.scene != Scene.FOOD || item.brand == null) return emptyList()
-        val matches = cropsByItem[item.id].orEmpty().filter {
-            it.sheet.brand == item.brand && it.sheet.scene == MenuSheetScene.forCategory(item.foodCategory)
-        }
-        val exact = matches.filter { it.product.label == item.title }
-        if (exact.isEmpty()) return matches.take(1)
-        val cover = coverFor(item)
-        return exact.sortedWith(compareBy<MenuSheetMatch>(
+        val matches = matchesFor(item)
+        val cover = coverIn(matches)
+        return matches.sortedWith(compareBy<MenuSheetMatch>(
             { it != cover }, { it.product.menuRow }, { it.sheet.kind != MenuSheetKind.PRICE_LIST },
         ))
     }
 
     fun match(item: RecommendationItem): MenuSheetMatch? = sourcesFor(item).firstOrNull()
 
+    private fun matchesFor(item: RecommendationItem): List<MenuSheetMatch> {
+        val category = item.foodCategory ?: return emptyList()
+        if (item.scene != Scene.FOOD || item.brand == null || item.deal != null) return emptyList()
+        val scene = MenuSheetScene.forCategory(category)
+        return cropsByItem[item.id].orEmpty().filter {
+            it.product.label == item.title && it.sheet.brand == item.brand && it.sheet.scene == scene
+        }
+    }
+
+    private fun coverIn(matches: List<MenuSheetMatch>): MenuSheetMatch? =
+        matches.singleOrNull { !it.product.menuRow && it.product.coverRect != null }
 }
 
 @Composable
@@ -235,5 +236,9 @@ private fun JSONObject.menuProduct(kind: MenuSheetKind): MenuSheetProduct? {
             MenuSheetRect.of((0 until crop.length()).map { crop.optDouble(it) })
         } else bounds
     } else null
-    return if (id.isBlank() || label.isBlank()) null else MenuSheetProduct(id, label, bounds, coverRect, menuRow)
+    val coverServing = if (has("coverServing")) {
+        if (coverRect == null) return null
+        (opt("coverServing") as? String)?.takeIf { it.isNotBlank() } ?: return null
+    } else null
+    return if (id.isBlank() || label.isBlank()) null else MenuSheetProduct(id, label, bounds, coverRect, menuRow, coverServing)
 }

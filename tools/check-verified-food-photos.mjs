@@ -15,7 +15,7 @@ const files = new Set();
 const photographs = new Set();
 const hashes = new Set();
 for (const photo of photos) {
-  const { sourceKey, itemId, title, brand, serving, asset, sourceUrl, originalUrl,
+  const { sourceKey, itemId, title, brand, displayServing, serving, asset, sourceUrl, originalUrl,
     photoTitle, author, license, licenseUrl, changes, sha256 } = photo;
   assert(/^[a-z][a-z0-9_]+$/.test(sourceKey), `Unsafe photo key: ${sourceKey}`);
   assert.equal(asset, `verified-food-photos/${sourceKey}.jpg`);
@@ -27,6 +27,9 @@ for (const photo of photos) {
   for (const field of [title, brand, serving, photoTitle, author, changes]) {
     assert(typeof field === "string" && field.trim().length > 0, `Missing photo credit or specification: ${itemId}`);
   }
+  assert(typeof displayServing === "string" && displayServing.length <= 16 &&
+    serving.startsWith(displayServing) && displayServing.trim().length > 0,
+    `Missing or inconsistent on-card photo serving: ${itemId}`);
   const source = new URL(sourceUrl);
   const original = new URL(originalUrl);
   assert.equal(source.origin, "https://commons.wikimedia.org");
