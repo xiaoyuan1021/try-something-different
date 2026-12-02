@@ -140,7 +140,7 @@ fun MenuApp(
                     }
                     if (deck.isEmpty()) {
                         Text(if (illustratedOnly) "这个分类还没有配图，可关闭「有配图」查看其他推荐。" else "这个分类暂无随包推荐。")
-                    } else {
+                    } else key(pager) {
                         BrowseCards(deck, pager, Modifier.weight(1f), photo, onOpen = { openPicture(it, 0) }, onPick = { item ->
                             val updated = recordChoice(history, item.id)
                             saveHistory(updated)
