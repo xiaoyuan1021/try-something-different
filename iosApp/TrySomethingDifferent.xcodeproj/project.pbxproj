@@ -1,0 +1,208 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		110000000000000000000001 /* TrySomethingDifferentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000001; };
+		110000000000000000000002 /* chain-menu.json in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000002; };
+		110000000000000000000003 /* verified-food-photos.json in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000003; };
+		110000000000000000000004 /* verified-food-photos in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000004; };
+		110000000000000000000005 /* menu-sheets.json in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000005; };
+		110000000000000000000006 /* menu-sheets in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000006; };
+		110000000000000000000007 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000007; };
+		110000000000000000000008 /* MenuJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000008; };
+		110000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000009; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		120000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrySomethingDifferentApp.swift; sourceTree = "<group>"; };
+		120000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = text.json; path = "chain-menu.json"; sourceTree = "<group>"; };
+		120000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = text.json; path = "verified-food-photos.json"; sourceTree = "<group>"; };
+		120000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = folder; path = "verified-food-photos"; sourceTree = "<group>"; };
+		120000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.json; path = "menu-sheets.json"; sourceTree = "<group>"; };
+		120000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = folder; path = "menu-sheets"; sourceTree = "<group>"; };
+		120000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		120000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/MenuJourneyTests.swift; sourceTree = "<group>"; };
+		120000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		12000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		12000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration/App.xcconfig; sourceTree = "<group>"; };
+		12000000000000000000000C = {isa = PBXFileReference; explicitFileType = wrapper.application; path = TrySomethingDifferent.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		12000000000000000000000D = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = TrySomethingDifferentUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		130000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				120000000000000000000001 /* TrySomethingDifferentApp.swift */,
+				120000000000000000000008 /* MenuJourneyTests.swift */,
+				12000000000000000000000A /* Info.plist */,
+				12000000000000000000000B /* App.xcconfig */,
+				120000000000000000000007 /* PrivacyInfo.xcprivacy */,
+				120000000000000000000009 /* Assets.xcassets */,
+				130000000000000000000002 /* Catalog resources */,
+				130000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		130000000000000000000002 /* Catalog resources */ = {
+			isa = PBXGroup;
+			children = (
+				120000000000000000000002, 120000000000000000000003, 120000000000000000000004,
+				120000000000000000000005, 120000000000000000000006,
+			);
+			name = "Catalog resources";
+			path = "../app/src/main/assets";
+			sourceTree = "<group>";
+		};
+		130000000000000000000003 /* Products */ = {isa = PBXGroup; children = (12000000000000000000000C, 12000000000000000000000D,); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXProject section */
+		140000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					150000000000000000000001 = {CreatedOnToolsVersion = 16.0; };
+					150000000000000000000002 = {CreatedOnToolsVersion = 16.0; TestTargetID = 150000000000000000000001; };
+				};
+			};
+			buildConfigurationList = 180000000000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = ("zh-Hans", en, Base,);
+			mainGroup = 130000000000000000000001;
+			productRefGroup = 130000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (150000000000000000000001, 150000000000000000000002,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXNativeTarget section */
+		150000000000000000000001 /* TrySomethingDifferent */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 180000000000000000000002;
+			buildPhases = (
+				160000000000000000000001 /* Compile shared Kotlin framework */,
+				160000000000000000000002 /* Sources */,
+				160000000000000000000003 /* Frameworks */,
+				160000000000000000000004 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = TrySomethingDifferent;
+			productName = TrySomethingDifferent;
+			productReference = 12000000000000000000000C;
+			productType = "com.apple.product-type.application";
+		};
+		150000000000000000000002 /* TrySomethingDifferentUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 180000000000000000000003;
+			buildPhases = (160000000000000000000005 /* Test Sources */, 160000000000000000000006 /* Test Frameworks */,);
+			buildRules = ();
+			dependencies = (190000000000000000000002,);
+			name = TrySomethingDifferentUITests;
+			productName = TrySomethingDifferentUITests;
+			productReference = 12000000000000000000000D;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		160000000000000000000001 /* Compile shared Kotlin framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Compile shared Kotlin framework";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\ncd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		160000000000000000000002 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (110000000000000000000001,); runOnlyForDeploymentPostprocessing = 0; };
+		160000000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (110000000000000000000008,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		160000000000000000000003 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		160000000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		160000000000000000000004 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				110000000000000000000002, 110000000000000000000003, 110000000000000000000004,
+				110000000000000000000005, 110000000000000000000006, 110000000000000000000007, 110000000000000000000009,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		170000000000000000000001 /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		170000000000000000000002 /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		170000000000000000000003 /* App Debug */ = {isa = XCBuildConfiguration; baseConfigurationReference = 12000000000000000000000B; buildSettings = {}; name = Debug; };
+		170000000000000000000004 /* App Release */ = {isa = XCBuildConfiguration; baseConfigurationReference = 12000000000000000000000B; buildSettings = {}; name = Release; };
+		170000000000000000000005 /* Tests Debug */ = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.trysomethingdifferent.app.ios.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = TrySomethingDifferent; }; name = Debug; };
+		170000000000000000000006 /* Tests Release */ = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.trysomethingdifferent.app.ios.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = TrySomethingDifferent; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		180000000000000000000001 = {isa = XCConfigurationList; buildConfigurations = (170000000000000000000001, 170000000000000000000002,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		180000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (170000000000000000000003, 170000000000000000000004,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		180000000000000000000003 = {isa = XCConfigurationList; buildConfigurations = (170000000000000000000005, 170000000000000000000006,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+/* Begin PBXContainerItemProxy section */
+		190000000000000000000001 = {isa = PBXContainerItemProxy; containerPortal = 140000000000000000000001; proxyType = 1; remoteGlobalIDString = 150000000000000000000001; remoteInfo = TrySomethingDifferent; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		190000000000000000000002 = {isa = PBXTargetDependency; target = 150000000000000000000001; targetProxy = 190000000000000000000001; };
+/* End PBXTargetDependency section */
+	};
+	rootObject = 140000000000000000000001 /* Project object */;
+}

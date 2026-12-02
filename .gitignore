@@ -6,4 +6,8 @@
 *.iml
 /build/
 /app/build/
+/shared/build/
+/iosApp/build/
+DerivedData/
+xcuserdata/
 /dist/
