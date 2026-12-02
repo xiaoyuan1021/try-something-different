@@ -29,6 +29,7 @@ final class MenuJourneyTests: XCTestCase {
         let selectedTitle = title.label
         XCTAssertFalse(selectedTitle.isEmpty)
         tap("foodOpenImages")
+        XCTAssertTrue(element("loadedBundleImage").waitForExistence(timeout: 15))
         tap("pictureZoom")
         tap("pictureReset")
         tap("pictureBack")
@@ -47,6 +48,7 @@ final class MenuJourneyTests: XCTestCase {
     func testOfflineMenuSheetOpens() {
         tap("homeAtlas")
         tap("atlasRow-0")
+        XCTAssertTrue(element("loadedBundleImage").waitForExistence(timeout: 15))
         tap("pictureZoom")
         tap("pictureReset")
         tap("pictureBack")

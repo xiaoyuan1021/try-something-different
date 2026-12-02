@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
@@ -69,7 +70,8 @@ private fun BundlePhoto(path: String, modifier: Modifier) = key(path) {
     }
     val bitmap = image?.getOrNull()
     if (bitmap != null) {
-        Image(bitmap, contentDescription = null, modifier = modifier, contentScale = ContentScale.Fit)
+        Image(bitmap, contentDescription = null, modifier = modifier.testTag("loadedBundleImage"),
+            contentScale = ContentScale.Fit)
     } else {
         Box(modifier, contentAlignment = Alignment.Center) {
             if (image == null) CircularProgressIndicator() else Text("图片读取失败")

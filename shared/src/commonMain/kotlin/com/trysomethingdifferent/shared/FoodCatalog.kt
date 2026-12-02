@@ -72,7 +72,7 @@ fun parseFoodCatalog(menuJson: String, photosJson: String, sheetsJson: String): 
     return FoodCatalog(items, pages.map { it.sheet })
 }
 
-private data class IndexedPhoto(val id: String, val title: String, val brand: String, val photo: FoodPhoto)
+private data class IndexedPhoto(val title: String, val brand: String, val photo: FoodPhoto)
 
 private val photoPath = Regex("verified-food-photos/[a-zA-Z0-9_-]+\\.jpg")
 
@@ -84,12 +84,18 @@ private fun readPhotos(raw: String): Map<String, IndexedPhoto> {
         val asset = row.text("asset")?.takeIf(photoPath::matches) ?: return@mapNotNull null
         val title = row.text("title") ?: return@mapNotNull null
         val brand = row.text("brand") ?: return@mapNotNull null
-        val photo = FoodPhoto(asset,
-            row.text("displayServing") ?: return@mapNotNull null, row.text("serving") ?: return@mapNotNull null,
-            row.text("photoTitle") ?: return@mapNotNull null, row.text("author") ?: return@mapNotNull null,
-            row.text("changes") ?: return@mapNotNull null, row.text("license") ?: return@mapNotNull null,
-            row.text("licenseUrl") ?: return@mapNotNull null, row.text("sourceUrl") ?: return@mapNotNull null)
-        id to IndexedPhoto(id, title, brand, photo)
+        val photo = FoodPhoto(
+            asset = asset,
+            displayServing = row.text("displayServing") ?: return@mapNotNull null,
+            serving = row.text("serving") ?: return@mapNotNull null,
+            photoTitle = row.text("photoTitle") ?: return@mapNotNull null,
+            author = row.text("author") ?: return@mapNotNull null,
+            changes = row.text("changes") ?: return@mapNotNull null,
+            license = row.text("license") ?: return@mapNotNull null,
+            licenseUrl = row.text("licenseUrl") ?: return@mapNotNull null,
+            sourceUrl = row.text("sourceUrl") ?: return@mapNotNull null,
+        )
+        id to IndexedPhoto(title, brand, photo)
     }.toMap()
 }
 
