@@ -31,8 +31,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
           app="$derived/Build/Products/Release-iphoneos/TrySomethingDifferent.app"
           executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")
-          xcrun lipo -verify_arch arm64 "$app/$executable"
-          xcrun vtool -show-build "$app/$executable" | grep -Eq 'platform[[:space:]]+IOS$'
+          xcrun lipo "$app/$executable" -verify_arch arm64
+          test "$(/usr/libexec/PlistBuddy -c 'Print DTPlatformName' "$app/Info.plist")" = iphoneos
           mkdir -p "$RUNNER_TEMP/device-package/Payload"
           ditto "$app" "$RUNNER_TEMP/device-package/Payload/TrySomethingDifferent.app"
           cd "$RUNNER_TEMP/device-package"
