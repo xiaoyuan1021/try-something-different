@@ -13,8 +13,8 @@ android {
         applicationId = "com.trysomethingdifferent.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 18
-        versionName = "0.11.3"
+        versionCode = 19
+        versionName = "0.11.4"
     }
 
     compileOptions {

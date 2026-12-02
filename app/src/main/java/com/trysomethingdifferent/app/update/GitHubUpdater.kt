@@ -110,39 +110,47 @@ internal class GitHubUpdater(private val context: Context) {
         if (partial.length() > update.size && !partial.delete()) throw DownloadStorageFailure()
         transferFromReleaseSources(line, release.source, waitBeforeRetry = { delay(600) }) { source, attempt ->
             val url = if (source == DownloadSource.MIRROR) mirrorAssetUrl(update) else update.downloadUrl
-            val from = partial.length()
-            report(DownloadProgress(source, DownloadStage.CONNECTING, from, update.size, attempt))
-            if (from < update.size) {
-                readApkAsset(url, source, from, checkCancelled) { connection, requested ->
-                    val window = apkDownloadWindow(
-                        connection.responseCode, requested, update.size, connection.getHeaderField("Content-Range"),
-                        connection.contentLengthLong, connection.getHeaderField("Content-Encoding"),
-                    )
-                    report(DownloadProgress(source, DownloadStage.DOWNLOADING, window.offset, update.size, attempt))
-                    val reporter = DownloadProgressReporter(source, update.size, attempt, SystemClock::elapsedRealtime, report)
-                    try {
-                        connection.inputStream.use { input ->
-                            val output = try {
-                                FileOutputStream(partial, window.offset > 0L)
-                            } catch (_: IOException) {
-                                throw DownloadStorageFailure()
+            retryAfterResumedDigestMismatch(
+                offset = partial.length(),
+                receive = { from ->
+                    report(DownloadProgress(source, DownloadStage.CONNECTING, from, update.size, attempt))
+                    if (from == update.size) {
+                        // A pause can leave all bytes on disk before verification begins.
+                        true
+                    } else readApkAsset(url, source, from, checkCancelled) { connection, requested ->
+                        val window = apkDownloadWindow(
+                            connection.responseCode, requested, update.size, connection.getHeaderField("Content-Range"),
+                            connection.contentLengthLong, connection.getHeaderField("Content-Encoding"),
+                        )
+                        report(DownloadProgress(source, DownloadStage.DOWNLOADING, window.offset, update.size, attempt))
+                        val reporter = DownloadProgressReporter(source, update.size, attempt, SystemClock::elapsedRealtime, report)
+                        try {
+                            connection.inputStream.use { input ->
+                                val output = try {
+                                    FileOutputStream(partial, window.offset > 0L)
+                                } catch (_: IOException) {
+                                    throw DownloadStorageFailure()
+                                }
+                                output.use { writeApkSegment(input, it, window, reporter::reportBytes, checkCancelled) }
                             }
-                            output.use { writeApkSegment(input, it, window, reporter::reportBytes, checkCancelled) }
+                        } catch (failure: UnexpectedDownloadRange) {
+                            // A malformed body may already have appended bytes. The next request must start fresh.
+                            if (!partial.delete() && partial.exists()) throw DownloadStorageFailure()
+                            throw failure
                         }
-                    } catch (failure: UnexpectedDownloadRange) {
-                        // A malformed body may already have appended bytes. The next request must start fresh.
+                        window.offset > 0L
+                    }
+                },
+                verify = {
+                    report(DownloadProgress(source, DownloadStage.VERIFYING, update.size, update.size, attempt))
+                    try {
+                        verifyFile(partial, update, checkCancelled)
+                    } catch (failure: UpdateFailure) {
                         if (!partial.delete() && partial.exists()) throw DownloadStorageFailure()
                         throw failure
                     }
-                }
-            }
-            report(DownloadProgress(source, DownloadStage.VERIFYING, update.size, update.size, attempt))
-            try {
-                verifyFile(partial, update, checkCancelled)
-            } catch (failure: UpdateFailure) {
-                if (!partial.delete() && partial.exists()) throw DownloadStorageFailure()
-                throw failure
-            }
+                },
+            )
         }
         checkCancelled()
         if (!partial.renameTo(target)) throw DownloadStorageFailure()
@@ -210,20 +218,18 @@ internal fun partialUpdateFile(context: Context, update: AppUpdate): File =
 internal fun readyUpdateFile(context: Context, update: AppUpdate): File =
     File(context.filesDir, "app-updates/ready/${update.digest}.apk")
 
-private fun readApkAsset(
+private fun <T> readApkAsset(
     url: URI,
     source: DownloadSource,
     offset: Long,
     checkCancelled: () -> Unit,
-    read: (HttpURLConnection, Long) -> Unit,
-) {
-    retryInvalidApkRange(offset) { requested ->
-        val connection = openReleaseAsset(url, "APK", source, checkCancelled, resumeFrom = requested)
-        try {
-            read(connection, requested)
-        } finally {
-            connection.disconnect()
-        }
+    read: (HttpURLConnection, Long) -> T,
+): T = retryInvalidApkRange(offset) { requested ->
+    val connection = openReleaseAsset(url, "APK", source, checkCancelled, resumeFrom = requested)
+    try {
+        read(connection, requested)
+    } finally {
+        connection.disconnect()
     }
 }
 

@@ -104,6 +104,22 @@ internal fun writeApkSegment(
     if (written != window.total) throw IncompleteUpdateDownload()
 }
 
+internal fun retryAfterResumedDigestMismatch(
+    offset: Long,
+    receive: (Long) -> Boolean,
+    verify: () -> Unit,
+) {
+    val keptExistingBytes = receive(offset)
+    try {
+        verify()
+        return
+    } catch (failure: ApkDigestMismatch) {
+        if (!keptExistingBytes) throw failure
+    }
+    receive(0L)
+    verify()
+}
+
 internal fun releaseDownloadFailure(label: String, status: Int): IOException {
     val message = "$label 下载失败（HTTP $status）。"
     return if (status == 408 || status == 429 || status in 500..599) {

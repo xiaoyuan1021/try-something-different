@@ -76,6 +76,8 @@ internal open class UpdateFailure(message: String) : IOException(message)
 
 internal class IncompleteUpdateDownload : UpdateFailure("APK 下载不完整，请重试。")
 
+internal class ApkDigestMismatch : UpdateFailure("APK 的 SHA-256 校验未通过。")
+
 internal enum class UpdateLine { AUTOMATIC, MIRROR, GITHUB }
 
 internal enum class DownloadSource { MIRROR, GITHUB, CACHE }
@@ -247,7 +249,7 @@ internal fun verifyBytes(
     }
     if (size != expectedSize) throw IncompleteUpdateDownload()
     val expected = expectedDigest.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
-    if (!MessageDigest.isEqual(digest.digest(), expected)) throw UpdateFailure("APK 的 SHA-256 校验未通过。")
+    if (!MessageDigest.isEqual(digest.digest(), expected)) throw ApkDigestMismatch()
 }
 
 internal data class ApkIdentity(val packageName: String, val versionCode: Long, val signers: Set<String>)

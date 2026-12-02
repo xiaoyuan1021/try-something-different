@@ -328,6 +328,108 @@ class UpdateSourcesTest {
     }
 
     @Test
+    fun automaticDownloadRestartsAnOfficialRangeWithAnInvalidMirrorPrefix() {
+        val bytes = ByteArray(100) { it.toByte() }
+        val expected = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        val disk = ByteArrayOutputStream()
+        val requests = mutableListOf<Pair<DownloadSource, Long>>()
+
+        runBlocking {
+            transferFromReleaseSources(UpdateLine.AUTOMATIC, DownloadSource.MIRROR, { error("No network retry needed") }) { source, _ ->
+                if (source == DownloadSource.MIRROR) {
+                    requests += source to 0L
+                    val brokenPrefix = bytes.copyOf(61).apply { this[0] = -1 }
+                    writeApkSegment(brokenPrefix.inputStream(), disk, ApkDownloadWindow(0, 100), {}, {})
+                } else {
+                    retryAfterResumedDigestMismatch(disk.size().toLong(), receive = { from ->
+                        requests += source to from
+                        val window = if (from > 0L) {
+                            apkDownloadWindow(206, from, 100, "bytes 61-99/100", 39, "identity")
+                        } else {
+                            assertEquals(0, disk.size())
+                            apkDownloadWindow(200, from, 100, null, 100, "identity")
+                        }
+                        writeApkSegment(bytes.copyOfRange(window.offset.toInt(), bytes.size).inputStream(), disk, window, {}, {})
+                        window.offset > 0L
+                    }, verify = {
+                        try {
+                            verifyBytes(disk.toByteArray().inputStream(), null, 100, expected)
+                        } catch (failure: UpdateFailure) {
+                            disk.reset()
+                            throw failure
+                        }
+                    })
+                }
+            }
+        }
+
+        assertEquals(listOf(DownloadSource.MIRROR to 0L, DownloadSource.GITHUB to 61L, DownloadSource.GITHUB to 0L), requests)
+        assertArrayEquals(bytes, disk.toByteArray())
+    }
+
+    @Test
+    fun invalidCompletePartialFileRestartsWithoutFirstMakingARequest() {
+        val bytes = byteArrayOf(1, 2, 3)
+        val expected = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        var disk = byteArrayOf(9, 2, 3)
+        val requests = mutableListOf<Long>()
+
+        retryAfterResumedDigestMismatch(disk.size.toLong(), receive = { from ->
+            if (from == bytes.size.toLong()) {
+                true
+            } else {
+                requests += from
+                assertEquals(0, disk.size)
+                disk = bytes.copyOf()
+                false
+            }
+        }, verify = {
+            try {
+                verifyBytes(disk.inputStream(), null, bytes.size.toLong(), expected)
+            } catch (failure: UpdateFailure) {
+                disk = byteArrayOf()
+                throw failure
+            }
+        })
+
+        assertEquals(listOf(0L), requests)
+        assertArrayEquals(bytes, disk)
+    }
+
+    @Test
+    fun aFreshResponseAndOtherVerificationFailuresDoNotRestartTheSameSource() {
+        val requests = mutableListOf<Long>()
+        assertThrows(ApkDigestMismatch::class.java) {
+            retryAfterResumedDigestMismatch(61, receive = { from ->
+                requests += from
+                apkDownloadWindow(200, from, 100, null, 100, "identity").offset > 0L
+            }, verify = { throw ApkDigestMismatch() })
+        }
+        assertEquals(listOf(61L), requests)
+
+        for (failure in listOf(UpdateFailure("Wrong APK signer"), DownloadStorageFailure(), CancellationException())) {
+            requests.clear()
+            val result = runCatching {
+                retryAfterResumedDigestMismatch(61, receive = { from ->
+                    requests += from
+                    true
+                }, verify = { throw failure })
+            }
+            assertEquals(failure, result.exceptionOrNull())
+            assertEquals(listOf(61L), requests)
+        }
+
+        requests.clear()
+        assertThrows(ApkDigestMismatch::class.java) {
+            retryAfterResumedDigestMismatch(61, receive = { from ->
+                requests += from
+                from > 0L
+            }, verify = { throw ApkDigestMismatch() })
+        }
+        assertEquals(listOf(61L, 0L), requests)
+    }
+
+    @Test
     fun cancellationDuringAReadDoesNotWriteMoreBytes() {
         val disk = ByteArrayOutputStream()
         var checks = 0
