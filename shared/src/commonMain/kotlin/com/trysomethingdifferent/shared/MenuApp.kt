@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,17 +49,19 @@ private val butter = Color(0xFFF8EABB)
 private val salmon = Color(0xFFF6C8B3)
 private val lilac = Color(0xFFEDE2F4)
 private val corner = RoundedCornerShape(22.dp)
-private enum class Screen { Home, Browse, Atlas, History }
+private enum class Screen { Home, Browse, Atlas, History, Search, Outings }
 
 /** Renders the offline catalog. The host supplies bundle images and persists explicit choices. */
 @Composable
 fun MenuApp(
     catalog: FoodCatalog,
+    outings: OutingCatalog?,
     initialHistory: List<String>,
     saveHistory: (List<String>) -> Unit,
     photo: @Composable (assetPath: String, modifier: Modifier) -> Unit,
 ) {
     var screen by remember { mutableStateOf(Screen.Home) }
+    val searchState = rememberSaveableStateHolder()
     var returnScreen by remember { mutableStateOf(Screen.Home) }
     var drinks by remember { mutableStateOf(false) }
     var category by remember { mutableStateOf<FoodCategory?>(null) }
@@ -116,6 +119,8 @@ fun MenuApp(
                         HomeEntry("今天喝什么", "果茶、奶茶、纯茶、咖啡", salmon, "homeDrinks") { openFeed(true) }
                         HomeEntry("菜单图鉴", "${atlas.size} 张随包菜单", lilac, "homeAtlas") { openSecondary(Screen.Atlas) }
                         HomeEntry("体验历史", "回看点过「就这个」的选择", whitePaper, "homeHistory") { openSecondary(Screen.History) }
+                        HomeEntry("查菜单", "搜索品牌和商品", butter, "homeSearch") { screen = Screen.Search }
+                        HomeEntry("周末去哪", "按城市浏览景点和实拍", lilac, "homeOutings") { screen = Screen.Outings }
                         Spacer(Modifier.height(8.dp))
                     }
                 }
@@ -152,6 +157,20 @@ fun MenuApp(
                             val picture = atlas[index]
                             HomeEntry(picture.title, picture.caption, whitePaper, "atlasRow-$index") { openPicture(atlas, index) }
                         }
+                    }
+                }
+                Screen.Search -> {
+                    Header("查菜单", { screen = Screen.Home })
+                    searchState.SaveableStateProvider("search") {
+                        FoodSearchScreen(catalog) { item -> openPicture(item.pictures(), 0) }
+                    }
+                }
+                Screen.Outings -> {
+                    if (outings != null) {
+                        OutingScreen(outings, photo) { screen = Screen.Home }
+                    } else {
+                        Header("周末去哪", { screen = Screen.Home })
+                        Text("暂时无法读取随包景点。")
                     }
                 }
                 Screen.History -> {

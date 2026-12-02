@@ -6,7 +6,7 @@ Android 安装包可通过[免注册加速下载](https://gh-proxy.org/https://g
 
 ## iPhone 开发版
 
-`ios` 分支从 Android v0.11.5 开始开发。当前可在 iPhone 上离线浏览正餐和饮品、翻卡、查看商品配图和菜单图鉴、缩放定位商品，并用「就这个」把所选商品加入本机最近选择。菜单、商品来源和图片直接取自 Android 随包资源。共享 Kotlin 界面和数据代码在 `shared`，iOS 入口和 Xcode 工程在 `iosApp`。
+`ios` 分支从 Android v0.11.5 开始开发。可以离线翻看正餐和饮品推荐，按品牌或商品名查菜单，打开实拍和图鉴，并用「就这个」把商品加入本机最近选择。「周末去哪」可按城市浏览上海、苏州、杭州和南京的地点、实拍照片与署名。两个平台使用同一套随包内容。共享 Kotlin 界面和数据代码在 `shared`，iOS 入口和 Xcode 工程在 `iosApp`。
 
 在 Mac 上安装 Xcode、对应的 iPhone 模拟器和 JDK 17。指定 `JAVA_HOME` 后打开 `iosApp/TrySomethingDifferent.xcodeproj`，选择 `TrySomethingDifferent` 和一台 iPhone 模拟器，点击运行。首次构建会下载 Gradle 和 Kotlin/Native 依赖。共享层测试可在 Windows、Linux 或 macOS 上执行。
 
@@ -16,7 +16,7 @@ xcodebuild -project iosApp/TrySomethingDifferent.xcodeproj -scheme TrySomethingD
   -destination 'generic/platform=iOS Simulator' build
 ```
 
-在 Xcode 里用 Product → Test 可验证翻卡、打开图鉴和重启恢复选择。iPhone 开发版当前覆盖餐饮流程，以下 Android 功能说明列出完整版的范围。
+在 Xcode 里用 Product → Test 可运行 iPhone 界面测试。以下为 Android 完整版的功能说明。
 
 ## V0.11 功能
 

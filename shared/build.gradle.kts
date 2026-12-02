@@ -30,7 +30,7 @@ tasks.named<Test>("jvmTest") {
     val assets = rootProject.file("app/src/main/assets")
     inputs.files(fileTree(assets) {
         include("chain-menu.json", "menu-sheets.json", "verified-food-photos.json",
-            "menu-sheets/*.jpg", "verified-food-photos/*.jpg")
+            "menu-sheets/*.jpg", "verified-food-photos/*.jpg", "content.json", "outing-guides.json", "outing-photos/*.jpg")
     }).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("menu.assets.dir", assets.absolutePath)
 }

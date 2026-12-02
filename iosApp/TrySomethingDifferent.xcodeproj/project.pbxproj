@@ -15,6 +15,9 @@
 		110000000000000000000007 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000007; };
 		110000000000000000000008 /* MenuJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000008; };
 		110000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000009; };
+		11000000000000000000000A /* content.json in Resources */ = {isa = PBXBuildFile; fileRef = 12000000000000000000000E; };
+		11000000000000000000000B /* outing-guides.json in Resources */ = {isa = PBXBuildFile; fileRef = 12000000000000000000000F; };
+		11000000000000000000000C /* outing-photos in Resources */ = {isa = PBXBuildFile; fileRef = 120000000000000000000010; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +34,9 @@
 		12000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration/App.xcconfig; sourceTree = "<group>"; };
 		12000000000000000000000C = {isa = PBXFileReference; explicitFileType = wrapper.application; path = TrySomethingDifferent.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		12000000000000000000000D = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = TrySomethingDifferentUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		12000000000000000000000E = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content.json"; sourceTree = "<group>"; };
+		12000000000000000000000F = {isa = PBXFileReference; lastKnownFileType = text.json; path = "outing-guides.json"; sourceTree = "<group>"; };
+		120000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = folder; path = "outing-photos"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -53,6 +59,7 @@
 			children = (
 				120000000000000000000002, 120000000000000000000003, 120000000000000000000004,
 				120000000000000000000005, 120000000000000000000006,
+				12000000000000000000000E, 12000000000000000000000F, 120000000000000000000010,
 			);
 			name = "Catalog resources";
 			path = "../app/src/main/assets";
@@ -147,6 +154,7 @@
 			files = (
 				110000000000000000000002, 110000000000000000000003, 110000000000000000000004,
 				110000000000000000000005, 110000000000000000000006, 110000000000000000000007, 110000000000000000000009,
+				11000000000000000000000A, 11000000000000000000000B, 11000000000000000000000C,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

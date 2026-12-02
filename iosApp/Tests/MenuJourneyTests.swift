@@ -54,4 +54,40 @@ final class MenuJourneyTests: XCTestCase {
         tap("pictureBack")
         XCTAssertTrue(element("atlasRow-0").waitForExistence(timeout: 10))
     }
+
+    private func openHomeEntry(_ identifier: String) {
+        XCTAssertTrue(element("homeMeals").waitForExistence(timeout: 15))
+        let entry = element(identifier)
+        for _ in 0..<3 {
+            if entry.exists && entry.isHittable { break }
+            app.swipeUp()
+        }
+        tap(identifier)
+    }
+
+    func testMenuSearchRecoversFromNoResults() {
+        openHomeEntry("homeSearch")
+        let field = element("foodSearchField")
+        tap("foodSearchField")
+        field.typeText("zzzzzz")
+        XCTAssertTrue(element("foodSearchEmpty").waitForExistence(timeout: 10))
+        tap("foodSearchClearQuery")
+        field.tap()
+        field.typeText("CoCo")
+        let matches = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "foodSearchTitle-chain_coco"))
+        XCTAssertTrue(matches.firstMatch.waitForExistence(timeout: 10))
+    }
+
+    func testCityGuideLoadsPhotoAndCredit() {
+        openHomeEntry("homeOutings")
+        tap("outingCity-苏州")
+        tap("outingRow-0")
+        XCTAssertTrue(element("loadedBundleImage").waitForExistence(timeout: 15))
+        let credit = element("outingCredit")
+        XCTAssertTrue(credit.waitForExistence(timeout: 10))
+        XCTAssertFalse(credit.label.isEmpty)
+        tap("outingBack")
+        XCTAssertTrue(element("outingRow-0").waitForExistence(timeout: 10))
+    }
 }

@@ -31,32 +31,42 @@ import org.jetbrains.skia.Image as SkiaImage
 
 private const val HistoryKey = "menu.choiceHistory.v1"
 
+private data class BundledCatalogs(val menu: FoodCatalog, val outings: OutingCatalog?)
+
 fun MainViewController(): UIViewController = ComposeUIViewController {
-    val catalog by produceState<Result<FoodCatalog>?>(null) {
+    val catalogs by produceState<Result<BundledCatalogs>?>(null) {
         value = withContext(Dispatchers.Default) {
             runCatching {
-                parseFoodCatalog(
+                val menu = parseFoodCatalog(
                     bundledBytes("chain-menu.json").decodeToString(),
                     bundledBytes("verified-food-photos.json").decodeToString(),
                     bundledBytes("menu-sheets.json").decodeToString(),
                 )
+                val outings = runCatching {
+                    parseOutingCatalog(
+                        bundledBytes("content.json").decodeToString(),
+                        bundledBytes("outing-guides.json").decodeToString(),
+                    )
+                }.getOrNull()
+                BundledCatalogs(menu, outings)
             }
         }
     }
 
-    val menu = catalog?.getOrNull()
-    if (menu != null) {
+    val loaded = catalogs?.getOrNull()
+    if (loaded != null) {
         val defaults = NSUserDefaults.standardUserDefaults
         val initialHistory = remember { decodeChoiceHistory(defaults.stringForKey(HistoryKey)) }
         MenuApp(
-            catalog = menu,
+            catalog = loaded.menu,
+            outings = loaded.outings,
             initialHistory = initialHistory,
             saveHistory = { ids -> defaults.setObject(encodeChoiceHistory(ids), forKey = HistoryKey) },
             photo = { path, modifier -> BundlePhoto(path, modifier) },
         )
     } else {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            if (catalog == null) CircularProgressIndicator() else Text("离线菜单资源读取失败")
+            if (catalogs == null) CircularProgressIndicator() else Text("离线菜单资源读取失败")
         }
     }
 }
