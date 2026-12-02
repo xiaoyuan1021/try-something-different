@@ -8,8 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  simulator:
-    runs-on: macos-15
+  device:
+    runs-on: macos-15-intel
     timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
@@ -20,8 +20,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Run shared tests
-        run: ./gradlew :shared:jvmTest
       - name: Build the iPhone IPA for personal signing
         shell: bash
         run: |
@@ -46,6 +44,21 @@ jobs:
           name: iPhone-IPA
           path: ${{ runner.temp }}/device-package/TrySomethingDifferent-iPhone-unsigned.ipa
           if-no-files-found: error
+
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run shared tests
+        run: ./gradlew :shared:jvmTest
       - name: Build and test the iPhone app
         shell: bash
         run: |
