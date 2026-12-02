@@ -22,6 +22,30 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run shared tests
         run: ./gradlew :shared:jvmTest
+      - name: Build the iPhone IPA for personal signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          derived="$RUNNER_TEMP/device-build"
+          xcodebuild build -project iosApp/TrySomethingDifferent.xcodeproj \
+            -scheme TrySomethingDifferent -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath "$derived" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          app="$derived/Build/Products/Release-iphoneos/TrySomethingDifferent.app"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")
+          xcrun lipo -verify_arch arm64 "$app/$executable"
+          xcrun vtool -show-build "$app/$executable" | grep -Eq 'platform[[:space:]]+IOS$'
+          mkdir -p "$RUNNER_TEMP/device-package/Payload"
+          ditto "$app" "$RUNNER_TEMP/device-package/Payload/TrySomethingDifferent.app"
+          cd "$RUNNER_TEMP/device-package"
+          ditto -c -k --norsrc --keepParent Payload TrySomethingDifferent-iPhone-unsigned.ipa
+          unzip -tq TrySomethingDifferent-iPhone-unsigned.ipa
+      - name: Upload the iPhone IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPhone-IPA
+          path: ${{ runner.temp }}/device-package/TrySomethingDifferent-iPhone-unsigned.ipa
+          if-no-files-found: error
       - name: Build and test the iPhone app
         shell: bash
         run: |
