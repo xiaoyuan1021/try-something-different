@@ -93,7 +93,7 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                     }
                     else -> key(state.screen, cardKey) {
                         val feed = state.screen == AppScreen.BROWSE
-                        val scrolling = if (feed || state.screen == AppScreen.RELAX) {
+                        val scrolling = if (feed || state.screen == AppScreen.RELAX || state.screen == AppScreen.DEALS) {
                             Modifier
                         } else {
                             Modifier.verticalScroll(rememberScrollState())
@@ -110,7 +110,13 @@ internal fun DifferentApp(viewModel: AppViewModel) {
                                 AppScreen.HOME -> HomeScreen(state, viewModel)
                                 AppScreen.BROWSE -> BrowseScreen(state, viewModel)
                                 AppScreen.DETAIL -> DetailScreen(state, viewModel)
-                                AppScreen.GAMES -> GameHub(viewModel::startRelax, viewModel::startMerge, viewModel::startStarLetters)
+                                AppScreen.GAMES -> GameHub(
+                                    onRelax = viewModel::startRelax,
+                                    onMerge = viewModel::startMerge,
+                                    onStarLetters = viewModel::startStarLetters,
+                                    onGardenQueens = viewModel::startGardenQueens,
+                                )
+                                AppScreen.GARDEN_QUEENS -> GardenQueensScreen()
                                 AppScreen.RELAX -> RelaxScreen()
                                 AppScreen.MERGE -> MergeScreen()
                                 AppScreen.STAR_LETTERS -> StarLettersScreen()
@@ -213,7 +219,7 @@ private fun HomeScreen(state: AppState, viewModel: AppViewModel) {
             HomeEntry("今天吃什么", "连锁正餐", Glyph.Food, Butter, viewModel::openMeals),
             HomeEntry("今天喝什么", "果茶、奶茶、纯茶、咖啡", Glyph.Drink, Salmon, viewModel::openDrinks),
             HomeEntry("周末去哪", "景点、路线、当地美食", Glyph.Weekend, Mint, viewModel::openOutings),
-            HomeEntry("玩一局", "星河来信、2048、戳泡泡", Glyph.Game, Lilac, viewModel::startGame),
+            HomeEntry("玩一局", "花园皇后、星河来信等", Glyph.Game, Lilac, viewModel::startGame),
         )
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (compact) {
@@ -281,6 +287,7 @@ private fun AppScreen.header(): String = when (this) {
     AppScreen.BROWSE -> "换一点"
     AppScreen.DETAIL -> "建议详情"
     AppScreen.GAMES -> "玩一局"
+    AppScreen.GARDEN_QUEENS -> "花园皇后"
     AppScreen.RELAX -> "戳泡泡"
     AppScreen.MERGE -> "茶饮进化 · 2048"
     AppScreen.STAR_LETTERS -> "星河来信"

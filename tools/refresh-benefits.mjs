@@ -1,125 +1,134 @@
-import { readFile, rename, writeFile } from "node:fs/promises";
+import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const catalog = new URL("../app/src/main/assets/deals.json", import.meta.url);
-const cityDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", dateStyle: "short" });
-const canceled = ["本活动已提前结束", "本活动已终止", "本活动已取消", "本活动已停止"];
-const challenge = ["访问过于频繁", "请完成安全验证", "Access Denied", "Just a moment"];
-const maxBytes = 2_000_000;
+const instance = "https://radar.zichuanlan.top";
+export const feed = `${instance}/api/items?preset=all&kind=freebie&unexpired=1&maxAgeDays=7&merge=0`;
+const snapshotSize = 60;
+const pageSize = 200;
+const text = value => typeof value === "string" ? value.trim() : "";
 
-export function sourceAllowed(category, value) {
-  let url;
-  try { url = new URL(value); } catch { return false; }
-  if (typeof value !== "string" || !value.startsWith("https://") || url.username || url.password || url.port ||
-      url.search || url.hash || url.href !== value) return false;
-  const { hostname, pathname } = url;
-  if (category === "BRAND_OFFICIAL") {
-    return (hostname === "apps.apple.com" && pathname.startsWith("/cn/app/") && pathname.endsWith("/id587238847")) ||
-      (hostname === "m8.dominos.com.cn" && pathname === "/extraPage/appdown.html") ||
-      (["www.starbucks.com.cn", "www-static.chinacdn.starbucks.com.cn"].includes(hostname) && pathname === "/help/msr/") ||
-      (hostname === "www.mcdonalds.com.cn" && pathname === "/index/Services/membership-28/member-benefit");
-  }
-  if (category === "AI_OFFICIAL") {
-    return (hostname === "cloud.tencent.com" && pathname.startsWith("/document/product/1823/")) ||
-      (hostname === "cloud.baidu.com" && pathname === "/product/codingplan.html") ||
-      (hostname === "help.aliyun.com" && pathname === "/zh/model-studio/new-free-quota");
-  }
-  return category === "BANK_DISCOUNT" && hostname === "www.psbc.com" && pathname.startsWith("/cn/grfw/yxk/jjkyhhd/");
-}
-
-const isText = value => typeof value === "string" && value.trim().length > 0;
-const textList = value => Array.isArray(value) && value.length > 0 && value.every(isText);
-const isoDay = value => /^20\d\d-\d\d-\d\d$/.test(value ?? "") &&
-  Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
-const isTime = value => /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(value);
-
-function validSchedule(schedule) {
-  if (!schedule || !["WEEKLY", "UNSCHEDULED", "DATE_RANGE"].includes(schedule.rhythm) ||
-      (schedule.weekDays && (!Array.isArray(schedule.weekDays) || !schedule.weekDays.every(day => Number.isInteger(day) && day >= 1 && day <= 7)))) return false;
-  if (schedule.dailyStartsAt && !isTime(schedule.dailyStartsAt)) return false;
-  if (schedule.lastDayEndsAt && !isTime(schedule.lastDayEndsAt)) return false;
-  if (schedule.rhythm === "WEEKLY" && !schedule.weekDays?.length) return false;
-  return schedule.rhythm !== "DATE_RANGE" || (isoDay(schedule.end) &&
-    (schedule.start == null || (isoDay(schedule.start) && schedule.start <= schedule.end)));
-}
-
-function validKind(item) {
-  switch (item.category) {
-    case "BRAND_OFFICIAL": return ["FREE_DRINK", "BUY_ONE_GET_ONE", "COUPON", "DISCOUNT", "DRAW"].includes(item.kind);
-    case "AI_OFFICIAL": return item.kind === "DISCOUNT" || (item.kind === "TRIAL" &&
-      (isoDay(item.schedule.end) || (Number.isInteger(item.trialDays) && item.trialDays >= 1 && item.trialDays <= 365)));
-    case "BANK_DISCOUNT": return item.kind === "PAYMENT_DISCOUNT" && item.debitCardEligible === true && isoDay(item.schedule.end);
-    default: return false;
+function httpsLink(value) {
+  try {
+    const url = new URL(value);
+    return /^https:\/\//i.test(value) && !/[\s\\]/u.test(value) && !!url.hostname && !url.username && !url.password;
+  } catch {
+    return false;
   }
 }
 
-export function validateCatalog(items) {
-  if (!Array.isArray(items) || new Set(items.map(item => item?.id)).size !== items.length) throw new Error("优惠目录缺失或 ID 重复");
+const timestamp = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/i.test(value) &&
+  Number.isFinite(Date.parse(value));
+const keyOf = item => JSON.stringify([item.source_id, item.external_id]);
+
+function isoTime(value) {
+  if (typeof value !== "string") return null;
+  const iso = value[10] === " " ? value.replace(" ", "T") + "Z" : value;
+  return timestamp(iso) ? new Date(iso).toISOString() : null;
+}
+
+function validItem(item) {
+  return item?.kind === "freebie" && item.status === "active" && typeof item.obtain === "string" &&
+    [item.source_id, item.external_id, item.title, item.category].every(value => text(value)) &&
+    httpsLink(item.url) && timestamp(item.published_at) && (item.expires_at == null || timestamp(item.expires_at)) &&
+    typeof item.summary === "string" && Array.isArray(item.codes) && item.codes.every(code => text(code));
+}
+
+function validDirectory(rows, id, label) {
+  return Array.isArray(rows) && rows.length > 0 && rows.every(row => text(row?.[id]) && text(row?.[label])) &&
+    new Set(rows.map(row => row[id])).size === rows.length;
+}
+
+export function validateCatalog(snapshot) {
+  if (snapshot?.feed !== feed || !timestamp(snapshot.fetchedAt) || !validDirectory(snapshot.sources, "id", "name") ||
+      !validDirectory(snapshot.categories, "key", "label") || !Array.isArray(snapshot.groups) ||
+      !snapshot.groups.every(group => text(group?.label) && Array.isArray(group.categories) && group.categories.every(text)) ||
+      !Array.isArray(snapshot.items) || !snapshot.items.every(validItem) ||
+      new Set(snapshot.items.map(keyOf)).size !== snapshot.items.length) {
+    throw new Error("随包快照缺少有效的 freebie-radar 福利、来源目录或采集时间");
+  }
+}
+
+async function getJson(url, request) {
+  const response = await request(url, {
+    redirect: "error", signal: AbortSignal.timeout(30_000),
+    headers: { Accept: "application/json", "User-Agent": "TrySomethingDifferent/FreebieRadar" },
+  });
+  if (!response.ok) throw new Error(`资源雷达返回 HTTP ${response.status}`);
+  if (!response.body) throw new Error("资源雷达返回空响应");
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of response.body) {
+    size += chunk.byteLength;
+    if (size > 2_000_000) throw new Error("资源雷达单页超过读取范围");
+    chunks.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+}
+
+function snapshotItem(row) {
+  if (!row) return null;
+  const item = {
+    source_id: row.source_id, external_id: row.external_id, title: text(row.title), url: row.url,
+    kind: row.kind, status: row.status, category: row.category, obtain: text(row.obtain),
+    published_at: isoTime(row.published_at) ?? isoTime(row.first_seen_at),
+    expires_at: isoTime(row.expires_at) ?? row.expires_at ?? null,
+    summary: text(row.ai?.reason) || text(row.summary).slice(0, 300),
+    codes: Array.isArray(row.codes) ? row.codes.filter(code => text(code)) : [],
+  };
+  if (!validItem(item)) return null;
+  item.url = new URL(item.url).href;
+  return item;
+}
+
+async function collectItems(request) {
+  const items = new Map();
+  let offset = 0;
+  let total = Infinity;
+  do {
+    const page = await getJson(`${feed}&limit=${pageSize}&offset=${offset}`, request);
+    if (!Array.isArray(page.items) || page.offset !== offset || !Number.isInteger(page.total) ||
+        page.total < page.items.length || page.items.length > pageSize ||
+        (offset < page.total && !page.items.length)) throw new Error("资源雷达分页响应异常");
+    const rows = page.items.map(snapshotItem).filter(Boolean);
+    if (page.items.length && !rows.length) throw new Error("无法读取福利条目，已保留原快照");
+    for (const item of rows) items.set(keyOf(item), item);
+    total = Math.min(total, page.total);
+    offset += page.items.length;
+  } while (offset < total);
+  return [...items.values()];
+}
+
+// Round-robin across categories so one high-volume source cannot crowd out the offline selection.
+function offlineSelection(items) {
+  const groups = new Map();
   for (const item of items) {
-    if (!item || ![item.id, item.title, item.brand, item.benefit, item.eligibility, item.claimChannel, item.sourceLabel].every(isText) ||
-        item.id.startsWith("personal:") || item.evidence !== "OFFICIAL" || !isoDay(item.checkedOn) ||
-        !validSchedule(item.schedule) || !validKind(item) || !sourceAllowed(item.category, item.sourceUrl) ||
-        !textList(item.steps) || !textList(item.sourceChecks)) {
-      throw new Error(`活动 ${item?.id ?? "无 ID"} 缺少合规活动类别、门槛、日期或官方来源`);
+    if (!groups.has(item.category)) groups.set(item.category, []);
+    groups.get(item.category).push(item);
+  }
+  const selected = new Set();
+  for (let index = 0; selected.size < Math.min(snapshotSize, items.length); index++) {
+    for (const group of groups.values()) {
+      if (group[index]) selected.add(group[index]);
+      if (selected.size === snapshotSize) break;
     }
   }
+  return items.filter(item => selected.has(item));
 }
 
-const compact = text => text.replace(/[\s\u200b\uFEff]+/gu, "").toLowerCase();
-const entities = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
-function normalize(html) {
-  return compact(html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ").replace(/<[^>]+>/g, " ")
-    .replace(/&(#x[0-9a-f]+|#\d+|nbsp|amp|lt|gt|quot|apos);/gi, (_, token) => {
-      if (!token.startsWith("#")) return entities[token.toLowerCase()] ?? "";
-      const code = token.startsWith("#x") ? Number.parseInt(token.slice(2), 16) : Number(token.slice(1));
-      return code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
-    }));
-}
-
-export function verifyOffer(item, html) {
-  const text = normalize(html);
-  if (text.length < 40 || challenge.some(marker => text.includes(compact(marker)))) return null;
-  return item.sourceChecks.every(marker => text.includes(compact(marker))) && canceled.every(marker => !text.includes(marker));
-}
-
-async function fetchDocument(url, request) {
-  const response = await request(url, { redirect: "error", signal: AbortSignal.timeout(10_000),
-    headers: { "user-agent": "TrySomethingDifferent/benefits" } });
-  if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let bytes = 0;
-  let html = "";
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) return html + decoder.decode();
-    bytes += value.byteLength;
-    if (bytes > maxBytes) {
-      await reader.cancel();
-      throw new Error("官方资料超出大小范围");
-    }
-    html += decoder.decode(value, { stream: true });
-  }
-}
-
-export async function collectOffers(items, today, request = fetch) {
-  validateCatalog(items);
-  const sources = new Map();
-  for (const item of items) {
-    if (item.schedule.end && item.schedule.end < today) continue;
-    const matches = sources.get(item.sourceUrl) ?? [];
-    matches.push(item);
-    sources.set(item.sourceUrl, matches);
-  }
-  const rows = await Promise.all([...sources].map(async ([url, items]) => {
-    try {
-      const html = await fetchDocument(url, request);
-      return items.map(item => ({ id: item.id, url, confirmed: verifyOffer(item, html) }));
-    } catch {
-      return items.map(item => ({ id: item.id, url, confirmed: null }));
-    }
-  }));
-  return rows.flat();
+export async function collectSnapshot(request = fetch) {
+  const [items, sources, taxonomy] = await Promise.all([
+    collectItems(request), getJson(`${instance}/api/sources`, request), getJson(`${instance}/api/taxonomy`, request),
+  ]);
+  const snapshot = {
+    feed, fetchedAt: new Date().toISOString(),
+    sources: sources.sources.map(({ id, name }) => ({ id, name })),
+    categories: taxonomy.categories.map(({ key, label, desc }) => ({ key, label, desc })),
+    groups: taxonomy.groups.map(({ label, categories }) => ({ label, categories })),
+    items: offlineSelection(items),
+  };
+  validateCatalog(snapshot);
+  return snapshot;
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
@@ -128,26 +137,19 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     if (rest.length || !["--check", "--dry-run", "--discover", "--write"].includes(mode)) {
       throw new Error("用法  node tools/refresh-benefits.mjs [--check | --dry-run | --discover | --write]");
     }
-    const items = JSON.parse(await readFile(catalog, "utf8"));
-    validateCatalog(items);
-    if (mode === "--check") {
-      console.log(`${items.length} 条官方活动通过目录校验`);
-    } else {
-      const today = cityDate.format(new Date());
-      const checks = await collectOffers(items, today);
-      const ok = new Set(checks.filter(row => row.confirmed === true).map(row => row.id));
-      if (mode === "--discover") console.log(JSON.stringify(checks, null, 2));
-      if (mode === "--write" && ok.size) {
-        const checked = items.map(item => ok.has(item.id) ? { ...item, checkedOn: today } : item);
-        if (JSON.stringify(items) !== JSON.stringify(checked)) {
-          const temp = new URL(`deals.${process.pid}.tmp`, catalog);
-          await writeFile(temp, `${JSON.stringify(checked, null, 2)}\n`, { encoding: "utf8", flag: "wx" });
-          await rename(temp, catalog);
-        }
+    const snapshot = mode === "--check" ? JSON.parse(await readFile(catalog, "utf8")) : await collectSnapshot();
+    validateCatalog(snapshot);
+    if (mode === "--write") {
+      const temp = new URL(`deals.${process.pid}.tmp`, catalog);
+      try {
+        await writeFile(temp, `${JSON.stringify(snapshot, null, 2)}\n`, { encoding: "utf8", flag: "wx" });
+        await rename(temp, catalog);
+      } finally {
+        await rm(temp, { force: true });
       }
-      console.error(`已确认 ${ok.size}/${checks.length} 条；规则待核实 ${checks.filter(row => row.confirmed === false).length} 条；网页不可读 ${checks.filter(row => row.confirmed == null).length} 条。`);
-      if (checks.length && !ok.size) process.exitCode = 1;
     }
+    if (mode === "--discover") console.log(JSON.stringify(snapshot.items, null, 2));
+    console.log(`Freebie Radar · ${snapshot.items.length} 条福利 · 快照 ${snapshot.fetchedAt}`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

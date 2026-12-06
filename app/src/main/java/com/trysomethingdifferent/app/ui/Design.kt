@@ -95,7 +95,7 @@ internal fun DifferentTheme(content: @Composable () -> Unit) {
 }
 
 internal enum class Glyph {
-    Arrow, Back, Home, History, Settings, Food, Drink, Weekend, Game, Spark, Time, Money, Map, Check, Refresh, Share, Filter, Copy, Location, Close,
+    Arrow, Back, Home, History, Settings, Food, Drink, Weekend, Game, Spark, Crown, Time, Money, Map, Check, Refresh, Share, Filter, Copy, Location, Close,
 }
 
 @Composable
@@ -121,6 +121,10 @@ internal fun Mark(kind: Glyph, modifier: Modifier = Modifier, color: Color = Ink
             else drawCircle(color, radius * unit, at(x, y), style = Stroke(1.7f * unit))
         }
         when (kind) {
+            Glyph.Crown -> {
+                route(3f, 7f, 8f, 11.5f, 12f, 4f, 16f, 11.5f, 21f, 7f, 18.5f, 17f, 5.5f, 17f, closed = true)
+                line(6.5f, 20f, 17.5f, 20f, 2f)
+            }
             Glyph.Arrow -> { line(4f, 12f, 20f, 12f); route(14f, 6f, 20f, 12f, 14f, 18f) }
             Glyph.Back -> { line(4f, 12f, 20f, 12f); route(10f, 6f, 4f, 12f, 10f, 18f) }
             Glyph.Home -> { route(3f, 11f, 12f, 3.5f, 21f, 11f); route(5.5f, 10f, 5.5f, 20.5f, 10f, 20.5f, 10f, 15f, 14f, 15f, 14f, 20.5f, 18.5f, 20.5f, 18.5f, 10f) }

@@ -3,7 +3,7 @@ package com.trysomethingdifferent.app
 import com.trysomethingdifferent.app.data.ActiveCard
 
 enum class AppScreen {
-    HOME, BROWSE, DETAIL, GAMES, RELAX, MERGE, STAR_LETTERS, DEALS, HISTORY, SETTINGS;
+    HOME, BROWSE, DETAIL, GAMES, RELAX, MERGE, STAR_LETTERS, GARDEN_QUEENS, DEALS, HISTORY, SETTINGS;
 
     companion object {
         internal fun fromSavedName(name: String?): AppScreen? =

@@ -2,138 +2,167 @@ package com.trysomethingdifferent.app.deals
 
 import java.io.ByteArrayOutputStream
 import java.io.IOException
-import java.net.URI
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
+import java.net.URL
+import java.time.Instant
+import java.time.format.DateTimeParseException
 import javax.net.ssl.HttpsURLConnection
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
 
-internal val chinaBenefitZone: ZoneId = ZoneId.of("Asia/Shanghai")
+private const val radarInstance = "https://radar.zichuanlan.top"
+internal const val RADAR_FEED = "$radarInstance/api/items?preset=all&kind=freebie&unexpired=1&maxAgeDays=7&merge=0"
+private const val pageSize = 200
+private const val maxPageBytes = 2_000_000
 
-internal fun approvedBenefitSource(category: DealCategory, value: String): Boolean {
-    val uri = runCatching { URI(value) }.getOrNull() ?: return false
-    if (uri.scheme != "https" || uri.userInfo != null || uri.port != -1 || uri.query != null || uri.fragment != null) return false
-    val path = uri.path ?: return false
-    return when (category) {
-        DealCategory.BRAND_OFFICIAL -> when (uri.host) {
-            "apps.apple.com" -> path.startsWith("/cn/app/") && path.endsWith("/id587238847")
-            "m8.dominos.com.cn" -> path == "/extraPage/appdown.html"
-            "www.starbucks.com.cn", "www-static.chinacdn.starbucks.com.cn" -> path == "/help/msr/"
-            "www.mcdonalds.com.cn" -> path == "/index/Services/membership-28/member-benefit"
-            else -> false
-        }
-        DealCategory.AI_OFFICIAL -> when (uri.host) {
-            "cloud.tencent.com" -> path.startsWith("/document/product/1823/")
-            "cloud.baidu.com" -> path == "/product/codingplan.html"
-            "help.aliyun.com" -> path == "/zh/model-studio/new-free-quota"
-            else -> false
-        }
-        DealCategory.BANK_DISCOUNT -> uri.host == "www.psbc.com" && path.startsWith("/cn/grfw/yxk/jjkyhhd/")
+private fun JSONObject.text(key: String): String = (opt(key) as? String)?.trim().orEmpty()
+
+internal fun radarInstant(value: String): Instant? {
+    if (value.isEmpty()) return null
+    // Some collectors return a UTC SQLite timestamp instead of ISO 8601.
+    val iso = if (value.getOrNull(10) == ' ') value.replaceFirst(' ', 'T') + "Z" else value
+    return try { Instant.parse(iso) } catch (_: DateTimeParseException) { null }
+}
+
+private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map(::getJSONObject)
+
+private fun JSONObject.readRadarDirectory(): RadarDirectory {
+    val sources = getJSONArray("sources").objects().associate { it.getString("id") to it.getString("name") }
+    val categories = getJSONArray("categories").objects().map {
+        RadarCategory(it.getString("key"), it.getString("label"), it.text("desc"))
+    }
+    val groups = getJSONArray("groups").objects().map {
+        val keys = it.getJSONArray("categories")
+        CategoryGroup(it.getString("label"), (0 until keys.length()).map(keys::getString))
+    }
+    return RadarDirectory(sources, categories.associateBy(RadarCategory::key), groups)
+}
+
+private fun JSONObject.readRadarDeal(): Deal? {
+    if (text("kind") != "freebie" || text("status") != "active") return null
+    val mode = ObtainMode.entries.find { it.key == text("obtain") } ?: ObtainMode.UNKNOWN
+    val source = text("source_id")
+    val external = text("external_id")
+    val title = text("title")
+    val category = text("category")
+    if (source.isEmpty() || external.isEmpty() || title.isEmpty() || category.isEmpty()) return null
+    val published = radarInstant(text("published_at")) ?: radarInstant(text("first_seen_at")) ?: return null
+    val expires = if (isNull("expires_at")) null else radarInstant(text("expires_at")) ?: return null
+    val url = dealHttpsUrl(text("url")) ?: return null
+    val codes = optJSONArray("codes")
+    return Deal(
+        sourceId = source, externalId = external, title = title, url = url, category = category, obtain = mode,
+        summary = optJSONObject("ai")?.text("reason").orEmpty().ifEmpty { text("summary").take(300) },
+        publishedAt = published, expiresAt = expires,
+        codes = if (codes == null) emptyList() else (0 until codes.length()).mapNotNull {
+            (codes.opt(it) as? String)?.trim()?.takeIf(String::isNotEmpty)
+        },
+    )
+}
+
+private fun JSONArray.readDeals(): List<Deal> =
+    (0 until length()).mapNotNull { optJSONObject(it)?.readRadarDeal() }
+
+internal fun JSONArray.readStoredDeals(): List<Deal> {
+    val deals = readDeals().distinctBy(Deal::id)
+    if (deals.size != length()) throw JSONException("福利快照含有无效条目")
+    return deals
+}
+
+internal fun Collection<Deal>.toRadarJson(): JSONArray = JSONArray().also { array ->
+    forEach { deal ->
+        array.put(JSONObject().apply {
+            put("source_id", deal.sourceId)
+            put("external_id", deal.externalId)
+            put("title", deal.title)
+            put("url", deal.url)
+            put("kind", "freebie")
+            put("status", "active")
+            put("category", deal.category)
+            put("obtain", deal.obtain.key)
+            put("summary", deal.summary)
+            put("codes", JSONArray(deal.codes))
+            put("published_at", deal.publishedAt.toString())
+            deal.expiresAt?.let { put("expires_at", it.toString()) }
+        })
     }
 }
 
-internal fun Deal.showInPublicCatalog(): Boolean {
-    val category = category ?: return false
-    val source = sourceUrl ?: return false
-    if (id.isBlank() || id.startsWith("personal:") || evidence != DealEvidence.OFFICIAL || kind == DealKind.OTHER ||
-        !approvedBenefitSource(category, source) || checkedOn == null ||
-        listOf(brand, title, benefit, eligibility, claimChannel, sourceLabel).any(String::isBlank) ||
-        steps.isEmpty() || steps.any(String::isBlank) || sourceChecks.isEmpty() || sourceChecks.any(String::isBlank)
-    ) return false
-    if (schedule.weekDays.any { it !in 1..7 }) return false
-    if (schedule.rhythm == DealRhythm.WEEKLY && schedule.weekDays.isEmpty()) return false
-    if (schedule.rhythm == DealRhythm.DATE_RANGE) {
-        val end = schedule.end ?: return false
-        if (schedule.start?.isAfter(end) == true) return false
-    }
-    return when (category) {
-        DealCategory.BRAND_OFFICIAL -> kind in setOf(DealKind.FREE_DRINK, DealKind.BUY_ONE_GET_ONE, DealKind.COUPON, DealKind.DISCOUNT, DealKind.DRAW)
-        DealCategory.AI_OFFICIAL -> kind == DealKind.DISCOUNT ||
-            (kind == DealKind.TRIAL && (schedule.end != null || trialDays?.let { it in 1..365 } == true))
-        DealCategory.BANK_DISCOUNT -> debitCardEligible && kind == DealKind.PAYMENT_DISCOUNT && schedule.end != null
-    }
+internal fun JSONObject.readRadarSnapshot(bundled: Boolean = false): RadarSnapshot {
+    if (text("feed") != RADAR_FEED) throw JSONException("福利快照来源不匹配")
+    val fetchedAt = radarInstant(text("fetchedAt")) ?: throw JSONException("福利快照缺少时间")
+    return RadarSnapshot(fetchedAt, getJSONArray("items").readStoredDeals(), bundled, readRadarDirectory())
 }
 
-internal fun selectPublicDeals(
-    deals: List<Deal>,
-    category: DealCategory?,
-    query: String,
-    saved: Set<String>?,
-    date: LocalDate,
-    time: LocalTime,
-): List<Deal> {
-    val terms = query.trim().split(Regex("\\s+")).filter(String::isNotBlank)
-    return deals.asSequence().filter(Deal::showInPublicCatalog)
-        .filter { (category == null || it.category == category) && (saved == null || it.id in saved) && terms.all(it::matches) }
-        .filter { it.statusAt(date, time) in setOf(DealStatus.CLAIMABLE, DealStatus.UPCOMING) }
-        .sortedWith(compareBy({ it.statusAt(date, time).ordinal }, { it.schedule.end ?: LocalDate.MAX }))
-        .toList()
+internal fun RadarSnapshot.toRadarJson(): JSONObject = JSONObject().apply {
+    put("feed", RADAR_FEED)
+    put("fetchedAt", fetchedAt.toString())
+    put("items", items.toRadarJson())
+    put("sources", JSONArray(directory.sources.map { (key, name) -> JSONObject().put("id", key).put("name", name) }))
+    put("categories", JSONArray(directory.categories.values.map {
+        JSONObject().put("key", it.key).put("label", it.label).put("desc", it.description)
+    }))
+    put("groups", JSONArray(directory.groups.map {
+        JSONObject().put("label", it.label).put("categories", JSONArray(it.categories))
+    }))
 }
 
-internal data class BenefitCheck(val revision: String, val checkedOn: LocalDate, val confirmed: Boolean)
+internal data class RadarPage(val offset: Int, val total: Int, val count: Int, val items: List<Deal>)
 
-private fun Deal.sourceRevision(): String = (listOf(category?.name.orEmpty(), sourceUrl.orEmpty()) + sourceChecks).joinToString("\n")
-
-internal fun Deal.applyBenefitCheck(check: BenefitCheck?): Deal {
-    if (check == null || check.revision != sourceRevision() || checkedOn?.isAfter(check.checkedOn) == true) return this
-    return if (check.confirmed) copy(checkedOn = check.checkedOn, sourceUnconfirmed = false)
-    else copy(sourceUnconfirmed = true)
-}
-
-private val nonContent = Regex("<(script|style)\\b[^>]*>.*?</\\1\\s*>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
-private val htmlTag = Regex("<[^>]+>")
-private val htmlEntity = Regex("&(#x[0-9a-fA-F]+|#[0-9]+|nbsp|amp|lt|gt|quot|apos);")
-private val invisible = Regex("[\\s\\p{Z}\\u200B\\uFEFF]+")
-private val cancellation = listOf("本活动已提前结束", "本活动已终止", "本活动已取消", "本活动已停止")
-
-private fun normalizedDocument(html: String): String = html.replace(nonContent, " ").replace(htmlTag, " ")
-    .replace(htmlEntity) { match ->
-        val entity = match.groupValues[1]
-        when (entity) {
-            "nbsp" -> " "
-            "amp" -> "&"
-            "lt" -> "<"
-            "gt" -> ">"
-            "quot" -> "\""
-            "apos" -> "'"
-            else -> (if (entity.startsWith("#x")) entity.drop(2).toIntOrNull(16) else entity.drop(1).toIntOrNull())
-                ?.takeIf(Character::isValidCodePoint)?.let { String(Character.toChars(it)) }.orEmpty()
-        }
-    }.replace(invisible, "")
-
-internal fun verifyBenefitSource(deal: Deal, html: String, today: LocalDate): BenefitCheck? {
-    if (!deal.showInPublicCatalog()) return null
-    val content = normalizedDocument(html)
-    // Treat a blank client-rendered response or website challenge like a network failure.
-    if (content.length < 40 || listOf("访问过于频繁", "请完成安全验证", "Access Denied", "Just a moment").any {
-            content.contains(it.replace(invisible, ""), ignoreCase = true)
-        }) return null
-    val confirmed = deal.sourceChecks.all { content.contains(it.replace(invisible, ""), ignoreCase = true) } &&
-        cancellation.none(content::contains)
-    return BenefitCheck(deal.sourceRevision(), today, confirmed)
-}
-
-internal fun fetchBenefitDocument(category: DealCategory, url: String): String {
-    if (!approvedBenefitSource(category, url)) throw IOException("未配置的优惠来源")
-    val connection = URI(url).toURL().openConnection() as HttpsURLConnection
-    return try {
-        connection.connectTimeout = 5_000
-        connection.readTimeout = 5_000
+private fun fetchJson(url: String): JSONObject {
+    val connection = URL(url).openConnection() as HttpsURLConnection
+    try {
+        connection.connectTimeout = 8_000
+        connection.readTimeout = 20_000
         connection.instanceFollowRedirects = false
-        connection.setRequestProperty("User-Agent", "TrySomethingDifferent/benefits")
-        if (connection.responseCode != HttpsURLConnection.HTTP_OK) throw IOException("优惠来源暂时不可达")
-        connection.inputStream.use { stream ->
-            val buffer = ByteArray(8_192)
-            val output = ByteArrayOutputStream()
+        connection.setRequestProperty("User-Agent", "TrySomethingDifferent/FreebieRadar")
+        connection.setRequestProperty("Accept", "application/json")
+        if (connection.responseCode != HttpsURLConnection.HTTP_OK) throw IOException("资源雷达暂时不可达")
+        return connection.inputStream.use { stream ->
+            val buffer = ByteArray(8192)
+            val bytes = ByteArrayOutputStream()
             while (true) {
-                val bytes = stream.read(buffer)
-                if (bytes < 0) break
-                if (output.size() + bytes > 2_000_000) throw IOException("优惠来源超出读取范围")
-                output.write(buffer, 0, bytes)
+                val n = stream.read(buffer)
+                if (n == -1) break
+                if (bytes.size() + n > maxPageBytes) throw IOException("资源雷达单页超过读取范围")
+                bytes.write(buffer, 0, n)
             }
-            output.toString(Charsets.UTF_8.name())
+            JSONObject(bytes.toString(Charsets.UTF_8.name()))
         }
     } finally {
         connection.disconnect()
     }
+}
+
+internal fun fetchRadarDirectory(): RadarDirectory {
+    val taxonomy = fetchJson("$radarInstance/api/taxonomy")
+    val sources = fetchJson("$radarInstance/api/sources").getJSONArray("sources")
+    return taxonomy.put("sources", sources).readRadarDirectory()
+}
+
+private fun fetchRadarPage(offset: Int): RadarPage {
+    val body = fetchJson("$RADAR_FEED&limit=$pageSize&offset=$offset")
+    val rows = body.getJSONArray("items")
+    return RadarPage(body.getInt("offset"), body.getInt("total"), rows.length(), rows.readDeals())
+}
+
+internal suspend fun loadRadarFeed(readPage: (Int) -> RadarPage = ::fetchRadarPage): RadarSnapshot {
+    val items = linkedMapOf<String, Deal>()
+    var offset = 0
+    var total = Int.MAX_VALUE
+    do {
+        currentCoroutineContext().ensureActive()
+        val page = readPage(offset)
+        // Bound a refresh to the initial result set even if new posts arrive between pages.
+        total = minOf(total, page.total)
+        if (page.offset != offset || page.total < page.count || page.count !in 0..pageSize ||
+            (page.count == 0 && offset < total) || (page.count > 0 && page.items.isEmpty())) {
+            throw IOException("资源雷达分页数据异常")
+        }
+        page.items.forEach { items.putIfAbsent(it.id, it) }
+        offset += page.count
+    } while (offset < total)
+    return RadarSnapshot(Instant.now(), items.values.toList())
 }

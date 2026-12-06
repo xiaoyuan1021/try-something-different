@@ -1,138 +1,1509 @@
-[
-  {
-    "id": "kfc-crazy-thursday",
-    "category": "BRAND_OFFICIAL",
-    "brand": "肯德基",
-    "title": "疯狂星期四",
-    "kind": "DISCOUNT",
-    "evidence": "OFFICIAL",
-    "checkedOn": "2026-12-01",
-    "benefit": "周四在肯德基 App 查看当期指定促销单品和套餐。",
-    "eligibility": "选择参与活动的餐厅，按当期页面显示的商品、渠道和时段下单。",
-    "details": "每周的商品和价格可能变化，结算前核对当期优惠和门店供应。",
-    "steps": ["周四打开肯德基超级 App，定位并选择餐厅。", "在点餐页打开「疯狂星期四」，核对当期优惠后下单。"],
-    "schedule": { "rhythm": "WEEKLY", "weekDays": [4] },
-    "sourceUrl": "https://apps.apple.com/cn/app/%E8%82%AF%E5%BE%B7%E5%9F%BAkfc-%E5%AE%98%E6%96%B9%E7%89%88/id587238847",
-    "sourceLabel": "肯德基中国 · 官方 App 发行说明",
-    "channelUrl": "https://www.kfc.com.cn/",
-    "claimChannel": "肯德基超级 App → 疯狂星期四",
-    "scope": "中国大陆参与活动的肯德基门店",
-    "sourceChecks": ["疯狂星期四：周四上APP"]
-  },
-  {
-    "id": "mcdonalds-saturday-member-draw",
-    "category": "BRAND_OFFICIAL",
-    "brand": "麦当劳",
-    "title": "周六麦金喜",
-    "kind": "DRAW",
-    "evidence": "OFFICIAL",
-    "checkedOn": "2026-12-01",
-    "benefit": "每周六在麦当劳官方 App 参加当期会员抽奖，奖品与名额以当期活动页为准。",
-    "eligibility": "登录麦当劳中国注册会员账号。参与前核对本周是否需使用积分、奖品和兑换条件。",
-    "steps": ["周六在麦当劳 App 登录会员账号，打开「大抽奖」。", "读完当期活动规则后参与，所获奖励按券面或页面说明兑换。"],
-    "schedule": { "rhythm": "WEEKLY", "weekDays": [6] },
-    "sourceUrl": "https://www.mcdonalds.com.cn/index/Services/membership-28/member-benefit",
-    "sourceLabel": "麦当劳中国 · 会员官方说明",
-    "claimChannel": "麦当劳 App → 大抽奖",
-    "scope": "麦当劳中国官方 App 的参与账户",
-    "sourceChecks": ["周六麦金喜", "每周六在官方App带来惊喜大抽奖"]
-  },
-  {
-    "id": "starbucks-member-birthday-drink",
-    "category": "BRAND_OFFICIAL",
-    "brand": "星巴克",
-    "title": "星享生日礼 · 指定中杯饮品或蛋糕",
-    "kind": "COUPON",
-    "evidence": "OFFICIAL",
-    "checkedOn": "2026-12-01",
-    "benefit": "达到条件的会员生日当天收到一份生日权益，可兑指定中杯饮品或指定蛋糕，有效期 14 天（含生日当天）。",
-    "eligibility": "当前为玉星、金星或钻星，从升到玉星后的下一个账户年度起，上个账户年度通过购买累计满 4 点成长值，并在本账户年度生日前填写生日。",
-    "steps": ["在星巴克 App 或微信小程序核对生日信息、会员等级和成长值。", "生日当天查看账户中的会员好礼。", "在参与门店出示会员码，或经「啡快」到店取选择生日权益兑换。"],
-    "schedule": { "rhythm": "UNSCHEDULED" },
-    "sourceUrl": "https://www-static.chinacdn.starbucks.com.cn/help/msr/",
-    "sourceLabel": "星巴克中国 · 星享俱乐部常见问题",
-    "claimChannel": "星巴克 App / 微信小程序 → 星享俱乐部",
-    "scope": "中国大陆参与星享俱乐部的门店与官方啡快",
-    "sourceChecks": ["生日星有礼权益", "累积满了4点成长值", "有效期为14天", "或指定蛋糕进行兑换"]
-  },
-  {
-    "id": "dominos-delivery-pizza-voucher",
-    "category": "BRAND_OFFICIAL",
-    "brand": "达美乐",
-    "title": "承诺时效外送超时 · 比萨心意券",
-    "kind": "COUPON",
-    "evidence": "OFFICIAL",
-    "checkedOn": "2026-12-01",
-    "benefit": "符合「外送30分钟必达」规则且超时的订单，达美乐提供免费比萨心意券。",
-    "eligibility": "官方外送订单须在参与门店和配送范围内，提供时效承诺且超时由官方订单记录核定。",
-    "steps": ["在达美乐官方渠道选店，核对订单是否提供「外送30分钟必达」。", "若实际外送超时，查看订单权益或询问达美乐客服。", "按券面标明的商品、门店和有效期使用。"],
-    "schedule": { "rhythm": "UNSCHEDULED" },
-    "sourceUrl": "https://m8.dominos.com.cn/extraPage/appdown.html",
-    "sourceLabel": "达美乐中国 · 官方订餐说明",
-    "channelUrl": "https://m8.dominos.com.cn/",
-    "claimChannel": "达美乐官方 App / 小程序 → 外送订单",
-    "scope": "中国大陆提供该外送承诺的参与门店",
-    "sourceChecks": ["外送30分钟必达，超时送免费比萨券", "免费比萨心意券使用规则"]
-  },
-  {
-    "id": "tencent-tokenhub-new-trial-2026",
-    "category": "AI_OFFICIAL",
-    "brand": "腾讯云 TokenHub",
-    "title": "新人限时免费体验包",
-    "kind": "TRIAL",
-    "evidence": "OFFICIAL",
-    "checkedOn": "2026-12-01",
-    "benefit": "符合条件的主账号可领模型免费体验额度。活动内语言模型每款 100 万 Tokens，有效期自领取起 1 年。",
-    "eligibility": "开通腾讯云 TokenHub 服务后，用主账号领取。每个模型同一账号仅可领一次。",
-    "details": "部分模型在首次调用时自动领。额度用完后，未开启后付费时服务会停止，开启后将按 Token 用量计费。",
-    "steps": ["登录腾讯云 TokenHub 控制台，按提示开通服务。", "前往「模型广场 → 新用户福利免费体验」，选择需要的模型并领取。", "在控制台检查剩余额度和到期时间。"],
-    "schedule": { "rhythm": "DATE_RANGE", "end": "2026-12-31" },
-    "sourceUrl": "https://cloud.tencent.com/document/product/1823/130053",
-    "sourceLabel": "腾讯云 · 新人免费体验包活动规则",
-    "channelUrl": "https://console.cloud.tencent.com/tokenhub",
-    "claimChannel": "腾讯云 TokenHub 控制台 → 模型广场",
-    "scope": "腾讯云中国站，参与体验的模型",
-    "sourceChecks": ["每个主账号提供一次免费体验额度", "本期活动时间截至2026年12月31日", "所有语言模型均提供100万Tokens的免费体验额度"]
-  },
-  {
-    "id": "aliyun-model-studio-new-trial",
-    "category": "AI_OFFICIAL",
-    "brand": "阿里云百炼",
-    "title": "首次开通 · 模型免费体验额度",
-    "kind": "TRIAL",
-    "trialDays": 90,
-    "evidence": "OFFICIAL",
-    "checkedOn": "2026-12-01",
-    "benefit": "实名首次开通百炼后自动获赠参与模型的体验额度。多数参与模型的额度有效期为 90 天，从开通、模型发布或审批通过三者较晚日期起算。",
-    "eligibility": "阿里云账号须完成实名认证并首次开通服务。仅华北 2（北京）地域参与模型。",
-    "details": "具体模型和额度看控制台。额度用尽或到期后，继续调用可能产生按量费用，可在支持的模型开启「免费额度用完即停」。",
-    "steps": ["使用实名账号登录阿里云百炼控制台，选择华北 2（北京）。", "在模型广场核对所选模型的免费额度和用途。", "需要避免超额计费时，调用前检查该模型是否支持并开启「免费额度用完即停」。"],
-    "schedule": { "rhythm": "UNSCHEDULED" },
-    "sourceUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-    "sourceLabel": "阿里云 · 新人免费额度官方说明",
-    "channelUrl": "https://bailian.console.aliyun.com/",
-    "claimChannel": "阿里云百炼控制台 → 模型广场",
-    "scope": "阿里云中国站华北 2（北京）地域，参加试用的模型",
-    "sourceChecks": ["首次开通阿里云百炼", "华北2（北京）地域", "有效期为90天", "免费额度用完即停"]
-  },
-  {
-    "id": "psbc-debit-wechat-dec-2026",
-    "category": "BANK_DISCOUNT",
-    "brand": "中国邮政储蓄银行",
-    "title": "借记卡支付达标 · 抽微信立减金",
-    "kind": "PAYMENT_DISCOUNT",
-    "debitCardEligible": true,
-    "evidence": "OFFICIAL",
-    "checkedOn": "2026-12-01",
-    "benefit": "上月已达标的借记卡持卡人可抽一张随机面额的微信立减金。官方面额为 1、2.8、6.8、8.8、38、88 或 500 元，按各档门槛抵扣，名额有限。",
-    "eligibility": "持邮储借记卡并于 2026 年 11 月 30 日前完成报名；11 月有效快捷支付净额满 3,000、6,000 或 10,000 元，分别获一次抽奖机会，最多三次。领取手机号需与银行预留一致。",
-    "details": "随机抽取且有每日名额。立减金须在领取后 3 天内兑换，到账后 7 天内用邮储借记卡微信商业支付抵扣，部分商户不支持。",
-    "steps": ["到活动窗口后，在邮储手机银行的「活动专区」或微信小程序「邮储好礼汇」打开「借记卡支付达标享好礼」。", "查看 11 月获得的资格，点击抽奖。", "在微信卡包查看实际面额、满减门槛和有效期。"],
-    "schedule": { "rhythm": "DATE_RANGE", "start": "2026-12-10", "end": "2026-12-31", "lastDayEndsAt": "23:59:59" },
-    "sourceUrl": "https://www.psbc.com/cn/grfw/yxk/jjkyhhd/202607/t20260703_437077.html",
-    "sourceLabel": "邮储银行 · 借记卡官方活动细则",
-    "claimChannel": "邮储银行手机银行 / 微信小程序「邮储好礼汇」",
-    "scope": "符合该期活动条件的中国邮政储蓄银行借记卡持卡人",
-    "sourceChecks": ["2026.11.1-2026.11.30", "2026.12.10-2026.12.31", "借记卡月快捷交易达标3000元、6000元、10000元", "抽取1次微信立减金", "微信立减金自领取之日起3天内兑换"]
-  }
-]
+{
+  "feed": "https://radar.zichuanlan.top/api/items?preset=all&kind=freebie&unexpired=1&maxAgeDays=7&merge=0",
+  "fetchedAt": "2026-12-06T11:46:26.910Z",
+  "sources": [
+    {
+      "id": "bili-freebies",
+      "name": "B站 · 喜加一与白嫖搜索"
+    },
+    {
+      "id": "bsky-gamedeals",
+      "name": "Bluesky · 游戏限免大号"
+    },
+    {
+      "id": "bsky-plugins",
+      "name": "Bluesky · 免费插件与综合"
+    },
+    {
+      "id": "cctv-economy",
+      "name": "央视新闻 · 财经经济"
+    },
+    {
+      "id": "cctv-news",
+      "name": "央视新闻 · 重要新闻"
+    },
+    {
+      "id": "cctv-tech",
+      "name": "央视新闻 · 科技前沿"
+    },
+    {
+      "id": "cheapshark-free",
+      "name": "CheapShark · 免费与 ≤$1 游戏"
+    },
+    {
+      "id": "epic-free",
+      "name": "Epic Games · 本周喜加一"
+    },
+    {
+      "id": "gamerpower",
+      "name": "GamerPower · 免费游戏聚合"
+    },
+    {
+      "id": "gamerpower-loot",
+      "name": "GamerPower · 免费礼包与 Key"
+    },
+    {
+      "id": "github-awesome-ai",
+      "name": "GitHub · AI 工具清单"
+    },
+    {
+      "id": "github-free-for-dev",
+      "name": "GitHub · free-for-dev"
+    },
+    {
+      "id": "github-public-apis",
+      "name": "GitHub · 免费公开 API"
+    },
+    {
+      "id": "github-selfhosted",
+      "name": "GitHub · 开源自托管清单"
+    },
+    {
+      "id": "gog-free",
+      "name": "GOG · 限时免费"
+    },
+    {
+      "id": "linuxdo-develop",
+      "name": "LINUX DO · 开发调优"
+    },
+    {
+      "id": "linuxdo-domestic",
+      "name": "LINUX DO · 国产替代"
+    },
+    {
+      "id": "linuxdo-news",
+      "name": "LINUX DO · 前沿快讯"
+    },
+    {
+      "id": "linuxdo-resource",
+      "name": "LINUX DO · 资源荟萃"
+    },
+    {
+      "id": "linuxdo-welfare",
+      "name": "LINUX DO · 福利羊毛"
+    },
+    {
+      "id": "nga-carpool",
+      "name": "NGA · 分享活动买家互助（拼车拼单）"
+    },
+    {
+      "id": "nga-deals",
+      "name": "NGA · 优惠信息购物指南"
+    },
+    {
+      "id": "nga-trade",
+      "name": "NGA · 二手交易"
+    },
+    {
+      "id": "openrouter-free",
+      "name": "OpenRouter · 新免费大模型"
+    },
+    {
+      "id": "rss-52pojie",
+      "name": "吾爱破解"
+    },
+    {
+      "id": "rss-9to5toys",
+      "name": "9to5Toys 优惠"
+    },
+    {
+      "id": "rss-appinn",
+      "name": "小众软件 Appinn"
+    },
+    {
+      "id": "rss-banwagong",
+      "name": "搬瓦工中文网 · 套餐与优惠"
+    },
+    {
+      "id": "rss-bbc-zh",
+      "name": "BBC 中文 · 国际要闻"
+    },
+    {
+      "id": "rss-chinanews-china",
+      "name": "中新网 · 时政国内"
+    },
+    {
+      "id": "rss-chinanews-finance",
+      "name": "中新网 · 财经资讯"
+    },
+    {
+      "id": "rss-chinanews-it",
+      "name": "中新网 · IT 科技"
+    },
+    {
+      "id": "rss-chinanews-scroll",
+      "name": "中新网 · 滚动要闻"
+    },
+    {
+      "id": "rss-chinanews-world",
+      "name": "中新网 · 国际要闻"
+    },
+    {
+      "id": "rss-cloudflare-blog",
+      "name": "Cloudflare 技术博客"
+    },
+    {
+      "id": "rss-deepflood",
+      "name": "DeepFlood · AI与实用资源"
+    },
+    {
+      "id": "rss-dw-cn",
+      "name": "德国之声 · 中文要闻"
+    },
+    {
+      "id": "rss-freebieshark",
+      "name": "FreebieShark 免费样品"
+    },
+    {
+      "id": "rss-freeflys",
+      "name": "FreeFlys · 0元样品"
+    },
+    {
+      "id": "rss-freegroup",
+      "name": "FreeGroup · 免费资源网络社群"
+    },
+    {
+      "id": "rss-freesteamkeys",
+      "name": "FreeSteamKeys · Steam 限免"
+    },
+    {
+      "id": "rss-freestufftimes",
+      "name": "FreeStuffTimes · 0元样品"
+    },
+    {
+      "id": "rss-fuliba",
+      "name": "福利吧"
+    },
+    {
+      "id": "rss-ggdeals",
+      "name": "GG.deals · 免费与动态"
+    },
+    {
+      "id": "rss-ghxi",
+      "name": "果核剥壳 · 免费软件资源"
+    },
+    {
+      "id": "rss-giveawayoftheday",
+      "name": "Giveaway of the Day · 每日限免软件"
+    },
+    {
+      "id": "rss-gnews-biz",
+      "name": "Google News · 商业财经头条"
+    },
+    {
+      "id": "rss-gnews-cls",
+      "name": "财联社要闻（Google News）"
+    },
+    {
+      "id": "rss-gnews-cn",
+      "name": "Google News · 中文要闻"
+    },
+    {
+      "id": "rss-gnews-tech",
+      "name": "Google News · 科技头条"
+    },
+    {
+      "id": "rss-gnews-world",
+      "name": "Google News · 国际头条"
+    },
+    {
+      "id": "rss-gnews-yicai",
+      "name": "第一财经（Google News）"
+    },
+    {
+      "id": "rss-heyitsfree",
+      "name": "HeyItsFree 免费样品"
+    },
+    {
+      "id": "rss-hip2save",
+      "name": "Hip2Save · 美国优惠"
+    },
+    {
+      "id": "rss-hnrss",
+      "name": "Hacker News（100+ 分）"
+    },
+    {
+      "id": "rss-iapps",
+      "name": "翻应用 · App 工具"
+    },
+    {
+      "id": "rss-ifanr",
+      "name": "爱范儿 · 数码前沿"
+    },
+    {
+      "id": "rss-indiegamebundles",
+      "name": "IndieGameBundles · 免费游戏"
+    },
+    {
+      "id": "rss-iplaysoft",
+      "name": "异次元软件世界"
+    },
+    {
+      "id": "rss-isthereanydeal",
+      "name": "IsThereAnyDeal · 喜加一"
+    },
+    {
+      "id": "rss-itch-free",
+      "name": "itch.io · 100% 限免游戏"
+    },
+    {
+      "id": "rss-ithome",
+      "name": "IT之家"
+    },
+    {
+      "id": "rss-keylol",
+      "name": "其乐 Keylol"
+    },
+    {
+      "id": "rss-laozuo",
+      "name": "老左博客 · VPS 优惠"
+    },
+    {
+      "id": "rss-leiphone",
+      "name": "雷锋网 · AI 与科技"
+    },
+    {
+      "id": "rss-lowendbox",
+      "name": "LowEndBox · VPS 优惠"
+    },
+    {
+      "id": "rss-lowendspirit",
+      "name": "LowEndSpirit · 低价主机"
+    },
+    {
+      "id": "rss-lowendtalk",
+      "name": "LowEndTalk · 黑五/VPS一手"
+    },
+    {
+      "id": "rss-meta-appinn",
+      "name": "小众软件论坛 · 发现频道"
+    },
+    {
+      "id": "rss-nikkei-cn",
+      "name": "日经中文网 · 亚洲政经"
+    },
+    {
+      "id": "rss-nodeloc",
+      "name": "NodeLoc · 中文羊毛与VPS"
+    },
+    {
+      "id": "rss-nodeseek",
+      "name": "NodeSeek · 福利情报"
+    },
+    {
+      "id": "rss-openai-blog",
+      "name": "OpenAI 官方博客"
+    },
+    {
+      "id": "rss-ozbargain",
+      "name": "OzBargain · 澳区免费好价"
+    },
+    {
+      "id": "rss-producthunt",
+      "name": "Product Hunt"
+    },
+    {
+      "id": "rss-qbitai",
+      "name": "量子位 · AI 前沿"
+    },
+    {
+      "id": "rss-reddit-apphookup",
+      "name": "Reddit · AppHookup（App 限免）"
+    },
+    {
+      "id": "rss-reddit-efreebies",
+      "name": "Reddit · eFreebies"
+    },
+    {
+      "id": "rss-reddit-freebies",
+      "name": "Reddit · freebies"
+    },
+    {
+      "id": "rss-reddit-freeebooks",
+      "name": "Reddit · FreeEBOOKS"
+    },
+    {
+      "id": "rss-reddit-freegames",
+      "name": "Reddit · FreeGameFindings"
+    },
+    {
+      "id": "rss-reddit-freegamesonsteam",
+      "name": "Reddit · FreeGamesOnSteam"
+    },
+    {
+      "id": "rss-reddit-gamedeals",
+      "name": "Reddit · GameDeals（含打折）"
+    },
+    {
+      "id": "rss-reddit-googleplay",
+      "name": "Reddit · GooglePlayDeals"
+    },
+    {
+      "id": "rss-rfi-cn",
+      "name": "法广中文 · 国际时政"
+    },
+    {
+      "id": "rss-ruanyifeng",
+      "name": "阮一峰 · 科技爱好者周刊"
+    },
+    {
+      "id": "rss-sharewareonsale",
+      "name": "SharewareOnSale · 100% 限免"
+    },
+    {
+      "id": "rss-slickdeals",
+      "name": "Slickdeals（需过盾）"
+    },
+    {
+      "id": "rss-smzdm",
+      "name": "什么值得买"
+    },
+    {
+      "id": "rss-solidot",
+      "name": "Solidot · 极客科技"
+    },
+    {
+      "id": "rss-sspai",
+      "name": "少数派"
+    },
+    {
+      "id": "rss-tickcoupon",
+      "name": "TickCoupon · 终身软件限免"
+    },
+    {
+      "id": "rss-tmtpost",
+      "name": "钛媒体 · 商业科技"
+    },
+    {
+      "id": "rss-veidc",
+      "name": "VEIDC · 主机商促销"
+    },
+    {
+      "id": "rss-voa-cn",
+      "name": "美国之音中文 · 国际要闻"
+    },
+    {
+      "id": "rss-vonbeau",
+      "name": "VonBeau · 免费样品（需过盾）"
+    },
+    {
+      "id": "rss-vpser",
+      "name": "VPS 侦探 · 主机优惠"
+    },
+    {
+      "id": "rss-vpsgo",
+      "name": "VPSGO · 主机促销"
+    },
+    {
+      "id": "rss-vpsjxw",
+      "name": "VPS精选网 · 中文主机促销"
+    },
+    {
+      "id": "rss-vpsxb",
+      "name": "VPS小站 · 特价主机"
+    },
+    {
+      "id": "rss-wallstreetcn",
+      "name": "华尔街见闻 · 经济股票"
+    },
+    {
+      "id": "rss-yxssp",
+      "name": "异星软件空间 · 免费软件"
+    },
+    {
+      "id": "steam-free",
+      "name": "Steam · 限时免费"
+    },
+    {
+      "id": "tg-channels",
+      "name": "Telegram 羊毛频道"
+    },
+    {
+      "id": "tg-cn-deals",
+      "name": "TG · 中文科技/VPS/羊毛"
+    },
+    {
+      "id": "tg-freegames",
+      "name": "TG · 免费游戏情报"
+    },
+    {
+      "id": "tg-pan-yiove",
+      "name": "TG · Yiove 综合资源（资料/图书/游戏）"
+    },
+    {
+      "id": "tg-pan-yunpan",
+      "name": "TG · 网盘资源收藏（迅雷/阿里/夸克）"
+    },
+    {
+      "id": "v2ex-cloud",
+      "name": "V2EX · 云计算"
+    },
+    {
+      "id": "v2ex-deals",
+      "name": "V2EX · 优惠信息"
+    },
+    {
+      "id": "v2ex-free",
+      "name": "V2EX · 免费赠送"
+    },
+    {
+      "id": "v2ex-promotions",
+      "name": "V2EX · 推广与注册送"
+    },
+    {
+      "id": "v2ex-share",
+      "name": "V2EX · 分享发现"
+    },
+    {
+      "id": "weibo-freebies",
+      "name": "微博 · 福利搜索（噪声高，默认关）"
+    },
+    {
+      "id": "xhs-search",
+      "name": "小红书 · 福利搜索"
+    },
+    {
+      "id": "xiaoheihe-search",
+      "name": "小黑盒 · 福利搜索"
+    },
+    {
+      "id": "zhihu-search",
+      "name": "知乎 · 福利搜索"
+    }
+  ],
+  "categories": [
+    {
+      "key": "ai",
+      "label": "AI 额度",
+      "desc": "大模型额度 / Token / 算力 / API 试用"
+    },
+    {
+      "key": "cloud",
+      "label": "云服务",
+      "desc": "云主机外的云服务：对象存储 / CDN / 数据库 / 代理流量"
+    },
+    {
+      "key": "vps",
+      "label": "VPS/主机",
+      "desc": "独立服务器 / VPS 小鸡 / 现车 / 家宽"
+    },
+    {
+      "key": "domain",
+      "label": "域名/建站",
+      "desc": "域名 / SSL / DNS / 虚拟主机 / 建站"
+    },
+    {
+      "key": "opensource",
+      "label": "开源软件",
+      "desc": "GitHub、GitLab 仓库与可自托管项目"
+    },
+    {
+      "key": "software",
+      "label": "软件授权",
+      "desc": "正版授权 / 激活码 / 限免与买断软件"
+    },
+    {
+      "key": "dev",
+      "label": "开发/工程",
+      "desc": "开发框架 / CLI / SDK / 插件 / 部署教程"
+    },
+    {
+      "key": "design",
+      "label": "设计/素材",
+      "desc": "字体 / 图标 / UI 模板 / 素材 / 预设"
+    },
+    {
+      "key": "security",
+      "label": "安全/网络",
+      "desc": "漏洞 / VPN / 隐私与安全工具"
+    },
+    {
+      "key": "hardware",
+      "label": "硬件/数码",
+      "desc": "硬件 / 路由器 / NAS / 数码外设"
+    },
+    {
+      "key": "media",
+      "label": "影音会员",
+      "desc": "影音会员 / 剧集 / 音乐 / 动漫"
+    },
+    {
+      "key": "game",
+      "label": "游戏",
+      "desc": "喜加一 / 史低 / 游戏本体与礼包"
+    },
+    {
+      "key": "carpool",
+      "label": "拼车/合租",
+      "desc": "合规拼车 / 合租 / 家庭组车位"
+    },
+    {
+      "key": "trade",
+      "label": "二手/交易",
+      "desc": "明盘出鸡 / 账号与设备转让"
+    },
+    {
+      "key": "finance",
+      "label": "经济/商业",
+      "desc": "宏观经济 / 财报 / 融资并购 / 货币"
+    },
+    {
+      "key": "stock",
+      "label": "股票/市场",
+      "desc": "A股 / 港股 / 美股 / ETF / IPO"
+    },
+    {
+      "key": "tech",
+      "label": "科技动态",
+      "desc": "科技前沿 / 芯片 / 互联网 / 航天新能源"
+    },
+    {
+      "key": "news",
+      "label": "综合资讯",
+      "desc": "综合快讯与其它资讯"
+    },
+    {
+      "key": "goods",
+      "label": "实物/优惠",
+      "desc": "生活羊毛 / 优惠券 / 话费红包 / 实物"
+    },
+    {
+      "key": "lottery",
+      "label": "抽奖/抽选",
+      "desc": "免费参与但结果不确定的抽奖 / Sweepstakes / 抽选活动（不计入确定福利）"
+    },
+    {
+      "key": "offline",
+      "label": "实物福利",
+      "desc": "实物福利：线下到店领取（门店/快闪/展会）或线上免费领实物与生活福利（食品/日用品/书/话费/红包/会员）；纯资讯、抽检通报、租房组队不算"
+    },
+    {
+      "key": "invite",
+      "label": "邀请码",
+      "desc": "邀请码 / 开放注册 / 内测资格"
+    },
+    {
+      "key": "edu",
+      "label": "教育/考试",
+      "desc": "题库 / 真题 / 教材 / 电子书 / 备考"
+    },
+    {
+      "key": "pan",
+      "label": "网盘资源",
+      "desc": "夸克 / 阿里云盘 / 百度网盘等分享与转存"
+    },
+    {
+      "key": "course",
+      "label": "网课/教程",
+      "desc": "公开课 / 训练营 / 视频课程 / 课件讲义"
+    },
+    {
+      "key": "other",
+      "label": "其它",
+      "desc": "兜底分类"
+    }
+  ],
+  "groups": [
+    {
+      "label": "福利与交易",
+      "categories": [
+        "ai",
+        "cloud",
+        "vps",
+        "domain",
+        "software",
+        "media",
+        "game",
+        "carpool",
+        "trade",
+        "goods",
+        "lottery",
+        "offline",
+        "invite"
+      ]
+    },
+    {
+      "label": "技术与工具",
+      "categories": [
+        "opensource",
+        "dev",
+        "design",
+        "security",
+        "hardware"
+      ]
+    },
+    {
+      "label": "内容与学习",
+      "categories": [
+        "pan",
+        "course",
+        "edu"
+      ]
+    },
+    {
+      "label": "新闻与资讯",
+      "categories": [
+        "finance",
+        "stock",
+        "tech",
+        "news"
+      ]
+    },
+    {
+      "label": "其它",
+      "categories": [
+        "other"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "source_id": "linuxdo-resource",
+      "external_id": "3312275",
+      "title": "AI音乐MV短视频实战课程，多种玩法风格全覆盖",
+      "url": "https://linux.do/t/topic/3312275",
+      "kind": "freebie",
+      "status": "active",
+      "category": "pan",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T11:36:05.000Z",
+      "expires_at": null,
+      "summary": "夸克/百度网盘分享AI音乐视频课程",
+      "codes": []
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1060747",
+      "title": "抽奖 一个telegram 账号（sell telegram账号需要联系）",
+      "url": "https://t.me/s/nodeseekc/1060747",
+      "kind": "freebie",
+      "status": "active",
+      "category": "lottery",
+      "obtain": "lottery",
+      "published_at": "2026-12-06T11:30:10.000Z",
+      "expires_at": null,
+      "summary": "抽奖Telegram账号",
+      "codes": []
+    },
+    {
+      "source_id": "tg-pan-yunpan",
+      "external_id": "yunpanxunlei/41125",
+      "title": "多喜一家人 (2026) [WEB-4K] [国语中字] [更至28集]",
+      "url": "https://t.me/s/yunpanxunlei/41125",
+      "kind": "freebie",
+      "status": "active",
+      "category": "pan",
+      "obtain": "free",
+      "published_at": "2026-12-06T11:20:54.000Z",
+      "expires_at": null,
+      "summary": "迅雷网盘分享4K国语剧集，可直接转存",
+      "codes": []
+    },
+    {
+      "source_id": "tg-pan-yunpan",
+      "external_id": "yunpanxunlei/41124",
+      "title": "多喜一家人 荷风吹(2026)【4K.HDR.60fps】【内封简中】【更28集】【家庭】【梁冠华/蒋欣】",
+      "url": "https://t.me/s/yunpanxunlei/41124",
+      "kind": "freebie",
+      "status": "active",
+      "category": "pan",
+      "obtain": "free",
+      "published_at": "2026-12-06T11:03:58.000Z",
+      "expires_at": null,
+      "summary": "迅雷网盘免费分享电视剧资源",
+      "codes": []
+    },
+    {
+      "source_id": "tg-pan-yunpan",
+      "external_id": "yunpanxunlei/41123",
+      "title": "古乐风华录 琴瑟缘(2026)【4K.HDR.60fps】【内封简中】【更18集】【奇幻/古装】【李一桐/陈鑫海】",
+      "url": "https://t.me/s/yunpanxunlei/41123",
+      "kind": "freebie",
+      "status": "active",
+      "category": "pan",
+      "obtain": "free",
+      "published_at": "2026-12-06T11:00:30.000Z",
+      "expires_at": null,
+      "summary": "迅雷网盘免费分享电视剧资源",
+      "codes": []
+    },
+    {
+      "source_id": "rss-keylol",
+      "external_id": "https://keylol.com/t1057416-1-1",
+      "title": "[Steam 游戏] Trivia Vault: 1980\\'s Trivia",
+      "url": "https://keylol.com/t1057416-1-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "game",
+      "obtain": "free",
+      "published_at": "2026-12-06T10:57:35.000Z",
+      "expires_at": null,
+      "summary": "Steam游戏限免，尽快激活并确认",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3312146",
+      "title": "【送小鸡】【16C 2G小鸡】【试运营】LDC鸡店",
+      "url": "https://linux.do/t/topic/3312146",
+      "kind": "freebie",
+      "status": "active",
+      "category": "vps",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T10:53:43.000Z",
+      "expires_at": null,
+      "summary": "免费使用自营小鸡，需登录接入社区",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeseek",
+      "external_id": "1110803",
+      "title": "【慢讯】Kimi for Science 已经开放申请",
+      "url": "https://www.nodeseek.com/post-1110803-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "ai",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T10:50:58.000Z",
+      "expires_at": null,
+      "summary": "Kimi for Science开放申请",
+      "codes": []
+    },
+    {
+      "source_id": "rss-indiegamebundles",
+      "external_id": "https://www.indiegamebundles.com/?p=66788",
+      "title": "Free Games with Amazon Luna December 2026",
+      "url": "https://www.indiegamebundles.com/free-games-with-amazon-luna-december-2026",
+      "kind": "freebie",
+      "status": "active",
+      "category": "game",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T10:47:41.000Z",
+      "expires_at": null,
+      "summary": "Luna十二月免费游戏含星际战士2等",
+      "codes": []
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1060641",
+      "title": "Typora 1.14.18 破解 Markdown 文本编辑器",
+      "url": "https://t.me/s/nodeseekc/1060641",
+      "kind": "freebie",
+      "status": "active",
+      "category": "software",
+      "obtain": "free",
+      "published_at": "2026-12-06T10:41:02.000Z",
+      "expires_at": null,
+      "summary": "Typora 1.14.18破解版免费获取",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120993",
+      "title": "免费台湾ISP代理包（7个IP地址)",
+      "url": "https://www.nodeloc.com/t/120993",
+      "kind": "freebie",
+      "status": "active",
+      "category": "cloud",
+      "obtain": "promo",
+      "published_at": "2026-12-06T10:00:45.000Z",
+      "expires_at": null,
+      "summary": "免费台湾ISP代理，7个IP可直接用",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311897",
+      "title": "广西电信免费送话费 最低5元 最高100 其他地区自测",
+      "url": "https://linux.do/t/topic/3311897",
+      "kind": "freebie",
+      "status": "active",
+      "category": "lottery",
+      "obtain": "lottery",
+      "published_at": "2026-12-06T09:54:23.000Z",
+      "expires_at": null,
+      "summary": "评价抽话费，最低5元最高100",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311757",
+      "title": "西安的16C 2G服务器免费领",
+      "url": "https://linux.do/t/topic/3311757",
+      "kind": "freebie",
+      "status": "active",
+      "category": "vps",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T09:24:12.000Z",
+      "expires_at": null,
+      "summary": "16vCPU 2G小鸡免费领，前往链接兑换",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120987",
+      "title": "TG抽奖 2个",
+      "url": "https://www.nodeloc.com/t/120987",
+      "kind": "freebie",
+      "status": "active",
+      "category": "lottery",
+      "obtain": "lottery",
+      "published_at": "2026-12-06T09:22:14.000Z",
+      "expires_at": null,
+      "summary": "抽2个TG号，中奖24h联系",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311696",
+      "title": "送两个攒下来的华子哥的3个月的pro没激活的",
+      "url": "https://linux.do/t/topic/3311696",
+      "kind": "freebie",
+      "status": "active",
+      "category": "cloud",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T09:12:32.000Z",
+      "expires_at": null,
+      "summary": "送两个未激活谷歌3个月Pro链接",
+      "codes": []
+    },
+    {
+      "source_id": "rss-freesteamkeys",
+      "external_id": "https://www.freesteamkeys.com/horror-in-neverland",
+      "title": "Horror In Neverland",
+      "url": "https://www.freesteamkeys.com/horror-in-neverland",
+      "kind": "freebie",
+      "status": "active",
+      "category": "game",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T09:07:37.000Z",
+      "expires_at": null,
+      "summary": "免费Steam密钥，需完成2任务解锁",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311578",
+      "title": "【godsagent-ace公益站注册码】抽最后10张注册码",
+      "url": "https://linux.do/t/topic/3311578",
+      "kind": "freebie",
+      "status": "active",
+      "category": "lottery",
+      "obtain": "lottery",
+      "published_at": "2026-12-06T08:51:54.000Z",
+      "expires_at": "2026-12-07T15:59:59.000Z",
+      "summary": "剩10张注册码，回帖抽奖",
+      "codes": []
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1060444",
+      "title": "白嫖 AMD W7900D 48GB 显卡算力（ROCm 7.2）：注册直接领 150 小时，配合魔搭最高 525 小时，实测跑通 ComfyUI 音视频生成",
+      "url": "https://t.me/s/nodeseekc/1060444",
+      "kind": "freebie",
+      "status": "active",
+      "category": "ai",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T08:50:59.000Z",
+      "expires_at": null,
+      "summary": "注册直接领150小时AMD算力",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeseek",
+      "external_id": "1110565",
+      "title": "白嫖 AMD W7900D 48GB 显卡算力（ROCm 7.2）：注册直接领 150 小时，配合魔搭最高 525 小时，实测跑通 ComfyUI 音视频生成",
+      "url": "https://www.nodeseek.com/post-1110565-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "ai",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T08:50:59.000Z",
+      "expires_at": null,
+      "summary": "注册直接领150小时GPU算力",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311538",
+      "title": "还有200张2.6生图模型(day7)",
+      "url": "https://linux.do/t/topic/3311538",
+      "kind": "freebie",
+      "status": "active",
+      "category": "ai",
+      "obtain": "free",
+      "published_at": "2026-12-06T08:44:17.000Z",
+      "expires_at": null,
+      "summary": "200张生图额度，API链接与Key已给出",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeseek",
+      "external_id": "1110470",
+      "title": "英国Tide新户奖励100英镑 大毛 需要信用",
+      "url": "https://www.nodeseek.com/post-1110470-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "invite",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T07:59:26.000Z",
+      "expires_at": null,
+      "summary": "Tide新户奖励100英镑，需信用审核",
+      "codes": [
+        "7RAJ2V"
+      ]
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1060348",
+      "title": "网易云会员赠送",
+      "url": "https://t.me/s/nodeseekc/1060348",
+      "kind": "freebie",
+      "status": "active",
+      "category": "media",
+      "obtain": "free",
+      "published_at": "2026-12-06T07:58:43.000Z",
+      "expires_at": null,
+      "summary": "网易云会员赠送",
+      "codes": []
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1060345",
+      "title": "SIMHub微软商店上架了发20个兑换码",
+      "url": "https://t.me/s/nodeseekc/1060345",
+      "kind": "freebie",
+      "status": "active",
+      "category": "software",
+      "obtain": "free",
+      "published_at": "2026-12-06T07:58:08.000Z",
+      "expires_at": null,
+      "summary": "微软商店上架，发放20个兑换码",
+      "codes": [
+        "SIMHub"
+      ]
+    },
+    {
+      "source_id": "linuxdo-develop",
+      "external_id": "3311369",
+      "title": "「 Augment ACE」的公益代码搜索引擎，欢迎对比挑刺找 Bug！",
+      "url": "https://linux.do/t/topic/3311369",
+      "kind": "freebie",
+      "status": "active",
+      "category": "opensource",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T07:57:53.000Z",
+      "expires_at": null,
+      "summary": "完全免费公益开放的AI代码搜索引擎",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311265",
+      "title": "福利节点第二弹，100G，48小时内有效，美日新等节点",
+      "url": "https://linux.do/t/topic/3311265",
+      "kind": "freebie",
+      "status": "active",
+      "category": "cloud",
+      "obtain": "free",
+      "published_at": "2026-12-06T07:34:45.000Z",
+      "expires_at": null,
+      "summary": "100G流量48小时内有效美日新节点",
+      "codes": []
+    },
+    {
+      "source_id": "rss-keylol",
+      "external_id": "https://keylol.com/t1057400-1-1",
+      "title": "《Animal Adventure: Rumble》即将转为付费，现在还可免费入库",
+      "url": "https://keylol.com/t1057400-1-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "game",
+      "obtain": "free",
+      "published_at": "2026-12-06T07:07:11.000Z",
+      "expires_at": null,
+      "summary": "即将转为付费，现在还可免费入库",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311109",
+      "title": "【godsagent-ace公益站】 对标 Augment 核心上下文引擎（ACE）公益站 第三期注册码",
+      "url": "https://linux.do/t/topic/3311109",
+      "kind": "freebie",
+      "status": "active",
+      "category": "invite",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T06:54:21.000Z",
+      "expires_at": null,
+      "summary": "公益站放出100个一次性注册码",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311094",
+      "title": "推荐一个理论永久免费的游戏加速器（仅PC）",
+      "url": "https://linux.do/t/topic/3311094",
+      "kind": "freebie",
+      "status": "active",
+      "category": "software",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T06:49:59.000Z",
+      "expires_at": null,
+      "summary": "新用户免费30天，做任务再送30天",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3311064",
+      "title": "分享一个企业信息查询的羊毛",
+      "url": "https://linux.do/t/topic/3311064",
+      "kind": "freebie",
+      "status": "active",
+      "category": "tech",
+      "obtain": "free",
+      "published_at": "2026-12-06T06:42:18.000Z",
+      "expires_at": null,
+      "summary": "分享风鸟查询羊毛入口，无aff",
+      "codes": []
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1060088",
+      "title": "Bero活动第6天，点击即赠送近一个月延长期",
+      "url": "https://t.me/s/nodeseekc/1060088",
+      "kind": "freebie",
+      "status": "active",
+      "category": "other",
+      "obtain": "free",
+      "published_at": "2026-12-06T05:31:42.000Z",
+      "expires_at": null,
+      "summary": "点击即送近一个月延长期",
+      "codes": []
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1060057",
+      "title": "十二月网易云会员，需要自取。",
+      "url": "https://t.me/s/nodeseekc/1060057",
+      "kind": "freebie",
+      "status": "active",
+      "category": "media",
+      "obtain": "free",
+      "published_at": "2026-12-06T05:06:59.000Z",
+      "expires_at": null,
+      "summary": "十二月网易云会员，自取即可",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3310557",
+      "title": "（无了） 中国电信 话费0.66~6.66",
+      "url": "https://linux.do/t/topic/3310557",
+      "kind": "freebie",
+      "status": "active",
+      "category": "tech",
+      "obtain": "free",
+      "published_at": "2026-12-06T04:42:27.000Z",
+      "expires_at": null,
+      "summary": "电信App口令兑换随机0.66-6.66话费",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120941",
+      "title": "农行 2 个活动，领取最低立减金 4 元 + 2.88 立减金",
+      "url": "https://www.nodeloc.com/t/120941",
+      "kind": "freebie",
+      "status": "active",
+      "category": "offline",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T03:11:16.000Z",
+      "expires_at": null,
+      "summary": "农行APP领最低4元+2.88立减金",
+      "codes": []
+    },
+    {
+      "source_id": "rss-52pojie",
+      "external_id": "https://www.52pojie.cn/thread-2141333-1-1.html",
+      "title": "PDF工具箱 PDF24 Creator 11.36.1",
+      "url": "https://www.52pojie.cn/thread-2141333-1-1.html",
+      "kind": "freebie",
+      "status": "active",
+      "category": "software",
+      "obtain": "free",
+      "published_at": "2026-12-06T03:09:29.000Z",
+      "expires_at": null,
+      "summary": "免费 PDF24 创建器，文档转 PDF 实用",
+      "codes": []
+    },
+    {
+      "source_id": "rss-deepflood",
+      "external_id": "39461",
+      "title": "农行 2 个活动，领取立减金 4 元 + 2.88 立减金",
+      "url": "https://www.deepflood.com/post-39461-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "offline",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T03:08:16.000Z",
+      "expires_at": null,
+      "summary": "农行活动领取立减金4元+2.88元",
+      "codes": []
+    },
+    {
+      "source_id": "rss-52pojie",
+      "external_id": "https://www.52pojie.cn/thread-2141331-1-1.html",
+      "title": "自己写了个 B站投稿标签一键批量填写的浏览器小工具（Chrome/Edge）",
+      "url": "https://www.52pojie.cn/thread-2141331-1-1.html",
+      "kind": "freebie",
+      "status": "active",
+      "category": "dev",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T03:00:55.000Z",
+      "expires_at": null,
+      "summary": "自制 B站投稿标签批量填写浏览器小工具",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeseek",
+      "external_id": "1109692",
+      "title": "电信的teleagent可以送云电脑和免费用kimi 3 pro模型",
+      "url": "https://www.nodeseek.com/post-1109692-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "cloud",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T00:46:34.000Z",
+      "expires_at": null,
+      "summary": "电信活动送云电脑并免费用Kimi 3 Pro模型",
+      "codes": [
+        "52CDXQ5Z2E"
+      ]
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120929",
+      "title": "TransFur.io开放注册一天+免费10box",
+      "url": "https://www.nodeloc.com/t/120929",
+      "kind": "freebie",
+      "status": "active",
+      "category": "invite",
+      "obtain": "conditional",
+      "published_at": "2026-12-06T00:27:36.000Z",
+      "expires_at": null,
+      "summary": "开放注册一天，送免费10box",
+      "codes": []
+    },
+    {
+      "source_id": "rss-smzdm",
+      "external_id": "https://post.smzdm.com/p/aggo8833/",
+      "title": "拓竹模型库能下官方文件了：无畏契约、PUPIKO免费打，别拿去卖",
+      "url": "https://post.smzdm.com/p/aggo8833",
+      "kind": "freebie",
+      "status": "active",
+      "category": "design",
+      "obtain": "free",
+      "published_at": "2026-12-05T23:51:58.000Z",
+      "expires_at": "2027-12-04T15:59:59.000Z",
+      "summary": "拓竹模型库官方文件免费下载",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeseek",
+      "external_id": "1109632",
+      "title": "Bero host 老用户免费送1-30天时长 新用户8折优惠劵",
+      "url": "https://www.nodeseek.com/post-1109632-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "vps",
+      "obtain": "conditional",
+      "published_at": "2026-12-05T23:04:24.000Z",
+      "expires_at": "2027-12-01T15:59:59.000Z",
+      "summary": "老用户免费送1-30天时长，另有8折券",
+      "codes": [
+        "SANTA26"
+      ]
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1059580",
+      "title": "Bero host 老用户免费送1-30天时长 新用户8折优惠劵",
+      "url": "https://t.me/s/nodeseekc/1059580",
+      "kind": "freebie",
+      "status": "active",
+      "category": "vps",
+      "obtain": "conditional",
+      "published_at": "2026-12-05T23:04:23.000Z",
+      "expires_at": null,
+      "summary": "老用户免费送1-30天时长",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeseek",
+      "external_id": "1109598",
+      "title": "中国电信年底领取话费保姆级教程",
+      "url": "https://www.nodeseek.com/post-1109598-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "tech",
+      "obtain": "conditional",
+      "published_at": "2026-12-05T20:41:03.000Z",
+      "expires_at": null,
+      "summary": "电信年底送话费，随机0.66～6.66",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3309401",
+      "title": "【godsagent-ace公益站】 对标 Augment 核心上下文引擎（ACE）公益站",
+      "url": "https://linux.do/t/topic/3309401",
+      "kind": "freebie",
+      "status": "active",
+      "category": "invite",
+      "obtain": "conditional",
+      "published_at": "2026-12-05T20:39:57.000Z",
+      "expires_at": null,
+      "summary": "首批50个一次性邀请码，公益站免费使用",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3308819",
+      "title": "分享一个IPV6洛杉矶节点",
+      "url": "https://linux.do/t/topic/3308819",
+      "kind": "freebie",
+      "status": "active",
+      "category": "security",
+      "obtain": "free",
+      "published_at": "2026-12-05T16:25:43.000Z",
+      "expires_at": null,
+      "summary": "标题为分享洛杉矶节点，附配置",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120919",
+      "title": "分享一个IPV6洛杉矶节点",
+      "url": "https://www.nodeloc.com/t/120919",
+      "kind": "freebie",
+      "status": "active",
+      "category": "security",
+      "obtain": "free",
+      "published_at": "2026-12-05T16:23:45.000Z",
+      "expires_at": null,
+      "summary": "直接分享IPV6洛杉矶节点",
+      "codes": []
+    },
+    {
+      "source_id": "nga-deals",
+      "external_id": "48027569",
+      "title": "赠送12月网易云音乐会员",
+      "url": "https://bbs.nga.cn/read.php?tid=48027569",
+      "kind": "freebie",
+      "status": "active",
+      "category": "media",
+      "obtain": "free",
+      "published_at": "2026-12-05T09:29:07.111Z",
+      "expires_at": null,
+      "summary": "赠送12月网易云音乐会员",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120855",
+      "title": "用hy4弄出来的台风模拟器",
+      "url": "https://www.nodeloc.com/t/120855",
+      "kind": "freebie",
+      "status": "active",
+      "category": "other",
+      "obtain": "free",
+      "published_at": "2026-12-05T07:34:03.000Z",
+      "expires_at": null,
+      "summary": "提供台风模拟器网址，点开即可使用",
+      "codes": []
+    },
+    {
+      "source_id": "tg-cn-deals",
+      "external_id": "nodeseekc/1057727",
+      "title": "Microsoft Rewards 送 3 个月 Discord Nitro",
+      "url": "https://t.me/s/nodeseekc/1057727",
+      "kind": "freebie",
+      "status": "active",
+      "category": "other",
+      "obtain": "conditional",
+      "published_at": "2026-12-05T02:51:40.000Z",
+      "expires_at": null,
+      "summary": "微软Rewards送3个月Nitro",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120758",
+      "title": "noxc.uk改为零积分申请域名",
+      "url": "https://www.nodeloc.com/t/120758",
+      "kind": "freebie",
+      "status": "active",
+      "category": "domain",
+      "obtain": "conditional",
+      "published_at": "2026-12-04T14:39:56.000Z",
+      "expires_at": null,
+      "summary": "零积分申请域名，官网 Noxc",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120756",
+      "title": "共享 3 个住宅 socks5 节点",
+      "url": "https://www.nodeloc.com/t/120756",
+      "kind": "freebie",
+      "status": "active",
+      "category": "security",
+      "obtain": "free",
+      "published_at": "2026-12-04T14:20:38.000Z",
+      "expires_at": null,
+      "summary": "共享免费SOCKS5节点可直接使用",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120749",
+      "title": "搞了亿点点hns域名",
+      "url": "https://www.nodeloc.com/t/120749",
+      "kind": "freebie",
+      "status": "active",
+      "category": "domain",
+      "obtain": "conditional",
+      "published_at": "2026-12-04T13:16:09.000Z",
+      "expires_at": null,
+      "summary": "提供域名注册入口并称将分发HNS域名",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeloc",
+      "external_id": "https://www.nodeloc.com/t/120746",
+      "title": "ipv64.net又能注册了，不是真的要验证手机号码",
+      "url": "https://www.nodeloc.com/t/120746",
+      "kind": "freebie",
+      "status": "active",
+      "category": "domain",
+      "obtain": "conditional",
+      "published_at": "2026-12-04T12:58:15.000Z",
+      "expires_at": null,
+      "summary": "ipv64重新开放注册，扫码验证即可",
+      "codes": []
+    },
+    {
+      "source_id": "linuxdo-welfare",
+      "external_id": "3301442",
+      "title": "一个muse成品号（无）",
+      "url": "https://linux.do/t/topic/3301442",
+      "kind": "freebie",
+      "status": "active",
+      "category": "trade",
+      "obtain": "free",
+      "published_at": "2026-12-04T09:14:13.000Z",
+      "expires_at": null,
+      "summary": "TG领Muse成品号，随时失效不保证有效",
+      "codes": []
+    },
+    {
+      "source_id": "rss-ghxi",
+      "external_id": "https://www.ghxi.com/?p=14419",
+      "title": "Calibre(阅读&转换) v9.20.0 官方版",
+      "url": "https://www.ghxi.com/calibre.html",
+      "kind": "freebie",
+      "status": "active",
+      "category": "opensource",
+      "obtain": "free",
+      "published_at": "2026-12-04T09:07:13.000Z",
+      "expires_at": null,
+      "summary": "Calibre是一款免费的电子书制作及阅读软件",
+      "codes": []
+    },
+    {
+      "source_id": "rss-52pojie",
+      "external_id": "https://www.52pojie.cn/thread-2141112-1-1.html",
+      "title": "吾爱破解论坛 · 暗黑模式（油猴脚本）",
+      "url": "https://www.52pojie.cn/thread-2141112-1-1.html",
+      "kind": "freebie",
+      "status": "active",
+      "category": "dev",
+      "obtain": "conditional",
+      "published_at": "2026-12-04T07:53:02.000Z",
+      "expires_at": null,
+      "summary": "吾爱破解论坛暗黑模式油猴脚本",
+      "codes": []
+    },
+    {
+      "source_id": "rss-ghxi",
+      "external_id": "https://www.ghxi.com/?p=87572",
+      "title": "Desktop Widgets(桌面工具) v0.2.6 单文件版",
+      "url": "https://www.ghxi.com/desktopwidgets.html",
+      "kind": "freebie",
+      "status": "active",
+      "category": "opensource",
+      "obtain": "free",
+      "published_at": "2026-12-04T03:43:44.000Z",
+      "expires_at": null,
+      "summary": "单文件便携，免安装即开即用",
+      "codes": []
+    },
+    {
+      "source_id": "rss-nodeseek",
+      "external_id": "1104487",
+      "title": "中国移动羊毛：5元话费",
+      "url": "https://www.nodeseek.com/post-1104487-1",
+      "kind": "freebie",
+      "status": "active",
+      "category": "offline",
+      "obtain": "conditional",
+      "published_at": "2026-12-03T15:34:31.000Z",
+      "expires_at": null,
+      "summary": "移动APP活动送5元话费",
+      "codes": []
+    },
+    {
+      "source_id": "rss-52pojie",
+      "external_id": "https://www.52pojie.cn/thread-2140957-1-1.html",
+      "title": "OpenCode工具箱给有需要的",
+      "url": "https://www.52pojie.cn/thread-2140957-1-1.html",
+      "kind": "freebie",
+      "status": "active",
+      "category": "dev",
+      "obtain": "free",
+      "published_at": "2026-12-03T08:16:13.000Z",
+      "expires_at": null,
+      "summary": "做了软件共享，蓝奏云链接+密码",
+      "codes": []
+    },
+    {
+      "source_id": "nga-carpool",
+      "external_id": "48020926",
+      "title": "工行12月抽奖",
+      "url": "https://bbs.nga.cn/read.php?tid=48020926",
+      "kind": "freebie",
+      "status": "active",
+      "category": "carpool",
+      "obtain": "lottery",
+      "published_at": "2026-12-03T02:23:55.874Z",
+      "expires_at": null,
+      "summary": "工行12月抽奖",
+      "codes": []
+    },
+    {
+      "source_id": "nga-trade",
+      "external_id": "48015167",
+      "title": "12月网易云会员自取",
+      "url": "https://bbs.nga.cn/read.php?tid=48015167",
+      "kind": "freebie",
+      "status": "active",
+      "category": "trade",
+      "obtain": "free",
+      "published_at": "2026-12-02T12:45:19.722Z",
+      "expires_at": null,
+      "summary": "12月网易云会员自取",
+      "codes": []
+    }
+  ]
+}

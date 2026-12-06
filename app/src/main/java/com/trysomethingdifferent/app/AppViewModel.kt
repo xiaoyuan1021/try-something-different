@@ -394,6 +394,7 @@ class AppViewModel(
 
     fun startGame() = action { openGameHub() }
 
+    fun startGardenQueens() = action { setScreen(AppScreen.GARDEN_QUEENS) }
     fun startStarLetters() = action { setScreen(AppScreen.STAR_LETTERS) }
     fun startMerge() = action { setScreen(AppScreen.MERGE) }
 
@@ -423,7 +424,8 @@ class AppViewModel(
             } else {
                 setScreen(AppScreen.HOME)
             }
-            AppScreen.RELAX, AppScreen.MERGE, AppScreen.STAR_LETTERS -> setScreen(AppScreen.GAMES)
+            AppScreen.RELAX, AppScreen.MERGE, AppScreen.STAR_LETTERS, AppScreen.GARDEN_QUEENS ->
+                setScreen(AppScreen.GAMES)
             AppScreen.SETTINGS -> if (settingsReturn == AppScreen.BROWSE) {
                 resumeBrowse()
             } else {

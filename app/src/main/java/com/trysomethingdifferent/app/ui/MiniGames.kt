@@ -92,7 +92,18 @@ private val bubbleBrushes = bubbleColors.map { tint ->
 private val fieldBrush = Brush.verticalGradient(listOf(Color(0xFF192638), Color(0xFF285051)))
 
 @Composable
-internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit, onStarLetters: () -> Unit) {
+internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit, onStarLetters: () -> Unit, onGardenQueens: () -> Unit) {
+    Panel(color = Salmon) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                SectionTitle("花园皇后", Modifier.weight(1f))
+                Mark(Glyph.Crown, Modifier.size(34.dp), Spruce)
+            }
+            MutedText("每块花田藏着一个皇冠的位置，用排除法把它们找出来。")
+            Primary("进入花园", onGardenQueens, glyph = Glyph.Crown, color = Spruce)
+        }
+    }
+
     Panel(color = Lilac) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionTitle("星河来信")

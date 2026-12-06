@@ -1,10 +1,10 @@
-# Try Something Different V0.11
+# Try Something Different V0.12
 
-「换一点」是一个安卓应用，提供连锁餐饮建议、周末活动、小游戏和官方优惠活动。随包推荐、小游戏、体验历史和羊毛收藏可离线使用。
+「换一点」是一个安卓应用，提供连锁餐饮建议、周末活动、小游戏和免费资源。随包推荐、小游戏、体验历史和羊毛收藏可离线使用。
 
-Android 安装包可通过[免注册加速下载](https://gh-proxy.org/https://github.com/xiaoyuan1021/try-something-different/releases/download/v0.11.2/TrySomethingDifferent-v0.11.2-debug.apk)或 [GitHub 正式发布页](https://github.com/xiaoyuan1021/try-something-different/releases/tag/v0.11.2)获取。安装后可在「设置 → 应用更新」获取新版。
+Android 安装包可通过[免注册加速下载](https://gh-proxy.org/https://github.com/xiaoyuan1021/try-something-different/releases/download/v0.12.0/TrySomethingDifferent-v0.12.0-debug.apk)或 [GitHub 正式发布页](https://github.com/xiaoyuan1021/try-something-different/releases/tag/v0.12.0)获取。安装后可在「设置 → 应用更新」获取新版。
 
-## V0.11 功能
+## V0.12 功能
 
 - 冷启动时，桌面图标里的双星轻轻转亮，然后淡入应用。关闭系统动画后直接进入，返回应用可接着上次的操作。
 
@@ -14,7 +14,8 @@ Android 安装包可通过[免注册加速下载](https://gh-proxy.org/https://g
 - **周末去哪**可直接在上海、苏州、杭州、南京之间切换，按看景点、拍照打卡和散步筛选。「景点图集」按条件浏览四城 48 个地点，离线收录 82 张实拍；34 个地点可在详情中切换照片，查看逐张说明和授权。点进地点可查看照片署名、交通和顺路美食，美食可打开地图找店。
 - **地图攻略**在景点详情集成已核实的公开抖音原帖、随包路线提示和可点地图途经点。也可跳转小红书或抖音搜索。可选的 Brave 全网搜索使用个人 API 密钥，密钥只在当前应用进程中保留。
 - **玩一局**里的「茶饮进化 · 2048」用 12 阶原创茶饮插画做棋子。滑动整盘，让相同茶饮相遇，从嫩茶芽、茉莉茶包、珍珠奶茶一路合到星光茶盏和月桂茶壶。移动、普通合成和高阶合成有不同反馈，音效和震动可以分别关闭。支持撤销、续局及茶饮图鉴。「戳泡泡」支持多指，水滴声的音高会随泡泡大小和连击变化。「星河来信」可翻开 16 张夜空卡，配对八组原创星座，收集八封短信。没有倒计时，离开后可以续玩。翻牌和重读来信时都有翻页声，配对与通关各有旋律。快速翻下一张牌时，旋律和翻页声可以同时播放。静音选择保存在本机。三个游戏都增加了里程碑反馈，集齐八封来信、首次合成 2048 或棋盘走满后，可在结局弹窗里决定下一步。离开游戏时会保存尚未确认的结局。
-- **羊毛清单**按品牌官方活动、AI 平台活动、银行卡立减金浏览。列表显示活动摘要，展开「活动详情」即可查看参与资格、步骤和官方出处。消费券和信用卡活动退出公开清单。
+- **花园皇后**在「玩一局」中提供 12 道离线棋盘题，从 6×6 到 8×8。每行、每列和每块花田各放一顶皇冠，相邻八格不能再放。可标记排除、获取一步提示，并在退出后续玩。规则实现和关卡改编自 MIT 许可的 Queens，逐关保留出题者署名。[上游项目](https://github.com/samimsu/queens-game)
+- **羊毛清单**从 freebie-radar 同步近七天的福利，覆盖直接领取、有条件领取、抽奖和试用等方式。点「全部分类」可按上游主题分组浏览，搜索分类名或用途，各类显示当前匹配条数。列表支持按标题、来源或兑换码搜索，点「查看原文」可回到发布页。首次离线打开可浏览随包快照，联网后分页同步，收藏可离线回看。[上游项目](https://github.com/ZiChuanLan/freebie-radar)
 - **应用更新**位于设置页，读取本仓库最新正式 Release。默认使用免注册的 GH-Proxy 免费加速线路，连接失败时自动转到 GitHub。设置中可手动选线，支持后台下载、暂停和继续，切出应用后仍可下载。支持断点的线路会从已保存的字节继续。设置页显示进度，开启通知可在通知栏查看和暂停。加速线路的发布清单由应用签名密钥签署。仓库和附件公开，无需登录。选择下载后校验文件大小、SHA-256、应用包名、版本和签名，确认后交给 Android 安装。
 
 ## 更新菜单数据
@@ -44,6 +45,8 @@ node tools/check-food-photos.mjs
 
 更新餐饮图片时，先对照原图确认完整品名、裁图范围和已知规格。菜单图鉴校验会将原图及定位信息与 `tools/menu-sheet-reviews.json` 中的已复核指纹比对。
 
+羊毛页的 `node tools/refresh-benefits.mjs --write` 从资源雷达公开实例读取近七天的福利及来源、分类目录，按分类轮流收录至多 60 条近期资源，更新随包快照。`--check` 离线校验快照，`--dry-run` 联网预览。应用内的「刷新福利」直接分页同步完整结果。
+
 ## 构建与安装
 
 项目为 Kotlin、Jetpack Compose、Room 和 DataStore 的原生安卓单模块应用。最低支持 Android 8.0（API 26），编译使用 JDK 17、Android SDK 35 和 Gradle Wrapper 8.11.1。
@@ -54,7 +57,7 @@ node tools/check-food-photos.mjs
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.11.2 测试包位于 `dist/TrySomethingDifferent-v0.11.2-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
+调试包输出为 `app/build/outputs/apk/debug/app-debug.apk`，V0.12.0 测试包位于 `dist/TrySomethingDifferent-v0.12.0-debug.apk`。可以直接传给手机安装，也可以在设备已通过 ADB 连接后运行 `adb install -r app/build/outputs/apk/debug/app-debug.apk`。
 
 在已配置的这台 Windows 电脑上，可复用项目下的 JDK 17 和 Gradle 缓存。
 
@@ -71,7 +74,7 @@ $env:ANDROID_USER_HOME = (Resolve-Path '.android-local/adb-home').Path
 使用已登录的 GitHub CLI，从已推送到 main 的干净工作目录运行以下脚本。将版本号和说明文件换成本次发布值，并使用与上个测试包相同的签名证书。脚本先校验目录、运行测试和构建，再将 APK、兼容旧版的清单和已签名清单上传到草稿，并在验证后公开发布。
 
 ```powershell
-.\tools\publish-android.ps1 -Tag v0.11.2 -NotesFile .\dist\Release-v0.11.2.md -Offline
+.\tools\publish-android.ps1 -Tag v0.12.0 -NotesFile .\dist\Release-v0.12.0.md -Offline
 ```
 
 上传使用 Windows 自带的 `curl.exe`。网络失败后可用相同的版本、说明和构建产物重跑命令，脚本会复用大小和 SHA-256 一致的附件。它只会清理当前草稿内已空置至少 4 分钟的零字节 `starter` 附件，遇到不同内容或可能仍在上传的附件会停止并保留现场。

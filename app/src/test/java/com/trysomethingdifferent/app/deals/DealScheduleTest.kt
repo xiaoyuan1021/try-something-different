@@ -1,72 +1,57 @@
 package com.trysomethingdifferent.app.deals
 
-import java.time.LocalDate
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DealScheduleTest {
     @Test
-    fun `weekly schedule crosses the year using actual weekday`() {
-        val weekend = DealSchedule(DealRhythm.WEEKLY, weekDays = setOf(6, 7))
-
-        assertFalse(weekend.includes(day("2026-12-31")))
-        assertTrue(weekend.includes(day("2027-01-02")))
-        assertTrue(weekend.includes(day("2027-01-03")))
-        assertFalse(weekend.includes(day("2027-01-04")))
+    fun `upstream collector deadlines also accept SQL-style UTC timestamps`() {
+        assertEquals(publication, radarInstant("2026-12-06 08:00:00"))
+        assertEquals(publication, radarInstant("2026-12-06T16:00:00+08:00"))
+        assertNull(radarInstant("2026-02-31 08:00:00"))
     }
 
     @Test
-    fun `monthly 31st does not move to a shorter month's final day`() {
-        val lastNumber = DealSchedule(DealRhythm.MONTHLY, monthDay = 31)
-
-        assertTrue(lastNumber.includes(day("2027-01-31")))
-        assertFalse(lastNumber.includes(day("2027-02-28")))
-        assertFalse(lastNumber.includes(day("2027-04-30")))
-        assertTrue(lastNumber.includes(day("2027-05-31")))
+    fun `expired items leave the live list at the deadline but stay in favorites`() {
+        val old = resource("1").copy(expiresAt = publication.plusSeconds(5))
+        val updated = resource("2").copy(title = "更新的标题")
+        val archived = resource("3")
+        val saved = listOf(old, resource("2"), archived).associateBy(Deal::id)
+        val rows = listOf(old, updated)
+        assertEquals(rows, radarCandidates(rows, saved, false, publication))
+        assertEquals(listOf(updated), radarCandidates(rows, saved, false, publication.plusSeconds(5)))
+        assertEquals(setOf(old, updated, archived), radarCandidates(rows, saved, true, publication.plusSeconds(5)).toSet())
+        assertEquals(saved.values.toSet(), radarCandidates(emptyList(), saved, true, publication).toSet())
     }
 
     @Test
-    fun `one offer can recur on several days each month`() {
-        val everyEight = DealSchedule(DealRhythm.MONTHLY, monthDays = setOf(8, 18, 28))
-        assertTrue(everyEight.includes(day("2026-12-08")))
-        assertTrue(everyEight.includes(day("2026-12-18")))
-        assertTrue(everyEight.includes(day("2027-02-28")))
-        assertFalse(everyEight.includes(day("2026-12-19")))
-        assertEquals("每月 8、18、28 日", everyEight.label())
+    fun `search combines category source redemption code and multiple terms`() {
+        val rows = listOf(resource("1"), resource("2", "rss-games").copy(category = "game"))
+        val software = RadarCategory("software", "软件授权")
+        val directory = RadarDirectory(mapOf("v2ex-free" to "V2EX 免费赠送"), mapOf(software.key to software))
+        assertEquals(listOf(rows.first()), searchRadarDeals(rows, "v2EX radar 领取 软件", directory))
+        assertTrue(searchRadarDeals(rows, "免费赠送", directory).none { it.category == "game" })
+        assertEquals(rows, searchRadarDeals(rows, " ", directory))
     }
 
     @Test
-    fun `fixed date range includes both boundaries and expires the following day`() {
-        val range = DealSchedule(DealRhythm.DATE_RANGE, start = day("2026-12-31"), end = day("2027-01-01"))
-
-        assertFalse(range.includes(day("2026-12-30")))
-        assertTrue(range.includes(day("2026-12-31")))
-        assertTrue(range.includes(day("2027-01-01")))
-        assertFalse(range.expired(day("2027-01-01")))
-        assertFalse(range.includes(day("2027-01-02")))
-        assertTrue(range.expired(day("2027-01-02")))
+    fun `category finder includes empty and new categories and searches upstream descriptions`() {
+        val categories = listOf(RadarCategory("game", "游戏", "平台限免"), RadarCategory("software", "软件授权", "正版工具"))
+        val directory = RadarDirectory(categories = categories.associateBy(RadarCategory::key),
+            groups = listOf(CategoryGroup("福利与交易", listOf("game", "software"))))
+        val counts = mapOf("software" to 3, "new-category" to 1)
+        assertEquals(listOf("software", "game", "new-category"), directory.filterGroups(counts, "").flatMap { it.categories })
+        assertEquals(listOf("game"), directory.filterGroups(counts, "福利 限免").single().categories)
+        assertEquals(listOf("software"), directory.filterGroups(counts, "SOFTWARE").single().categories)
+        assertTrue(directory.filterGroups(counts, "不存在的栏目").isEmpty())
     }
 
     @Test
-    fun `unknown dates don't put an offer into Today`() {
-        val undated = DealSchedule()
-
-        assertFalse(undated.includes(day("2026-11-30")))
-        assertFalse(undated.expired(day("2026-11-30")))
-        assertNull(dateOrNull("2026-02-29"))
+    fun `source link preserves the original query and only opens unambiguous HTTPS URLs`() {
+        assertEquals("https://example.com/coupon?a=1#claim", dealHttpsUrl(" HTTPS://example.com/coupon?a=1#claim "))
+        for (url in listOf("https://trusted.example@other.example/", "https:///coupon", "http://example.com/",
+            "javascript:alert(1)", "intent://example.com/")) assertNull(dealHttpsUrl(url))
     }
-
-    @Test
-    fun `offer link must be an HTTPS URL with an unambiguous host`() {
-        assertEquals("https://example.com/coupon?a=1", dealHttpsUrl("  HTTPS://example.com/coupon?a=1 "))
-        assertNull(dealHttpsUrl("https://trusted.example@other.example/"))
-        assertNull(dealHttpsUrl("https:///coupon"))
-        assertNull(dealHttpsUrl("http://example.com/coupon"))
-        assertNull(dealHttpsUrl("javascript:alert(1)"))
-    }
-
-    private fun day(value: String): LocalDate = LocalDate.parse(value)
 }
