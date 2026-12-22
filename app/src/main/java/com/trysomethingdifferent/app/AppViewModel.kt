@@ -63,6 +63,8 @@ data class AppState(
     val notice: String? = null,
     val availableItems: List<RecommendationItem> = emptyList(),
     val outingCities: List<String> = emptyList(),
+    val featuredPlaces: List<RecommendationItem> = emptyList(),
+    val editingBrowseSettings: Boolean = false,
     val feedItems: List<RankedRecommendation> = emptyList(),
     val outingGallery: List<RankedRecommendation>? = null,
     val needsCity: Boolean = false,
@@ -119,6 +121,7 @@ class AppViewModel(
                 completedPuzzles = puzzles,
             )
         }
+        updateFeaturedPlaces()
         val storedHistoryId: String? = savedState["historyDetailId"]
         val historical = if (savedScreen == AppScreen.DETAIL) history.find { it.id == storedHistoryId } else null
         val persistedCard = active
@@ -162,6 +165,41 @@ class AppViewModel(
     fun openDrinks() = action { begin(Scene.FOOD, category = current.settings.drinkCategory) }
 
     fun openOutings() = action { begin(Scene.WEEKEND) }
+
+    private fun updateFeaturedPlaces() {
+        val session = sessionFor(Scene.WEEKEND)
+        val matches = if (current.settings.genericWeekend || session.city == null) emptyList() else {
+            RecommendationEngine.eligible(catalog.items, session, current.settings, now())
+                .filter { it.hasVerifiedLocation }
+        }
+        mutableState.update { it.copy(featuredPlaces = matches) }
+    }
+
+    fun openFeaturedPlace(id: String) = action(AppScreen.HOME) {
+        val context = sessionFor(Scene.WEEKEND)
+        val items = rank(context, generic = false)
+        val selected = items.find { it.item.id == id } ?: return@action
+        val card = ActiveCard(context, selected.item, setOf(id), reason = selected.reason,
+            orderedIds = items.map { it.item.id })
+        repository.setActiveCard(card)
+        savedState["featuredDetail"] = context.id
+        showCardDetail(card)
+    }
+
+    fun surpriseMe() = action(AppScreen.HOME) {
+        val options = listOf(
+            sessionFor(Scene.FOOD, FoodCategory.MEAL),
+            sessionFor(Scene.FOOD, current.settings.drinkCategory),
+            sessionFor(Scene.WEEKEND),
+        )
+        val generic = current.settings.genericWeekend
+        val session = RecommendationEngine.pickSession(options, catalog.items, current.settings, now(), generic)
+        if (session == null) {
+            mutableState.update { it.copy(notice = "没有符合条件的建议，试试调整预算或时间") }
+        } else {
+            browse(session, session.scene == Scene.WEEKEND && (generic || !isCuratedCity(session.city)))
+        }
+    }
 
     fun chooseDrinkCategory(category: FoodCategory) = updateDining(category) { settings, _ ->
         if (settings.drinkCategory == category) settings else settings.copy(drinkCategory = category, drinkBrand = null)
@@ -406,7 +444,7 @@ class AppViewModel(
         if (activeSession != null) {
             browse(activeSession.copy(id = newId(), period = period()), allowGeneric, AppScreen.SETTINGS)
         }
-        mutableState.update { it.copy(notice = "学习记录已清除，体验仍可在历史里查看") }
+        mutableState.update { it.copy(notice = "学习记录已清除，体验仍可在足迹里查看") }
     }
 
     fun back() {
@@ -436,7 +474,8 @@ class AppViewModel(
                     clearHistoricalDetail()
                     setScreen(historyReturn)
                 } else {
-                    if (active == null) setScreen(AppScreen.HOME) else resumeBrowse()
+                    val fromHome = savedState.remove<String>("featuredDetail") == active?.context?.id
+                    if (active == null || fromHome) setScreen(AppScreen.HOME) else resumeBrowse()
                 }
             }
         }
@@ -468,6 +507,7 @@ class AppViewModel(
     private suspend fun saveSettings(value: Settings) {
         repository.saveSettings(value)
         mutableState.update { it.copy(settings = value) }
+        updateFeaturedPlaces()
     }
 
     private suspend fun begin(
@@ -699,9 +739,13 @@ class AppViewModel(
     }
 
     private fun setScreen(screen: AppScreen) {
+        if (screen == AppScreen.BROWSE) savedState.remove<String>("featuredDetail")
         if (screen != current.screen) actions.screenChanged(screen)
         savedState["screen"] = screen.name
-        mutableState.update { it.copy(screen = screen) }
+        mutableState.update {
+            it.copy(screen = screen,
+                editingBrowseSettings = screen == AppScreen.SETTINGS && settingsReturn == AppScreen.BROWSE)
+        }
     }
 
     private fun sessionFor(scene: Scene, category: FoodCategory = FoodCategory.MEAL): SessionContext = with(current.settings) {

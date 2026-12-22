@@ -10,14 +10,21 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
@@ -28,23 +35,23 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.trysomethingdifferent.app.ui.Ink
+import com.trysomethingdifferent.app.ui.Muted
 import com.trysomethingdifferent.app.ui.MutedText
 import com.trysomethingdifferent.app.ui.Panel
 import com.trysomethingdifferent.app.ui.Primary
 import com.trysomethingdifferent.app.ui.SectionTitle
-import java.text.NumberFormat
 
 internal class UpdateFileProvider : FileProvider()
 
@@ -114,20 +121,19 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
                     Text("可更新到 ${update.tag}", color = Ink, style = MaterialTheme.typography.titleMedium)
                     MutedText("发布信息来自${result.source.label}")
                     if (state.downloadState != UpdateDownloadState.READY) {
-                        val mib = 1024L * 1024L
+                        if (state.downloadState != UpdateDownloadState.IDLE) {
+                            UpdateOperationStatus(model, state.downloadState)
+                        }
                         when (state.downloadState) {
-                            UpdateDownloadState.IDLE -> Primary("下载更新 · ${(update.size + mib - 1) / mib} MB", startDownload, enabled = idle)
+                            UpdateDownloadState.IDLE -> Primary("下载更新 · ${downloadSize(update.size)}", startDownload, enabled = idle)
                             UpdateDownloadState.QUEUED, UpdateDownloadState.DOWNLOADING -> {
-                                UpdateOperationStatus("正在准备后台下载…", model)
                                 OutlinedButton(onClick = model::pauseDownload) { Text("暂停下载") }
                                 MutedText("离开此页或切到其他应用，下载会继续。")
                             }
                             UpdateDownloadState.PAUSED -> {
-                                UpdateOperationStatus("已暂停", model, "已暂停")
                                 Primary("继续下载", model::resumeDownload, enabled = idle)
                             }
                             UpdateDownloadState.FAILED -> {
-                                UpdateOperationStatus("下载中断", model, "下载中断")
                                 Primary("重试下载", model::retryDownload, enabled = idle)
                             }
                             UpdateDownloadState.READY -> Unit
@@ -175,26 +181,58 @@ internal fun AppUpdatePanel(model: UpdateViewModel = viewModel()) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun UpdateOperationStatus(operation: String, model: UpdateViewModel, status: String? = null) {
+private fun UpdateOperationStatus(model: UpdateViewModel, phase: UpdateDownloadState) {
     val snapshot by model.progress.collectAsStateWithLifecycle()
-    val progress = snapshot
-    if (progress == null) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (status == null) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-            MutedText(operation)
+    val progress = snapshot?.takeIf { it.total > 0 }
+    val step = when {
+        phase == UpdateDownloadState.PAUSED -> "已暂停"
+        phase == UpdateDownloadState.FAILED -> "下载中断"
+        progress == null || phase == UpdateDownloadState.QUEUED -> "正在准备后台下载…"
+        progress.stage == DownloadStage.VERIFYING -> "正在校验安装包"
+        progress.stage == DownloadStage.DOWNLOADING -> "正在下载"
+        progress.attempt > 1 -> "正在重试"
+        else -> "正在连接"
+    }
+    val color = when (phase) {
+        UpdateDownloadState.FAILED -> MaterialTheme.colorScheme.error
+        UpdateDownloadState.PAUSED -> Muted
+        else -> MaterialTheme.colorScheme.primary
+    }
+    val bar = Modifier.fillMaxWidth().height(8.dp)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(step, Modifier.weight(1f), color = color, style = MaterialTheme.typography.labelLarge)
+            if (progress != null) {
+                Text("${progress.percent}%", color = color, style = MaterialTheme.typography.titleMedium)
+            }
         }
-    } else {
-        val format = remember { NumberFormat.getIntegerInstance() }
-        val step = status ?: when (progress.stage) {
-            DownloadStage.CONNECTING -> if (progress.attempt > 1) "正在重试" else "正在连接"
-            DownloadStage.DOWNLOADING -> "正在下载"
-            DownloadStage.VERIFYING -> "正在校验"
+        if (progress == null) {
+            if (phase.active) LinearProgressIndicator(modifier = bar, strokeCap = StrokeCap.Round)
+            return@Column
         }
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            MutedText("${progress.source.label} · $step")
-            LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
-            MutedText("${format.format(progress.bytes)} / ${format.format(progress.total)} 字节 · ${progress.percent}%")
+        // Reports arrive every 200 ms. Snap immediately on pause, restart or verification.
+        val moving = phase == UpdateDownloadState.DOWNLOADING &&
+            progress.stage == DownloadStage.DOWNLOADING && progress.bytes in 1L until progress.total
+        val fraction by animateFloatAsState(
+            targetValue = progress.fraction,
+            animationSpec = if (moving) tween(160, easing = LinearEasing) else snap(),
+            label = "downloadProgress",
+        )
+        LinearProgressIndicator(
+            progress = { fraction },
+            modifier = bar,
+            color = color,
+            trackColor = color.copy(alpha = .14f),
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("${downloadSize(progress.bytes)} / ${downloadSize(progress.total)}",
+                color = Ink, style = MaterialTheme.typography.labelMedium)
+            Text(progress.source.label, color = Muted, style = MaterialTheme.typography.labelMedium)
         }
     }
 }

@@ -92,69 +92,6 @@ private val bubbleBrushes = bubbleColors.map { tint ->
 private val fieldBrush = Brush.verticalGradient(listOf(Color(0xFF192638), Color(0xFF285051)))
 
 @Composable
-internal fun GameHub(onRelax: () -> Unit, onMerge: () -> Unit, onStarLetters: () -> Unit, onGardenQueens: () -> Unit) {
-    Panel(color = Salmon) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle("花园皇后", Modifier.weight(1f))
-                Mark(Glyph.Crown, Modifier.size(34.dp), Spruce)
-            }
-            MutedText("每块花田藏着一个皇冠的位置，用排除法把它们找出来。")
-            Primary("进入花园", onGardenQueens, glyph = Glyph.Crown, color = Spruce)
-        }
-    }
-
-    Panel(color = Lilac) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SectionTitle("星河来信")
-            MutedText("翻开两张相同的星座卡，让夜空亮起一封信。")
-            Primary("去看星星", onStarLetters, glyph = Glyph.Spark)
-        }
-    }
-
-    Panel(color = Butter) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                SectionTitle("茶饮进化 · 2048", Modifier.weight(1f))
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TeaTilePreview(32, Modifier.size(34.dp))
-                    TeaTilePreview(2048, Modifier.size(39.dp))
-                }
-            }
-            MutedText("滑动相同茶饮，从嫩茶芽合到星光茶盏。不计时，可以撤销和续玩。")
-            Primary("开玩茶饮 2048", onMerge, glyph = Glyph.Game)
-        }
-    }
-
-    Panel(color = Mint) {
-        Column(
-            Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Eyebrow("解压", Spruce)
-                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    BubbleArt(1, Modifier.size(24.dp))
-                    BubbleArt(3, Modifier.size(19.dp))
-                    BubbleArt(2, Modifier.size(27.dp))
-                }
-            }
-            SectionTitle("戳泡泡")
-            Text("戳破漂浮的彩色泡泡，新的泡泡会继续升起。", color = Ink, style = MaterialTheme.typography.bodyLarge)
-            Primary("去戳泡泡", onRelax, glyph = Glyph.Arrow, color = Spruce)
-        }
-    }
-}
-
-@Composable
 internal fun RelaxScreen() {
     var poppedCount by rememberSaveable { mutableIntStateOf(0) }
     var soundEnabled by rememberSaveable { mutableStateOf(true) }
@@ -287,7 +224,7 @@ internal fun RelaxScreen() {
 }
 
 @Composable
-private fun BubbleArt(colorIndex: Int, modifier: Modifier) {
+internal fun BubbleArt(colorIndex: Int, modifier: Modifier) {
     Canvas(modifier) { drawBubble(colorIndex, center, size.minDimension * 0.46f) }
 }
 

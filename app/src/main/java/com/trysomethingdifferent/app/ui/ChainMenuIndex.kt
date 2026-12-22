@@ -20,7 +20,7 @@ internal data class MenuListing(
 
 internal class ChainMenuIndex(
     items: List<RecommendationItem>,
-    category: FoodCategory,
+    category: FoodCategory?,
     dietExclusions: Set<String>,
     budgetFen: Int?,
     today: LocalDate,
@@ -28,7 +28,8 @@ internal class ChainMenuIndex(
     packagesOnly: Boolean,
 ) {
     private val eligible = items.mapNotNull { item ->
-        if (item.brand == null || item.foodCategory != category || item.dietTags.any(dietExclusions::contains) ||
+        if (item.brand == null || item.foodCategory == null ||
+            (category != null && item.foodCategory != category) || item.dietTags.any(dietExclusions::contains) ||
             (!includeMemberOffers && item.deal?.requiresMembership == true) || !item.fitsBudget(budgetFen)
         ) return@mapNotNull null
         if (packagesOnly && item.deal == null) return@mapNotNull null
@@ -36,6 +37,8 @@ internal class ChainMenuIndex(
         if (!currentOffer && (!packagesOnly || budgetFen != null)) return@mapNotNull null
         MenuListing(item, currentOffer)
     }
+
+    val hasPackages = eligible.any { it.item.deal != null }
 
     private val byBrand by lazy(LazyThreadSafetyMode.NONE) {
         eligible.sortedWith(compareBy({ !it.currentOffer }, { it.item.deal == null },

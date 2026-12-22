@@ -73,11 +73,12 @@ internal fun MenuPhotoSheetsButton(
     scene: MenuSheetScene,
     initialBrand: String?,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     val catalog = rememberMenuSheetCatalog()
     if (catalog?.pages(scene)?.any { initialBrand == null || it.brand == initialBrand } != true) return
     var open by rememberSaveable(scene, initialBrand) { mutableStateOf(false) }
-    TextButton(modifier = modifier, onClick = { open = true }) { Text("菜单图鉴") }
+    TextButton(modifier = modifier, onClick = { open = true }) { Text(if (compact) "图鉴" else "菜单图鉴") }
     if (open) MenuPhotoGallery(scene, initialBrand, onDismiss = { open = false })
 }
 
@@ -173,7 +174,7 @@ private fun MenuSheetGalleryHeader(scene: MenuSheetScene, compact: Boolean, onDi
         IconButton(
             onClick = onDismiss,
             modifier = Modifier.semantics { contentDescription = "关闭图鉴" },
-        ) { Mark(Glyph.Close, color = Plum) }
+        ) { Mark(Glyph.Close, color = Forest) }
     }
 }
 
@@ -304,7 +305,7 @@ private fun MenuSheetPaging(current: Int, count: Int, compact: Boolean, onMove: 
             IconButton(
                 onClick = { onMove(-1) }, enabled = current > 0,
                 modifier = Modifier.semantics { contentDescription = "上一张" },
-            ) { Mark(Glyph.Back, color = if (current > 0) Plum else Muted) }
+            ) { Mark(Glyph.Back, color = if (current > 0) Forest else Muted) }
         } else {
             TextButton(onClick = { onMove(-1) }, enabled = current > 0) { Text("上一张") }
         }
@@ -323,7 +324,7 @@ private fun MenuSheetPaging(current: Int, count: Int, compact: Boolean, onMove: 
             IconButton(
                 onClick = { onMove(1) }, enabled = current < count - 1,
                 modifier = Modifier.semantics { contentDescription = "下一张" },
-            ) { Mark(Glyph.Arrow, color = if (current < count - 1) Plum else Muted) }
+            ) { Mark(Glyph.Arrow, color = if (current < count - 1) Forest else Muted) }
         } else {
             TextButton(onClick = { onMove(1) }, enabled = current < count - 1) { Text("下一张") }
         }
@@ -381,7 +382,7 @@ private fun MenuSheetZoomPage(
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         val image = bitmap
         Box(
-            Modifier.fillMaxWidth().weight(1f).clip(Corner).background(Lilac),
+            Modifier.fillMaxWidth().weight(1f).clip(Corner).background(Mist),
             contentAlignment = Alignment.Center,
         ) {
             if (image == null) {
@@ -418,7 +419,7 @@ private fun MenuSheetZoomPage(
                         val topLeft = Offset((origin.x + bounds.left).toFloat(), (origin.y + bounds.top).toFloat())
                         val outline = Size(bounds.width.toFloat(), bounds.height.toFloat())
                         drawRect(Color.White, topLeft, outline, style = Stroke(4.dp.toPx()))
-                        drawRect(PlumDark, topLeft, outline, style = Stroke(2.dp.toPx()))
+                        drawRect(Pine, topLeft, outline, style = Stroke(2.dp.toPx()))
                     }
                 }
             }
@@ -457,7 +458,7 @@ private fun MenuSheetZoomButton(label: String, symbol: String, compact: Boolean,
             onClick = onClick, enabled = enabled,
             modifier = Modifier.semantics { contentDescription = label },
         ) {
-            Text(symbol, color = if (enabled) Plum else Muted, style = MaterialTheme.typography.titleLarge)
+            Text(symbol, color = if (enabled) Forest else Muted, style = MaterialTheme.typography.titleLarge)
         }
     } else {
         TextButton(onClick = onClick, enabled = enabled) { Text(label) }

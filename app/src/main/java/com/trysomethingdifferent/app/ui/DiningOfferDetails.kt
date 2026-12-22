@@ -13,7 +13,7 @@ internal fun DiningOfferDetails(item: RecommendationItem) {
     val deal = item.deal ?: return
     val today = chinaDate(System.currentTimeMillis())
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Eyebrow("套餐内容", Plum)
+        Eyebrow("套餐内容", Forest)
         MutedText(deal.contents)
         MutedText("适用门店 · ${deal.scope}")
         MutedText("使用条件 · ${deal.restrictions}")

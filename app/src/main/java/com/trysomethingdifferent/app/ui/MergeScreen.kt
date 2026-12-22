@@ -47,7 +47,7 @@ private fun MergeRound.encode(): String = JSONObject().put("board", board.json()
     endingPending?.let { put("endingPending", it.name) }
 }.toString()
 
-private fun restoreMergeRound(raw: String?): MergeRound? = runCatching {
+internal fun restoreMergeRound(raw: String?): MergeRound? = runCatching {
     val json = JSONObject(raw ?: return null)
     val board = json.getJSONObject("board").board()
     val previous = json.optJSONObject("previous")?.board()
@@ -266,7 +266,7 @@ private fun TeaRoundCelebration(
             TeaEnding.STAR_CUP_AND_BOARD_FULL -> "星光落盏，棋盘也装满了。最后这一口，留给你慢慢喝。"
         },
         summary = "本局最高 ${teaName(maxTile)} · $score 分",
-        backdrop = if (won) listOf(Plum, Spruce) else listOf(Spruce, Mint),
+        backdrop = if (won) listOf(Forest, Spruce) else listOf(Spruce, Mint),
         onDismiss = onDismiss,
         art = { TeaTilePreview(if (won) STAR_CUP_TILE else maxTile, Modifier.size(76.dp)) },
     ) {

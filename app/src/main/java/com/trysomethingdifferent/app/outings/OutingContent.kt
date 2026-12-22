@@ -23,9 +23,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import com.trysomethingdifferent.app.ui.Glyph
-import com.trysomethingdifferent.app.ui.Lilac
+import com.trysomethingdifferent.app.ui.Mist
 import com.trysomethingdifferent.app.ui.Mark
-import com.trysomethingdifferent.app.ui.Plum
+import com.trysomethingdifferent.app.ui.Forest
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -171,12 +171,12 @@ internal fun OutingPhotoCover(
         value = OutingAssets.photo(context, photo.asset, thumbnail)
     }
     Box(
-        modifier.background(Lilac),
+        modifier.background(Mist),
         contentAlignment = Alignment.Center,
     ) {
         val image = bitmap
         if (image == null) {
-            Mark(Glyph.Location, color = Plum)
+            Mark(Glyph.Location, color = Forest)
         } else {
             Image(
                 bitmap = image,

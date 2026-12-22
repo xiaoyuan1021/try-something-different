@@ -11,6 +11,34 @@ class RecommendationEngineTest {
     private val food = SessionContext("food-session", Scene.FOOD, Period.LUNCH)
     private val weekend = SessionContext("weekend-session", Scene.WEEKEND, Period.AFTERNOON, city = "上海市")
 
+    @Test fun surpriseSkipsEmptyCategoriesWithoutRelaxingLimits() {
+        val meal = food.copy(foodCategory = FoodCategory.MEAL, budgetFen = 1300)
+        val drink = food.copy(foodCategory = FoodCategory.MILK_TEA, foodBrand = "茶店")
+        val settings = Settings(dietExclusions = setOf("含蛋奶"))
+        val items = listOf(
+            item("noodles").copy(foodCategory = FoodCategory.MEAL, menuPriceFen = 1301),
+            item("tea").copy(foodCategory = FoodCategory.MILK_TEA, brand = "茶店", dietTags = setOf("含蛋奶")),
+            item("another").copy(foodCategory = FoodCategory.MILK_TEA, brand = "别家"),
+            place("garden", 1),
+        )
+        val options = listOf(meal, drink, weekend)
+        assertEquals(weekend, RecommendationEngine.pickSession(options, items, settings, now, false))
+        assertEquals(null, RecommendationEngine.pickSession(options, items.dropLast(1), settings, now, false))
+        assertEquals(null, RecommendationEngine.pickSession(options, items, settings, now, true))
+    }
+
+    @Test fun surpriseOnlyUsesGenericActivitiesWhenCityIsOptionalOrUnsupported() {
+        val generic = item("walk").copy(scene = Scene.WEEKEND)
+        val emptyCity = weekend.copy(city = null)
+        val otherCity = weekend.copy(city = "成都", district = "武侯区")
+        val items = listOf(generic, place("garden", 1))
+        fun pick(context: SessionContext, allowGeneric: Boolean) =
+            RecommendationEngine.pickSession(listOf(context), items, Settings(), now, allowGeneric)
+        assertEquals(null, pick(emptyCity, false))
+        assertEquals(emptyCity, pick(emptyCity, true))
+        assertEquals(otherCity, pick(otherCity, false))
+    }
+
     @Test
     fun exactBudgetAndEligibleBundlesPrecedeOrdinaryRecommendations() {
         val date = chinaDate(now)

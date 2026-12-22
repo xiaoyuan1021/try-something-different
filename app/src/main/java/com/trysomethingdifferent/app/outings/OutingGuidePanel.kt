@@ -38,7 +38,7 @@ import com.trysomethingdifferent.app.data.RecommendationItem
 import com.trysomethingdifferent.app.ui.Butter
 import com.trysomethingdifferent.app.ui.Glyph
 import com.trysomethingdifferent.app.ui.Ink
-import com.trysomethingdifferent.app.ui.Lilac
+import com.trysomethingdifferent.app.ui.Mist
 import com.trysomethingdifferent.app.ui.MutedText
 import com.trysomethingdifferent.app.ui.Panel
 import com.trysomethingdifferent.app.ui.Secondary
@@ -115,7 +115,7 @@ internal fun OutingGuidePanel(
     }
 
     val socialRoutes = local?.socialRoutes.orEmpty()
-    if (socialRoutes.isNotEmpty()) Panel(color = Lilac) {
+    if (socialRoutes.isNotEmpty()) Panel(color = Mist) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
             SectionTitle("公开路线")
             socialRoutes.forEach { guide ->

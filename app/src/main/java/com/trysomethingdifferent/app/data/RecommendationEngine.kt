@@ -22,16 +22,7 @@ object RecommendationEngine {
         seenIds: Set<String> = emptySet(),
         allowGenericWeekend: Boolean = false,
     ): List<RankedRecommendation> {
-        val sceneItems = items.filter { it.scene == context.scene }
-        val cityHasLocations = sceneItems.any { it.hasVerifiedLocation && sameCity(it.city, context.city) }
-        val today = chinaDate(now)
-        val candidates = (sceneItems + familiarCards(context, settings))
-            .filter { item ->
-                item.id !in seenIds &&
-                    !item.menuArchived && item.hasCurrentOffer(today) && item.redeemableAt(now) &&
-                    matchesConstraints(item, context, settings) &&
-                    matchesLocation(item, context, cityHasLocations, allowGenericWeekend)
-            }
+        val candidates = eligible(items, context, settings, now, seenIds, allowGenericWeekend)
         if (candidates.isEmpty()) return emptyList()
 
         val feedbackSince = maxOf(settings.learningResetAt, now - 30 * DAY_MS)
@@ -87,6 +78,42 @@ object RecommendationEngine {
 
         val (offers, other) = ranked.partition { it.item.deal != null }
         return promoteExploration(offers, themeSelections) + promoteExploration(other, themeSelections)
+    }
+
+    // Give each eligible category one chance, irrespective of the size of its menu.
+    internal fun pickSession(
+        options: List<SessionContext>,
+        items: List<RecommendationItem>,
+        settings: Settings,
+        now: Long,
+        genericWeekend: Boolean,
+        random: Random = Random.Default,
+    ): SessionContext? = options.shuffled(random).firstOrNull { session ->
+        val generic = session.scene == Scene.WEEKEND && (genericWeekend ||
+            (session.city != null && items.none { it.hasVerifiedLocation && sameCity(it.city, session.city) }))
+        if (session.scene == Scene.WEEKEND && session.city == null && !generic) false
+        else eligible(items, if (generic) session.copy(district = null) else session, settings, now,
+            allowGenericWeekend = generic).isNotEmpty()
+    }
+
+    internal fun eligible(
+        items: List<RecommendationItem>,
+        context: SessionContext,
+        settings: Settings,
+        now: Long,
+        seenIds: Set<String> = emptySet(),
+        allowGenericWeekend: Boolean = false,
+    ): List<RecommendationItem> {
+        val sceneItems = items.filter { it.scene == context.scene }
+        val cityHasLocations = sceneItems.any { it.hasVerifiedLocation && sameCity(it.city, context.city) }
+        val today = chinaDate(now)
+        return (sceneItems + familiarCards(context, settings))
+            .filter { item ->
+                item.id !in seenIds &&
+                    !item.menuArchived && item.hasCurrentOffer(today) && item.redeemableAt(now) &&
+                    matchesConstraints(item, context, settings) &&
+                    matchesLocation(item, context, cityHasLocations, allowGenericWeekend)
+            }
     }
 
     private fun matchesConstraints(item: RecommendationItem, context: SessionContext, settings: Settings): Boolean {

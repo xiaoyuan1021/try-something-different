@@ -1,6 +1,7 @@
 package com.trysomethingdifferent.app.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,13 +10,16 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -34,7 +38,9 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -44,9 +50,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.trysomethingdifferent.app.data.chinaDate
 import com.trysomethingdifferent.app.data.FoodCategory
 import com.trysomethingdifferent.app.data.RecommendationItem
+import com.trysomethingdifferent.app.data.chinaDate
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 
@@ -54,7 +60,7 @@ import kotlinx.coroutines.flow.drop
 @Composable
 internal fun ChainMenuBrowser(
     items: List<RecommendationItem>,
-    category: FoodCategory,
+    category: FoodCategory?,
     initialBrand: String?,
     budgetFen: Int?,
     includeMemberOffers: Boolean,
@@ -63,6 +69,7 @@ internal fun ChainMenuBrowser(
     packagesOnly: Boolean = false,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
+    var section by rememberSaveable(category) { mutableStateOf(category) }
     var brand by rememberSaveable(initialBrand) { mutableStateOf(initialBrand) }
     var dealsOnly by rememberSaveable { mutableStateOf(false) }
     var verifiedOnly by rememberSaveable { mutableStateOf(false) }
@@ -75,10 +82,9 @@ internal fun ChainMenuBrowser(
                 .distinct().sorted().toList()
         } else emptyList()
     }
-    val hasPackages = remember(items, category) { items.any { it.foodCategory == category && it.deal != null } }
     val today = chinaDate(System.currentTimeMillis())
-    val index = remember(items, category, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly) {
-        ChainMenuIndex(items, category, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly)
+    val index = remember(items, section, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly) {
+        ChainMenuIndex(items, section, dietExclusions, budgetFen, today, includeMemberOffers, packagesOnly)
     }
     val search = query.trim()
     val results = remember(index, brand, search, verifiedOnly, cheapestFirst, dealsOnly) {
@@ -86,7 +92,7 @@ internal fun ChainMenuBrowser(
     }
     val listState = rememberLazyListState()
     val queryOptions by rememberUpdatedState(listOf(
-        search, brand, verifiedOnly, cheapestFirst, dealsOnly,
+        search, brand, verifiedOnly, cheapestFirst, dealsOnly, section,
     ))
     LaunchedEffect(listState) {
         snapshotFlow { queryOptions }.drop(1).collectLatest { listState.scrollToItem(0) }
@@ -94,6 +100,7 @@ internal fun ChainMenuBrowser(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         val focus = LocalFocusManager.current
+        val compact = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 366f
         Box(Modifier.padding(horizontal = 10.dp).widthIn(max = 600.dp).fillMaxWidth().fillMaxHeight(.94f)) {
             Panel {
                 Column(
@@ -103,30 +110,33 @@ internal fun ChainMenuBrowser(
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Text(
-                                if (packagesOnly) "${category.label}团购套餐" else "${category.label}菜单",
+                                if (category == null) "查菜单" else if (packagesOnly) "${category.label}团购套餐" else "${category.label}菜单",
                                 style = MaterialTheme.typography.titleLarge,
                                 color = Ink,
                             )
-                            MutedText("${brand ?: "全部品牌"} · ${results.size} 项")
+                            MutedText(if (compact && brand == null) "${results.size} 项"
+                                else "${brand ?: "全部品牌"} · ${results.size} 项")
                         }
-                        if (!packagesOnly && category != FoodCategory.COFFEE) {
-                            MenuPhotoSheetsButton(MenuSheetScene.forCategory(category), brand)
+                        if (!packagesOnly && category != null && category != FoodCategory.COFFEE) {
+                            MenuPhotoSheetsButton(MenuSheetScene.forCategory(category), brand, compact = compact)
                         }
                         val filtersActive = cheapestFirst || dealsOnly || verifiedOnly || brand != initialBrand
                         TextButton(
                             onClick = { focus.clearFocus(); showingFilters = !showingFilters },
                             modifier = Modifier.semantics { stateDescription = if (showingFilters) "已展开" else "已收起" },
                         ) {
-                            Text(if (showingFilters) "收起筛选" else if (filtersActive) "筛选中" else "筛选")
+                            Text(if (showingFilters) "收起" else if (filtersActive) "筛选中" else "筛选")
                         }
                         IconButton(
                             onClick = onDismiss,
                             modifier = Modifier.semantics { contentDescription = if (packagesOnly) "关闭套餐" else "关闭菜单" },
-                        ) { Mark(Glyph.Close, color = Plum) }
+                        ) { Mark(Glyph.Close, color = Forest) }
                     }
                     OutlinedTextField(
                         value = query,
-                        onValueChange = { query = it },
+                        onValueChange = { query = it; expandedId = null },
+                        shape = Corner,
+                        leadingIcon = { Mark(Glyph.Search, color = Muted) },
                         modifier = Modifier.fillMaxWidth().onFocusChanged { if (it.isFocused) showingFilters = false },
                         label = { Text(if (packagesOnly) "搜索品牌或套餐" else "搜索品牌或商品") },
                         singleLine = true,
@@ -136,13 +146,26 @@ internal fun ChainMenuBrowser(
                             {
                                 IconButton(onClick = { query = "" }, modifier = Modifier.semantics {
                                     contentDescription = "清空搜索"
-                                }) { Mark(Glyph.Close, color = Plum) }
+                                }) { Mark(Glyph.Close, color = Forest) }
                             }
                         } else null,
                     )
+                    if (category == null) {
+                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            for (option in listOf(null) + FoodCategory.entries) {
+                                Choice(option?.label ?: "全部", section == option, {
+                                    focus.clearFocus()
+                                    section = option
+                                    dealsOnly = false
+                                    expandedId = null
+                                })
+                            }
+                        }
+                    }
                     if (showingFilters) {
                         FlowRow(
-                            Modifier.fillMaxWidth(),
+                            Modifier.fillMaxWidth().heightIn(max = 172.dp).verticalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
@@ -154,7 +177,7 @@ internal fun ChainMenuBrowser(
                                 Choice("跨品牌", brand == null, { brand = initialBrand.takeIf { brand == null } })
                             }
                             if (!packagesOnly) {
-                                if (hasPackages) Choice("只看团购", dealsOnly, { dealsOnly = !dealsOnly })
+                                if (index.hasPackages) Choice("只看团购", dealsOnly, { dealsOnly = !dealsOnly })
                                 Choice("有公开价格", verifiedOnly, { verifiedOnly = !verifiedOnly })
                             }
                             Choice("按公开价排序", cheapestFirst, { cheapestFirst = !cheapestFirst })
@@ -163,11 +186,26 @@ internal fun ChainMenuBrowser(
                     LazyColumn(Modifier.fillMaxWidth().weight(1f), state = listState) {
                         if (results.isEmpty()) item {
                             MutedText(if (packagesOnly) "当前条件下没有收录套餐，可调整品牌或预算。" else "没有找到匹配的商品。试试修改关键词或筛选条件。", Modifier.padding(vertical = 12.dp))
+                            if (query.isNotEmpty() || dealsOnly || verifiedOnly || brand != null || section != category) {
+                                TextButton(onClick = {
+                                    focus.clearFocus()
+                                    query = ""
+                                    section = category
+                                    brand = null
+                                    dealsOnly = false
+                                    verifiedOnly = false
+                                    cheapestFirst = false
+                                    expandedId = null
+                                }) { Text("清空搜索与筛选") }
+                            }
                         }
                         items(results, key = { it.item.id }, contentType = { it.item.deal != null }) { listing ->
                             val item = listing.item
                             val expanded = expandedId == item.id
-                            ChainMenuRow(item, expanded, listing.currentOffer) { expandedId = item.id.takeUnless { expanded } }
+                            ChainMenuRow(item, expanded, listing.currentOffer) {
+                                focus.clearFocus()
+                                expandedId = item.id.takeUnless { expanded }
+                            }
                         }
                     }
                 }
@@ -189,13 +227,13 @@ private fun ChainMenuRow(item: RecommendationItem, expanded: Boolean, currentOff
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(item.title, color = Ink, style = MaterialTheme.typography.titleSmall)
+            Text(item.title, color = Ink, style = MaterialTheme.typography.titleMedium)
             MutedText(listOfNotNull(item.brand, item.deal?.platform?.label?.plus("团购"), "历史报价".takeUnless { currentOffer }).joinToString(" · "))
             if (!expanded) item.deal?.let {
                 Text(it.scope, color = Muted, style = MaterialTheme.typography.bodySmall)
             }
         }
-        Text(item.foodPriceCaption(), color = Plum, style = MaterialTheme.typography.labelLarge)
+        Text(item.foodPriceCaption(), color = Forest, style = MaterialTheme.typography.labelLarge)
     }
     if (expanded) {
         Column(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

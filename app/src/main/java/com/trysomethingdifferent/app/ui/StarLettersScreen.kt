@@ -182,7 +182,7 @@ internal fun StarLettersScreen() {
                         if (first) "遥远的两颗星，认出了彼此。" else "半片夜空，已经有了回音。",
                         Paper,
                         Modifier.align(Alignment.BottomStart).padding(6.dp),
-                    ) { Mark(Glyph.Spark, Modifier.size(23.dp), Plum) }
+                    ) { Mark(Glyph.Spark, Modifier.size(23.dp), Forest) }
                 }
             }
             key(boardGeneration) {
@@ -270,7 +270,7 @@ private fun StarLettersHeader(
 }
 
 @Composable
-private fun StarSoundButton(enabled: Boolean, onToggle: () -> Unit, color: Color = Plum) {
+private fun StarSoundButton(enabled: Boolean, onToggle: () -> Unit, color: Color = Forest) {
     TextButton(onClick = onToggle) { Text(if (enabled) "音效开" else "音效关", color = color) }
 }
 

@@ -27,7 +27,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.trysomethingdifferent.app.data.RecommendationItem
 import com.trysomethingdifferent.app.ui.Ink
-import com.trysomethingdifferent.app.ui.Lilac
+import com.trysomethingdifferent.app.ui.Mist
 import com.trysomethingdifferent.app.ui.Muted
 import com.trysomethingdifferent.app.ui.MutedText
 import com.trysomethingdifferent.app.ui.Panel
@@ -70,7 +70,7 @@ internal fun OutingPhotoGallery(
                                         OutingPhotoCover(photo, detailed = false, thumbnail = true)
                                     } else {
                                         Box(
-                                            Modifier.fillMaxWidth().aspectRatio(2.2f).background(Lilac),
+                                            Modifier.fillMaxWidth().aspectRatio(2.2f).background(Mist),
                                             contentAlignment = Alignment.Center,
                                         ) { MutedText("暂无实拍") }
                                     }

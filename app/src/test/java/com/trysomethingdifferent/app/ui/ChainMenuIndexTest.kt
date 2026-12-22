@@ -82,6 +82,15 @@ class ChainMenuIndexTest {
         assertEquals(listOf("shanghai", "expired"), index(items, packagesOnly = true).ids(""))
     }
 
+    @Test fun homeMenuSearchCombinesCategoriesButHonoursFoodExclusionsAndOfferDates() {
+        val noodles = item("noodles", "珍珠面", 1600).copy(foodCategory = FoodCategory.MEAL)
+        val milk = standard.copy(id = "milk", dietTags = setOf("含蛋奶"))
+        val index = ChainMenuIndex(listOf(standard, noodles, milk, expired), null, setOf("含蛋奶"),
+            null, today, false, false)
+        assertEquals(listOf("tea", "noodles"), index.ids("珍珠", cheapest = true))
+        assertEquals(listOf("tea"), index.ids("奶茶"))
+    }
+
     @Test fun coffeeSearchCanUseItemAndBrandWithoutShowingMilkTea() {
         val luckin = item("luckin", "标准美式", null).copy(brand = "瑞幸咖啡", foodCategory = FoodCategory.COFFEE)
         val luckyCup = luckin.copy(id = "luckycup", title = "摇摇冰椰美式", brand = "幸运咖")

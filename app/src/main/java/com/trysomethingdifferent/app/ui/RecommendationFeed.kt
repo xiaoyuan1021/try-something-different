@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -18,7 +19,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +38,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
@@ -53,8 +59,9 @@ import com.trysomethingdifferent.app.AppState
 import com.trysomethingdifferent.app.AppViewModel
 import com.trysomethingdifferent.app.BrowseStatus
 import com.trysomethingdifferent.app.data.FoodCategory
-import com.trysomethingdifferent.app.data.RankedRecommendation
+import com.trysomethingdifferent.app.data.RecommendationItem
 import com.trysomethingdifferent.app.data.Scene
+import com.trysomethingdifferent.app.outings.OutingPhoto
 import com.trysomethingdifferent.app.outings.OutingPhotoCover
 import com.trysomethingdifferent.app.outings.rememberOutingGuide
 import kotlin.math.abs
@@ -67,6 +74,7 @@ internal fun RecommendationFeed(
     viewModel: AppViewModel,
     sessionId: String,
     onReject: (String) -> Unit,
+    onAdjust: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val entries = state.feedItems
@@ -136,7 +144,7 @@ internal fun RecommendationFeed(
                 else -> false
             }
         },
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         VerticalPager(
             state = pager,
@@ -154,13 +162,16 @@ internal fun RecommendationFeed(
         ) { index ->
             val entry = newestEntries.getOrNull(index)
             if (entry == null) {
-                Panel(Modifier.fillMaxSize(), color = Lilac) {
+                Panel {
                     Column(
-                        Modifier.padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+                        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
                     ) {
+                        Mark(Glyph.Check, Modifier.size(64.dp).background(Mint, Corner).padding(16.dp), Forest)
                         SectionTitle("这组建议看完了")
-                        Primary("重新浏览", viewModel::restartBrowse)
+                        MutedText("下滑回看，或者换个条件找新灵感。")
+                        Secondary("调整筛选", onAdjust, glyph = Glyph.Filter)
                     }
                 }
             } else {
@@ -170,7 +181,8 @@ internal fun RecommendationFeed(
                     scaleY = scaleX
                 }) {
                     FeedPage(
-                        entry = entry,
+                        item = entry.item,
+                        position = "${index + 1} / ${entries.size}",
                         canOpen = idle && index == page,
                         onOpen = { actOnSettledPage(entry.item.id) { viewModel.openFeedItem(sessionId, entry.item.id) } },
                         onReject = {
@@ -183,24 +195,234 @@ internal fun RecommendationFeed(
                 }
             }
         }
+        if (page < entries.size) {
+            val accepted = state.attempt?.item?.id == settledId && settledId != null
+            FeedActions(
+                first = page == 0,
+                single = entries.size == 1,
+                last = page == entries.lastIndex,
+                accepted = accepted,
+                enabled = idle && settledId != null,
+                previous = { movePage(-1) },
+                next = {
+                    when {
+                        !idle -> Unit
+                        entries.size == 1 -> onAdjust()
+                        page == entries.lastIndex -> movePage(-page)
+                        else -> movePage(1)
+                    }
+                },
+                confirm = {
+                    settledId?.let { id ->
+                        actOnSettledPage(id) {
+                            if (accepted) viewModel.openFeedItem(sessionId, id)
+                            else viewModel.acceptFeedItem(sessionId, id)
+                        }
+                    }
+                },
+            )
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Secondary("上一张", { movePage(-1) }, Modifier.weight(1f), Glyph.Back)
+                Primary("重新浏览", viewModel::restartBrowse, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeedActions(
+    first: Boolean,
+    single: Boolean,
+    last: Boolean,
+    accepted: Boolean,
+    enabled: Boolean,
+    previous: () -> Unit,
+    next: () -> Unit,
+    confirm: () -> Unit,
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val available = maxWidth.value / LocalDensity.current.fontScale
+        val nextLabel = when {
+            single -> "改筛选"
+            last -> "从头看"
+            else -> "换一张"
+        }
+        val nextIcon = if (single) Glyph.Filter else Glyph.Refresh
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (page < entries.size) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    MutedText(if (page == 0) "上滑看下一条" else "上下滑切换")
-                    Text("${page + 1} / ${entries.size}", color = Muted, style = MaterialTheme.typography.labelSmall)
+            if (!single) {
+                IconButton(
+                    onClick = previous, enabled = enabled && !first,
+                    modifier = Modifier.size(52.dp).background(WhitePaper, Corner)
+                        .semantics { contentDescription = "上一张" },
+                ) {
+                    Mark(Glyph.Back, color = if (first) Muted.copy(alpha = .45f) else Forest)
                 }
-                Primary("就这个", {
-                    settledId?.let { id -> actOnSettledPage(id) { viewModel.acceptFeedItem(sessionId, id) } }
-                }, Modifier.weight(1f), enabled = idle && settledId != null)
-            } else {
-                MutedText("下滑回看", Modifier.weight(1f))
             }
-            state.session?.takeIf { it.scene == Scene.FOOD && it.foodCategory != FoodCategory.COFFEE }?.let { session ->
-                MenuPhotoSheetsButton(MenuSheetScene.forCategory(session.foodCategory), session.foodBrand)
+            if (available < 228f) {
+                IconButton(
+                    onClick = next, enabled = enabled,
+                    modifier = Modifier.size(52.dp).background(Mint, Corner)
+                        .semantics { contentDescription = nextLabel },
+                ) { Mark(nextIcon, color = Forest) }
+            } else {
+                Secondary(
+                    nextLabel, next, Modifier.weight(1f).heightIn(min = 52.dp),
+                    glyph = nextIcon.takeIf { available > 300f },
+                )
+            }
+            Primary(
+                if (accepted) "查看记录" else "就这个", confirm, Modifier.weight(1.15f),
+                glyph = Glyph.Check.takeIf { available > 300f && !accepted }, enabled = enabled,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun rememberFoodCover(item: RecommendationItem): FoodCoverImage? {
+    if (item.scene != Scene.FOOD || item.brand == null || item.deal != null) return null
+    val photo = rememberVerifiedPhoto(item)
+    val image = photo?.let { rememberVerifiedBitmap(it) }
+    if (photo != null && image != null) return FoodCoverImage(image, Color(0xFFF8F5F1), photo.caption)
+    return rememberMenuSheetCatalog()?.coverFor(item)?.let { rememberMenuCoverImage(it) }
+}
+
+internal val RecommendationItem.categoryGlyph: Glyph
+    get() = if (scene == Scene.FOOD && foodCategory != null && foodCategory != FoodCategory.MEAL) Glyph.Drink else scene.glyph()
+
+@Composable
+private fun FeedPage(
+    item: RecommendationItem,
+    position: String,
+    canOpen: Boolean,
+    onOpen: () -> Unit,
+    onReject: () -> Unit,
+) {
+    val guide = if (item.scene == Scene.WEEKEND) rememberOutingGuide(item.id) else null
+    val foodCover = rememberFoodCover(item)
+    val title = item.recommendationTitle
+    val subtitle = listOfNotNull(item.deal?.platform?.label?.plus("团购"), item.brand, item.city, item.district,
+        item.theme.takeIf { item.familiarPlaceId != null })
+        .distinct().joinToString(" · ").ifBlank { item.scene.label() }
+
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val scale = LocalDensity.current.fontScale
+        val compact = maxHeight < 404.dp * scale || maxWidth < 260.dp * scale || scale > 1.3f
+        val tiny = maxHeight < 245.dp * scale
+        val showHint = maxWidth > 284.dp * scale
+        Panel(
+            Modifier.fillMaxSize().clip(Corner)
+                .combinedClickable(
+                    enabled = canOpen, role = Role.Button, onClickLabel = "查看${title}详情", onClick = onOpen,
+                    onLongClickLabel = "这次不合适", onLongClick = onReject,
+                ),
+        ) {
+            Column(Modifier.fillMaxSize()) {
+                if (!compact) {
+                    RecommendationCover(item, title, guide?.photo, foodCover, Modifier.fillMaxWidth().weight(1f))
+                }
+                // Thumbnails keep the title and source together when height is scarce.
+                // Overflow can be scrolled before the pager consumes the remaining drag.
+                Column(
+                    Modifier.fillMaxWidth()
+                        .then(if (compact) Modifier.weight(1f).verticalScroll(rememberScrollState()) else Modifier)
+                        .padding(horizontal = if (compact) 14.dp else 20.dp, vertical = if (compact) 10.dp else 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(if (compact) 7.dp else 10.dp, Alignment.CenterVertically),
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        if (compact) {
+                            RecommendationCover(
+                                item, title, guide?.photo, foodCover,
+                                Modifier.size(if (tiny) 48.dp else 68.dp).clip(RoundedCornerShape(14.dp)), thumbnail = true,
+                            )
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(subtitle, color = Forest, style = MaterialTheme.typography.labelLarge,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (compact) FeedTitle(title, true)
+                            if (foodCover != null) {
+                                Text(foodCover.caption, color = Muted, style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                    if (!compact) FeedTitle(title, false)
+                    RecommendationFacts(item, compact)
+                    if (!tiny) {
+                        Text(
+                            item.deal?.contents ?: guide?.intro ?: item.change,
+                            color = Ink, style = MaterialTheme.typography.bodyMedium,
+                            maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    item.deal?.scope?.let {
+                        Text(it, color = Muted, style = MaterialTheme.typography.bodySmall,
+                            maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    }
+                    if (tiny) FeedFooter(position, showHint = false)
+                }
+                if (!tiny) {
+                    HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = Line)
+                    FeedFooter(position, showHint)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeedFooter(position: String, showHint: Boolean) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(position, color = Forest, style = MaterialTheme.typography.labelMedium)
+        if (showHint) Text("上下滑动切换", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.weight(1f))
+        Text(if (showHint) "查看详情" else "详情", color = Forest, style = MaterialTheme.typography.labelLarge)
+        Mark(Glyph.Arrow, Modifier.size(17.dp), Forest)
+    }
+}
+
+@Composable
+private fun FeedTitle(title: String, compact: Boolean) {
+    Text(
+        title, Modifier.semantics { heading() }, color = Ink,
+        style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
+        maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis,
+    )
+}
+
+@Composable
+private fun RecommendationCover(
+    item: RecommendationItem,
+    title: String,
+    photo: OutingPhoto?,
+    food: FoodCoverImage?,
+    modifier: Modifier,
+    thumbnail: Boolean = false,
+) {
+    when {
+        photo != null -> OutingPhotoCover(photo, detailed = false, thumbnail = thumbnail, modifier = modifier)
+        food != null -> FoodFeedCover(food, title, modifier, thumbnail = thumbnail)
+        else -> {
+            // This decorative category emblem is deliberately separate from verified product images.
+            Box(
+                modifier.background(item.categoryGlyph.categoryTint).drawBehind {
+                    val radius = size.minDimension * .42f
+                    drawCircle(WhitePaper.copy(alpha = .28f), radius * 1.22f)
+                    drawCircle(WhitePaper.copy(alpha = .52f), radius)
+                },
+                contentAlignment = Alignment.Center,
+            ) {
+                CategoryArt(item.categoryGlyph, Modifier.size(if (thumbnail) 48.dp else 180.dp))
             }
         }
     }
@@ -208,98 +430,15 @@ internal fun RecommendationFeed(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FeedPage(entry: RankedRecommendation, canOpen: Boolean, onOpen: () -> Unit, onReject: () -> Unit) {
-    val item = entry.item
-    val guide = if (item.scene == Scene.WEEKEND) rememberOutingGuide(item.id) else null
-    val photo = guide?.photo
-    val productPhoto = rememberVerifiedPhoto(item)?.let { source ->
-        rememberVerifiedBitmap(source)?.let { FoodCoverImage(it, Color(0xFFF8F5F1), source.caption) }
-    }
-    val foodCover = productPhoto ?: if (item.scene == Scene.FOOD && item.brand != null && item.deal == null) {
-        rememberMenuSheetCatalog()?.coverFor(item)?.let { rememberMenuCoverImage(it) }
-    } else null
-    val tint = when {
-        item.scene == Scene.WEEKEND -> Mint
-        item.foodCategory == FoodCategory.MEAL -> Butter
-        else -> Salmon
-    }
-    val title = item.placeName ?: item.title
-    val subtitle = listOfNotNull(item.deal?.platform?.label?.plus("团购"), item.brand, item.city, item.district)
-        .distinct().joinToString(" · ").ifBlank { item.scene.label() }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val compact = maxHeight < 340.dp || LocalDensity.current.fontScale > 1.3f
-        val hasHero = !compact && (photo != null || foodCover != null)
-        Panel(
-            Modifier.fillMaxSize().clip(Corner)
-                .combinedClickable(
-                    enabled = canOpen, role = Role.Button, onClickLabel = "查看${title}详情", onClick = onOpen,
-                    onLongClickLabel = "这次不合适", onLongClick = onReject,
-                ),
-            color = tint,
-        ) {
-            Column {
-                if (hasHero && photo != null) {
-                    OutingPhotoCover(photo, detailed = false, modifier = Modifier.fillMaxWidth().weight(1f))
-                } else if (hasHero && foodCover != null) {
-                    FoodFeedCover(foodCover, title, Modifier.fillMaxWidth().weight(1f))
-                }
-                Column(
-                    Modifier.fillMaxWidth().then(if (hasHero) Modifier else Modifier.weight(1f))
-                        .padding(horizontal = if (compact) 14.dp else 18.dp, vertical = if (compact) 12.dp else 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp, Alignment.CenterVertically),
-                ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (photo != null && compact) {
-                            OutingPhotoCover(photo, detailed = false, thumbnail = true, modifier = Modifier.size(46.dp).clip(Corner))
-                        } else if (compact && foodCover != null) {
-                            FoodFeedCover(foodCover, title, Modifier.size(46.dp).clip(Corner), thumbnail = true)
-                        } else if (!hasHero) {
-                            Box(
-                                Modifier.size(35.dp).clip(RoundedCornerShape(11.dp)).background(WhitePaper),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                val glyph = if (item.scene == Scene.FOOD && item.foodCategory != FoodCategory.MEAL) Glyph.Drink else item.scene.glyph()
-                                Mark(glyph, Modifier.size(22.dp), Plum)
-                            }
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Text(subtitle, color = Plum, style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            if (foodCover != null) {
-                                Text(foodCover.caption, color = PlumDark, style = MaterialTheme.typography.labelSmall)
-                            }
-                        }
-                    }
-                    Text(
-                        title, Modifier.semantics { heading() }, color = Ink,
-                        style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
-                        maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        item.deal?.contents ?: guide?.intro ?: item.change, color = Ink, style = MaterialTheme.typography.bodyMedium,
-                        maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis,
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(5.dp),
-                        verticalArrangement = Arrangement.spacedBy(5.dp),
-                    ) {
-                        Tag(if (item.brand == null) item.priceLabel() else item.foodPriceCaption(), Glyph.Money)
-                        item.minutes?.let { Tag(formatMinutes(it), Glyph.Time) }
-                        if (!compact && item.primaryTag.isNotBlank() && item.scene != Scene.WEEKEND) Tag(item.primaryTag)
-                    }
-                    val extra = item.deal?.scope ?: item.firstStep.takeIf { !compact && photo == null }
-                    if (extra != null) {
-                        Text(
-                            extra, color = PlumDark,
-                            style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
+internal fun RecommendationFacts(item: RecommendationItem, compact: Boolean = false) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Tag(if (item.brand == null) item.priceLabel() else item.foodPriceCaption(), Glyph.Money, Butter)
+        item.minutes?.let { Tag(formatMinutes(it), Glyph.Time, Mint) }
+        if (!compact && item.primaryTag.isNotBlank() && item.scene != Scene.WEEKEND) {
+            Tag(item.primaryTag, color = Salmon)
         }
     }
 }
